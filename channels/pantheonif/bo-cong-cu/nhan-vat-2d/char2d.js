@@ -197,9 +197,35 @@ function drawLeg(c, S, P, L, dark) {
     }
     c.fill(outline);
   }
-  const ex = L.ankle[0] + f * .05 * H, ey = L.ankle[1] + .055 * H, ground = (P.y - .1 * H - P._shift) ;
-  if (Math.abs(L.ankle[1] - (P.y - .1 * H - (P._shift || 0)) ) < .02 * H || true) { c.fillStyle = 'rgba(0,0,0,.18)'; ell(c, ex, P.y - (P._shift || 0) + .01 * H, .17 * H * Math.max(.4, 1 - (P.y - .1 * H - (P._shift || 0) - L.ankle[1]) / (.4 * H)), .03 * H); c.fill(); }
-  c.fillStyle = S.shoe; ell(c, ex, ey, .16 * H, .06 * H); c.fill();
+  const ex = L.ankle[0] + f * .05 * H, ey = L.ankle[1] + .055 * H;
+  const groundY = P.y - (P._shift || 0);
+  c.fillStyle = 'rgba(0,0,0,.18)';
+  ell(c, ex, groundY + .01 * H, .17 * H * Math.max(.4, 1 - (groundY - .1 * H - L.ankle[1]) / (.4 * H)), .03 * H);
+  c.fill();
+  const shoeMode = P.shoeStyle ?? S.shoeStyle ?? 'front';
+  if (shoeMode === 'side') {
+    const sx = L.ankle[0] - f * .02 * H, sy = L.ankle[1] + .095 * H;
+    const sw = .25 * H, sh = .125 * H;
+    c.save();
+    c.translate(sx, sy);
+    c.scale(f, 1);
+    const dome = new Path2D();
+    dome.moveTo(-.07 * H, 0);
+    dome.lineTo(sw - .03 * H, 0);
+    dome.quadraticCurveTo(sw + .03 * H, -.02 * H, sw - .02 * H, -sh * .72);
+    dome.quadraticCurveTo(sw * .46, -sh * 1.15, -.065 * H, -sh * .58);
+    dome.quadraticCurveTo(-.085 * H, -.25 * H, -.07 * H, 0);
+    dome.closePath();
+    const g = c.createLinearGradient(0, -sh, 0, .01 * H);
+    g.addColorStop(0, shadeHex(S.shoe, .12));
+    g.addColorStop(.72, S.shoe);
+    g.addColorStop(1, shadeHex(S.shoe, -.22));
+    c.fillStyle = g;
+    c.fill(dome);
+    c.restore();
+  } else {
+    c.fillStyle = S.shoe; ell(c, ex, ey, .16 * H, .06 * H); c.fill();
+  }
 }
 // Mọi preset dùng chung quy tắc cỡ, nét và lớp tay; đạo cụ theo tay cầm; chi tiết thân áo theo trang phục.
 function personBody(c, S, P) {
@@ -277,12 +303,43 @@ function personBody(c, S, P) {
       light.addColorStop(1, shadeHex(color, dark ? -.20 : -.15));
       return light;
     };
+    c.save();
+    {
+      const fdx = a.h[0] - a.e[0], fdy = a.h[1] - a.e[1], fLen = Math.hypot(fdx, fdy) || 1;
+      const ux = fdx / fLen, uy = fdy / fLen, px = -uy, py = ux, pad = 2.5 * H;
+      c.beginPath();
+      c.moveTo(a.h[0] + px * pad, a.h[1] + py * pad);
+      c.lineTo(a.h[0] - px * pad, a.h[1] - py * pad);
+      c.lineTo(a.h[0] - px * pad - ux * pad, a.h[1] - py * pad - uy * pad);
+      c.lineTo(a.h[0] + px * pad - ux * pad, a.h[1] + py * pad - uy * pad);
+      c.closePath();
+      c.clip();
+    }
     if (S.softArm) {
       c.fillStyle = armVolume(S.sleeve, a.e, a.h);
       fn(c);
     } else {
       c.fillStyle = shadeHex(S.sleeve, -.28); tubeFn([a.s, a.e, a.h], sw + .03 * H)(c);
       c.fillStyle = dark ? shadeHex(S.sleeve, -.12) : S.sleeve; fn(c); crescent(c, fn, shadeHex(S.sleeve, -.16), .07 * H, 4);
+    }
+    const uDx = a.e[0] - a.s[0], uDy = a.e[1] - a.s[1], fDx = a.h[0] - a.e[0], fDy = a.h[1] - a.e[1];
+    const uL = Math.hypot(uDx, uDy), fL = Math.hypot(fDx, fDy);
+    if (uL > 1e-4 && fL > 1e-4) {
+      const dot = (uDx * fDx + uDy * fDy) / (uL * fL);
+      if (dot < .86) {
+        const bx = (uDx / uL - fDx / fL), by = (uDy / uL - fDy / fL), bL = Math.hypot(bx, by) || 1;
+        const nx = bx / bL, ny = by / bL;
+        c.save();
+        c.strokeStyle = shadeHex(S.sleeve, -.24);
+        c.globalAlpha = Math.min(.6, (.88 - dot) * .65);
+        c.lineWidth = .016 * H;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(a.e[0] - ny * sw * .35, a.e[1] + nx * sw * .35);
+        c.quadraticCurveTo(a.e[0] - nx * sw * .2, a.e[1] - ny * sw * .2, a.e[0] + ny * sw * .35, a.e[1] - nx * sw * .35);
+        c.stroke();
+        c.restore();
+      }
     }
     if (pinkOffShoulder) {
       const dx = a.e[0] - a.s[0], dy = a.e[1] - a.s[1], length = Math.hypot(dx, dy);
@@ -304,34 +361,63 @@ function personBody(c, S, P) {
       c.beginPath(); c.moveTo(...local(-half, .089));
       c.quadraticCurveTo(...local(0, .119), ...local(half, .089)); c.stroke();
     }
-    if (S.cuff) { c.save(); c.strokeStyle = S.cuff; c.lineWidth = sw * 1.02; c.lineCap = 'butt'; const d = [a.h[0] - a.e[0], a.h[1] - a.e[1]], L = Math.hypot(...d); c.beginPath(); c.moveTo(a.h[0] - d[0] / L * .1 * H, a.h[1] - d[1] / L * .1 * H); c.lineTo(a.h[0], a.h[1]); c.stroke(); c.restore(); }
+    if (S.cuff) {
+      c.save(); c.strokeStyle = S.cuff; c.lineWidth = sw * 1.02; c.lineCap = 'butt';
+      const d = [a.h[0] - a.e[0], a.h[1] - a.e[1]], L = Math.hypot(...d);
+      const cx0 = a.h[0] - d[0] / L * .1 * H, cy0 = a.h[1] - d[1] / L * .1 * H;
+      c.beginPath(); c.moveTo(cx0, cy0); c.lineTo(a.h[0], a.h[1]); c.stroke();
+      if (S.ribbedCuff) {
+        const px = -d[1] / L, py = d[0] / L;
+        c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = .01 * H;
+        for (const off of [-.28, 0, .28]) {
+          c.beginPath();
+          c.moveTo(cx0 + px * sw * off, cy0 + py * sw * off);
+          c.lineTo(a.h[0] + px * sw * off, a.h[1] + py * sw * off);
+          c.stroke();
+        }
+      }
+      c.restore();
+    }
+    c.restore();
     return fn; };
   const hand = (a, farSide, point = false) => {
     const dx = a.h[0] - a.e[0], dy = a.h[1] - a.e[1];
-    const length = Math.hypot(dx, dy), scale = handSize * H;
+    const length = Math.hypot(dx, dy) || 1, scale = handSize * H;
+    const isOpen = point === 'open';
+    const inset = isOpen ? 0.015 * H : wristInset;
     c.save();
-    c.translate(a.h[0] - dx / length * wristInset, a.h[1] - dy / length * wristInset);
+    c.translate(a.h[0] - dx / length * inset, a.h[1] - dy / length * inset);
     c.rotate(Math.atan2(dx, -dy));
     // Hai tay cùng cỡ theo preset và giữ hướng theo nhân vật. Tay gần tô một màu, bỏ nét ngón.
-    c.scale(scale * f, scale);
-    c.fillStyle = farSide ? (S.handStyle?.far ?? '#241b2c') : (S.handStyle?.near ?? '#121016');
-    c.fill(FIST_SILH);
-    if (point) {
-      const index = FIST_INDEX;
-      c.beginPath(); c.roundRect(index.x, index.y, index.w, index.h, index.r); c.fill();
-    }
-    if (farSide) {
-      c.fillStyle = S.handStyle?.crease ?? '#bfb0cc';
-      const detailScale = S.handStyle?.creaseScale ?? 1;
-      c.translate(0, -.98 * (1 - detailScale));
-      c.scale(detailScale, detailScale);
-      for (const line of FIST_LINES) c.fill(line);
+    const thumbFlip = isOpen && (dx * f > 0.2 * length) ? -1 : 1;
+    c.scale(scale * f * thumbFlip, scale);
+    const fillCol = farSide ? (S.handStyle?.far ?? '#241b2c') : (S.handStyle?.near ?? '#121016');
+    c.fillStyle = fillCol;
+    if (isOpen) {
+      openHand(c, 0, 0, 1, 0, fillCol, 1, S.handRim);
+    } else {
+      c.fill(FIST_SILH);
+      if (point === true || point === 'point') {
+        const index = FIST_INDEX;
+        c.beginPath(); c.roundRect(index.x, index.y, index.w, index.h, index.r); c.fill();
+      }
+      if (S.handRim && !farSide) {
+        c.strokeStyle = S.handRim; c.lineWidth = .06; c.lineCap = 'round';
+        c.beginPath(); c.arc(.12, -.12, .72, -1.1, .5); c.stroke();
+      }
+      if (farSide) {
+        c.fillStyle = S.handStyle?.crease ?? '#bfb0cc';
+        const detailScale = S.handStyle?.creaseScale ?? 1;
+        c.translate(0, -.98 * (1 - detailScale));
+        c.scale(detailScale, detailScale);
+        for (const line of FIST_LINES) c.fill(line);
+      }
     }
     c.restore();
   };
   // Chuẩn 29/11: cả tay áo, cổ tay và bàn tay xa vẽ sau lớp tóc lưng, trước hai chân.
   // Đùi che phần tay xa trùng hình. Tay gần vẫn đi theo lớp của tư thế.
-  if (!P.farHidden) { hand(far, true); drawArm(far, true); }
+  if (!P.farHidden) { hand(far, true, P.farHandMode); drawArm(far, true); }
   // Đồ tay xa đè lên tay và tóc, rồi chân, thân và đầu che phần giao hình.
   const farPropLayer = farHolding ? mkC() : null;
   if (farPropLayer) {
@@ -387,7 +473,7 @@ function personBody(c, S, P) {
   const nearUp = near.h[1] < top + .45 * H;
   const nearInFront = nearUp || Boolean(P.prop);
   const drawNear = () => {
-    hand(near, false, P.nearMode === 'point');
+    hand(near, false, P.nearMode ?? (P.point ? 'point' : false));
     drawArm(near, false);
   };
   if (!S.softArm) castOn(c, torso, tubeFn([near.s, near.e, near.h], sw), 'rgba(10,8,25,.4)', .05 * H, .05 * H);
@@ -438,7 +524,7 @@ function personBody(c, S, P) {
     c.save(); P.prop(c, near, H); c.restore();
   }
   if (bentLift) {
-    hand(near, false, P.nearMode === 'point');
+    hand(near, false, P.nearMode ?? (P.point ? 'point' : false));
     const radius = (sw + (S.softArm ? 0 : .03 * H)) / 2;
     const sleeve = new Path2D();
     sleeve.roundRect(-radius, -radius, forearmLength + 2 * radius, 2 * radius, radius);
@@ -623,11 +709,96 @@ const BO = { torso: '#2a2933', torsoDark: '#1b1a23', sleeve: '#efe4cf', cuff: '#
   deco: (c, cx, top, hip, tw, H, f) => { c.fillStyle = '#16151c'; c.fillRect(cx + f * .05 * H, top + .05 * H, .035 * H, hip - top); c.fillStyle = '#efe4cf'; for (let k = 1; k < 4; k++) { ell(c, cx + f * .08 * H, top + k * .26 * H, .025 * H, .025 * H); c.fill(); }
     c.fillStyle = '#1f1e27'; c.fillRect(cx - tw / 2, hip - .14 * H, tw, .16 * H); c.fillStyle = '#f07a2a'; c.fillRect(cx - tw / 2, hip - .1 * H, tw, .025 * H); c.fillRect(cx - tw / 2, hip - .05 * H, tw, .025 * H);
     c.save(); c.font = `900 ${.24 * H}px Fredoka`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = .045 * H; c.strokeStyle = '#efe4cf'; c.strokeText('B', cx - f * .17 * H, top + .3 * H); c.fillStyle = '#f07a2a'; c.fillText('B', cx - f * .17 * H, top + .3 * H); c.restore(); } };
-const MAX = { torso: '#5fa35a', torsoDark: '#3f7d42', sleeve: '#5fa35a', pants: '#3d4a6b', pantsDark: '#2e3852', pantsLight: '#7f8db5', shoe: '#f3ecdf', collar: '#4d8c4c', hair: 'afro', hairCol: '#5a3a26', tw: .78, torH: 1.0, legL: 1.28,
-  deco: (c, cx, top, hip, tw, H, f) => { c.strokeStyle = '#f3ecdf'; c.lineWidth = .02 * H; c.lineCap = 'round'; for (const d of [-.09, .09]) { c.beginPath(); c.moveTo(cx + d * H, top + .06 * H); c.lineTo(cx + d * H, top + .42 * H); c.stroke(); }
-    c.fillStyle = 'rgba(0,0,0,.12)'; rr(c, cx - tw * .3, hip - .55 * H, tw * .6, .3 * H, .08 * H); c.fill(); } };
-const TANNER = { torso: '#34495e', torsoDark: '#253546', sleeve: '#34495e', pants: '#22303c', pantsDark: '#18222c', pantsLight: '#55687c', shoe: '#ece6da', collar: '#2c3e50', hair: 'cap', hairCol: '#d64040', tw: .78, torH: 1.12, legL: 1.42, stance: .22, hipW: .15, legs: 'knee',
-  deco: (c, cx, top, hip, tw, H, f) => { c.fillStyle = '#ece6da'; c.beginPath(); c.moveTo(cx - .12 * H, top); c.lineTo(cx + .12 * H, top); c.lineTo(cx + f * .02 * H, top + .35 * H); c.fill(); c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(cx + f * .02 * H, top + .3 * H, .02 * H, hip - top - .3 * H); } };
+const OUTFIT_DECO = {
+  sweater: ({ knitCol = 'rgba(0,0,0,.12)', hemCol = 'rgba(0,0,0,.2)' } = {}) => (c, cx, top, hip, tw, H, f, traceTorso) => {
+    c.save();
+    if (traceTorso) { traceTorso(c); c.clip(); }
+    c.strokeStyle = knitCol; c.lineWidth = .012 * H; c.lineCap = 'round';
+    for (let y = top + .14 * H; y < hip - .14 * H; y += .11 * H) {
+      for (let x = cx - tw * .42; x <= cx + tw * .42; x += .1 * H) {
+        c.beginPath();
+        c.moveTo(x - .03 * H, y - .02 * H); c.lineTo(x, y + .02 * H); c.lineTo(x + .03 * H, y - .02 * H);
+        c.stroke();
+      }
+    }
+    c.fillStyle = hemCol; c.fillRect(cx - tw / 2, hip - .12 * H, tw, .13 * H);
+    c.strokeStyle = 'rgba(0,0,0,.15)'; c.lineWidth = .01 * H;
+    for (let x = cx - tw * .44; x <= cx + tw * .44; x += .055 * H) {
+      c.beginPath(); c.moveTo(x, hip - .12 * H); c.lineTo(x, hip + .01 * H); c.stroke();
+    }
+    c.restore();
+  },
+  vest: ({ shirtCol = '#ece6da', vestDark = 'rgba(0,0,0,.16)' } = {}) => (c, cx, top, hip, tw, H, f, traceTorso) => {
+    c.save();
+    if (traceTorso) { traceTorso(c); c.clip(); }
+    c.fillStyle = shirtCol;
+    c.beginPath(); c.moveTo(cx - .14 * H, top - .02 * H); c.lineTo(cx + .14 * H, top - .02 * H);
+    c.lineTo(cx + f * .02 * H, top + .34 * H); c.closePath(); c.fill();
+    c.strokeStyle = vestDark; c.lineWidth = .02 * H;
+    c.beginPath(); c.moveTo(cx - .14 * H, top); c.lineTo(cx + f * .02 * H, top + .34 * H); c.lineTo(cx + .14 * H, top); c.stroke();
+    c.fillStyle = vestDark; c.fillRect(cx - tw / 2, hip - .1 * H, tw, .11 * H);
+    c.fillStyle = 'rgba(0,0,0,.22)'; c.fillRect(cx + f * .02 * H, top + .34 * H, .018 * H, hip - top - .44 * H);
+    c.restore();
+  },
+  suit: ({ shirtCol = '#f4f1ec', tieCol = '#9b2c3b', lapelCol = 'rgba(0,0,0,.22)', pocketCol = '#f4f1ec' } = {}) => (c, cx, top, hip, tw, H, f, traceTorso) => {
+    c.save();
+    if (traceTorso) { traceTorso(c); c.clip(); }
+    c.fillStyle = shirtCol;
+    c.beginPath(); c.moveTo(cx - .15 * H, top - .02 * H); c.lineTo(cx + .15 * H, top - .02 * H);
+    c.lineTo(cx + f * .02 * H, top + .42 * H); c.closePath(); c.fill();
+    c.fillStyle = tieCol;
+    c.beginPath(); c.moveTo(cx + f * .02 * H - .03 * H, top + .06 * H); c.lineTo(cx + f * .02 * H + .03 * H, top + .06 * H);
+    c.lineTo(cx + f * .02 * H + .04 * H, top + .36 * H); c.lineTo(cx + f * .02 * H, top + .42 * H);
+    c.lineTo(cx + f * .02 * H - .04 * H, top + .36 * H); c.closePath(); c.fill();
+    c.fillStyle = lapelCol;
+    for (const s of [-1, 1]) {
+      c.beginPath(); c.moveTo(cx + s * .15 * H, top); c.lineTo(cx + s * .23 * H, top + .14 * H);
+      c.lineTo(cx + f * .02 * H, top + .42 * H); c.closePath(); c.fill();
+    }
+    c.fillStyle = pocketCol;
+    c.beginPath(); c.moveTo(cx - f * .22 * H, top + .3 * H); c.lineTo(cx - f * .12 * H, top + .26 * H);
+    c.lineTo(cx - f * .09 * H, top + .3 * H); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(0,0,0,.35)';
+    for (const y of [top + .5 * H, top + .68 * H]) { ell(c, cx + f * .02 * H, y, .022 * H, .022 * H); c.fill(); }
+    c.restore();
+  },
+  hoodie: ({ cordCol = '#f3ecdf', pocketCol = 'rgba(0,0,0,.14)', hoodCol = 'rgba(0,0,0,.22)' } = {}) => (c, cx, top, hip, tw, H, f, traceTorso) => {
+    c.save();
+    c.fillStyle = hoodCol;
+    ell(c, cx - f * .04 * H, top + .04 * H, tw * .42, .12 * H); c.fill();
+    if (traceTorso) { traceTorso(c); c.clip(); }
+    c.strokeStyle = cordCol; c.lineWidth = .02 * H; c.lineCap = 'round';
+    for (const d of [-.085, .085]) {
+      c.beginPath(); c.moveTo(cx + d * H, top + .07 * H); c.lineTo(cx + d * H, top + .42 * H); c.stroke();
+      c.fillStyle = cordCol; ell(c, cx + d * H, top + .43 * H, .018 * H, .022 * H); c.fill();
+    }
+    c.fillStyle = pocketCol;
+    const pk = new Path2D();
+    pk.moveTo(cx - tw * .33, hip - .46 * H); pk.lineTo(cx + tw * .33, hip - .46 * H);
+    pk.lineTo(cx + tw * .26, hip - .18 * H); pk.lineTo(cx - tw * .26, hip - .18 * H); pk.closePath();
+    c.fill(pk);
+    c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(cx - tw / 2, hip - .11 * H, tw, .12 * H);
+    c.restore();
+  }
+};
+
+function openHand(c, x, y, sc, ang, col, f = 1, rim = null) {
+  // Cổ tay thẳng nối liền miệng tay áo + bàn tay mũm mĩm kiểu u3.mp4 (không gờ cong)
+  c.save(); c.translate(x, y); c.rotate(ang); c.scale(sc * f * 1.12, sc * 1.12);
+  c.fillStyle = col;
+  const p = new Path2D('M -.23,.18 L -.34,-.18 C -.38,-.30 -.37,-.38 -.36,-.44 L -.36,-.76 C -.36,-.92 -.22,-.92 -.21,-.76 L -.19,-.46 L -.17,-.86 C -.17,-1.04 -.01,-1.04 .00,-.86 L .01,-.46 L .03,-.88 C .03,-1.06 .19,-1.06 .20,-.88 L .20,-.44 L .23,-.76 C .24,-.92 .38,-.90 .37,-.74 L .36,-.20 L .52,-.44 C .62,-.56 .76,-.44 .66,-.28 L .38,.06 L .24,.18 Z');
+  c.fill(p);
+  if (rim) {
+    c.strokeStyle = rim; c.lineWidth = .06; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(-.36, -.36); c.lineTo(-.36, -.74); c.stroke();
+  }
+  c.restore();
+}
+
+const MAX = { torso: '#5fa35a', torsoDark: '#3f7d42', sleeve: '#5fa35a', cuff: '#4d8c4c', ribbedCuff: true, pants: '#3d4a6b', pantsDark: '#2e3852', pantsLight: '#7f8db5', shoe: '#f3ecdf', soleCol: '#242a38', shoeStyle: 'side', collar: '#4d8c4c', hair: 'afro', hairCol: '#5a3a26', tw: .78, torH: 1.0, legL: 1.28,
+  deco: OUTFIT_DECO.hoodie({ cordCol: '#f3ecdf', pocketCol: 'rgba(0,0,0,.14)', hoodCol: '#3f7d42' }) };
+const TANNER = { torso: '#34495e', torsoDark: '#253546', sleeve: '#ece6da', cuff: '#dcd5c7', ribbedCuff: true, pants: '#22303c', pantsDark: '#18222c', pantsLight: '#55687c', shoe: '#ece6da', soleCol: '#1f2530', shoeStyle: 'side', collar: '#ece6da', hair: 'cap', hairCol: '#d64040', tw: .78, torH: 1.12, legL: 1.42, stance: .22, hipW: .15, legs: 'knee',
+  deco: OUTFIT_DECO.vest({ shirtCol: '#ece6da', vestDark: 'rgba(0,0,0,.2)' }) };
 const CLEO_CARDIGAN = '#e3a0b4';
 const CLEO = { torso: CLEO_CARDIGAN, torsoDark: '#c27d93', sleeve: CLEO_CARDIGAN, cuff: '#f6ead8', pants: '#f7f1f2', pantsDark: '#e0d9e3', pantsLight: '#fffaf9', shoe: '#8e2a3c', collar: '#ede4e6', hair: 'long', hairCol: '#5a3326', clipCol: '#ff9ec0', lash: true, tw: .6, torH: .98, legL: 1.45,
   headPalette: CLEO_HEAD, headScale: .82, headLift: .075, collarRing: false, faceInk: '#443747', wavyHair: true, chestFit: .064, chestLift: .04,
@@ -712,4 +883,56 @@ function walkArms(phi, amplitude = 1) {
 const blendPose = (A, B, u) => ({ face: mixA(A.face, B.face, u), back: mixA(A.back, B.back, u) });
 const breathe = (t, k = 1) => ({ face: [STAND.face[0] + .015 * Math.sin(t * 1.7) * k, STAND.face[1] + .02 * Math.sin(t * 1.7) * k], back: STAND.back });
 
-export { ease, mix, BO, CLEO, CLEO_OUTFITS, FIST_INDEX, FIST_LINES, FIST_SILH, GL, KNEE_BACK, KNEE_BEND, KNEE_FACE, KNEE_SHOE, LEG_BACK, LEG_FACE, LIGHT, MAX, P2, STAND, TANNER, afro, blendPose, breathe, capsule, castOn, clamp01, crescent, doubleRim, drawLeg, ell, face, fist, glove, headBall, holdHand, legGeom, mixA, mkKnee, mulb, person, personBody, relaxHand, rr, shadeHex, sweat, tubeFn, walkArms, walkPose };
+// ───────── BỐI CẢNH 2D NHƯ 3D (u3.mp4): DOF blur, kính phản chiếu, bóng tiếp xúc theo hướng sáng ─────────
+function cameraDOF(c, blurPx, drawFn) {
+  c.save();
+  if (blurPx > 0) c.filter = `blur(${blurPx}px)`;
+  drawFn(c);
+  c.restore();
+}
+function windowGlass(c, x, y, w, h, { tint = 'rgba(170,210,235,.16)', streak = 'rgba(255,255,255,.22)', r = 0 } = {}) {
+  c.save();
+  rr(c, x, y, w, h, r);
+  c.fillStyle = tint; c.fill();
+  c.clip();
+  c.fillStyle = streak;
+  for (const [ox, sw] of [[w * .14, w * .08], [w * .28, w * .03], [w * .68, w * .06]]) {
+    c.beginPath();
+    c.moveTo(x + ox, y); c.lineTo(x + ox + sw, y);
+    c.lineTo(x + ox + sw - h * .55, y + h); c.lineTo(x + ox - h * .55, y + h);
+    c.closePath(); c.fill();
+  }
+  c.restore();
+}
+function castGroundShadow(c, x, y, rx, ry, lightAngle = .2, alpha = .22) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(lightAngle);
+  c.fillStyle = `rgba(0,0,0,${alpha})`;
+  ell(c, 0, 0, rx, ry);
+  c.fill();
+  c.restore();
+}
+function crispRim(ctx, layer, { ox = -5, oy = -2, col = '#ffecd0', backOx = 3, backOy = 1, backCol = 'rgba(175,205,255,.35)' } = {}) {
+  const tint = (dx, dy, fill) => {
+    const tmp = document.createElement('canvas');
+    tmp.width = layer.width; tmp.height = layer.height;
+    const tc = tmp.getContext('2d');
+    tc.drawImage(layer, 0, 0);
+    tc.globalCompositeOperation = 'source-in';
+    tc.fillStyle = fill;
+    tc.fillRect(0, 0, tmp.width, tmp.height);
+    ctx.drawImage(tmp, dx, dy);
+  };
+  if (backCol) tint(backOx, backOy, backCol);
+  tint(ox, oy, col);
+}
+function vignette(c, W, H, strength = .36) {
+  const g = c.createRadialGradient(W * .5, H * .5, Math.min(W, H) * .35, W * .5, H * .5, Math.hypot(W, H) * .56);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, `rgba(5,7,14,${strength})`);
+  c.fillStyle = g;
+  c.fillRect(0, 0, W, H);
+}
+
+export { ease, mix, BO, CLEO, CLEO_OUTFITS, FIST_INDEX, FIST_LINES, FIST_SILH, GL, KNEE_BACK, KNEE_BEND, KNEE_FACE, KNEE_SHOE, LEG_BACK, LEG_FACE, LIGHT, MAX, OUTFIT_DECO, P2, STAND, TANNER, afro, blendPose, breathe, cameraDOF, capsule, castGroundShadow, castOn, clamp01, crescent, crispRim, doubleRim, drawLeg, ell, face, fist, glove, headBall, holdHand, legGeom, mixA, mkKnee, mulb, openHand, person, personBody, relaxHand, rr, shadeHex, sweat, tubeFn, vignette, walkArms, walkPose, windowGlass };
