@@ -15,6 +15,7 @@ description: Dựng phim hoạt hình 2D trông như 3D cho kênh PantheonIF b�
 
 - Bám mẫu nhân vật đã duyệt. Kiểm chân trụ, nhịp đổi hướng, tóc cùng phép biến đổi với đầu, chiều dài tay, điểm cầm và lớp ở chỗ tiếp xúc.
 - Giữ vị trí và trạng thái bối cảnh qua cú cắt. Giữ điểm chạm trong khung trước khi cắt sang hệ quả. Căn hướng nhìn và phân biệt phản ứng đám đông khi kịch bản có hai trạng thái đối lập.
+- **Quần chúng có cá tính riêng biệt (chỉ đồng bộ khi cần hiệu ứng đám đông):** Ở trạng thái thường, mỗi diễn viên quần chúng phải có hành động, tư thế, chớp mắt và biểu cảm riêng đúng vai/bối cảnh (trò chuyện, bấm điện thoại, đứng chờ đổi chân trụ, đi bộ, làm việc… qua `crowdAct` theo `seed`/`role`/`mood`), tuyệt đối không cho cả đám diễn giống hệt nhau. **Chỉ** khi cảnh thực sự cần *hiệu ứng đám đông* (biến cố, thông báo, cao trào thu hút chung) mới đồng bộ hướng nhìn/hành động hoặc phản ứng dây chuyền lệch pha theo khoảng cách (`eventTime`, `dist`).
 - Kiểm nhịp hình, thoại, hiệu ứng và phụ đề ở tốc độ giao thực tế. Với dự án Remotion đang chạy, dùng composition và tài sản của dự án cho đoạn cần render.
 
 ## Thiết kế và quy tắc nhân vật 2D
@@ -162,7 +163,7 @@ Các lệnh dưới đây áp dụng cho renderer lemo-opuscar. Với phim Remot
 - [ ] Ai đang ngồi mà không có ghế hoặc vật đỡ, hay ghế lệch so với hông?
 - [ ] Tay có lặp một dáng (giơ hai tay) ở nhiều người hoặc nhiều shot không?
 - [ ] Mọi người xem có nhìn đúng vào tâm điểm (kể cả nhìn lên/xuống)?
-- [ ] Có ai đứng im như tượng, mặt vô cảm khi cảnh cần cảm xúc?
+- [ ] Có ai đứng im như tượng, mặt vô cảm khi cảnh cần cảm xúc? Quần chúng đã có hành động/biểu cảm cá tính riêng (chỉ đồng bộ khi cảnh cần hiệu ứng đám đông) chưa?
 - [ ] Đầu bị cắt ở cận cảnh? Cánh, đồ vật vẽ sai lớp?
 - [ ] Kiểm ảnh tĩnh ở dáng đứng buông tay và tư thế có giao hình. Mái và kẹp tóc Cleo có lật theo hướng mặt? Gấu áo Cleo đổi màu có phủ hai đùi? Tay xa có bị đùi che đúng chỗ? Chi tiết áo có nằm trong thân?
 - [ ] Đạo cụ chính có đủ to, cầm đúng tay? Khi nâng và gập tay gần, vật có che bắp tay và nằm dưới cẳng tay, bàn tay? Điện thoại có bám lòng bàn tay ở khung giữa động tác và lúc giữ yên? Vật có che đúng phần mặt ở vùng giao?

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>PantheonIF 2D — Diverse Cast Showcase</title>
+  <style>
+    body { margin: 0; background: #141320; color: #f4efe6; font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; }
+    .bar { display: flex; gap: 10px; padding: 10px 16px; align-items: center; }
+    button { background: #2c2944; color: #f4efe6; border: 1px solid #4d4870; border-radius: 6px; padding: 6px 12px; cursor: pointer; font-weight: 600; }
+    button.active { background: #e3a0b4; color: #191624; border-color: #e3a0b4; }
+    canvas { max-width: 100%; height: auto; box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+  </style>
+</head>
+<body>
+  <div class="bar" id="toolbar">
+    <button data-mode="front" class="active">Chính diện / 3-4</button>
+    <button data-mode="side">Nhìn ngang / Hành động</button>
+    <button data-mode="crowd">Bố trí quần chúng tự nhiên</button>
+  </div>
+  <canvas id="stage" width="1920" height="1080"></canvas>
+  <script type="module">
+    import * as C2 from './char2d.js';
+
+    const W = 1920, H = 1080;
+    C2.setCanvas(W, H);
+
+    const CAST_INFO = [
+      ['AGENT', C2.AGENT, 'Cổng C40 · Bob + Kính dây', { expr: 'calm', turn: 0.25, armL: [0.04, -1.52, 0.22, -0.18], armR: [0.28, 0.25] }],
+      ['PILOT', C2.PILOT, 'Cơ trưởng · Rẽ ngôi + 4 vạch vàng', { expr: 'calm', turn: -0.25, armL: [0.22, 0.2], armR: [0.03, -1.54, -0.2, 0.16] }],
+      ['GROUND_CREW', C2.GROUND_CREW, 'Kỹ thuật · Mũ len + Chụp tai + Ria trắng', { expr: 'talk', turn: 0.28, armL: [0.05, -1.54, 0.24, -0.2], armR: [0.35, 0.15] }],
+      ['DAD', C2.DAD, 'Bố / Trung niên · Kính vuông + Áo choàng', { expr: 'smile', turn: -0.2, armL: [0.03, -1.54, 0.22, -0.18], armR: [0.03, -1.54, -0.22, 0.18] }],
+      ['GRANDMA', C2.GRANDMA, 'Bà · Tóc bạc xoăn + Kính tròn + Cardigan', { expr: 'smile', turn: 0.18, armL: [0.03, -1.54, 0.24, -0.2], armR: [0.03, -1.54, -0.24, 0.2] }],
+      ['BUSKER', C2.BUSKER, 'Du lịch · Mũ len vàng + Khăn + Áo dạ dài', { expr: 'smile', turn: -0.25, armL: [0.03, -1.54, 0.22, -0.16], armR: [0.32, 0.35] }],
+      ['COMMUTER', C2.COMMUTER, 'Hành khách · Búi cao + Áo cổ lọ sọc', { expr: 'calm', turn: 0.22, armL: [0.03, -1.54, 0.2, -0.16], armR: [0.03, -1.54, -0.2, 0.16] }],
+      ['TRAVELER', C2.TRAVELER, 'Thanh niên · Gile + Dây đeo + Earbud', { expr: 'worried', turn: -0.28, armL: [0.35, 0.3], armR: [0.04, -1.52, -0.2, 0.16] }],
+      ['VENDOR', C2.VENDOR, 'Bán hàng · Mũ lưỡi trai + Râu + Tạp dề', { expr: 'smile', turn: 0.2, armL: [0.04, -1.54, 0.24, -0.18], armR: [0.28, 0.22] }],
+      ['KID', C2.KID, 'Thiếu nhi · Hai búi + Tai nghe + Áo phao', { expr: 'smile', turn: -0.2, armL: [0.04, -1.54, 0.26, -0.2], armR: [0.45, 0.8], nearMode: 'open' }],
+    ];
+
+    function renderLineup(ctx, mode = 'front') {
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#1c1b30');
+      bg.addColorStop(0.65, '#332f52');
+      bg.addColorStop(1, '#1b192c');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.fillStyle = 'rgba(255, 224, 185, 0.06)';
+      ctx.beginPath(); ctx.ellipse(W * 0.5, H * 0.45, 760, 420, 0, 0, Math.PI * 2); ctx.fill();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#f6efe4';
+      ctx.font = '800 38px system-ui, sans-serif';
+      ctx.fillText(mode === 'side' ? 'DÀN NHÂN VẬT MỚI — DÁNG NGANG & HÀNH ĐỘNG (10 MẪU)' : 'DÀN NHÂN VẬT MỚI — CHÍNH DIỆN / 3-4 (10 MẪU)', W / 2, 62);
+      ctx.fillStyle = '#c9c2d8';
+      ctx.font = '500 18px system-ui, sans-serif';
+      ctx.fillText('Mở rộng từ phân tích videomau2.mp4 · Tương thích hoàn toàn với BO, MAX, TANNER, CLEO trong char2d.js', W / 2, 92);
+
+      const cols = 5, rowY = [520, 965], marginX = 220, stepX = (W - marginX * 2) / (cols - 1);
+      for (let i = 0; i < CAST_INFO.length; i++) {
+        const [name, preset, desc, pose] = CAST_INFO[i];
+        const row = Math.floor(i / cols), col = i % cols;
+        const cx = marginX + col * stepX;
+        const gy = rowY[row];
+        const charH = name === 'KID' ? 92 : 96;
+
+        C2.castGroundShadow(ctx, cx, gy + 4, 48, 11, 0.15, 0.30);
+
+        const layer = document.createElement('canvas');
+        layer.width = W; layer.height = H;
+        const k = layer.getContext('2d');
+
+        const opts = mode === 'side'
+          ? {
+              x: cx, y: gy,
+              f: i % 2 === 0 ? 1 : -1,
+              look: 0.65,
+              expr: pose.expr,
+              legPose: C2.walkPose((i * 0.7) + 0.5, 0.85),
+              armNear: i % 3 === 0 ? [0.45, 0.25] : [0.22, -1.2],
+              armFar: [-0.18, -1.42],
+              nearMode: i === 2 ? 'point' : (i === 9 ? 'open' : false),
+            }
+          : {
+              x: cx, y: gy,
+              turn: pose.turn,
+              headTurn: pose.turn * 0.85,
+              look: 0.5,
+              expr: pose.expr,
+              legPose: C2.STAND,
+              armL: pose.armL,
+              armR: pose.armR,
+              nearMode: pose.nearMode || false,
+            };
+
+        C2.person(k, { ...preset, H: charH }, opts);
+        C2.doubleRim(ctx, layer, { w: 4, off: 3, warm: '#f7ccb0', cool: '#92adf3' });
+        ctx.drawImage(layer, 0, 0);
+
+        ctx.fillStyle = '#ffe5c4';
+        ctx.font = '800 16px system-ui, sans-serif';
+        ctx.fillText(name, cx, gy + 28);
+        ctx.fillStyle = '#b9b2cc';
+        ctx.font = '500 13px system-ui, sans-serif';
+        ctx.fillText(desc, cx, gy + 48);
+      }
+
+      C2.vignette(ctx, W, H, 0.26);
+    }
+
+    function renderCrowdScene(ctx, t = 2.3) {
+      // Bối cảnh sảnh sân bay chuẩn tọa độ 3D (x, y, z) & tỉ lệ theo videomau2.mp4.
+      const sky = ctx.createLinearGradient(0, 0, 0, 620);
+      sky.addColorStop(0, '#192238'); sky.addColorStop(1, '#314161');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 620);
+      for (let gx = 90; gx < W - 90; gx += 360) {
+        ctx.fillStyle = 'rgba(130, 175, 220, 0.16)';
+        ctx.fillRect(gx, 110, 320, 440);
+        C2.windowGlass(ctx, gx, 110, 320, 440, { tint: 'rgba(170,210,245,.10)' });
+      }
+      const fl = ctx.createLinearGradient(0, 600, 0, H);
+      fl.addColorStop(0, '#494763'); fl.addColorStop(1, '#2b293f');
+      ctx.fillStyle = fl; ctx.fillRect(0, 600, W, H - 600);
+      ctx.strokeStyle = 'rgba(20, 18, 34, 0.28)'; ctx.lineWidth = 2;
+      for (let i = -8; i <= 16; i++) {
+        ctx.beginPath(); ctx.moveTo(W / 2 + i * 70, 600); ctx.lineTo(W / 2 + i * 240, H); ctx.stroke();
+      }
+
+      // 14 nhân vật đứng chụm thành 1 cụm đám đông 3 hàng so le trên tọa độ thế giới (x, y=0, z mét)
+      const huddleSlots = [
+        // Hàng 1 (z ~ 3.84..4.02m): đứng chụm ngang hàng, tỉ lệ đồng nhất 1:1
+        { id: 'grandma', preset: C2.GRANDMA, x: -2.13, y: 0, z: 3.95, heightScale: .94, role: 'wait', f: 1, seed: 53, mood: 'warm' },
+        { id: 'kid',     preset: C2.KID,     x: -1.30, y: 0, z: 3.84, heightScale: .90, role: 'chat', f: 1, seed: 37, speaking: true, mood: 'warm' },
+        { id: 'bo',      preset: C2.BO,      x: -0.38, y: 0, z: 3.90, heightScale: 1.0, role: 'chat', f: 1, seed: 2, speaking: true, mood: 'warm', isHero: true, priority: 2 },
+        { id: 'cleo',    preset: C2.CLEO,    x:  0.56, y: 0, z: 3.94, heightScale: .97, role: 'chat', f: -1, seed: 5, speaking: false, mood: 'warm', isHero: true, priority: 2 },
+        { id: 'commuter',preset: C2.COMMUTER,x:  1.50, y: 0, z: 3.98, heightScale: .96, role: 'phone', f: -1, seed: 47, mood: 'calm' },
+        { id: 'busker',  preset: C2.BUSKER,  x:  2.42, y: 0, z: 4.02, heightScale: .98, role: 'wait', f: -1, seed: 59, mood: 'warm' },
+
+        // Hàng 2 (z ~ 4.55..4.68m, cách hàng 1 ~0.65m): đứng xen kẽ đúng khe vai hàng 1
+        { id: 'agent',   preset: C2.AGENT,       x: -3.01, y: 0, z: 4.62, heightScale: .97, role: 'work', f: 1, seed: 23, point: true, mood: 'warm' },
+        { id: 'dad',     preset: C2.DAD,         x: -1.95, y: 0, z: 4.58, heightScale: 1.03, role: 'chat', f: 1, seed: 31, speaking: false, mood: 'warm' },
+        { id: 'max',     preset: C2.MAX,         x: -0.96, y: 0, z: 4.55, heightScale: .99, role: 'wait', f: 1, seed: 39, mood: 'warm' },
+        { id: 'vendor',  preset: C2.VENDOR,      x:  0.08, y: 0, z: 4.65, heightScale: 1.0, role: 'wait', f: -1, seed: 17, mood: 'warm' },
+        { id: 'traveler',preset: C2.TRAVELER,    x:  1.21, y: 0, z: 4.56, heightScale: 1.0, role: 'phone', f: -1, seed: 11, mood: 'busy' },
+        { id: 'crew',    preset: C2.GROUND_CREW, x:  2.26, y: 0, z: 4.60, heightScale: 1.01, role: 'wait', f: -1, seed: 41, mood: 'tense' },
+        { id: 'pilot',   preset: C2.PILOT,       x:  3.34, y: 0, z: 4.68, heightScale: 1.03, role: 'wait', f: -1, seed: 29, mood: 'calm' },
+
+        // Hàng 3 (z = 5.12m): Tanner đứng ngay sau Kid (trẻ nhỏ thấp nên lộ hoàn toàn thân & mặt)
+        { id: 'tanner',  preset: C2.TANNER, x: -1.58, y: 0, z: 5.12, heightScale: 1.02, role: 'wait', f: 1, seed: 21, mood: 'calm' },
+      ];
+
+      const arranged = C2.crowdLayout(huddleSlots, { cluster: true, minGapH: .72, staggerHead: .94 });
+
+      for (const s of arranged) {
+        const act = C2.crowdAct(s.role, t, s.seed, { f: s.f, speaking: s.speaking, mood: s.mood, point: s.point });
+        C2.cameraDOF(ctx, s.blur, cc => {
+          cc.save();
+          cc.globalAlpha = 1 - s.dim * 0.40;
+          C2.castGroundShadow(cc, s.x, s.y + 4, s.H * .44, s.H * .10, .18, s.isHero ? .28 : .22);
+          const L = document.createElement('canvas'); L.width = W; L.height = H;
+          C2.person(L.getContext('2d'), { ...s.preset, H: s.H }, {
+            ...act,
+            x: s.x, y: s.y,
+            turn: s.isHero ? (s.id === 'bo' ? 0.72 : -0.76) : act.f * 0.68,
+          });
+          C2.crispRim(cc, L, {
+            ox: s.isHero ? -3.8 : -2.6,
+            oy: s.isHero ? -2.0 : -1.4,
+            col: s.isHero ? 'rgba(255,232,198,.92)' : 'rgba(255,230,198,.62)',
+            backOx: 2.2, backOy: 1.0,
+            backCol: s.isHero ? 'rgba(155,185,245,.52)' : 'rgba(150,180,240,.32)',
+          });
+          cc.drawImage(L, 0, 0);
+          cc.restore();
+        });
+      }
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#f6efe4';
+      ctx.font = '800 30px system-ui, sans-serif';
+      ctx.fillText('ĐÁM ĐÔNG 14 NHÂN VẬT ĐỨNG CHỤM (TỌA ĐỘ 3D X-Y-Z & TỈ LỆ 1:1)', W / 2, 54);
+      ctx.fillStyle = '#d3cde3';
+      ctx.font = '500 17px system-ui, sans-serif';
+      ctx.fillText('Cùng mặt phẳng Z có kích thước thật đồng nhất · Vai chạm nhẹ · Xếp so le không che mặt · Hàng 2-3 lùi Z tự nhiên', W / 2, 82);
+      C2.vignette(ctx, W, H, 0.28);
+    }
+
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    const params = new URLSearchParams(location.search);
+
+    if (params.get('headless') === '1') {
+      document.getElementById('toolbar').style.display = 'none';
+      (async () => {
+        for (const mode of ['front', 'side', 'crowd']) {
+          if (mode === 'crowd') renderCrowdScene(ctx, 2.35);
+          else renderLineup(ctx, mode);
+          const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+          await fetch(`/__save/${mode}`, { method: 'POST', body: blob, headers: { 'Content-Type': 'image/png' } });
+        }
+        await fetch('/__done', { method: 'POST', body: 'ok' });
+      })().catch(err => fetch('/__error', { method: 'POST', body: String(err && err.stack ? err.stack : err) }));
+    } else {
+      renderLineup(ctx, 'front');
+      document.querySelectorAll('button[data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('button[data-mode]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          if (btn.dataset.mode === 'crowd') renderCrowdScene(ctx, 2.35);
+          else renderLineup(ctx, btn.dataset.mode);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

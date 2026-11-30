@@ -108,6 +108,17 @@ Các luật tay, đạo cụ, chuyển động và chi tiết thân áo dùng ch
 - **Hai người ôm hoặc hôn:** giữ hai gương mặt đọc được ở khung áp sát nhất. Kiểm tra điểm đặt tay, tóc và phần phản chiếu trong gương. Góc nghiêng hoặc bố trí lệch nhau giúp giữ khoảng trống giữa các đường nét.
 - **Tay khi đứng yên không làm gì:** buông **gần thẳng** (`IDLE = [.03, -1.56]`). Không để khuỷu gập lửng lơ.
 
+## 5c. QUY TẮC TỌA ĐỘ 3D (x, y, z) & TỈ LỆ ĐÁM ĐÔNG CHUẨN `videomau2.mp4`
+- **Tọa độ thế giới `(x, y, z)` tính bằng mét:**
+  - `x`: vị trí ngang tính từ tâm khung hình (`-3m .. +3m`), `y`: cao độ so với mặt sàn (`0` là đứng trên sàn), `z`: chiều sâu từ máy quay (`3.8m .. 9m`).
+  - Máy quay chuẩn `CROWD_CAM`: `horizonY = 435` (đường chân trời quang học ngang ngực/vai ở `1080p`, **không** dùng mép chân tường làm chân trời), `camY = 1.84m`, `focal = 1020`, `zFocus = 3.9m`.
+  - Dùng `worldToScreen({ x, y, z, heightScale })`: tại cùng mặt phẳng `z`, mọi nhân vật (cả chính lẫn phụ) dùng **cùng tỉ lệ thật 1:1** (`heightScale` chỉ dao động tự nhiên `0.94..1.03` cho người lớn; trẻ em `KID` thấp tự nhiên theo `torH/legL`). Hàng lùi sau `0.6–0.7m` chỉ thu nhỏ khoảng `12–16%`, không thu nhỏ thành người tí hon.
+- **Bố trí đám đông đứng chụm (`crowdLayout(..., { cluster: true })`):**
+  - Xếp ưu tiên **từ gần tới xa** (`priority` / `z` tăng dần) để hàng trước & nhân vật chính giữ vị trí, hàng sau tự né vào khe vai giữa hai người phía trước.
+  - Giãn cách ngang tối thiểu cùng hàng khoảng `0.72H` (vai/tay áo có thể chạm nhẹ) và tránh chồng lấp mặt/tóc xòe giữa các hàng (`staggerHead = 0.94`).
+  - Dùng `crispRim` mảnh thay vì viền hào quang dày khi nhiều nhân vật chồng lớp sát nhau.
+- **Cá tính riêng của quần chúng (`crowdAct`):** ở trạng thái bình thường, mỗi nhân vật quần chúng phải có hành động, tư thế, nhịp chớp mắt và biểu cảm/cá tính riêng biệt đúng với vai và bối cảnh (không đồng loạt một kiểu). **Chỉ khi cảnh cần hiệu ứng đám đông** (biến cố, thông báo, cao trào thu hút chung) mới đồng bộ hướng nhìn/hành động hoặc tạo phản ứng lệch pha theo khoảng cách (`eventTime`, `dist`).
+
 ## 6. Dàn nhân vật (màu, đồ)
 | Nhân vật | Đồ | Tóc / đầu | Ghi chú |
 |---|---|---|---|
