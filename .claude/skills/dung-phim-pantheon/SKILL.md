@@ -30,7 +30,7 @@ Dùng [bộ chuẩn 2D và hướng dẫn tư thế](../../../channels/pantheoni
 - **Chi tiết thân áo.** Thêm một hoặc hai nhóm chi tiết bám theo trang phục, như miệng túi, nếp vải, đường chiết eo hoặc gấu áo. Giữ nét trong hình thân và vẽ sau lớp tô khối, trước cúc, logo, tay và đạo cụ.
 - **Chân và chuyển động.** Dùng chân có khớp hông, gối, cổ chân. Giữ bàn chân thấp nhất chạm sàn. Dùng `walkPose(phi)` và `walkArms(phi, amplitude)` cùng pha tính theo quãng đường. Hai tay đánh đối nhịp với chân, khuỷu chỉ gập về phía trước so với cánh tay trên kể cả lúc vung ra sau. Tính góc cẳng tay bằng góc cánh tay trên cộng độ gập dương và giảm biên độ khi dừng hoặc khi tay giữ vật.
 - **Ôm và hôn.** Bố trí hai người lệch nhau theo góc máy để đọc được cả hai gương mặt. Kiểm tra cổ tay, điểm đặt tay và hình phản chiếu ở tư thế áp sát nhất. Chọn góc nghiêng cho nụ hôn, đặt tay thấp hơn vùng mặt khi thích hợp. Khi ngồi mép giường hoặc ghế, hông có điểm tựa và chân đặt theo mặt sàn.
-- **Không gian công cộng và đồ nội thất.** Dùng cùng đường chân trời để đặt tỉ lệ người chính, quần chúng và nội thất. Cho khách đi hoặc đứng thành cụm theo lối đi và thời điểm, xếp theo độ sâu, chừa đường nhìn cho dàn chính. Với bàn hai người, đặt mặt bàn giữa hai chỗ ngồi, để thấy ghế đỡ hông và mặt bàn cao hợp lý khi họ ngồi. Dùng bóng tiếp xúc và chỉ phản chiếu ở nước, kính hoặc sàn bóng.
+- **Không gian công cộng, đồ nội thất & bối cảnh 2D như 3D (chuẩn `u4.mp4`).** Bắt buộc đọc [hướng dẫn bối cảnh & đạo cụ 2D như 3D](references/boi-canh-va-dao-cu-2d.md) khi dựng mọi cảnh mới. Phải chia 5 lớp chiều sâu (ngoại cảnh mờ `cameraDOF` → vách kính phản chiếu 45° `windowGlass` & trụ cột tròn `pillar3D` → sàn phối cảnh 1 điểm tụ `floorGrid` → đồ nội thất/đạo cụ 2.5D nhiều mặt sáng/tối `box3D` → `godRays` + `vignette`), đồng bộ 1 hướng sáng cho `crispRim` nhân vật và `castGroundShadow`. Dùng cùng đường chân trời để đặt tỉ lệ người chính, quần chúng và nội thất; bàn phải ngang hông người lớn, vật dụng không phẳng bẹt một màu.
 
 Phim mới dùng component 2D theo bộ chuẩn ở trên. Phần KIT cũ bên dưới dùng để tra cứu cách diễn ở các phim trước. Kịch bản viết trước bằng `/kich-ban-pantheon`. Thuần code: **cấm Google Flow/Veo** cho cả hình và thumbnail. Không đổi thiết kế Bo khi người dùng chưa duyệt.
 
@@ -115,9 +115,10 @@ Các lệnh dưới đây áp dụng cho renderer lemo-opuscar. Với phim Remot
 ### 4b. Ánh mắt hướng về tâm điểm
 - Quần chúng hay người đứng xem phải **quay mặt và nhìn về tâm điểm** của cảnh: `turn` và `look` = `Math.sign(xTâmĐiểm − xNgười)`. Tâm điểm ở trên cao (bay lên) thì thêm `lookUp: true`; người ở trên nhìn xuống thì dùng `lookDown`. Không lấy hướng theo chiều đi tới (lỗi 25/11: đám đông vây xem mà nhìn ra chỗ khác).
 
-### 5. Máy quay có chiều sâu cảm xúc
-- Toàn cảnh → trung cảnh hai người → cận mặt → cận đồ vật (`shot.*`, `moveCam` đẩy vào hoặc kéo ra, rung tay `hand`, nghiêng khung `đẩy máy nhanh khi nói dối hay hoảng (không nghiêng khung)). Cận mặt dùng `headY`/`seatHeadY`/`sitHeadY` để không cắt mất đầu.
-- Quyết định quan trọng = cận mắt + im lặng. Có tiền cảnh mờ và `dof`.
+### 5. Máy quay có chiều sâu cảm xúc & Nhịp cắt cảnh (chuẩn `u4.mp4`)
+- **Nhịp chuyển cảnh nhanh & cuốn hút (~1.3s/shot):** Không giữ một góc máy quá `3s`. Luân phiên 3 tầng nhịp: cao trào/phản ứng (`0.4–0.9s/shot`), hội thoại chuẩn (`1.2–2.2s/shot`), thiết lập/lia máy (`3.0–4.5s/shot`).
+- **Luân phiên 6 góc quay:** Toàn cảnh kiến trúc → Trung cảnh nhóm → Over-the-shoulder (lưng tiền cảnh) → Cận mặt lệch 1/3 + hậu cảnh mờ `cameraDOF` → POV tay cầm điện thoại/máy quét → Top-down Flatlay soi tài liệu/vật chứng (chi tiết tại [boi-canh-va-dao-cu-2d.md](references/boi-canh-va-dao-cu-2d.md)). Tránh cắt 2 shot liên tiếp cùng cỡ cảnh và cùng góc.
+- Cận mặt dùng `headY`/`seatHeadY`/`sitHeadY` để không cắt mất đầu. Quyết định quan trọng = cận mắt + im lặng + `dof`.
 
 ### 5b. Góc máy (người dùng chốt 25/11)
 - **KHÔNG** dùng biến dạng phối cảnh (`perspective`), khung nghiêng (`rot`, `dutch`) hay lắc xoay khung: chúng làm ảnh bị mờ, người dùng đã bỏ. Cũng không dùng kiểu tiền cảnh/hậu cảnh (bóng mờ ở mép khung).
@@ -171,6 +172,7 @@ Các lệnh dưới đây áp dụng cho renderer lemo-opuscar. Với phim Remot
 - [ ] Chữ có đè nhau hoặc bị dải đen che?
 - [ ] Tắt tiếng xem lại vẫn hiểu chuyện?
 - [ ] Đồ vật hay bối cảnh mới đã nằm trong kit chưa?
+- [ ] Bối cảnh & đạo cụ đã đạt chuẩn `u4.mp4` ([boi-canh-va-dao-cu-2d.md](references/boi-canh-va-dao-cu-2d.md)): đủ 5 lớp chiều sâu, vách kính phản chiếu 45°, sàn phối cảnh, đồ vật 2.5D có 2–3 mặt sáng/tối + bóng tiếp xúc, và `crispRim` khớp hướng đèn/cửa sổ?
 
 ## SỬA PHIM ĐÃ DỰNG: CHỈ RENDER LẠI ĐOẠN BỊ LỖI (bắt buộc — người dùng nhắc 25/11)
 Không bao giờ render lại cả phim khi chỉ sửa một đoạn (tốn thời gian và token).

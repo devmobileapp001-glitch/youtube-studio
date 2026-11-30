@@ -136,3 +136,4 @@ Các luật tay, đạo cụ, chuyển động và chi tiết thân áo dùng ch
 - Không thêm nét viền đen. Không dùng màu đen tuyệt đối cho đầu.
 - Không chép nhân vật của One Small IF, chỉ học cách vẽ.
 - Sửa thì đặt cạnh khung gốc **cùng tỉ lệ đầu** và soi nhiều khung, không nhìn mỗi một hình.
+- **Nhân vật mặc váy** (bao gồm `CLEO`, `CLEO_OUTFITS` và mọi preset dùng váy): phải đặt `hipGap: .115`, `thighW: .115` và vẽ váy qua `drawSkirt(...)` / `OUTFIT_DECO.skirt(...)` để váy tự tỏa khi bước đi, ôm vồng qua đầu gối và bo tròn góc sau vào hông khi ngồi xuống mà không lộ đùi (xem [cleo-ngoi-vay-co-gian.png](tham-chieu/cleo-ngoi-vay-co-gian.png)).

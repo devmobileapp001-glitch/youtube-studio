@@ -167,16 +167,18 @@ function glove(c, x, y, s, rot, flip = 1) {   // găng kiểu mitten: khối tr�
 // nắm găng ≈.34H · chân ống .24H dài 1.15H khép (hở .05H), mép sáng phía đèn · giày nhỏ tròn .4H
 const P2 = (x, y) => [x, y];
 function tubeFn(pts, w) { return k => { k.lineCap = 'round'; k.lineJoin = 'round'; k.lineWidth = w; k.strokeStyle = k.fillStyle; k.beginPath(); k.moveTo(...pts[0]); for (const p of pts.slice(1)) k.lineTo(...p); k.stroke(); }; }
-function traceTaper(k, p0, p1, w0, w1) {
+function traceTaper(k, p0, p1, w0, w1, reset = true) {
   const dx = p1[0] - p0[0], dy = p1[1] - p0[1], L = Math.hypot(dx, dy);
   const r0 = w0 * .5, r1 = w1 * .5;
-  k.beginPath();
+  if (reset) k.beginPath();
   if (L <= Math.abs(r0 - r1) + 1e-4) {
     const [cx, cy, r] = r0 >= r1 ? [p0[0], p0[1], r0] : [p1[0], p1[1], r1];
+    if (!reset) k.moveTo(cx + r, cy);
     k.arc(cx, cy, r, 0, Math.PI * 2);
     return;
   }
   const base = Math.atan2(dy, dx), th = Math.acos((r0 - r1) / L);
+  if (!reset) k.moveTo(p0[0] + Math.cos(base + th) * r0, p0[1] + Math.sin(base + th) * r0);
   k.arc(p0[0], p0[1], r0, base + th, base - th);
   k.arc(p1[0], p1[1], r1, base - th, base + th);
   k.closePath();
@@ -237,7 +239,7 @@ const resolveTurn = P => {
 function legGeom(S, P) {
   const { hasTurn, turn, absT, f } = resolveTurn(P);
   const H = S.H, legL = (S.legL ?? 1.42) * H, y = P.y, hip = y - legL - .08 * H, legTop = hip - .05 * H, legBot = y - .1 * H, L = (legBot - legTop) * .5;
-  const pose = P.legPose || STAND, out = {}, hipGap = hasTurn ? mix(.178, .165, absT) : .165;
+  const pose = P.legPose || STAND, out = {}, baseGap = S.hipGap ?? .165, hipGap = hasTurn ? mix(baseGap + .013, baseGap, absT) : baseGap;
   for (const sd of [-1, 1]) { const key = sd === f ? 'face' : 'back', [th, kn] = pose[key], hx = P.x + sd * hipGap * H;
     const k = [hx + Math.sin(th) * L * turn, legTop + Math.cos(th) * L], a2 = th - kn, an = [k[0] + Math.sin(a2) * L * turn, k[1] + Math.cos(a2) * L]; out[sd] = { hip: [hx, legTop], knee: k, ankle: an, sd }; }
   const shift = legBot - Math.max(out[-1].ankle[1], out[1].ankle[1]);
@@ -264,7 +266,7 @@ function drawLeg(c, S, P, L, dark) {
     outline.lineTo(...edge(a, n, w1));
     outline.closePath();
   };
-  segment(L.hip, L.knee, thigh, .155, .1);
+  segment(L.hip, L.knee, thigh, S.thighW ?? .155, .1);
   segment(L.knee, L.ankle, shin, .1, .085);
   // Cùng chiều với hai đoạn chân để vùng nối gối và cổ chân đặc liền.
   outline.moveTo(L.knee[0] + .1 * H, L.knee[1]);
@@ -468,7 +470,8 @@ function personBody(c, S, P) {
       fy = -Math.sin(forearm) * Math.cos(fSide);
     } else {
       const spreadAng = spread * (1 - .25 * absT), u1 = upper + spreadAng * sd * turn, f1 = forearm + spreadAng * sd * turn;
-      const frontOut = Math.sin(spreadAng + .045 * (1 - absT)) * (1 - absT);
+      const bendOut = clamp01((forearm + .65) / 1.0) * (1 - absT) * .16;
+      const frontOut = Math.sin(spreadAng + .045 * (1 - absT)) * (1 - absT) + bendOut;
       ux = Math.sin(u1) * turn + sd * frontOut;
       uy = Math.cos(u1);
       fx = Math.cos(f1) * turn + sd * frontOut * Math.max(0, -Math.sin(f1));
@@ -489,8 +492,10 @@ function personBody(c, S, P) {
   const frontArmZone = hasTurn && absT < .22 && !P.farBehind;
   const farDarkAmt = hasTurn ? clamp01((absT - .12) / .48) : 1;
   const armPath = (k, a, pad = 0) => {
-    traceTaper(k, a.s, a.e, swS + pad, swE + pad); k.fill();
-    traceTaper(k, a.e, a.h, swE + pad, swH + pad); k.fill();
+    k.beginPath();
+    traceTaper(k, a.s, a.e, swS + pad, swE + pad, false);
+    traceTaper(k, a.e, a.h, swE + pad, swH + pad, false);
+    k.fill();
   };
   const drawArm = (a, dark) => { const fn = k => armPath(k, a);
     const darkAmt = typeof dark === 'number' ? clamp01(dark) : (dark ? 1 : 0);
@@ -506,14 +511,26 @@ function personBody(c, S, P) {
       light.addColorStop(1, shadeHex(color, mix(-.15, -.20, darkAmt)));
       return light;
     };
-    const upperFn = taperFn([a.s, a.e], swS, swE), foreFn = taperFn([a.e, a.h], swE, swH);
-    // Ve bap tay [a.s, a.e] khong cat theo co tay de vai tren khong bi xen khi gap tay len.
+    const upperFn = taperFn([a.s, a.e], swS, swE);
+    // Cat phang dau co tay tai a.h va to lien mach ca canh tay de khop khuyu khong bi nep tron.
+    c.save();
+    {
+      const fdx = a.h[0] - a.e[0], fdy = a.h[1] - a.e[1], fLen = Math.hypot(fdx, fdy) || 1;
+      const ux = fdx / fLen, uy = fdy / fLen, px = -uy, py = ux, pad = 2.5 * H;
+      c.beginPath();
+      c.moveTo(a.h[0] + px * pad, a.h[1] + py * pad);
+      c.lineTo(a.h[0] - px * pad, a.h[1] - py * pad);
+      c.lineTo(a.h[0] - px * pad - ux * pad, a.h[1] - py * pad - uy * pad);
+      c.lineTo(a.h[0] + px * pad - ux * pad, a.h[1] + py * pad - uy * pad);
+      c.closePath();
+      c.clip();
+    }
     if (S.softArm) {
-      c.fillStyle = armVolume(S.sleeve, a.s, a.e, (swS + swE) * .5);
-      upperFn(c);
+      c.fillStyle = armVolume(S.sleeve, a.s, a.h, (swS + swH) * .5);
+      fn(c);
     } else {
-      c.fillStyle = shadeHex(S.sleeve, -.28); taperFn([a.s, a.e], swS + .03 * H, swE + .03 * H)(c);
-      c.fillStyle = darkAmt > 0 ? shadeHex(S.sleeve, -.12 * darkAmt) : S.sleeve; upperFn(c); crescent(c, upperFn, shadeHex(S.sleeve, -.16), .07 * H, 4);
+      c.fillStyle = shadeHex(S.sleeve, -.28); armPath(c, a, .03 * H);
+      c.fillStyle = darkAmt > 0 ? shadeHex(S.sleeve, -.12 * darkAmt) : S.sleeve; fn(c); crescent(c, fn, shadeHex(S.sleeve, -.16), .07 * H, 4);
     }
     if (pinkOffShoulder) {
       const dx = a.e[0] - a.s[0], dy = a.e[1] - a.s[1], length = Math.hypot(dx, dy);
@@ -534,26 +551,6 @@ function personBody(c, S, P) {
       c.strokeStyle = '#de9caf'; c.lineWidth = .016 * H; c.lineCap = 'round';
       c.beginPath(); c.moveTo(...local(-half, .089));
       c.quadraticCurveTo(...local(0, .119), ...local(half, .089)); c.stroke();
-    }
-    // Chi cat phang dau co tay tren cang tay [a.e, a.h].
-    c.save();
-    {
-      const fdx = a.h[0] - a.e[0], fdy = a.h[1] - a.e[1], fLen = Math.hypot(fdx, fdy) || 1;
-      const ux = fdx / fLen, uy = fdy / fLen, px = -uy, py = ux, pad = 2.5 * H;
-      c.beginPath();
-      c.moveTo(a.h[0] + px * pad, a.h[1] + py * pad);
-      c.lineTo(a.h[0] - px * pad, a.h[1] - py * pad);
-      c.lineTo(a.h[0] - px * pad - ux * pad, a.h[1] - py * pad - uy * pad);
-      c.lineTo(a.h[0] + px * pad - ux * pad, a.h[1] + py * pad - uy * pad);
-      c.closePath();
-      c.clip();
-    }
-    if (S.softArm) {
-      c.fillStyle = armVolume(S.sleeve, a.e, a.h, (swE + swH) * .5);
-      foreFn(c);
-    } else {
-      c.fillStyle = shadeHex(S.sleeve, -.28); taperFn([a.e, a.h], swE + .03 * H, swH + .03 * H)(c);
-      c.fillStyle = darkAmt > 0 ? shadeHex(S.sleeve, -.12 * darkAmt) : S.sleeve; foreFn(c); crescent(c, foreFn, shadeHex(S.sleeve, -.16), .07 * H, 4);
     }
     const uDx = a.e[0] - a.s[0], uDy = a.e[1] - a.s[1], fDx = a.h[0] - a.e[0], fDy = a.h[1] - a.e[1];
     const uL = Math.hypot(uDx, uDy), fL = Math.hypot(fDx, fDy);
@@ -701,7 +698,7 @@ function personBody(c, S, P) {
     c.beginPath(); c.moveTo(left, neckline); c.lineTo(right, neckline); c.stroke();
   }
   c.restore();
-  if (S.deco) S.deco(c, cx, top, hip, tw, H, hasTurn ? turn : f, traceTorso);
+  if (S.deco) S.deco(c, cx, top, hip, tw, H, hasTurn ? turn : f, traceTorso, P._legs);
   // Vòng bo elip chỉ dùng cho trang phục có cổ bo.
   if (S.collarRing !== false) {
     c.fillStyle = S.collar;
@@ -1376,22 +1373,107 @@ const MAX = { torso: '#5fa35a', torsoDark: '#3f7d42', sleeve: '#5fa35a', cuff: '
 const TANNER = { torso: '#34495e', torsoDark: '#253546', sleeve: '#ece6da', cuff: '#dcd5c7', ribbedCuff: true, pants: '#22303c', pantsDark: '#18222c', pantsLight: '#55687c', shoe: '#ece6da', soleCol: '#c6c1ba', shoeStyle: 'side', collar: '#ece6da', hair: 'cap', hairCol: '#d64040', tw: .78, torH: 1.12, legL: 1.42, stance: .22, hipW: .15, legs: 'knee',
   deco: OUTFIT_DECO.vest({ shirtCol: '#ece6da', vestDark: 'rgba(0,0,0,.2)' }) };
 const CLEO_CARDIGAN = '#e3a0b4';
-const CLEO = { torso: CLEO_CARDIGAN, torsoDark: '#c27d93', sleeve: CLEO_CARDIGAN, cuff: '#f6ead8', pants: '#f7f1f2', pantsDark: '#e0d9e3', pantsLight: '#fffaf9', shoe: '#8e2a3c', soleCol: '#5e1a27', shoeH: .145, collar: '#ede4e6', hair: 'long', hairCol: '#5a3326', clipCol: '#ff9ec0', lash: true, sizeScale: .95, tw: .55, sleeveW: .175, torH: .98, legL: 1.45,
+function drawSkirt(c, cx, hip, tw, H, f, legs, {
+  waistY = hip - .15 * H,
+  waistHalf = .52,
+  standLen = .53 * H,
+  flare = .82,
+  fill = '#2f3a64',
+  pleatCol = 'rgba(15,20,45,.55)',
+  pleats = 7,
+  sheen = 'rgba(255,255,255,.1)',
+} = {}) {
+  const wL = cx - tw * waistHalf, wR = cx + tw * waistHalf;
+  const standBotY = waistY + standLen;
+  let sitU = 0, frontLeg = null, minKneeDy = 999, maxReach = 0;
+  let walkL = cx - tw * flare, walkR = cx + tw * flare;
+  if (legs) {
+    for (const sd of [-1, 1]) {
+      const L = legs[sd];
+      if (!L) continue;
+      const dy = L.knee[1] - L.hip[1];
+      if (dy < minKneeDy) minKneeDy = dy;
+      const dx = Math.abs(L.knee[0] - cx);
+      if (dx > maxReach) { maxReach = dx; frontLeg = L; }
+      const u = dy > .06 * H ? clamp01((standBotY - L.hip[1]) / dy) : 1;
+      const rx = mix(L.hip[0], L.knee[0], u);
+      walkL = Math.min(walkL, rx - .14 * H);
+      walkR = Math.max(walkR, rx + .14 * H);
+    }
+    sitU = clamp01((.65 * H - minKneeDy) / (.50 * H));
+  }
+  const frontKnee = frontLeg?.knee;
+  const dir = frontKnee && Math.abs(frontKnee[0] - cx) > .05 * H ? Math.sign(frontKnee[0] - cx) : (Math.sign(f) || 1);
+  const lapKneeX = frontKnee ? frontKnee[0] + dir * .13 * H : cx + dir * tw * flare;
+  const lapKneeY = frontKnee ? frontKnee[1] + .10 * H : standBotY;
+  const backX = mix(dir > 0 ? walkL : walkR, cx - dir * tw * .52, sitU);
+  const frontX = mix(dir > 0 ? walkR : walkL, lapKneeX, sitU);
+  const backBotY = mix(standBotY, hip + .21 * H, sitU);
+  const frontBotY = mix(standBotY, lapKneeY, sitU);
+  const waistBackX = dir > 0 ? wL : wR, waistFrontX = dir > 0 ? wR : wL;
+  let cp1x = frontX, cp1y = frontBotY, cp2x = frontX, cp2y = frontBotY;
+  if (sitU > .02 && frontLeg) {
+    const tdx = frontLeg.knee[0] - frontLeg.hip[0], tdy = frontLeg.knee[1] - frontLeg.hip[1];
+    const tLen = Math.hypot(tdx, tdy) || 1;
+    const upX = dir * (tdy / tLen), upY = -Math.abs(tdx) / tLen;
+    const midTopX = (frontLeg.hip[0] + frontLeg.knee[0]) / 2 + upX * .145 * H;
+    const midTopY = (frontLeg.hip[1] + frontLeg.knee[1]) / 2 + upY * .145 * H;
+    cp1x = mix(waistFrontX, midTopX, .65);
+    cp1y = mix(mix(waistY, frontBotY, .35), Math.min(waistY - .03 * H, midTopY - .03 * H), sitU);
+    cp2x = mix(frontX, frontKnee[0] + dir * .145 * H, sitU);
+    cp2y = mix(mix(waistY, frontBotY, .75), frontKnee[1] - .135 * H, sitU);
+  }
+  const hemCtrlY = mix(Math.max(frontBotY, backBotY) + .035 * H, (frontBotY + backBotY) / 2 - .025 * H, sitU);
+  const backHemJoinX = mix(backX, cx - dir * tw * .24, sitU);
+  const backHipX = mix(backX, cx - dir * tw * .60, sitU);
+  const backHipY = mix(backBotY, mix(waistY, backBotY, .50), sitU);
+  const backCornerX = mix(backX, cx - dir * tw * .58, sitU);
+  const backCtrlX = mix((backX + waistBackX) / 2, cx - dir * tw * .62, sitU);
+  const backCtrlY = mix(waistY, backHipY, .45);
+  const sk = new Path2D();
+  sk.moveTo(waistBackX, waistY);
+  sk.lineTo(waistFrontX, waistY);
+  if (sitU > .02) sk.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, frontX, frontBotY);
+  else sk.lineTo(frontX, frontBotY);
+  sk.quadraticCurveTo((frontX + backHemJoinX) / 2, hemCtrlY, backHemJoinX, backBotY);
+  if (sitU > .02) {
+    sk.quadraticCurveTo(backCornerX, backBotY, backHipX, backHipY);
+    sk.quadraticCurveTo(backCtrlX, backCtrlY, waistBackX, waistY);
+  } else sk.closePath();
+  c.fillStyle = typeof fill === 'function' ? fill(c, backX, frontX, waistY, Math.max(frontBotY, backBotY)) : fill;
+  c.fill(sk); c.save(); c.clip(sk);
+  if (pleats > 0 && pleatCol) {
+    c.strokeStyle = pleatCol; c.lineWidth = .015 * H;
+    for (let k = 0; k < pleats; k++) {
+      const t = (k + .5) / pleats;
+      const sx = mix(waistBackX, waistFrontX, t), ex = mix(backX, frontX, t), ey = mix(backBotY, frontBotY, t);
+      c.beginPath(); c.moveTo(sx, waistY);
+      if (sitU > .02 && t > .35) {
+        const w = (t - .35) / .65;
+        c.bezierCurveTo(mix(sx, cp1x, w), mix(waistY, cp1y, w), mix(ex, cp2x, w), mix(ey, cp2y, w), ex, ey);
+      } else c.lineTo(ex, ey);
+      c.stroke();
+    }
+  }
+  if (sheen) { c.fillStyle = sheen; c.fillRect(Math.min(backX, frontX) - .1 * H, waistY, Math.abs(frontX - backX) + .2 * H, .04 * H); }
+  c.restore();
+}
+OUTFIT_DECO.skirt = (opts = {}) => (c, cx, _top, hip, tw, H, f, _traceTorso, legs) => drawSkirt(c, cx, hip, tw, H, f, legs, opts);
+
+const CLEO = { torso: CLEO_CARDIGAN, torsoDark: '#c27d93', sleeve: CLEO_CARDIGAN, cuff: '#f6ead8', pants: '#f7f1f2', pantsDark: '#e0d9e3', pantsLight: '#fffaf9', shoe: '#8e2a3c', soleCol: '#5e1a27', shoeH: .145, collar: '#ede4e6', hair: 'long', hairCol: '#5a3326', clipCol: '#ff9ec0', lash: true, sizeScale: .95, tw: .55, sleeveW: .175, torH: .98, legL: 1.45, hipGap: .115, thighW: .115,
   headPalette: CLEO_HEAD, headScale: .82, headLift: .075, collarRing: false, faceInk: '#443747', wavyHair: true, chestFit: .064, chestLift: .04,
   softArm: true, handStyle: { size: .18, near: '#faf6f5', far: '#ece6ed', crease: '#c5becc' },
   legShade: {
     near: ['#e6dfea', '#fffaf9', '#ccc6d6'],
     far: ['#d4cddb', '#f4eef3', '#bfb8ca'],
   },
-  // Chuẩn Cleo (H là đường kính đầu): hai đùi ở hông rộng khoảng .64H.
+  // Chuẩn Cleo (H là đường kính đầu): hai đùi gọn trong thân (.115H), váy xếp ly dùng drawSkirt co giãn theo 2 đùi.
   // Áo đen, xám và các màu thay thế rộng ít nhất .68H ở gấu. Cardigan hồng giữ eo chiết.
   torsoWidth: ({ torso, tw = .55 }) => torso === CLEO_CARDIGAN ? tw : Math.max(tw, .68),
-  deco: (c, cx, top, hip, tw, H, f) => {   // Hàng cúc dưới cổ ngang, eo chiết và váy xếp ly xanh than.
+  deco: (c, cx, top, hip, tw, H, f, _traceTorso, legs) => {   // Hàng cúc dưới cổ ngang, eo chiết và váy xếp ly xanh than co giãn theo chân.
     c.fillStyle = '#fff4e6'; for (let k = 1; k < 4; k++) { ell(c, cx + f * .03 * H, top + .18 * H + k * .16 * H, .022 * H, .022 * H); c.fill(); }
     c.fillStyle = '#b86a82'; c.fillRect(cx - tw / 2, hip - .2 * H, tw, .05 * H);
-    const sk = new Path2D(); sk.moveTo(cx - tw * .50, hip - .15 * H); sk.lineTo(cx + tw * .50, hip - .15 * H); sk.lineTo(cx + tw * .70, hip + .38 * H); sk.lineTo(cx - tw * .70, hip + .38 * H); sk.closePath();
-    c.fillStyle = '#2f3a64'; c.fill(sk); c.save(); c.clip(sk); c.strokeStyle = 'rgba(15,20,45,.55)'; c.lineWidth = .015 * H; for (let k = -3; k <= 3; k++) { c.beginPath(); c.moveTo(cx + k * tw * .14, hip - .15 * H); c.lineTo(cx + k * tw * .20, hip + .38 * H); c.stroke(); }
-    c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(cx - tw, hip - .15 * H, tw * 2, .04 * H); c.restore(); } };
+    drawSkirt(c, cx, hip, tw, H, f, legs); } };
 
 // Áo vai trần dành cho phiên bản Cleo trưởng thành.
 const CLEO_EVENING = {
@@ -1399,7 +1481,7 @@ const CLEO_EVENING = {
   collar: '#eae4e8', shoe: '#34263c'
 };
 function cleoNeckline(shape, color, shade, accent) {
-  return (c, x, top, hip, w, h, f, traceTorso) => {
+  return (c, x, top, hip, w, h, f, traceTorso, legs) => {
     const half = w * .468, shoulder = top + h * .19, edge = top + h * .265;
     c.save(); traceTorso(c); c.clip();
     c.beginPath(); c.moveTo(x - w, top - h * .03);
@@ -1417,15 +1499,20 @@ function cleoNeckline(shape, color, shade, accent) {
       c.lineTo(x + side * w * .395, top + h * .214); c.stroke();
     }
     c.restore();
-    const skirt = new Path2D();
-    skirt.moveTo(x - w * .47, hip - h * .095); skirt.lineTo(x + w * .47, hip - h * .095);
-    skirt.lineTo(x + w * .55, hip + h * .52); skirt.quadraticCurveTo(x, hip + h * .58, x - w * .55, hip + h * .52); skirt.closePath();
-    const cloth = c.createLinearGradient(x - w / 2, hip, x + w / 2, hip + h * .40);
-    cloth.addColorStop(0, color); cloth.addColorStop(1, shade);
-    c.fillStyle = cloth; c.fill(skirt);
-    c.strokeStyle = accent; c.lineWidth = h * .012;
-    c.beginPath(); c.moveTo(x + w * .32, hip + h * .08);
-    c.quadraticCurveTo(x + w * .30, hip + h * .29, x + w * .43, hip + h * .49); c.stroke();
+    drawSkirt(c, x, hip, w, h, f, legs, {
+      waistY: hip - h * .095,
+      waistHalf: .47,
+      standLen: h * .615,
+      flare: .62,
+      pleats: 0,
+      pleatCol: null,
+      sheen: null,
+      fill: (ctx, lx, rx, wy, by) => {
+        const cloth = ctx.createLinearGradient(lx, wy, rx, by);
+        cloth.addColorStop(0, color); cloth.addColorStop(1, shade);
+        return cloth;
+      }
+    });
   };
 }
 const CLEO_OUTFITS = {
@@ -1753,5 +1840,70 @@ function vignette(c, W, H, strength = .36) {
   c.fillStyle = g;
   c.fillRect(0, 0, W, H);
 }
+function box3D(c, x, y, w, h, { col = '#c49b66', depth = 24, dy = -12, tapeCol = '#dcc39e', label = '', labelCol = '#3b2d1e' } = {}) {
+  c.save();
+  // Mặt trước
+  c.fillStyle = col;
+  c.fillRect(x, y, w, h);
+  // Mặt trên sáng hơn
+  c.fillStyle = shadeHex(col, .14);
+  c.beginPath(); c.moveTo(x, y); c.lineTo(x + depth, y + dy); c.lineTo(x + w + depth, y + dy); c.lineTo(x + w, y); c.closePath(); c.fill();
+  // Mặt bên tối hơn
+  c.fillStyle = shadeHex(col, -.20);
+  c.beginPath(); c.moveTo(x + w, y); c.lineTo(x + w + depth, y + dy); c.lineTo(x + w + depth, y + h + dy); c.lineTo(x + w, y + h); c.closePath(); c.fill();
+  if (tapeCol) {
+    c.fillStyle = tapeCol;
+    const tx = x + w * .42, tw = w * .16;
+    c.beginPath(); c.moveTo(tx, y); c.lineTo(tx + depth, y + dy); c.lineTo(tx + tw + depth, y + dy); c.lineTo(tx + tw, y); c.closePath(); c.fill();
+    c.fillRect(tx, y, tw, h * .22);
+  }
+  if (label) {
+    c.fillStyle = labelCol;
+    c.font = `700 ${Math.round(h * .19)}px sans-serif`;
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(label, x + w * .5, y + h * .56);
+  }
+  c.restore();
+}
+function pillar3D(c, x, y, w, h, col = '#c8ccd4') {
+  c.save();
+  const g = c.createLinearGradient(x, 0, x + w, 0);
+  g.addColorStop(0, shadeHex(col, -.22));
+  g.addColorStop(.38, shadeHex(col, .14));
+  g.addColorStop(1, shadeHex(col, -.28));
+  c.fillStyle = g;
+  c.fillRect(x, y, w, h);
+  // Chân cột nổi
+  c.fillStyle = shadeHex(col, -.30);
+  rr(c, x - w * .08, y + h - w * .28, w * 1.16, w * .30, 4);
+  c.fill();
+  c.restore();
+}
+function godRays(c, rays = [], col = 'rgba(255,225,175,.10)') {
+  c.save();
+  for (const [x0, y0, x1, y1, x2, y2, x3, y3] of rays) {
+    const g = c.createLinearGradient(x0, y0, (x2 + x3) * .5, (y2 + y3) * .5);
+    g.addColorStop(0, col);
+    g.addColorStop(1, 'rgba(255,225,175,0)');
+    c.fillStyle = g;
+    c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.lineTo(x2, y2); c.lineTo(x3, y3); c.closePath(); c.fill();
+  }
+  c.restore();
+}
+function floorGrid(c, W, H, floorY, { vpX = W * .5, cols = 10, rows = 6, col = 'rgba(30,40,60,.14)' } = {}) {
+  c.save();
+  c.strokeStyle = col; c.lineWidth = 2;
+  for (let i = -cols; i <= cols; i++) {
+    const topX = vpX + i * (W / (cols * 1.4));
+    const botX = vpX + (topX - vpX) * 2.6;
+    c.beginPath(); c.moveTo(topX, floorY); c.lineTo(botX, H); c.stroke();
+  }
+  for (let r = 1; r <= rows; r++) {
+    const u = (r / rows) * (r / rows);
+    const ry = mix(floorY, H, u);
+    c.beginPath(); c.moveTo(0, ry); c.lineTo(W, ry); c.stroke();
+  }
+  c.restore();
+}
 
-export { ease, mix, AGENT, BO, BUSKER, CLEO, CLEO_OUTFITS, COMMUTER, CROWD_CAM, DAD, DIVERSE_CAST, FIST_INDEX, FIST_LINES, FIST_SILH, GL, GRANDMA, GROUND_CREW, KID, KNEE_BACK, KNEE_BEND, KNEE_FACE, KNEE_SHOE, LEG_BACK, LEG_FACE, LIGHT, MAX, OUTFIT_DECO, P2, PILOT, STAND, TANNER, TRAVELER, VENDOR, afro, beanieHat, blendPose, blinkWave, bobHair, breathe, bunHair, cameraDOF, capsule, castGroundShadow, castOn, clamp01, crescent, crispRim, crowdAct, crowdLayout, doubleRim, drawLeg, ell, face, fist, glove, headBall, headPhones, holdHand, legGeom, mixA, mixHex, mkKnee, mulb, neckPhones, openHand, partedHair, person, personBody, puffsHair, relaxHand, rr, shadeHex, sweat, taperFn, tubeFn, turnCycle, turnState, turnValue, vignette, walkArms, walkPose, windowGlass, worldToScreen };
+export { ease, mix, AGENT, BO, BUSKER, CLEO, CLEO_OUTFITS, COMMUTER, CROWD_CAM, DAD, DIVERSE_CAST, FIST_INDEX, FIST_LINES, FIST_SILH, GL, GRANDMA, GROUND_CREW, KID, KNEE_BACK, KNEE_BEND, KNEE_FACE, KNEE_SHOE, LEG_BACK, LEG_FACE, LIGHT, MAX, OUTFIT_DECO, P2, PILOT, STAND, TANNER, TRAVELER, VENDOR, afro, beanieHat, blendPose, blinkWave, bobHair, box3D, breathe, bunHair, cameraDOF, capsule, castGroundShadow, castOn, clamp01, crescent, crispRim, crowdAct, crowdLayout, doubleRim, drawLeg, drawSkirt, ell, face, fist, floorGrid, glove, godRays, headBall, headPhones, holdHand, legGeom, mixA, mixHex, mkKnee, mulb, neckPhones, openHand, partedHair, person, personBody, pillar3D, puffsHair, relaxHand, rr, shadeHex, sweat, taperFn, tubeFn, turnCycle, turnState, turnValue, vignette, walkArms, walkPose, windowGlass, worldToScreen };

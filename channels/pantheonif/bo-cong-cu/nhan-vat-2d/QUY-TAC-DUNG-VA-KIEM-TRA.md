@@ -47,3 +47,11 @@ tóm tắt 1 dòng: Chuẩn kiểm tra nhân vật, chuyển động, tiếp xú
 ## Ví dụ đã áp dụng trong Demon Bo
 
 Bản giao chạy **1,25× so với timeline gốc**. Cleo giảm khoảng **5% so với cỡ của cô ở bản trước** trong cùng bố cục. Hai giá trị này là lựa chọn của Demon Bo. Có thể xem cảnh Mini Mart từ **2:41**, cú đẩy kệ tại **2:55** và pha phản đòn khoảng **3:30**. [Demon Bo v5](../../videos/demon-bo/demon-bo-full-v5-1.25x.mp4)
+
+## 5. Quy tắc chân và váy co giãn (cập nhật 30/11)
+
+- **Hai chân gọn trong thân**: Mọi nhân vật nữ mặc váy (như `CLEO`, `CLEO_OUTFITS`) dùng `hipGap: .115` và `thighW: .115` để 2 đùi không bị phình thừa ra ngoài 2 bên hông.
+- **Váy co giãn theo 2 đùi (`drawSkirt` / `OUTFIT_DECO.skirt`)**: Tất cả trang phục váy bắt buộc dùng chung helper `drawSkirt(c, cx, hip, tw, H, f, legs, opts)` (hoặc `OUTFIT_DECO.skirt(opts)`):
+  - Khi đứng/bước đi: gấu váy tỏa rộng (`flare: .82`) và tự giãn nhẹ theo độ vung của chân (`legs[-1]`, `legs[1]`).
+  - Khi ngồi xuống (`minKneeDy < .65 * H`): kích hoạt sớm độ ôm váy ngay từ lúc bắt đầu gập gối, mép trên váy uốn vồng nhẹ (`bezierCurveTo`) phủ qua trọn mặt trên đùi và bán kính khớp gối (`+ .145*H`), gấu dưới cong nhẹ lên trên, và góc sau bo tròn liên tục vào đường hông (không để góc nhọn thừa và không để lộ đùi dưới váy ở bất kỳ khung hình nào).
+- **Ảnh tham chiếu chuẩn**: [cleo-ngoi-vay-co-gian.png](tham-chieu/cleo-ngoi-vay-co-gian.png).
