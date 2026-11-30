@@ -11,7 +11,7 @@ description: Dựng phim hoạt hình 2D trông như 3D cho kênh PantheonIF b�
 
 ## Quy tắc áp dụng khi dựng hoặc sửa phim 2D
 
-Đọc [quy tắc dựng và kiểm tra phim 2D](../../../channels/pantheonif/bo-cong-cu/nhan-vat-2d/QUY-TAC-DUNG-VA-KIEM-TRA.md) trước khi lên shot hoặc chỉnh cảnh. Có thể mở trực tiếp tại `~/youtube-studio/channels/pantheonif/bo-cong-cu/nhan-vat-2d/QUY-TAC-DUNG-VA-KIEM-TRA.md`. Áp dụng bảng kiểm trong file cho bản xuất, kể cả khi sửa riêng một đoạn.
+Đọc [quy tắc dựng và kiểm tra phim 2D](references/quy-tac-dung-va-kiem-tra.md) và [hướng dẫn bối cảnh, đạo cụ & nhịp cắt cảnh 2D như 3D](references/boi-canh-va-dao-cu-2d.md) trước khi lên shot hoặc chỉnh cảnh. Áp dụng bảng kiểm trong file cho bản xuất, kể cả khi sửa riêng một đoạn.
 
 - Bám mẫu nhân vật đã duyệt. Kiểm chân trụ, nhịp đổi hướng, tóc cùng phép biến đổi với đầu, chiều dài tay, điểm cầm và lớp ở chỗ tiếp xúc.
 - Giữ vị trí và trạng thái bối cảnh qua cú cắt. Giữ điểm chạm trong khung trước khi cắt sang hệ quả. Căn hướng nhìn và phân biệt phản ứng đám đông khi kịch bản có hai trạng thái đối lập.
@@ -20,7 +20,7 @@ description: Dựng phim hoạt hình 2D trông như 3D cho kênh PantheonIF b�
 
 ## Thiết kế và quy tắc nhân vật 2D
 
-Dùng [bộ chuẩn 2D và hướng dẫn tư thế](../../../channels/pantheonif/bo-cong-cu/nhan-vat-2d/README.md) cùng [component char2d.js](../../../channels/pantheonif/bo-cong-cu/nhan-vat-2d/char2d.js) cho dàn chính, vai phụ, quần chúng và nhân vật mới. Các thông số riêng nằm trong preset tương ứng. H là đường kính đầu chuẩn dùng làm đơn vị tỉ lệ.
+Dùng [bộ chuẩn 2D và hướng dẫn tư thế](references/nhan-vat-2d.md), [tài liệu tối ưu 2D từ u3.mp4](references/phan-tich-u3-toi-uu-2d.md) cùng [component char2d.js](../../../channels/pantheonif/bo-cong-cu/nhan-vat-2d/char2d.js) cho dàn chính, vai phụ, quần chúng và nhân vật mới. Các thông số riêng nằm trong preset tương ứng. H là đường kính đầu chuẩn dùng làm đơn vị tỉ lệ.
 
 - **Bo đã duyệt ngày 29/11/2026.** Dùng preset `BO` và [bảng hai hướng đã duyệt](../../../channels/pantheonif/bo-cong-cu/nhan-vat-2d/tham-chieu/bo-khoi-theo-goi.jpg). Đầu tối bằng 85% đường kính gốc, cổ ngắn cùng tông đầu, áo varsity chữ B. Tay áo tạo khối mềm, bỏ viền cứng. Hai bàn tay cùng cỡ 0,22H, với nét ngón tay xa thu nhỏ. Vệt sáng trên ống quần đổi hướng nhẹ theo gối.
 - **Cleo đã duyệt ngày 29/11/2026.** Lấy [bảng ba mẫu đã duyệt](../../../channels/pantheonif/bo-cong-cu/nhan-vat-2d/tham-chieu/cleo-ba-mau-toc-theo-huong-mat.jpg) và các preset `CLEO` (áo hồng trễ vai và váy xếp ly), `CLEO_OUTFITS.straight` (váy đen hai dây), `CLEO_OUTFITS.vNeck` (váy xanh xám cổ chữ V) làm chuẩn. Đầu trắng ngà có đổ khối, dùng 82% đường kính đầu gốc, để lộ cổ ngắn và bỏ vòng elip chân cổ. Mái nâu rẽ lệch, kẹp hoa, lọn ôm má và tóc sóng dài tới eo cùng lật ngang theo hướng quay mặt. Lớp tóc lưng nằm sau thân.
