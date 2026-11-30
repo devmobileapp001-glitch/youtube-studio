@@ -72,7 +72,7 @@ Không dựng cảnh phẳng 1–2 lớp. Mỗi khung hình chuẩn chia thành 
 
 Đo thực tế trên 45 giây đầu của `u4.mp4` ghi nhận **34 cú cắt cảnh** (trung bình **~1.3 giây / shot**). Sự cuốn hút đến từ việc **luân phiên liên tục 6 kiểu góc máy** theo nhịp 3 tầng thay vì giữ một góc cố định:
 
-### 5.1. Bảng 6 góc quay bắt buộc luân phiên
+### 5.1. Bảng 9 góc quay bắt buộc luân phiên (kèm chuyển động trục Z 3D)
 
 | Kiểu góc quay | Tỉ lệ khung & bố cục | Khi nào dùng |
 |---|---|---|
@@ -82,6 +82,9 @@ Không dựng cảnh phẳng 1–2 lớp. Mỗi khung hình chuẩn chia thành 
 | **4. Cận mặt lệch 1/3 + DOF (`cameraDOF`)** | Nhân vật chính sắc nét ở 1/3 khung, đám đông/hậu cảnh phía sau làm mờ `3–6px`. | Nhấn mạnh cảm xúc gương mặt hoặc lời thoại quan trọng giữa chốn đông người. |
 | **5. POV bàn tay + Màn hình / Thiết bị** | Hai bàn tay từ mép dưới khung đưa lên cầm điện thoại/quét thẻ, hậu cảnh mờ `DOF`. | Tin nhắn, cuộc gọi, quét vé, kiểm tra đồng hồ/thông báo. |
 | **6. Top-down Flatlay (Nhìn thẳng từ trên xuống)** | Camera vuông góc mặt bàn gỗ, thấy 2 bàn tay đặt lên sách/hợp đồng/vé/điện thoại. | Đọc manh mối, tra điều khoản, soi vật chứng. |
+| **7. Góc quay từ phía sau lưng (`back` / Follow Back)** | Camera đặt sau lưng nhân vật (`back: true` hoặc tóc lưng/lưng áo phủ kín), hướng nhìn về phía trước mặt nhân vật. | Nhân vật bước vào không gian lớn, đối diện đám đông, hoặc rời đi đầy kịch tính. |
+| **8. Đi tới / đi lui theo chiều sâu 3D (Trục Z)** | Dùng `worldToScreen({ x, y, z })` hoặc `walkZ(...)`: `z` giảm → nhân vật lớn dần tiến sát ống kính; `z` tăng → nhỏ dần đi sâu vào cảnh. | Tránh cảnh chỉ đi ngang 2D trái–phải; tạo cảm giác không gian 3D thật khi tiến lại gần hoặc bỏ đi. |
+| **9. Xoay người & nhìn qua nhìn lại (`turnState`, `turnCycle`)** | Nhân vật xoay mượt qua các góc `-1 ↔ 0 ↔ +1`, đầu (`headTurn`) quay trước thân (`leadHead`) để liếc trái/phải. | Quan sát xung quanh, tìm người, cảnh giác, hoặc phản ứng với tiếng động từ 2 phía. |
 
 ### 5.2. Tốc độ & Nhịp chuyển cảnh 3 tầng (Cut Pacing)
 
@@ -94,3 +97,11 @@ Không dựng cảnh phẳng 1–2 lớp. Mỗi khung hình chuẩn chia thành 
 - **Chuyển cảnh bằng hành động (Match on Action):** Cắt ngay ở giữa động tác (tay đang đưa điện thoại lên → cắt sang POV cận màn hình; nhân vật đang quay đầu → cắt sang góc Over-the-shoulder).
 - **Xen kẽ cỡ cảnh (Shot Size Contrast):** Sau **Toàn cảnh** hoặc **Trung cảnh** hãy cắt vào **Cận / POV / Top-down** rồi mới trả về **Trung cảnh** — tránh cắt 2 shot liên tiếp có cùng cỡ cảnh và cùng góc nhìn.
 - **Mỗi cú cắt đổi ít nhất 1 yếu tố:** đổi cỡ cảnh, đổi góc nhìn (chính diện ↔ ngang ↔ top-down ↔ POV), hoặc đổi tiêu điểm DOF.
+
+### 5.4. Bộ script quay khung dựng sẵn (`cam2d.js`)
+
+Dùng sẵn module [cam2d.js](../../../../channels/pantheonif/bo-cong-cu/nhan-vat-2d/cam2d.js) thay cho việc viết lại logic camera ở từng scene:
+- `PACING` & `SHOT_PRESETS`: 3 tầng nhịp (`burst`, `dialogue`, `establish`) và 6 góc quay (`wide`, `medium`, `ots`, `closeThird`, `pov`, `topdown`).
+- `buildShotTimeline(beats, fps)` & `evalTimeline(timeline, frame)`: chia nhịp cắt cảnh tự động.
+- `applyCamera(ctx, W, H, cam)`, `camDolly(...)`, `camFollow(...)`, `camFocusHead(...)`, `camShake(...)`: đẩy/kéo, bám nhân vật, cận mặt 1/3 không cắt đầu, rung máy không xoay nghiêng khung.
+- `drawLetterbox(...)`, `drawPOVPhone(...)`: thanh điện ảnh và khung POV cầm điện thoại dựng sẵn.

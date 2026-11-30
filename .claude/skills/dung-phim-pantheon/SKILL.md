@@ -117,7 +117,7 @@ Các lệnh dưới đây áp dụng cho renderer lemo-opuscar. Với phim Remot
 
 ### 5. Máy quay có chiều sâu cảm xúc & Nhịp cắt cảnh (chuẩn `u4.mp4`)
 - **Nhịp chuyển cảnh nhanh & cuốn hút (~1.3s/shot):** Không giữ một góc máy quá `3s`. Luân phiên 3 tầng nhịp: cao trào/phản ứng (`0.4–0.9s/shot`), hội thoại chuẩn (`1.2–2.2s/shot`), thiết lập/lia máy (`3.0–4.5s/shot`).
-- **Luân phiên 6 góc quay:** Toàn cảnh kiến trúc → Trung cảnh nhóm → Over-the-shoulder (lưng tiền cảnh) → Cận mặt lệch 1/3 + hậu cảnh mờ `cameraDOF` → POV tay cầm điện thoại/máy quét → Top-down Flatlay soi tài liệu/vật chứng (chi tiết tại [boi-canh-va-dao-cu-2d.md](references/boi-canh-va-dao-cu-2d.md)). Tránh cắt 2 shot liên tiếp cùng cỡ cảnh và cùng góc.
+- **Luân phiên 9 góc quay & diễn xuất 3D (trục Z):** Toàn cảnh kiến trúc → Trung cảnh nhóm → Over-the-shoulder → Cận mặt lệch 1/3 + `cameraDOF` → POV tay cầm điện thoại/máy quét → Top-down Flatlay → **Góc quay từ phía sau lưng (`back`)** → **Đi tới/đi lui theo trục Z 3D (`walkZ` / `worldToScreen`)** → **Xoay người nhìn qua nhìn lại (`turnState`, `turnCycle` với `headTurn` quay trước thân)** (chi tiết tại [boi-canh-va-dao-cu-2d.md](references/boi-canh-va-dao-cu-2d.md)). Tránh chỉ cho nhân vật đi ngang trái–phải 2D đơn điệu và tránh cắt 2 shot liên tiếp cùng cỡ cảnh, cùng góc.
 - Cận mặt dùng `headY`/`seatHeadY`/`sitHeadY` để không cắt mất đầu. Quyết định quan trọng = cận mắt + im lặng + `dof`.
 
 ### 5b. Góc máy (người dùng chốt 25/11)
