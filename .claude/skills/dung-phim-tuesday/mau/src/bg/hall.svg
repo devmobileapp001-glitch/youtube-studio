@@ -1,0 +1,21 @@
+<svg width="1920" height="1080"><defs>
+<radialGradient id="BGID-hl"><stop offset="0" stop-color="#FFC27A" stop-opacity=".4"/><stop offset="1" stop-color="#FFC27A" stop-opacity="0"/></radialGradient>
+<linearGradient id="BGID-ul" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".0"/><stop offset="1" stop-color="#FFD9A0" stop-opacity=".7"/></linearGradient></defs>
+<rect x="-300" y="-300" width="2520" height="1700" fill="#241E46"/><rect x="-300" y="-300" width="2520" height="240" fill="#1D1840"/>
+<g stroke="#2E2756" stroke-width="3"><path d="M-300 200 H2220 M-300 540 H2220"/></g>
+<rect x="-300" y="860" width="2520" height="440" fill="#33283A"/><rect x="-300" y="860" width="2520" height="14" fill="#43344C"/><rect x="-300" y="910" width="2520" height="90" fill="#5E3446" opacity=".6"/>
+<rect x="954" y="-60" width="12" height="120" fill="#3A3570"/><path d="M910 60 h100 l-20 30 h-60Z" fill="#E8C47A"/><circle id="BGID-lamp" cx="960" cy="140" r="520" fill="url(#BGID-hl)"/>
+<!-- 4B (Tue) left -->
+<rect x="240" y="300" width="360" height="580" rx="10" fill="#5A3F49"/><rect x="220" y="280" width="400" height="600" rx="14" fill="none" stroke="#6E5160" stroke-width="18"/>
+<rect x="270" y="350" width="300" height="200" rx="8" fill="#4E3640"/><rect x="270" y="600" width="300" height="230" rx="8" fill="#4E3640"/><circle cx="570" cy="600" r="13" fill="#E8C47A"/>
+<rect x="390" y="250" width="60" height="30" rx="6" fill="#E8C47A"/><text x="420" y="273" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="22" fill="#2A1460">4B</text>
+<!-- 4C (Mr. Oak) right, light under the door -->
+<rect x="1240" y="300" width="360" height="580" rx="10" fill="#4A3F5E"/><rect x="1220" y="280" width="400" height="600" rx="14" fill="none" stroke="#5E5274" stroke-width="18"/>
+<rect x="1270" y="350" width="300" height="200" rx="8" fill="#40355A"/><rect x="1270" y="600" width="300" height="230" rx="8" fill="#40355A"/><circle cx="1270" cy="600" r="13" fill="#E8C47A"/>
+<rect x="1390" y="250" width="60" height="30" rx="6" fill="#E8C47A"/><text x="1420" y="273" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="22" fill="#2A1460">4C</text>
+<rect id="BGID-under" x="1250" y="872" width="340" height="14" fill="#FFD9A0" opacity=".9"/><path id="BGID-spill" d="M1250 886 L1590 886 L1660 1000 L1180 1000Z" fill="url(#BGID-ul)" opacity=".6"/>
+<!-- bench + plant + mat -->
+<g><rect x="1660" y="780" width="240" height="16" rx="8" fill="#5A5498"/><rect x="1660" y="740" width="240" height="14" rx="7" fill="#5A5498"/><rect x="1676" y="796" width="10" height="70" fill="#4A4382"/><rect x="1876" y="796" width="10" height="70" fill="#4A4382"/></g>
+<g><rect x="760" y="760" width="90" height="100" rx="10" fill="#8A4F48"/><path d="M805 760 q-70 -100 -30 -190 q40 90 30 190 q20 -130 80 -160 q-10 100 -80 160" fill="#3E7A60"/></g>
+<rect x="320" y="880" width="200" height="24" rx="8" fill="#7A5A3E"/>
+</svg>

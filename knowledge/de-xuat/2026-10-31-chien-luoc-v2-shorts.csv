@@ -1,0 +1,6 @@
+id,source_video,segments_sec,approx_length_sec,hook_text,title,related_video,timing_source
+C5,video 3 (ItyQF9Pqzbo),127.0-131.5;143.0-146.0;185.0-205.5,28,$20 AI REPLACED HIM. DAY 30: IT NEEDED HIM.,Day 30 After AI Replaced Me: It Got 48000000 Wrong,video 3,film-v2/src/build.py
+C6,video 4 (r--hw7oiCfM),87.0-120.0,33,AI vs AI. CANDIDATE #48221.,My AI Interviewed Their AI. I Was Candidate #48221.,video 4,film/src/build.py
+C7,video 5 (2n8kNw-K1uQ),19.5-28.0;47.5-52.5;120.0-122.5;139.0-143.0;173.0-177.5,25,4 HOURS -> 4 MINUTES -> 200 TASKS.,AI Saved Me 1000 Hours. My Boss Found 200 Tasks.,video 5,film/src/build.py
+C8,video 4 (r--hw7oiCfM),0.0-8.0;125.0-131.5;185.0-195.0,24.5,200 APPLICATIONS. $412 LEFT.,200 Applications. 0 Humans. $412 Left.,video 4,film/src/build.py (chuong 6 theo script)
+C9,video 2 (glnDekiUTEc),112.0-140.0,28,AI TOOK HIS JOB. THEN IT NEEDED HIS SIGNATURE.,AI Took My Job. Then It Couldn't Sign Its Own Work.,video 2,script-3min-khong-thoai.md (kiem tren render)

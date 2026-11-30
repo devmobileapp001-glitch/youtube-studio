@@ -1,0 +1,24 @@
+date_collected,scope,metric,value,period,note
+2026-10-30,channel,views,30,2026-10-01..2026-10-28,Studio overview 28 days (data lags to 28/10)
+2026-10-30,channel,watch_time_hours,0.3,2026-10-01..2026-10-28,
+2026-10-30,channel,subscribers_net,0,2026-10-01..2026-10-28,
+2026-10-30,channel,impressions,267,2026-10-01..2026-10-28,100% from YouTube recommendations
+2026-10-30,channel,impressions_ctr_pct,2.3,2026-10-01..2026-10-28,
+2026-10-30,channel,views_from_impressions,6,2026-10-01..2026-10-28,
+2026-10-30,channel,avg_view_duration_from_impressions_sec,57,2026-10-01..2026-10-28,
+2026-10-30,channel,traffic_browse_pct,33.3,2026-10-01..2026-10-28,
+2026-10-30,channel,traffic_suggested_pct,20.0,2026-10-01..2026-10-28,
+2026-10-30,channel,traffic_direct_unknown_pct,16.7,2026-10-01..2026-10-28,
+2026-10-30,channel,traffic_external_pct,16.7,2026-10-01..2026-10-28,
+2026-10-30,channel,traffic_channel_pages_pct,10.0,2026-10-01..2026-10-28,
+2026-10-30,channel,traffic_other_pct,3.3,2026-10-01..2026-10-28,
+2026-10-30,channel,realtime_views_48h,377,48h to 2026-10-30 ~00:30,
+2026-10-30,LA-_4fFhoQA,realtime_views,324,first 2h11m,Short S2 Every Remote Job Interview Ever (public 30/10 06:00?)
+2026-10-30,6x-QGiyJvwk,realtime_views_48h,26,48h,
+2026-10-30,bXgQ9eBWHMc,realtime_views_48h,20,since 29/10 23:30,Short C1
+2026-10-30,6x-QGiyJvwk,views_total,34,since 2026-10-27,content list
+2026-10-30,glnDekiUTEc,views_total,5,since 2026-10-29,content list; 18+ removed 29/10
+2026-10-30,ItyQF9Pqzbo,views_total,1,since 2026-10-30 01:00,content list
+2026-10-30,6x-QGiyJvwk,avg_view_duration_sec,58,28 days,34.9%
+2026-10-30,glnDekiUTEc,avg_view_duration_sec,12,28 days,6.7% (2 views)
+2026-10-30,ItyQF9Pqzbo,avg_view_duration_sec,67,28 days,32.0% (1 view)

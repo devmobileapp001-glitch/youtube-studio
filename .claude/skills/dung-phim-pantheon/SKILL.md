@@ -1,0 +1,192 @@
+---
+name: dung-phim-pantheon
+description: Dựng phim hoạt hình 2D trông như 3D cho kênh PantheonIF bằng bộ nhân vật 2D đã duyệt và renderer của dự án, gồm Remotion hoặc lemo-opuscar. Có luật diễn xuất, máy quay, xếp lớp, đi/chạy/ngồi, cử chỉ tay, và luật viết component mới, rút từ góp ý của người dùng. Dùng khi người dùng muốn dựng/làm/sửa/render video, cảnh hoặc shot cho PantheonIF, hoặc gọi /dung-phim-pantheon kèm tên phim.
+---
+
+# Dựng phim PantheonIF
+
+> **CẬP NHẬT 28/11/2026 (người dùng chốt):** kit cũ đã bị XOÁ. Nhân vật PantheonIF giờ dựng bằng chuẩn 2D mới:
+> `channels/pantheonif/bo-cong-cu/nhan-vat-2d/` (README.md = bản thiết kế + luật bàn tay, chân, chuyển động; char2d.js = component).
+> Phim mẫu: `channels/pantheonif/videos/crush-mafia/film2d/`. Các mục bên dưới nói về kit cũ, chỉ để tham khảo luật diễn xuất.
+
+## Quy tắc áp dụng khi dựng hoặc sửa phim 2D
+
+Đọc [quy tắc dựng và kiểm tra phim 2D](../../../channels/pantheonif/bo-cong-cu/nhan-vat-2d/QUY-TAC-DUNG-VA-KIEM-TRA.md) trước khi lên shot hoặc chỉnh cảnh. Có thể mở trực tiếp tại `~/youtube-studio/channels/pantheonif/bo-cong-cu/nhan-vat-2d/QUY-TAC-DUNG-VA-KIEM-TRA.md`. Áp dụng bảng kiểm trong file cho bản xuất, kể cả khi sửa riêng một đoạn.
+
+- Bám mẫu nhân vật đã duyệt. Kiểm chân trụ, nhịp đổi hướng, tóc cùng phép biến đổi với đầu, chiều dài tay, điểm cầm và lớp ở chỗ tiếp xúc.
+- Giữ vị trí và trạng thái bối cảnh qua cú cắt. Giữ điểm chạm trong khung trước khi cắt sang hệ quả. Căn hướng nhìn và phân biệt phản ứng đám đông khi kịch bản có hai trạng thái đối lập.
+- Kiểm nhịp hình, thoại, hiệu ứng và phụ đề ở tốc độ giao thực tế. Với dự án Remotion đang chạy, dùng composition và tài sản của dự án cho đoạn cần render.
+
+## Thiết kế và quy tắc nhân vật 2D
+
+Dùng [bộ chuẩn 2D và hướng dẫn tư thế](../../../channels/pantheonif/bo-cong-cu/nhan-vat-2d/README.md) cùng [component char2d.js](../../../channels/pantheonif/bo-cong-cu/nhan-vat-2d/char2d.js) cho dàn chính, vai phụ, quần chúng và nhân vật mới. Các thông số riêng nằm trong preset tương ứng. H là đường kính đầu chuẩn dùng làm đơn vị tỉ lệ.
+
+- **Bo đã duyệt ngày 29/11/2026.** Dùng preset `BO` và [bảng hai hướng đã duyệt](../../../channels/pantheonif/bo-cong-cu/nhan-vat-2d/tham-chieu/bo-khoi-theo-goi.jpg). Đầu tối bằng 85% đường kính gốc, cổ ngắn cùng tông đầu, áo varsity chữ B. Tay áo tạo khối mềm, bỏ viền cứng. Hai bàn tay cùng cỡ 0,22H, với nét ngón tay xa thu nhỏ. Vệt sáng trên ống quần đổi hướng nhẹ theo gối.
+- **Cleo đã duyệt ngày 29/11/2026.** Lấy [bảng ba mẫu đã duyệt](../../../channels/pantheonif/bo-cong-cu/nhan-vat-2d/tham-chieu/cleo-ba-mau-toc-theo-huong-mat.jpg) và các preset `CLEO` (áo hồng trễ vai và váy xếp ly), `CLEO_OUTFITS.straight` (váy đen hai dây), `CLEO_OUTFITS.vNeck` (váy xanh xám cổ chữ V) làm chuẩn. Đầu trắng ngà có đổ khối, dùng 82% đường kính đầu gốc, để lộ cổ ngắn và bỏ vòng elip chân cổ. Mái nâu rẽ lệch, kẹp hoa, lọn ôm má và tóc sóng dài tới eo cùng lật ngang theo hướng quay mặt. Lớp tóc lưng nằm sau thân.
+- **Thân, tay và chân Cleo.** Dùng đường cong từ vai qua ngực tới eo theo nét người dùng phác trên mẫu đen, với sáng và bóng dịu. Áo hồng giữ cổ ngang, góc trên màu trắng cùng vùng cổ, eo chiết và váy xếp ly. Gấu mẫu đen, xám và màu thay thế rộng tối thiểu 0,68H để phủ hai đùi ở hông. Cánh tay tạo khối bằng chuyển sắc mềm và bỏ viền cứng. Hai bàn tay trắng ngà cùng cỡ 0,18H. Hai chân trắng có chuyển sắc ngang, chân xa hơi sẫm để tách lớp.
+- **Bàn tay.** Dùng khuôn nắm trong component và nối liền vào cánh tay. Hai bàn tay cùng cỡ, mặc định khoảng 0,22H và theo thông số riêng nếu preset có đặt. Giữ hướng tay theo tư thế. Tay xa giữ nét ngón. Tay gần tô một màu, kể cả khi chỉ, buông, đi bộ hoặc cầm đồ.
+- **Thứ tự lớp tay, chân và đạo cụ.** Với `farProp`, vẽ vật trên bàn tay, tay áo xa và tóc lộ ngoài đầu. Chân, thân, đầu và phần mái phủ đầu che vùng vật giao với chúng. Nếu tay xa giao với đùi thì đùi che phần giao. Với `prop`, vật nằm trên thân, tóc, đầu và mặt ở vùng giao. Khi tay gần gập để nâng vật, xếp từ dưới lên theo thứ tự bắp tay (vai tới khuỷu), vật, cẳng tay (khuỷu tới cổ tay) và bàn tay. Căn điểm nắm của vật vào `arm.grip`, tâm lòng bàn tay tính theo hướng cẳng tay. Điện thoại đặt phần dưới thân máy vào lòng bàn tay, giữ điểm nắm khi nâng và hạ. Kiểm tra che mặt theo giao hình thực tế.
+- **Chi tiết thân áo.** Thêm một hoặc hai nhóm chi tiết bám theo trang phục, như miệng túi, nếp vải, đường chiết eo hoặc gấu áo. Giữ nét trong hình thân và vẽ sau lớp tô khối, trước cúc, logo, tay và đạo cụ.
+- **Chân và chuyển động.** Dùng chân có khớp hông, gối, cổ chân. Giữ bàn chân thấp nhất chạm sàn. Dùng `walkPose(phi)` và `walkArms(phi, amplitude)` cùng pha tính theo quãng đường. Hai tay đánh đối nhịp với chân, khuỷu chỉ gập về phía trước so với cánh tay trên kể cả lúc vung ra sau. Tính góc cẳng tay bằng góc cánh tay trên cộng độ gập dương và giảm biên độ khi dừng hoặc khi tay giữ vật.
+- **Ôm và hôn.** Bố trí hai người lệch nhau theo góc máy để đọc được cả hai gương mặt. Kiểm tra cổ tay, điểm đặt tay và hình phản chiếu ở tư thế áp sát nhất. Chọn góc nghiêng cho nụ hôn, đặt tay thấp hơn vùng mặt khi thích hợp. Khi ngồi mép giường hoặc ghế, hông có điểm tựa và chân đặt theo mặt sàn.
+- **Không gian công cộng và đồ nội thất.** Dùng cùng đường chân trời để đặt tỉ lệ người chính, quần chúng và nội thất. Cho khách đi hoặc đứng thành cụm theo lối đi và thời điểm, xếp theo độ sâu, chừa đường nhìn cho dàn chính. Với bàn hai người, đặt mặt bàn giữa hai chỗ ngồi, để thấy ghế đỡ hông và mặt bàn cao hợp lý khi họ ngồi. Dùng bóng tiếp xúc và chỉ phản chiếu ở nước, kính hoặc sàn bóng.
+
+Phim mới dùng component 2D theo bộ chuẩn ở trên. Phần KIT cũ bên dưới dùng để tra cứu cách diễn ở các phim trước. Kịch bản viết trước bằng `/kich-ban-pantheon`. Thuần code: **cấm Google Flow/Veo** cho cả hình và thumbnail. Không đổi thiết kế Bo khi người dùng chưa duyệt.
+
+Phim mẫu đã đạt chuẩn: `channels/pantheonif/videos/crush-angel/film/` (`v3.js` danh sách shot, `shots_a/b/c.js`, `o1.js` mở đầu, `mix3.py`).
+
+## THIẾT KẾ NHÂN VẬT CỦA KIT CŨ (tham khảo)
+`channels/pantheonif/bo-cong-cu/kit/CHUAN-NHAN-VAT.md` — phong cách One Small IF (`core/toon.js` v21). Tóm tắt:
+- **Phong cách:** không nét viền đen, đầu cầu đen mờ, viền kép ấm/lạnh.
+- **Vai, cổ:** vai tròn là đầu tay áo phồng; vòng cổ áo thấy rõ lòng tối; ở góc chính diện hai tay đẩy ra hai bên.
+- **Chân:** ống cong liền, đứng thẳng hơi choãi, không cong vào nhau.
+- **Tay:** khuỷu sát sườn, cẳng tay diễn, mỗi tư thế giữ 1.4–2.4 s.
+- **Cầm đồ:** dùng `holdProp`. Nắm tay gắn liền đầu cẳng tay, nắm từ cạnh vật bằng 4 ngón ngắn, không chỉnh dx/dy bằng tay.
+- **Tóc:** chi tiết theo kiểu. Lớp tóc sau luôn nằm SAU cổ, vai, thân.
+- **Góc sau lưng:** `actFront(…, { back: true })`.
+
+**Muốn đổi bất kỳ điểm nào trong chuẩn → hỏi người dùng trước.** Thư mục phim giữ bản sao kit → rsync từ `bo-cong-cu/kit/` trước khi render.
+
+## BỐI CẢNH, ÁNH SÁNG, BỐ TRÍ LỚP (26/11/2026, bản 1)
+Đọc `channels/pantheonif/bo-cong-cu/kit/CHUAN-BOI-CANH.md` trước khi dựng cảnh. Tóm tắt:
+- **Một lớp máy:** phòng và người cùng `layer d=1`.
+- **Đồ giữa phòng:** bàn, ghế… vào `stage` theo gy, qua `room.items`.
+- **Cỡ người:** theo chiều cao thật, `sizeByHeight`; bàn phải ngang hông người lớn.
+- **3 lớp:** trước/giữa/sau; không xếp hàng ngang; không ai đứng xuyên đồ đạc hay chồng quá 1/3 thân người khác.
+- **Cỡ khung:** cảnh rộng `WIDE_Z = .62` (người lớp giữa ≈ 35–45% khung); cảnh trung `MED_HEAD = 230` (đầu ≈ 1/5 khung).
+- **Ánh sáng:** một nguồn sáng chính, bóng cùng hướng.
+- **Phản chiếu:** chỉ có trên nước, kính và sàn bóng.
+
+## Quy trình
+
+Các lệnh dưới đây áp dụng cho renderer lemo-opuscar. Với phim Remotion hiện có, dùng các composition, công cụ preview và lệnh render của dự án.
+
+1. `sh channels/pantheonif/kit/new-film.sh channels/pantheonif/videos/<slug>/film`.
+2. Viết kịch bản đạo diễn (mỗi nhịp: `[hình]` hành động + nét mặt, rồi thoại). Đọc lại: **tắt tiếng có hiểu không?** Nếu không, thêm hành động, cận đồ vật hoặc `thinkPic`.
+3. Giọng Kokoro: `lines.py` → `tts.py` → `dur.json`. Thời lượng shot bám theo độ dài thoại.
+4. Viết shot theo mẫu `(g, e, t, lt, d, use)` trong các file `shots_*.js`, nối vào danh sách `LIST` của engine (như `v3.js`): `[id, dur, fn, [[lineId, offset]], featherUseOffset]`.
+5. **Kiểm ảnh tĩnh trước khi render:** `node core/render/still.mjs <film> t1 t2 … --q scene=<engine> --out <film>/stills/x`. Ghép thành tờ liên ảnh bằng `ffmpeg tile` rồi xem một lần. Duyệt theo **bảng kiểm** bên dưới.
+6. Trộn âm (mẫu `film/mix4.py`): **giọng Kokoro ra 24 kHz, bản trộn 48 kHz → BẮT BUỘC `resample_poly(v, SR, sr)` trước khi chèn** (quên là giọng nhanh gấp đôi, cao như chuột chũi — lỗi 25/11). Sau khi trộn, nghe thử 1 câu hoặc kiểm `len(v)/sr` khớp `dur.json`.
+   Còn lại: thoại ở đúng mốc, tiếng nền theo bối cảnh, hiệu ứng theo hành động, nhạc theo tâm trạng, giảm nhạc khi có thoại. Kiểm tra thoại không chồng nhau. Làm mượt tiếng bằng cumsum, không dùng `np.convolve` dài.
+7. Render (`video.mjs --workers 4`, chạy nền), ghép tiếng, xuất bản xem 720p, gửi người dùng, ghi vào `INDEX.md`.
+
+## LUẬT DIỄN XUẤT (bắt buộc; mỗi luật là một lần người dùng đã phải nhắc)
+
+### 1. Di chuyển = bước thật, không bao giờ trượt
+- Người: `walkTo()` cho nhân vật chính; `stride()` cho quần chúng, kể cả chạy (`run: true`), lên/xuống cầu thang (`yAt = x => stairY(x)`) và đi ra khỏi khung (`vanish: true`). Nhịp chân tính theo quãng đường.
+- **Cấm** đổi `x` bằng `lerp` rồi vẽ `actFront` hay `standFront`, và cấm nhún `abs(sin)` để giả bước.
+- Linda tự dùng dáng đi riêng (`p.linda`) để giữ tóc và áo.
+- Động vật (chó…) di chuyển phải có chân bước theo quãng đường: chó dùng `dogTo()` + `biscuit` (`kit/props/dog.js`). **Cấm `PROPS.dog` cũ khi di chuyển** (không có chân bước). Con vật nào chưa có dáng đi thì **thêm vào kit trước**, không trượt prop.
+- Khi sửa luật di chuyển, **rà cả cảnh cũ được dùng lại** (mở đầu, cảnh copy từ bản trước): `grep -n "lerp(" *.js | grep -i "dog\|PROPS\.\|actFront\|standFront"` để tìm chỗ còn trượt.
+- Xe cộ và đồ vật bay thì được trượt, nhưng phải có nghiêng, nảy hoặc vệt gió cho hợp vật lý.
+- Dừng lại thì quay chính diện (walkTo đã làm). Quay đầu hay đổi hướng phải có nhịp xoay, không lật tức thì.
+
+### 2. Ngồi, đứng, tựa phải có chỗ dựa thật
+- Ngồi luôn **trên một vật được vẽ**: ghế, ghế dài, giường, bậc thềm, sàn. Vật đó nằm trong `stage` ngay trước người, cùng chiều sâu.
+- Hông chạm mặt ghế, chân chạm sàn, có bóng tiếp xúc. Ngồi sau bàn thì dùng `seatFront(…, VP, deskFn)`. Ngồi ngang thì dùng `poseGround`/`lindaPoseSide 'sit'` với `gy` = mặt sàn và ghế đặt đúng dưới hông.
+- Hai người ngồi chung một ghế thì quay vào nhau, ở khoảng cách hợp lý, không chồng thân.
+- Ngồi xổm, quỳ, nằm cũng phải chạm sàn thật. Không lơ lửng, không xuyên ghế hay bàn (luật "không xuyên vật thể").
+
+### 3. Cử chỉ tay đa dạng, đúng cảm xúc
+- **Cấm** lặp `cheer` hay `shock` (hai tay giơ lên) làm phản ứng mặc định. Mỗi cảnh dùng `cheer` tối đa một lần, chỉ cho niềm vui lớn thật sự.
+- Chọn từ `POSES` (`acting.js`) theo cảm xúc:
+
+| Cảm xúc / việc | Tay |
+|---|---|
+| Nói, giải thích | `talkArms` tự đổi (`speaking: true`), `explainR/L`, `both` |
+| Lo lắng, ngại | `chest`, `hug` (ôm mình), `hideBack`, xoa gáy |
+| Sợ, giật mình | `shock` (ngắn, rồi chuyển sang `hug`/`chest`) |
+| Buồn | `rest`, vai chùng + `lookDown`, `wipe` (lau mắt) |
+| Giận, khó chịu | `cross`, `hips` |
+| Suy nghĩ | `think` (tay chạm cằm) |
+| Đưa hoặc nhận đồ | `holdOut`, `reach` (tay ra hướng người kia) |
+| Chỉ, ra hiệu | `point` |
+| Vui nhẹ, an ủi | `explainR` lòng bàn tay mở, `chest` |
+| Thờ ơ | `shrug` |
+
+- Đổi cử chỉ trong shot bằng keyframe `arms: [[t, pose], …]`, mỗi tư thế giữ 1.4–3 giây (không vung tay liên tục — chuẩn 26/11). Khuỷu sát sườn, cẳng tay diễn, một tay diễn tay kia buông.
+- **Quần chúng phải trộn tư thế** theo `seed`/`i`: người khoanh tay, người chỉ trỏ, người ôm mình, người quay sang nói với nhau. Không để cả đám cùng một dáng.
+- Cầm đồ vật: `actFront(…, { prop: [i, name, opts] })` rồi `holdProp(g, p, r, i, name, opts)`. Vật tự đặt vào lòng bàn tay theo bảng `GRIP` (không chỉnh dx/dy). Đồ mới thì thêm dòng vào `GRIP`.
+
+### 4. Không ai đứng im; biểu cảm rõ
+- Luôn có idle (`actFront`). Người nghe gật đầu hoặc nghiêng đầu. Mặt rõ cảm xúc (`expr`: smile/sad/worried/scared/angry, `lookDown`) và đổi theo diễn biến, kèm `symbol`/`FX.emote` khi cần.
+
+### 4b. Ánh mắt hướng về tâm điểm
+- Quần chúng hay người đứng xem phải **quay mặt và nhìn về tâm điểm** của cảnh: `turn` và `look` = `Math.sign(xTâmĐiểm − xNgười)`. Tâm điểm ở trên cao (bay lên) thì thêm `lookUp: true`; người ở trên nhìn xuống thì dùng `lookDown`. Không lấy hướng theo chiều đi tới (lỗi 25/11: đám đông vây xem mà nhìn ra chỗ khác).
+
+### 5. Máy quay có chiều sâu cảm xúc
+- Toàn cảnh → trung cảnh hai người → cận mặt → cận đồ vật (`shot.*`, `moveCam` đẩy vào hoặc kéo ra, rung tay `hand`, nghiêng khung `đẩy máy nhanh khi nói dối hay hoảng (không nghiêng khung)). Cận mặt dùng `headY`/`seatHeadY`/`sitHeadY` để không cắt mất đầu.
+- Quyết định quan trọng = cận mắt + im lặng. Có tiền cảnh mờ và `dof`.
+
+### 5b. Góc máy (người dùng chốt 25/11)
+- **KHÔNG** dùng biến dạng phối cảnh (`perspective`), khung nghiêng (`rot`, `dutch`) hay lắc xoay khung: chúng làm ảnh bị mờ, người dùng đã bỏ. Cũng không dùng kiểu tiền cảnh/hậu cảnh (bóng mờ ở mép khung).
+- Tạo cảm xúc bằng: cỡ cảnh (toàn → trung → cận → cận đồ vật), máy cẩu hạ/kéo lùi (đổi `cy`, `z`), đẩy chậm, khung màn ảnh rộng (`bars`), lóe sáng ống kính (`flare`), ánh sáng.
+
+### 6. Xếp lớp đúng chiều sâu
+- Mọi thứ đứng trên sàn vẽ qua `stage().add(gy, fn)`: xa trước, gần sau.
+- Cánh, tóc sau, áo choàng vẽ **sau lưng** nhân vật.
+- Chữ, biểu tượng trên màn hình vẽ sau `g.setTransform(1,0,0,1,0,0)`.
+
+### 7. Tỉ lệ đồ vật hợp lý
+- Đạo cụ quan trọng phải đủ to để đọc được: ô dù có tán rộng hơn đầu và vai, cán dài hơn đỉnh đầu. Đạo cụ đúng tỉ lệ thật (`SIZE`, 1 m = 460·s px) rồi phóng nhẹ nếu là đồ then chốt.
+- Nhân vật dáng gọn (chuẩn 25/11).
+
+### 7b. Hiệu ứng phép thuật
+- Vòng năng lượng phép màu là **hình tròn** (`AF.miracleAura`, vòng tròn + vòng nét đứt xoay + tia quét), không dùng khung chữ nhật (người dùng sửa 25/11).
+
+### 7c. Hook mở đầu
+- Hook vào thẳng khoảnh khắc chính trong 1–2 giây đầu. Không dùng đoạn đi bộ hay thiết lập dài: người dùng thấy thừa và đã cắt 8 giây đầu của hook crush-angel (25/11).
+
+### 8. Câu chuyện và bối cảnh
+- Bối cảnh đa dạng: mỗi nhịp lớn một nơi mới hoặc một giờ khác trong ngày.
+- Mỗi 30–45 giây có một bất ngờ hoặc một manh mối gây tò mò. Kết thúc nối lại hình ảnh mở đầu.
+- Tắt tiếng vẫn hiểu: hành động + nét mặt + cận đồ vật + `thinkPic`; thoại chỉ là lớp phụ.
+
+### 9. Chữ trên màn hình
+- Không đè lên nhau. Không nằm sát dải đen (letterbox) hay bộ đếm. Đo chiều rộng nhãn trước khi đặt số bên cạnh.
+
+## LUẬT COMPONENT: vẽ mới thì vẽ để dùng lại
+- Bối cảnh, đồ vật, đạo cụ hay hiệu ứng mới **không vẽ thẳng trong file shot**. Thêm vào kit:
+  - **Đồ vật:** `props/props-extra.js` (hoặc file prop theo nhóm) bằng `def(name, cat, view, note, fn)`. Chữ ký `(g, x, y, s, o)`, `(x, y)` là điểm chạm đất hoặc tay cầm.
+  - **Bối cảnh:** `sets/<tên>.js`, xuất hằng số toạ độ (`GY`, `VP`, `U`…) cùng `draw(g, e, t, {tod})`, và `front()` cho tiền cảnh nếu có.
+  - **Hiệu ứng:** `fx/<nhóm>.js`.
+  - **Diễn xuất, máy quay:** `core/acting.js`.
+- **Tham số hoá mọi thứ có thể đổi:** màu (`o.col`), trạng thái (mở/đóng, lộn ngược, ướt, sáng đèn), góc xoay, kích thước, `t` cho chuyển động. Không viết cứng số theo một cảnh.
+- Mỗi component có một dòng chú thích (`note`) nói cách dùng. Thêm một dòng vào bảng `kit/README.md`, chạy lại catalog để xem ảnh.
+- Sửa ở `channels/pantheonif/bo-cong-cu/kit/` (bản gốc), rồi `new-film.sh <film> --update`. Nếu lỡ sửa trong bản sao của phim thì chép ngược về bản gốc ngay.
+- Lần sau cần đồ giống: tìm trong `PROPS`/`META`/catalog trước khi vẽ mới.
+
+## Bảng kiểm ảnh tĩnh (trước mỗi lần render)
+- [ ] Có ai trượt không bước (người, quần chúng, động vật)? Đã grep `lerp(` quanh `PROPS.dog`/`actFront` ở **mọi** file cảnh, kể cả cảnh mở đầu dùng lại?
+- [ ] Giọng đúng tốc độ (đã resample 24k → 48k)?
+- [ ] Ai đang ngồi mà không có ghế hoặc vật đỡ, hay ghế lệch so với hông?
+- [ ] Tay có lặp một dáng (giơ hai tay) ở nhiều người hoặc nhiều shot không?
+- [ ] Mọi người xem có nhìn đúng vào tâm điểm (kể cả nhìn lên/xuống)?
+- [ ] Có ai đứng im như tượng, mặt vô cảm khi cảnh cần cảm xúc?
+- [ ] Đầu bị cắt ở cận cảnh? Cánh, đồ vật vẽ sai lớp?
+- [ ] Kiểm ảnh tĩnh ở dáng đứng buông tay và tư thế có giao hình. Mái và kẹp tóc Cleo có lật theo hướng mặt? Gấu áo Cleo đổi màu có phủ hai đùi? Tay xa có bị đùi che đúng chỗ? Chi tiết áo có nằm trong thân?
+- [ ] Đạo cụ chính có đủ to, cầm đúng tay? Khi nâng và gập tay gần, vật có che bắp tay và nằm dưới cẳng tay, bàn tay? Điện thoại có bám lòng bàn tay ở khung giữa động tác và lúc giữ yên? Vật có che đúng phần mặt ở vùng giao?
+- [ ] Ở tư thế ôm hoặc hôn gần nhất, có thấy cả hai gương mặt và đọc được vị trí bàn tay? Nếu có gương, kiểm tra cả hình phản chiếu.
+- [ ] Chữ có đè nhau hoặc bị dải đen che?
+- [ ] Tắt tiếng xem lại vẫn hiểu chuyện?
+- [ ] Đồ vật hay bối cảnh mới đã nằm trong kit chưa?
+
+## SỬA PHIM ĐÃ DỰNG: CHỈ RENDER LẠI ĐOẠN BỊ LỖI (bắt buộc — người dùng nhắc 25/11)
+Không bao giờ render lại cả phim khi chỉ sửa một đoạn (tốn thời gian và token).
+1. **Chỉ sửa mã của đúng đoạn được yêu cầu.** Không "tiện tay" sửa các cảnh khác.
+2. **Render riêng đoạn đó** bằng một scene bọc. Ví dụ `film/v4hook.js`:
+   ```js
+   import * as V from './v4.js';
+   export const DUR = <giây kết thúc>;
+   export const draw = (g, e, t) => V.draw(g, e, t + <giây bắt đầu>);
+   export const fadeIn = 0, fadeOut = 0, post = V.post;
+   ```
+   Lệnh render: `node core/render/video.mjs <film> --q scene=v4hook --workers 4 --out out/seg.mp4`.
+3. **Ghép đoạn sửa vào bản cuối và dùng lại bản âm đã duyệt khi các mốc vẫn khớp.** Ví dụ:
+   ```
+   ffmpeg -i seg.mp4 -i final.mp4 -filter_complex "[1:v]trim=0:A,setpts=PTS-STARTPTS[p];[0:v]setpts=PTS-STARTPTS[m];[1:v]trim=start=B,setpts=PTS-STARTPTS[n];[p][m][n]concat=n=3:v=1[v]" -map "[v]" -map 1:a -c:v libx264 -crf 14 -preset slow -tune animation -c:a copy out.mp4
+   ```
+   Đoạn ở đầu phim thì bỏ phần `[p]`.
+4. Trộn lại âm thanh khi người dùng yêu cầu sửa âm, hoặc khi thoại, mốc hành động hay thời lượng đổi làm bản âm cũ lệch hình. Nếu thời lượng đoạn đổi, dịch các đoạn sau cho khớp.
+5. Bản render toàn phim chỉ dùng cho lần dựng đầu tiên, hoặc khi người dùng yêu cầu.
+6. **Chất lượng:** bản cuối xuất `-crf 14 -preset slow -tune animation` (1080p, ~6 Mbps trở lên). Bản xem dưới 30 MB chỉ để xem nhanh trên điện thoại nên mờ; muốn kiểm chất lượng thì cắt một đoạn ngắn ở chất lượng gốc để gửi.

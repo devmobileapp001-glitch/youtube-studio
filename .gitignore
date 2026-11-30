@@ -1,0 +1,42 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+
+# Environments & Secrets
+.env
+.env.local
+.env.*.local
+.venv*/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+
+# Heavy rendered media & video outputs (keep skills, scripts, docs & 2D kits)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.flv
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.aac
+*.flac
+*.psd
+*.zip
+*.tar.gz
+
+# Video production & extracted frame dumps
+/videos/
+channels/*/videos/
+**/stills/
+**/voice/
+**/out/
+**/renders/
+**/*-frames/
+**/frames/

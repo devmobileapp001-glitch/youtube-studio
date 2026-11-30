@@ -1,0 +1,7 @@
+date,method,tool,calls,input_chars,output_chars,total_tokens_est,tokens_per_call,failed_calls,failed_pct,wasted_tokens,wasted_pct,source
+2026-11-04,safari,Bash+osascript+studio_run.sh,76,40209,62670,27161,347,18,23,6897,25,transcript c3773db4
+2026-11-04,chrome,mcp__claude-in-chrome__*,45,25709,55150,20214,449,4,8,1366,6,transcript c3773db4
+2026-11-04,chrome,javascript_tool,21,,,11675,555,,,,,transcript c3773db4
+2026-11-04,chrome,navigate,16,,,4446,277,,,,,transcript c3773db4
+2026-11-04,chrome,get_page_text,3,,,3273,1091,,,,,transcript c3773db4
+2026-11-04,safari,studio_run.sh only,36,,,9394,260,,,,,transcript c3773db4

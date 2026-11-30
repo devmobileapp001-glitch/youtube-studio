@@ -1,0 +1,1 @@
+(() => JSON.stringify([...document.querySelectorAll('a[href*="/watch?v="]')].map(a=>{const m=a.href.match(/v=([\w-]{11})/); return m&&{id:m[1],t:(a.title||a.innerText||'').trim()};}).filter(x=>x&&x.t).filter((x,i,arr)=>arr.findIndex(y=>y.id===x.id)===i).slice(0,30)))()

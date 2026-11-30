@@ -1,0 +1,152 @@
+n,start,end,dur,frames,scale,hud,head_h_med,head_cx,head_cy,luma,sat,palette,vignette,motion,pan_pct_width_s,tilt_pct_height_s,zoom_pct_s,flow_med,narration
+1,0.0,1.08,1.08,27,ENV,0,0.12,0.57,0.42,0.49,0.54,green,1.36,push-in,0.2,0.9,6.62,0.55,What if your dog dug up a dragon ball in your mom's tomatoes?
+2,1.08,1.54,0.46,10,ENV,0,0.41,0.4,0.82,0.39,0.48,warm,1.09,tilt-up,-3.2,17.5,-7.94,0.86,What if your dog dug up a dragon ball in your mom's tomatoes?
+3,1.54,1.88,0.33,8,ENV,0,0.27,0.17,0.9,0.4,0.47,warm,0.93,pull-out,-2.9,22.2,-29.73,1.4,What if your dog dug up a dragon ball in your mom's tomatoes?
+4,1.88,2.75,0.88,21,ENV,0,0.75,0.13,0.64,0.42,0.48,warm,0.84,tilt-up,-4.6,14.1,0.7,1.07,What if your dog dug up a dragon ball in your mom's tomatoes?
+5,2.75,4.62,1.88,45,ENV,0,0.35,0.74,0.48,0.52,0.52,green,1.29,pan-right,-23.8,3.7,4.36,1.97,What if your dog dug up a dragon ball in your mom's tomatoes?
+6,4.62,7.12,2.5,60,CU,0,0.31,0.53,0.15,0.52,0.52,neutral,0.93,tilt-up,-0.9,25.5,4.92,0.99,"What if your dog dug up a dragon ball in your mom's tomatoes? Not a toy, the real one."
+7,7.12,10.25,3.12,75,MS,0,0.29,0.38,0.45,0.51,0.59,neutral,0.83,pan-left,12.8,0.3,-6.02,1.1,"Not a toy, the real one. Gather all seven and a dragon grants you one wish, any wish."
+8,10.25,12.38,2.12,51,ECU,0,0.84,0.49,0.41,0.53,0.43,cool,3.47,push-in,-0.5,-0.4,6.52,0.25,"Gather all seven and a dragon grants you one wish, any wish."
+9,12.38,13.12,0.75,18,CU,0,0.32,0.48,0.25,0.64,0.4,green,1.08,drift,-0.7,-0.4,-1.52,0.18,"Gather all seven and a dragon grants you one wish, any wish. The other six are already locked away"
+10,13.12,15.67,2.54,61,ENV,0,1.0,0.33,0.66,0.5,0.37,green,0.84,static,-0.1,-0.2,-0.28,0.05,The other six are already locked away by the most powerful people on the planet.
+11,15.67,20.29,4.62,111,ENV,1,0.0,0.0,0.0,0.6,0.33,cool,0.78,static,0.2,0.3,0.98,0.08,"by the most powerful people on the planet. This is number seven, the last one."
+12,20.29,23.58,3.29,80,CU,0,0.32,0.92,0.86,0.59,0.41,neutral,0.73,static,-0.3,0.2,-0.03,0.11,"This is number seven, the last one. And the second it came out of the ground, the whole world got the notification."
+13,23.58,25.04,1.46,34,CU,0,0.32,0.52,0.2,0.49,0.49,green,0.94,static,0.1,-0.0,-0.04,0.04,"the whole world got the notification. Nice morning, huh?"
+14,25.04,27.04,2.0,48,MS,0,0.98,0.53,0.44,0.46,0.48,green,4.06,push-in,0.0,-0.3,5.25,0.2,"Nice morning, huh?"
+15,27.04,32.04,5.0,120,ENV,1,0.88,0.82,0.29,0.22,0.53,dark,0.88,drift,-3.0,1.1,0.93,0.32,"Nice morning, huh? So, what if dragon balls were real? Here's how it works. Three years ago, seven orange stones fell out of the sky."
+16,32.04,32.17,0.12,3,ENV,0,0.0,0.0,0.0,0.99,0.0,warm,1.0,push-in,0.0,0.0,6.13,2.28,"Three years ago, seven orange stones fell out of the sky."
+17,32.17,37.29,5.12,123,CU,0,0.3,0.94,0.4,0.31,0.48,warm,0.94,static,-0.3,0.2,2.51,0.11,"Three years ago, seven orange stones fell out of the sky. A collector in Texas bought all seven."
+18,37.29,40.96,3.67,89,MS,0,0.21,0.62,0.3,0.31,0.51,warm,0.93,drift,-1.2,0.0,2.87,0.19,"A collector in Texas bought all seven. He thought they were meteorites. He put them all in one glass case, live on his channel."
+19,40.96,42.92,1.96,46,ENV,0,0.88,0.5,0.65,0.28,0.52,warm,1.81,static,-0.1,0.1,-0.08,0.04,"He put them all in one glass case, live on his channel."
+20,42.92,46.67,3.75,90,ENV,0,0.0,0.0,0.0,0.43,0.59,warm,0.66,push-in,-2.0,0.5,7.38,0.43,"He put them all in one glass case, live on his channel. They started to glow."
+21,46.67,49.04,2.38,57,ENV,0,1.0,0.57,0.4,0.34,0.45,warm,1.35,push-in,-1.2,-0.1,4.74,0.25,"They started to glow. So, as a joke, he said, Come on, do something."
+22,49.04,51.04,2.0,48,MS,0,0.21,0.65,0.35,0.39,0.5,warm,0.63,drift,0.2,0.3,-0.2,0.17,"Come on, do something."
+23,51.04,51.79,0.75,18,ENV,0,0.0,0.0,0.0,0.7,0.64,warm,0.92,static,-0.0,-0.0,-0.69,0.07,"Come on, do something."
+24,51.79,51.92,0.12,3,ENV,0,0.0,0.0,0.0,0.99,0.0,neutral,1.0,static,0.0,0.0,-0.0,0.0,"Come on, do something."
+25,51.92,51.96,0.04,2,ENV,0,0.0,0.0,0.0,0.56,0.16,warm,0.7,tilt-down,2.4,-14.1,6.56,1.63,"Come on, do something. So a dragon the size of a skyscraper came out,"
+26,51.96,52.5,0.54,12,MS,1,0.2,0.87,0.85,0.32,0.41,cool,0.42,tilt-up,-0.0,25.5,-2.8,1.16,"So a dragon the size of a skyscraper came out,"
+27,52.5,53.12,0.62,15,ENV,1,0.8,0.95,0.41,0.36,0.52,cool,0.24,pull-out,3.7,20.3,-28.55,1.69,"So a dragon the size of a skyscraper came out,"
+28,53.12,56.75,3.62,87,WS,1,0.31,0.95,0.58,0.34,0.46,green,0.56,drift,-0.0,-0.3,-0.07,0.23,"So a dragon the size of a skyscraper came out, over Texas, live on a million phones."
+29,56.75,58.71,1.96,48,ENV,0,0.96,0.51,0.64,0.39,0.51,warm,2.07,static,0.1,0.1,-0.01,0.09,"over Texas, live on a million phones. Speak your wish."
+30,58.71,60.62,1.92,45,CU,1,0.61,0.18,0.23,0.34,0.59,warm,0.55,pull-out,-2.1,-1.3,-3.95,0.33,Speak your wish.
+31,60.62,63.96,3.33,81,CU,0,0.41,0.49,0.45,0.35,0.5,warm,1.25,drift,-0.5,0.4,1.25,0.17,I wish I knew what you are. That was it.
+32,63.96,66.67,2.71,64,ENV,0,0.4,0.99,0.58,0.33,0.49,warm,0.94,drift,0.0,0.3,-0.36,0.14,That was it. The first wish in human history
+33,66.67,69.29,2.62,63,ENV,0,0.45,0.88,0.28,0.65,0.37,warm,0.55,push-in,0.4,-0.5,6.51,0.51,The first wish in human history was spent on reading the instructions.
+34,69.29,77.79,8.5,204,CU,1,0.6,0.67,0.5,0.29,0.62,green,1.5,drift,0.7,-0.1,-0.32,0.12,"was spent on reading the instructions. Thanks to him, we know the rules. One, bring all seven together and say the words. Whoever says them gets the wish."
+35,77.79,84.75,6.96,167,ENV,1,1.0,0.53,0.5,0.14,0.73,dark,1.1,drift,-0.0,2.3,0.19,0.42,"Whoever says them gets the wish. Two, you get one wish. Then the balls turn to stone for a year and scatter across the planet."
+36,84.75,92.96,8.21,198,CU,1,0.6,0.68,0.5,0.3,0.62,warm,1.6,drift,-0.2,0.4,0.28,0.12,"and scatter across the planet. Three, when they wake up, each one sends out a signal. Anyone with a radar can find it, unless it's underground."
+37,92.96,98.33,5.38,129,CU,1,0.6,0.68,0.5,0.44,0.49,cool,2.61,drift,-0.2,-0.1,1.56,0.12,"unless it's underground. And four, the dragon can't bring back anyone who died of old age or illness. So, not grandpa."
+38,98.33,100.42,2.08,49,ENV,0,0.0,0.0,0.0,0.64,0.27,cool,2.42,static,0.2,0.1,1.18,0.1,"So, not grandpa."
+39,100.42,103.71,3.29,80,ENV,0,0.0,0.0,0.0,0.64,0.36,cool,1.26,static,0.8,0.6,0.65,0.07,"So, not grandpa. Remember rule four, it matters later."
+40,103.71,113.96,10.25,246,ENV,0,0.0,0.0,0.0,0.48,0.63,cool,1.11,drift,0.1,0.1,0.38,0.12,"Remember rule four, it matters later. Year two got ugly. Two navies reached the same splash zone on the same morning. For six hours, the whole world held its breath."
+41,113.96,118.75,4.79,114,ENV,0,0.13,0.43,0.79,0.48,0.42,warm,1.04,push-in,0.0,1.2,3.08,0.13,"For six hours, the whole world held its breath. So, the world did what it did with nukes. It signed a treaty. Each ball is a seat."
+42,118.75,124.33,5.58,135,CU,1,0.6,0.68,0.5,0.24,0.59,dark,1.3,drift,0.3,0.0,0.24,0.34,Each ball is a seat. The seats vote on one wish and someone neutral says the words.
+43,124.33,130.92,6.58,157,CU,1,0.6,0.68,0.52,0.36,0.51,warm,2.09,static,-0.1,-0.1,0.19,0.04,and someone neutral says the words. And finders keep their ball. No country can take it because every country wanted to be the finder.
+44,130.92,135.83,4.92,119,ENV,0,0.0,0.0,0.0,0.46,0.16,cool,1.37,push-in,-0.6,0.1,3.94,0.18,"because every country wanted to be the finder. This year, six seats are taken. The US government keeps one in Fort Knox."
+45,135.83,140.75,4.92,117,ENV,0,0.0,0.0,0.0,0.66,0.22,cool,0.83,static,-0.1,0.2,2.32,0.1,The US government keeps one in Fort Knox. A museum in Tokyo keeps one behind glass so nobody can use it.
+46,140.75,145.83,5.08,123,ENV,0,0.11,0.05,0.88,0.61,0.38,warm,0.71,static,-0.3,0.4,1.1,0.07,"so nobody can use it. Victor Hale, the richest man alive, bought one at auction for $4 billion."
+47,145.83,155.88,10.04,240,CU,1,0.6,0.69,0.5,0.23,0.61,dark,1.68,static,-0.0,0.1,0.68,0.04,bought one at auction for $4 billion. The most expensive painting ever sold went for $450 million. He paid nine times that for one seventh of a wish.
+48,155.88,165.12,9.25,222,CU,1,0.6,0.68,0.49,0.43,0.6,neutral,1.5,static,-0.1,-0.3,0.12,0.1,"He paid nine times that for one seventh of a wish. Two million strangers online chipped in and bought one together. That's the same internet that voted to name a research ship, Boaty McBoatface."
+49,165.12,170.42,5.29,127,ENV,0,0.11,0.48,0.58,0.65,0.47,cool,0.92,static,-0.1,0.2,0.39,0.02,"to name a research ship, Boaty McBoatface. A fishing village kept the one that washed up on their beach. And a mother in Seoul found one on her own roof."
+50,170.42,175.88,5.46,131,MS,1,0.24,0.23,0.61,0.26,0.39,cool,1.15,static,-0.4,0.4,0.67,0.06,And a mother in Seoul found one on her own roof. She's been offered a billion dollars. She keeps saying no.
+51,175.88,184.88,9.0,216,CU,1,0.6,0.68,0.5,0.3,0.72,cool,1.12,static,-0.3,-0.1,0.65,0.04,"She keeps saying no. As for the seventh, everyone spent eight months searching the ocean. 71% of the planet is water. It had to be down there."
+52,184.88,188.33,3.46,84,ENV,0,0.0,0.0,0.0,0.84,0.23,neutral,0.97,push-in,-0.2,1.1,5.45,0.28,"It had to be down there. It was in Ohio, under the tomatoes."
+53,188.33,190.46,2.12,51,ENV,0,0.0,0.0,0.0,0.78,0.19,cool,0.75,push-in,-0.0,-0.2,9.61,0.31,"It was in Ohio, under the tomatoes. Somewhere in Ohio, can you imagine?"
+54,190.46,191.83,1.38,33,ENV,0,0.0,0.0,0.0,0.68,0.31,cool,0.9,pan-left,15.1,-0.3,-8.32,1.04,"Somewhere in Ohio, can you imagine?"
+55,191.83,193.5,1.67,39,ENV,0,0.0,0.0,0.0,0.7,0.35,warm,0.8,push-in,0.2,0.6,4.12,0.19,"Somewhere in Ohio, can you imagine? Sam, is that?"
+56,193.5,194.58,1.08,27,ENV,0,0.0,0.0,0.0,0.69,0.29,warm,1.5,push-in,-0.1,-0.9,11.33,0.46,"Sam, is that?"
+57,194.58,195.54,0.96,22,ENV,1,0.0,0.0,0.0,0.47,0.4,cool,0.83,static,0.1,0.2,0.11,0.08,"Sam, is that? This get found it, in your tomatoes."
+58,195.54,198.04,2.5,60,ENV,0,0.0,0.0,0.0,0.8,0.29,warm,1.12,static,-0.1,0.7,2.64,0.1,"This get found it, in your tomatoes."
+59,198.04,202.29,4.25,102,ENV,0,0.0,0.0,0.0,0.68,0.32,warm,1.69,push-in,-0.4,0.4,4.62,0.17,"This get found it, in your tomatoes. Our garden. So it's ours. We're rich."
+60,202.29,211.62,9.33,224,MS,1,0.6,0.68,0.48,0.42,0.54,cool,1.51,static,-0.6,0.1,0.84,0.08,"We're rich. Actually, in America, a meteorite belongs to whoever owns the land it falls on. The Iowa Supreme Court decided that in 1892."
+61,211.62,213.92,2.29,55,ENV,0,0.0,0.0,0.0,0.66,0.38,cool,0.98,static,0.3,-0.1,1.37,0.05,The Iowa Supreme Court decided that in 1892. And you rent.
+62,213.92,215.71,1.79,44,ENV,0,0.0,0.0,0.0,0.69,0.31,warm,1.67,static,0.1,0.3,0.27,0.04,Nobody tells Pruitt.
+63,215.71,217.62,1.92,45,ENV,0,0.0,0.0,0.0,0.62,0.27,cool,2.1,static,-0.2,0.4,-0.12,0.05,Nobody tells Pruitt. Nobody tells anybody.
+64,217.62,223.04,5.42,130,ENV,0,0.0,0.0,0.0,0.6,0.36,warm,0.69,push-in,-0.5,0.1,11.39,0.36,"Nobody tells anybody. Good plan. One problem. Rule three, it's out of the ground, so it's sending a signal."
+65,223.04,226.17,3.12,75,ENV,0,0.0,0.0,0.0,0.64,0.32,cool,0.98,drift,2.4,2.7,1.41,0.51,so it's sending a signal. And the radars are coming.
+66,226.17,230.79,4.62,111,ENV,0,0.21,0.92,0.2,0.63,0.27,cool,0.94,static,0.1,0.2,1.42,0.06,"And the radars are coming. The search zone started at 20 kilometers. By lunch, it's eight."
+67,230.79,234.08,3.29,80,ENV,1,0.49,0.94,0.38,0.57,0.34,cool,0.91,drift,2.4,1.0,0.38,0.29,"By lunch, it's eight. Hunters with radars are already driving down your street."
+68,234.08,236.0,1.92,45,CU,0,0.38,0.07,0.17,0.65,0.18,cool,1.43,push-in,-0.8,0.1,11.06,0.72,Hunters with radars are already driving down your street. The internet said this works.
+69,236.0,238.25,2.25,54,MS,0,0.18,0.62,0.91,0.6,0.32,neutral,1.22,static,-0.0,0.8,0.77,0.06,The internet said this works. The internet is wrong.
+70,238.25,244.33,6.08,147,CU,1,0.6,0.68,0.5,0.4,0.47,cool,1.92,static,0.1,0.4,0.7,0.07,The internet is wrong. A microwave isn't a real signal blocker. The door leaks.
+71,244.33,252.25,7.92,189,ENV,0,0.0,0.0,0.0,0.53,0.44,warm,0.81,drift,0.1,0.5,0.86,0.51,"The door leaks. What works is metal, closed on every side. It's called a Faraday cage. Or, in your house, mom's cookie tin."
+72,252.25,253.67,1.42,34,ENV,0,0.51,0.37,0.77,0.49,0.4,cool,0.84,tilt-down,-0.1,-11.8,-0.49,1.84,"Or, in your house, mom's cookie tin. For 11 minutes, you're invisible."
+73,253.67,254.92,1.25,30,ENV,0,0.0,0.0,0.0,0.72,0.3,warm,0.83,push-in,-0.3,1.6,4.67,0.18,"For 11 minutes, you're invisible."
+74,254.92,257.5,2.58,62,ENV,0,0.0,0.0,0.0,0.63,0.38,warm,1.51,pan-right,-13.1,-2.3,-0.45,1.2,"For 11 minutes, you're invisible. Then, Biscuit smells the cookies."
+75,257.5,258.92,1.42,34,ENV,0,0.16,0.01,0.56,0.73,0.34,green,1.0,pan-right,-25.3,-7.2,-1.1,1.87,"Mom, it's here."
+76,258.92,262.67,3.75,90,MS,0,0.18,0.5,0.4,0.58,0.32,cool,1.17,static,-0.2,0.3,1.83,0.09,"Mom, it's here. It's in the tomato house."
+77,262.67,264.79,2.12,51,ENV,0,0.58,0.16,0.71,0.63,0.43,cool,0.94,tilt-down,-0.9,-7.6,-3.06,0.3,"It's in the tomato house. Within an hour, there's a drone over your house,"
+78,264.79,266.88,2.08,50,ENV,1,0.0,0.0,0.0,0.54,0.35,cool,0.79,pan-left,8.5,0.3,-0.81,0.62,"Within an hour, there's a drone over your house, three news vans, and your landlord."
+79,266.88,269.33,2.46,60,WS,0,0.28,0.27,0.81,0.57,0.31,cool,1.22,pull-out,-12.3,-2.3,-15.37,0.92,"three news vans, and your landlord. With a lawyer. That garden is on my land."
+80,269.33,271.83,2.5,60,ENV,0,0.9,0.48,0.4,0.41,0.34,cool,1.68,push-in,0.1,-0.7,3.92,0.16,That garden is on my land.
+81,271.83,274.33,2.5,60,ENV,0,0.13,0.5,0.67,0.71,0.33,warm,0.88,push-in,0.3,-0.6,5.41,0.24,That garden is on my land. Great. Then the drone is yours too.
+82,274.33,281.29,6.96,166,MS,1,0.6,0.69,0.51,0.36,0.55,cool,0.85,drift,0.9,-0.3,-0.21,0.24,Then the drone is yours too. Some states let lottery winners stay anonymous. A Dragon Ball doesn't give you that option. It's on a public map.
+83,281.29,283.12,1.83,44,ENV,0,0.0,0.0,0.0,0.71,0.26,green,0.9,push-in,0.7,-0.0,5.56,0.22,"It's on a public map. By dinner, you're the most famous"
+84,283.12,285.58,2.46,60,ENV,0,0.0,0.0,0.0,0.7,0.28,green,1.39,push-in,-0.0,0.1,6.91,0.21,"By dinner, you're the most famous 16-year-old on the planet. Please stop calling me Tomato Kid."
+85,285.58,288.5,2.92,69,ENV,0,0.0,0.0,0.0,0.6,0.33,cool,1.2,push-in,-0.6,0.7,5.19,0.2,Please stop calling me Tomato Kid.
+86,288.5,295.71,7.21,174,CU,1,0.6,0.68,0.5,0.4,0.55,cool,2.56,static,-0.0,0.2,0.45,0.04,"Please stop calling me Tomato Kid. You're 16. In most states, a contract with a minor can be canceled. So, every offer goes to your mom."
+87,295.71,298.12,2.42,57,MS,0,0.41,0.52,0.39,0.48,0.23,warm,1.01,drift,-0.5,2.0,0.85,0.28,"So, every offer goes to your mom. $10 billion. Tonight, for the ball and the seat."
+88,298.12,300.71,2.58,63,ENV,0,0.0,0.0,0.0,0.71,0.31,warm,1.09,static,-0.2,0.1,0.01,0.05,"Tonight, for the ball and the seat."
+89,300.71,306.46,5.75,138,CU,1,0.6,0.68,0.51,0.28,0.54,cool,2.07,static,-0.2,0.3,1.65,0.08,"Tonight, for the ball and the seat. $10 billion. More than your whole street would earn in 4,000 years."
+90,306.46,308.54,2.08,49,ENV,0,0.0,0.0,0.0,0.72,0.12,warm,1.08,push-in,0.5,0.1,3.17,0.14,"More than your whole street would earn in 4,000 years. The United States would prefer that ball stays American."
+91,308.54,311.0,2.46,59,ENV,0,0.0,0.0,0.0,0.69,0.3,warm,1.12,static,-0.0,-0.1,-0.1,0.02,"The United States would prefer that ball stays American. Finders Keepers, Article 1, I read it."
+92,311.0,314.54,3.54,85,ENV,0,0.0,0.0,0.0,0.58,0.28,warm,1.62,push-in,-0.5,0.4,4.12,0.17,"Finders Keepers, Article 1, I read it."
+93,314.54,322.12,7.58,182,ENV,0,0.0,0.0,0.0,0.66,0.31,warm,1.23,pan-left,4.6,-0.0,-0.32,0.35,"Finders Keepers, Article 1, I read it. Your mom read the whole treaty last night. 40 pages. And she found the one rule every country agreed on."
+94,322.12,324.79,2.67,64,ENV,0,0.0,0.0,0.0,0.84,0.12,warm,1.14,static,-0.4,0.6,1.34,0.09,And she found the one rule every country agreed on. I'm not calling to ask you for anything. I just wanted you to know her name.
+95,324.79,327.25,2.46,59,ENV,0,0.0,0.0,0.0,0.59,0.26,warm,2.41,push-in,-0.1,0.2,4.79,0.17,I just wanted you to know her name. Hannah.
+96,327.25,338.38,11.12,267,MS,1,0.6,0.7,0.5,0.5,0.37,cool,1.12,static,-0.0,0.3,0.36,0.06,"Hannah. Hannah is eight. Her heart is failing and no surgery can fix it. And remember rule four. If her illness wins, no dragon can bring her back."
+97,338.38,340.62,2.25,54,ENV,0,0.37,0.48,0.52,0.46,0.2,warm,1.59,drift,-0.2,3.9,2.14,0.31,"If her illness wins, no dragon can bring her back. Hale wants to live forever."
+98,340.62,343.17,2.54,61,ENV,0,0.0,0.0,0.0,0.85,0.11,cool,0.92,drift,-0.1,-0.3,1.93,0.12,Hale wants to live forever. Hannah just wants to make it to nine.
+99,343.17,349.08,5.92,143,ENV,0,0.0,0.0,0.0,0.52,0.39,warm,1.14,push-in,0.9,0.8,5.42,0.18,Hannah just wants to make it to nine. Here's what nobody tells you about being worth $10 billion. You stop sleeping. Kids who never talk to you are texting.
+100,349.08,351.54,2.46,58,ENV,0,1.0,0.34,0.57,0.38,0.42,warm,1.26,static,0.0,-0.0,-0.07,0.03,Kids who never talk to you are texting.
+101,351.54,354.04,2.5,60,ENV,1,1.0,0.61,0.4,0.18,0.57,dark,1.35,static,-0.1,0.6,1.76,0.08,Kids who never talk to you are texting. Strangers sleep in cars outside.
+102,354.04,357.67,3.62,87,ENV,1,0.61,0.46,0.26,0.29,0.44,cool,0.9,drift,-3.4,-0.2,-1.19,0.29,"Strangers sleep in cars outside. And at three in the morning, someone tries to climb your fence."
+103,357.67,361.38,3.71,89,WS,0,0.32,0.45,0.56,0.49,0.36,warm,2.01,static,-0.1,0.0,-0.37,0.04,"someone tries to climb your fence. Every day we keep it, someone else tries to take it."
+104,361.38,363.92,2.54,61,ENV,0,0.0,0.0,0.0,0.61,0.39,warm,2.1,static,0.2,0.3,-0.19,0.04,"Every day we keep it, someone else tries to take it. Then we use it. This week."
+105,363.92,365.88,1.96,47,ENV,0,0.0,0.0,0.0,0.45,0.43,warm,1.25,push-in,1.9,0.2,9.17,0.46,"This week. So, you call the treaty."
+106,365.88,373.71,7.83,189,ENV,0,0.0,0.0,0.0,0.5,0.2,warm,0.85,push-in,0.2,0.3,3.36,0.14,"So, you call the treaty. The six seats already voted. Five to one. The wish. Remove every piece of plastic from the oceans."
+107,373.71,381.08,7.38,177,ENV,1,1.0,0.82,0.53,0.19,0.84,dark,0.53,static,-0.2,0.2,1.18,0.07,Remove every piece of plastic from the oceans. The Great Pacific Garbage Patch alone is about twice the size of Texas. Gone. In one sentence.
+108,381.08,389.88,8.79,210,ENV,0,0.0,0.0,0.0,0.43,0.31,warm,1.21,drift,0.5,0.0,1.02,0.3,"In one sentence. The one vote against was Hannah's mom. And the wish has to be said by someone neutral. No country, no company, no agenda."
+109,389.88,392.0,2.12,51,MS,0,0.42,0.53,0.39,0.55,0.18,cool,1.12,drift,-0.7,0.6,2.21,0.23,"No country, no company, no agenda. We'd like that to be you, Sam."
+110,392.0,396.12,4.12,99,MS,0,0.18,0.48,0.83,0.55,0.3,warm,2.12,push-in,0.4,0.7,5.91,0.2,"We'd like that to be you, Sam. Every one of them thinks a 16 year old will be easy to control."
+111,396.12,397.21,1.08,27,ENV,0,0.0,0.0,0.0,0.61,0.31,warm,0.86,pull-out,0.2,-0.3,-3.53,0.29,will be easy to control.
+112,397.21,400.29,3.08,73,MS,0,0.14,0.56,0.71,0.61,0.33,warm,1.44,static,-0.1,0.0,0.34,0.07,I have to say all of this out loud?
+113,400.29,402.25,1.96,47,ENV,0,0.0,0.0,0.0,0.71,0.09,neutral,1.1,drift,0.5,-1.3,1.92,0.13,"I have to say all of this out loud? In one breath, ideally."
+114,402.25,410.42,8.17,196,CU,1,0.6,0.68,0.5,0.34,0.57,cool,1.6,drift,0.3,0.0,-0.48,0.12,"In one breath, ideally. Because the dragon does exactly what you say. Not what you mean. Just say, clean the oceans and you might lose the fish."
+115,410.42,413.96,3.54,86,WS,0,0.44,0.47,0.57,0.52,0.27,warm,2.36,push-in,0.2,0.5,5.03,0.23,"Just say, clean the oceans and you might lose the fish. Fine, but we do it here, in my yard."
+116,413.96,420.04,6.08,145,ENV,0,0.0,0.0,0.0,0.65,0.32,green,0.89,pull-out,0.1,-1.1,-3.26,0.22,"Fine, but we do it here, in my yard. And that's how the most neutral place on earth turned out to be a rented front yard in Ohio."
+117,420.04,423.0,2.96,71,ENV,0,0.0,0.0,0.0,0.6,0.33,warm,1.22,push-in,1.8,0.7,4.1,0.64,turned out to be a rented front yard in Ohio. Six armored trucks. On a street where the biggest event
+118,423.0,425.54,2.54,61,ENV,0,0.0,0.0,0.0,0.56,0.41,warm,0.83,static,0.4,0.3,2.29,0.09,On a street where the biggest event used to be the garbage truck. Six balls.
+119,425.54,429.83,4.29,104,ENV,0,0.0,0.0,0.0,0.74,0.26,green,0.71,push-in,0.0,0.1,5.25,0.21,Six balls. Six seats. All of them waiting on you.
+120,429.83,432.54,2.71,64,MS,0,0.13,0.48,0.34,0.62,0.38,green,1.12,pan-right,-9.9,-0.6,-1.09,0.76,"All of them waiting on you. Hale's plan was simple. If he held the seventh ball,"
+121,432.54,434.0,1.46,35,MS,0,0.17,0.53,0.35,0.58,0.35,green,1.21,pan-left,48.3,-6.4,1.28,3.51,"If he held the seventh ball, every seat would have to vote his way."
+122,434.0,435.29,1.29,31,MS,0,0.15,0.68,0.64,0.6,0.34,green,1.02,push-in,-1.3,-1.3,4.58,0.53,every seat would have to vote his way.
+123,435.29,438.29,3.0,72,MS,0,0.14,0.68,0.2,0.6,0.4,green,1.06,drift,0.2,-2.3,0.79,0.3,every seat would have to vote his way. His plan didn't include biscuit.
+124,438.29,440.88,2.58,62,WS,0,0.98,0.46,0.48,0.44,0.35,neutral,3.06,drift,-0.2,-0.2,2.34,0.15,"His plan didn't include biscuit. To a dog, a ball is a ball."
+125,440.88,441.38,0.5,12,WS,0,0.23,0.63,0.09,0.59,0.41,green,0.91,push-in,-0.8,1.5,5.02,0.31,"To a dog, a ball is a ball. Seven of seven."
+126,441.38,442.75,1.38,33,ENV,0,0.08,0.8,0.03,0.7,0.44,green,0.76,push-in,3.6,0.8,22.66,0.7,"Seven of seven. When a volcano erupted in Iceland in 2010,"
+127,442.75,451.83,9.08,219,CU,1,0.6,0.68,0.5,0.21,0.63,dark,1.56,static,0.0,-0.1,-0.12,0.04,"When a volcano erupted in Iceland in 2010, Europe canceled 100,000 flights. Tonight, Ohio cancels all of them."
+128,451.83,455.96,4.12,99,CU,0,0.48,0.51,0.21,0.37,0.26,neutral,0.78,push-in,-0.4,-0.1,4.15,0.18,"Tonight, Ohio cancels all of them. Eternal dragon, come out and grant my wish."
+129,455.96,456.08,0.12,3,ENV,0,0.0,0.0,0.0,0.99,0.0,neutral,1.0,static,0.0,0.0,0.0,0.0,"Eternal dragon, come out and grant my wish."
+130,456.08,460.25,4.17,99,ENV,1,0.83,0.19,0.57,0.32,0.39,cool,0.49,tilt-up,-0.0,11.4,-0.11,0.68,"Eternal dragon, come out and grant my wish. Rule one."
+131,460.25,462.33,2.08,51,ENV,0,0.69,0.84,0.66,0.28,0.41,cool,0.48,tilt-down,6.7,-17.6,8.05,1.64,Rule one.
+132,462.33,464.25,1.92,45,ENV,0,0.21,0.31,0.08,0.64,0.34,green,0.73,static,-0.1,0.0,-0.25,0.05,Rule one. Whoever says the words gets the wish.
+133,464.25,466.75,2.5,60,ENV,0,0.0,0.0,0.0,0.54,0.39,warm,0.98,push-in,0.8,0.7,4.03,0.21,"Whoever says the words gets the wish. 40 pages say, oceans."
+134,466.75,469.21,2.46,60,WS,0,0.5,0.49,0.31,0.39,0.23,neutral,1.09,push-in,-0.1,0.0,3.16,0.2,"40 pages say, oceans."
+135,469.21,477.54,8.33,199,CU,1,0.56,0.47,0.39,0.37,0.37,cool,1.52,static,0.1,0.0,0.08,0.04,"40 pages say, oceans. But think about rule four. The ocean will still be there next year. The plastic will wait. Hannah might not. I wish Hannah's heart was healthy."
+136,477.54,480.17,2.62,63,CU,1,0.57,0.47,0.56,0.52,0.27,cool,1.78,static,0.0,-0.1,-0.09,0.04,I wish Hannah's heart was healthy.
+137,480.17,480.46,0.29,8,ENV,0,0.0,0.0,0.0,0.52,0.26,cool,0.67,pan-right,-10.4,7.3,-1.02,0.96,I wish Hannah's heart was healthy. It is done.
+138,480.46,480.58,0.12,3,ENV,0,0.0,0.0,0.0,0.99,0.0,green,1.0,static,0.0,0.0,0.0,0.0,It is done.
+139,480.58,481.79,1.21,28,ENV,1,1.0,0.79,0.51,0.31,0.39,cool,0.52,pan-right,-9.7,8.6,1.53,0.88,It is done.
+140,481.79,484.25,2.46,59,ENV,0,0.14,0.61,0.14,0.7,0.28,green,1.08,static,0.0,-0.0,-0.05,0.03,It is done.
+141,484.25,486.04,1.79,43,CU,0,0.51,0.47,0.43,0.54,0.38,neutral,2.67,static,0.0,-0.1,-0.15,0.03,"It is done. Thank you. You just turned down $10 billion, broke a treaty,"
+142,486.04,491.29,5.25,126,ENV,0,0.37,0.47,0.74,0.55,0.37,green,0.98,static,-0.0,0.4,2.28,0.07,"You just turned down $10 billion, broke a treaty, and made the most powerful people on earth furious."
+143,491.29,495.62,4.33,104,CU,1,0.33,0.08,0.48,0.35,0.36,cool,1.15,static,-0.0,0.0,-0.09,0.04,"and made the most powerful people on earth furious. Next year, the ocean."
+144,495.62,497.96,2.33,57,CU,1,0.89,0.45,0.48,0.31,0.41,cool,1.84,static,0.0,0.1,-0.04,0.03,"Next year, the ocean. Then the balls turn to stone and scatter."
+145,497.96,500.92,2.96,70,MS,0,0.17,0.73,0.69,0.38,0.22,green,1.04,tilt-up,0.6,10.2,0.97,0.45,"Then the balls turn to stone and scatter. Seven streaks across the sky,"
+146,500.92,504.21,3.29,80,MS,1,1.0,0.49,0.32,0.24,0.53,dark,1.36,drift,0.1,-2.0,1.74,0.45,"Seven streaks across the sky, and billions of people watching where they land. The odds of one landing in your backyard?"
+147,504.21,514.67,10.46,250,MS,1,0.6,0.68,0.5,0.27,0.6,cool,0.85,static,0.1,-0.1,0.16,0.06,The odds of one landing in your backyard? Hundreds of times worse than winning the lottery jackpot. You had one for six days. But one of them is heading for a town like yours.
+148,514.67,517.54,2.88,69,CU,1,0.36,0.17,0.16,0.3,0.49,cool,0.52,drift,-0.8,-2.9,1.06,0.19,"But one of them is heading for a town like yours. In a year, it wakes up."
+149,517.54,518.79,1.25,30,ENV,1,0.37,0.27,0.83,0.31,0.47,cool,0.51,drift,-0.6,-1.9,0.98,0.13,"In a year, it wakes up. So what would you wish for?"
+150,518.79,521.54,2.75,66,ENV,0,0.0,0.0,0.0,0.51,0.42,green,0.75,push-in,-0.0,3.4,25.88,0.71,So what would you wish for? Biscuit. No.
+151,521.54,524.17,2.62,63,ENV,0,0.0,0.0,0.0,0.63,0.41,green,1.08,static,-0.3,0.4,2.79,0.1,No.

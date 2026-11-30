@@ -1,0 +1,22 @@
+batch1 done
+batch2 done
+images 43 missing []
+muse {'j01_calendar': 337, 'j04_clock': 338, 'j06_shipport': 339, 'j14_crane': 340, 'j16_harvest': 341, 'j20_hourglass': 342, 'j26_powder': 343, 'j28_switches': 344, 'j30_conveyor': 345, 'j32_tree': 346, 'j38_farm': 347, 'j42_factory': 348, 'j46_sea': 349, 'j51_valve': 350, 'j59b_soyload': 351, 'j60_trucks': 352, 'j63_cart': 353}
+j01_calendar frames 240
+j04_clock frames 240
+j06_shipport frames 240
+j14_crane frames 240
+j16_harvest frames 240
+j20_hourglass frames 240
+j26_powder frames 240
+j28_switches frames 240
+j30_conveyor frames 240
+j32_tree frames 240
+j38_farm frames 240
+j42_factory frames 240
+j46_sea frames 240
+j51_valve frames 240
+j59b_soyload frames 240
+j60_trucks frames 240
+j63_cart frames 240
+ALL DONE

@@ -1,0 +1,77 @@
+<svg width="1920" height="1080">
+<defs>
+  <linearGradient id="BGID-gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070B1F"/><stop offset=".55" stop-color="#1A1846"/><stop offset=".85" stop-color="#3B2A63"/><stop offset="1" stop-color="#6A4470"/></linearGradient>
+  <linearGradient id="BGID-groad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E2244"/><stop offset="1" stop-color="#11142B"/></linearGradient>
+  <linearGradient id="BGID-gshoulder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262443"/><stop offset="1" stop-color="#17152C"/></linearGradient>
+  <radialGradient id="BGID-glamp"><stop offset="0" stop-color="#FFC27A" stop-opacity=".7"/><stop offset=".4" stop-color="#FFB347" stop-opacity=".22"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient>
+  <radialGradient id="BGID-gmoon"><stop offset="0" stop-color="#9DB4FF" stop-opacity=".35"/><stop offset="1" stop-color="#9DB4FF" stop-opacity="0"/></radialGradient>
+  <radialGradient id="BGID-gtown"><stop offset="0" stop-color="#FFC266" stop-opacity=".35"/><stop offset="1" stop-color="#FFC266" stop-opacity="0"/></radialGradient>
+  <linearGradient id="BGID-gfog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A3A70" stop-opacity="0"/><stop offset=".6" stop-color="#5A3A70" stop-opacity=".45"/><stop offset="1" stop-color="#5A3A70" stop-opacity="0"/></linearGradient>
+</defs>
+<!-- SKY (far, 0.1x) -->
+<g id="BGID-sky">
+  <rect x="-500" y="-800" width="2920" height="1460" fill="url(#BGID-gsky)"/><rect x="-500" y="655" width="2920" height="700" fill="#6A4470"/>
+  <g id="BGID-stars" fill="#E8E4FF">
+    <circle cx="-200" cy="-560" r="2.5"/><circle cx="60" cy="-420" r="2"/><circle cx="240" cy="-650" r="3"/><circle cx="420" cy="-300" r="2"/><circle cx="610" cy="-520" r="2.5"/><circle cx="800" cy="-700" r="2"/><circle cx="930" cy="-380" r="3"/><circle cx="1120" cy="-600" r="2"/><circle cx="1290" cy="-260" r="2.5"/><circle cx="1480" cy="-480" r="2"/><circle cx="1690" cy="-640" r="3"/><circle cx="1880" cy="-330" r="2"/><circle cx="2100" cy="-560" r="2.5"/>
+    <circle cx="-120" cy="-120" r="2"/><circle cx="140" cy="40" r="2.5"/><circle cx="380" cy="-80" r="2"/><circle cx="560" cy="110" r="2"/><circle cx="760" cy="-150" r="2.5"/><circle cx="980" cy="60" r="2"/><circle cx="1180" cy="-60" r="3"/><circle cx="1400" cy="150" r="2"/><circle cx="1560" cy="-140" r="2.5"/><circle cx="1780" cy="80" r="2"/><circle cx="1980" cy="-40" r="2"/><circle cx="2200" cy="120" r="2.5"/>
+    <circle cx="300" cy="230" r="1.6"/><circle cx="700" cy="260" r="1.6"/><circle cx="1050" cy="220" r="1.8"/><circle cx="1650" cy="250" r="1.6"/>
+  </g>
+  <g id="BGID-twk" fill="#FFFFFF"><circle id="BGID-tw1" cx="520" cy="-40" r="3.5"/><circle id="BGID-tw2" cx="1340" cy="-380" r="3.5"/><circle id="BGID-tw3" cx="1880" cy="40" r="3.5"/><circle id="BGID-tw4" cx="90" cy="-300" r="3.5"/></g>
+  <circle cx="1560" cy="120" r="200" fill="url(#BGID-gmoon)"/><circle cx="1560" cy="120" r="46" fill="#FFF3D6"/><circle cx="1546" cy="108" r="9" fill="#EBDDBE"/><circle cx="1576" cy="134" r="6" fill="#EBDDBE"/>
+  <path id="BGID-cloud1" d="M-60 300 q60 -40 140 -16 q50 -40 120 -6 q70 -10 90 30 Z" fill="#2B2652" opacity=".75"/>
+  <path id="BGID-cloud2" d="M1100 230 q70 -46 160 -14 q60 -36 130 4 q60 0 70 26 Z" fill="#2B2652" opacity=".6"/>
+</g>
+<!-- FAR (0.2x): hills, distant town, radio tower -->
+<g id="BGID-far">
+  <path d="M-500 560 L-320 470 L-160 520 L40 430 L230 500 L420 450 L640 520 L860 440 L1080 510 L1300 420 L1520 500 L1740 450 L1960 520 L2180 460 L2420 520 L2420 640 L-500 640Z" fill="#2F2A5C" opacity=".8"/>
+  <circle cx="420" cy="560" r="230" fill="url(#BGID-gtown)"/>
+  <g fill="#FFC266" opacity=".85"><rect x="330" y="548" width="5" height="5"/><rect x="352" y="556" width="4" height="4"/><rect x="380" y="544" width="5" height="5"/><rect x="404" y="560" width="4" height="4"/><rect x="430" y="550" width="5" height="5"/><rect x="455" y="562" width="4" height="4"/><rect x="480" y="546" width="5" height="5"/><rect x="506" y="558" width="4" height="4"/></g>
+  <g stroke="#3E3570" stroke-width="5" fill="none"><path d="M1820 560 L1850 300 L1880 560 M1828 490 h44 M1836 420 h28 M1843 360 h14"/></g>
+  <circle id="BGID-tower" cx="1850" cy="294" r="8" fill="#FF5F5F"/>
+  <rect x="-500" y="640" width="2920" height="500" fill="#262650"/><path d="M-500 600 L-260 540 L-60 590 L160 530 L380 600 L640 548 L900 610 L1160 540 L1420 600 L1680 550 L1940 600 L2200 545 L2420 600 L2420 660 L-500 660Z" fill="#262650"/>
+  <rect x="-500" y="560" width="2920" height="120" fill="url(#BGID-gfog)"/>
+</g>
+<!-- MID (0.5x): treeline, power poles, billboard, exit sign -->
+<g id="BGID-mid">
+  <g fill="#1E2148">
+    <path d="M-500 1000 L-500 610 Q-470 560 -440 610 Q-420 540 -390 600 Q-360 570 -330 612 L-300 560 L-270 615 Q-240 580 -210 612 L-180 548 L-150 612 Q-110 570 -80 616 L-50 556 L-20 618 Q20 580 50 618 L80 552 L110 620 L150 580 L180 620 L210 560 L240 622 L280 590 L310 622 L700 622 L730 566 L760 622 Q790 586 820 620 L850 556 L880 622 L920 584 L950 622 L980 560 L1010 622 L1050 590 L1080 622 L1110 548 L1140 624 Q1180 590 1210 622 L1240 566 L1270 624 L1300 600 L1330 624 L1700 624 L1730 560 L1760 624 L1800 588 L1830 624 L1860 552 L1890 624 L1930 584 L1960 624 L1990 566 L2020 624 L2060 590 L2090 624 L2120 556 L2150 624 L2420 624 L2420 1000 L-500 1000Z"/>
+  </g>
+  <!-- power poles + sagging wires -->
+  <g stroke="#2A2650" stroke-width="10"><path d="M100 380 V680 M640 380 V680 M1180 380 V680 M1720 380 V680 M2260 380 V680 M-440 380 V680"/></g>
+  <g stroke="#2A2650" stroke-width="7"><path d="M60 400 h80 M600 400 h80 M1140 400 h80 M1680 400 h80 M2220 400 h80 M-480 400 h80"/></g>
+  <g stroke="#2A2650" stroke-width="2.5" fill="none"><path d="M-470 400 Q-170 450 70 400 Q370 450 610 400 Q910 450 1150 400 Q1450 450 1690 400 Q1990 450 2230 400"/><path d="M-410 400 Q-110 444 130 400 Q430 444 670 400 Q970 444 1210 400 Q1510 444 1750 400 Q2050 444 2290 400"/></g>
+  <!-- billboard (lit) -->
+  <g><rect x="840" y="430" width="14" height="200" fill="#2A2650"/><rect x="1010" y="430" width="14" height="200" fill="#2A2650"/>
+    <rect x="780" y="330" width="300" height="130" rx="6" fill="#3A2F5E" stroke="#4A3D70" stroke-width="6"/>
+    <rect x="792" y="342" width="276" height="106" rx="4" fill="#E8D9B8" opacity=".9"/>
+    <text data-layout-ignore x="930" y="392" text-anchor="middle" font-family="League Gothic, sans-serif" font-size="44" fill="#A8456A">PIE · 24 HRS</text>
+    <text data-layout-ignore x="930" y="434" text-anchor="middle" font-family="League Gothic, sans-serif" font-size="32" fill="#3A2F5E">NEXT EXIT · 12 MI</text>
+    <path d="M800 330 v-14 h40 v14 M1020 330 v-14 h40 v14" stroke="#2A2650" stroke-width="5" fill="none"/>
+    <path d="M820 318 L760 400 L1100 400 L1040 318Z" fill="#FFE2A8" opacity=".08"/></g>
+  <!-- far guardrail -->
+  <rect x="-500" y="640" width="2920" height="8" fill="#3A3768"/>
+  <g fill="#2E2B58"><rect x="-480" y="640" width="8" height="34"/><rect x="-280" y="640" width="8" height="34"/><rect x="-80" y="640" width="8" height="34"/><rect x="120" y="640" width="8" height="34"/><rect x="320" y="640" width="8" height="34"/><rect x="520" y="640" width="8" height="34"/><rect x="720" y="640" width="8" height="34"/><rect x="920" y="640" width="8" height="34"/><rect x="1120" y="640" width="8" height="34"/><rect x="1320" y="640" width="8" height="34"/><rect x="1520" y="640" width="8" height="34"/><rect x="1720" y="640" width="8" height="34"/><rect x="1920" y="640" width="8" height="34"/><rect x="2120" y="640" width="8" height="34"/><rect x="2320" y="640" width="8" height="34"/></g>
+</g>
+<!-- ROAD (1x) -->
+<g id="BGID-road">
+  <rect x="-500" y="676" width="2920" height="244" fill="url(#BGID-groad)"/>
+  <rect x="-500" y="676" width="2920" height="6" fill="#3A3768"/>
+  <g fill="#E8D9A0" opacity=".75"><rect x="-480" y="790" width="110" height="8" rx="3"/><rect x="-240" y="790" width="110" height="8" rx="3"/><rect x="0" y="790" width="110" height="8" rx="3"/><rect x="240" y="790" width="110" height="8" rx="3"/><rect x="480" y="790" width="110" height="8" rx="3"/><rect x="720" y="790" width="110" height="8" rx="3"/><rect x="960" y="790" width="110" height="8" rx="3"/><rect x="1200" y="790" width="110" height="8" rx="3"/><rect x="1440" y="790" width="110" height="8" rx="3"/><rect x="1680" y="790" width="110" height="8" rx="3"/><rect x="1920" y="790" width="110" height="8" rx="3"/><rect x="2160" y="790" width="110" height="8" rx="3"/></g>
+  <rect x="-500" y="906" width="2920" height="8" fill="#D8D2E8" opacity=".7"/>
+  <!-- wet sheen reflections -->
+  <g id="BGID-wet" opacity=".35"><rect x="1500" y="700" width="40" height="200" fill="#FFC27A" opacity=".25"/><rect x="900" y="700" width="18" height="160" fill="#E8D9B8" opacity=".25"/><rect x="1540" y="700" width="10" height="200" fill="#9DB4FF" opacity=".3"/></g>
+  <!-- shoulder: gravel -->
+  <rect x="-500" y="914" width="2920" height="400" fill="url(#BGID-gshoulder)"/>
+  <g fill="#3A3660" opacity=".8"><circle cx="-420" cy="960" r="4"/><circle cx="-300" cy="1010" r="3"/><circle cx="-180" cy="940" r="3"/><circle cx="-60" cy="1040" r="4"/><circle cx="60" cy="975" r="3"/><circle cx="170" cy="935" r="2.5"/><circle cx="260" cy="1020" r="4"/><circle cx="390" cy="955" r="3"/><circle cx="520" cy="1050" r="3"/><circle cx="640" cy="940" r="4"/><circle cx="760" cy="1000" r="3"/><circle cx="880" cy="950" r="2.5"/><circle cx="1000" cy="1030" r="4"/><circle cx="1120" cy="945" r="3"/><circle cx="1240" cy="1010" r="3"/><circle cx="1360" cy="960" r="4"/><circle cx="1480" cy="1046" r="3"/><circle cx="1600" cy="940" r="2.5"/><circle cx="1720" cy="1000" r="4"/><circle cx="1840" cy="955" r="3"/><circle cx="1960" cy="1030" r="3"/><circle cx="2080" cy="944" r="4"/><circle cx="2200" cy="1010" r="3"/></g>
+  <!-- mile marker -->
+  <g><rect x="1350" y="840" width="10" height="110" fill="#5A587E"/><rect x="1330" y="800" width="50" height="74" rx="4" fill="#2E6B4E" stroke="#D8D2E8" stroke-width="3"/><text data-layout-ignore x="1355" y="826" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="16" fill="#F4F1EA">MILE</text><text data-layout-ignore x="1355" y="864" text-anchor="middle" font-family="League Gothic, sans-serif" font-size="34" fill="#F4F1EA">117</text></g>
+  <!-- near guardrail on the shoulder edge, with reflectors -->
+  <g><rect x="-500" y="1046" width="2920" height="16" rx="4" fill="#4A4670"/><rect x="-500" y="1050" width="2920" height="4" fill="#6A668E"/>
+    <g fill="#3A3660"><rect x="-430" y="1046" width="14" height="60"/><rect x="-130" y="1046" width="14" height="60"/><rect x="170" y="1046" width="14" height="60"/><rect x="470" y="1046" width="14" height="60"/><rect x="770" y="1046" width="14" height="60"/><rect x="1070" y="1046" width="14" height="60"/><rect x="1370" y="1046" width="14" height="60"/><rect x="1670" y="1046" width="14" height="60"/><rect x="1970" y="1046" width="14" height="60"/><rect x="2270" y="1046" width="14" height="60"/></g>
+    <g fill="#FFC27A"><rect x="-426" y="1050" width="6" height="8"/><rect x="-126" y="1050" width="6" height="8"/><rect x="174" y="1050" width="6" height="8"/><rect x="474" y="1050" width="6" height="8"/><rect x="774" y="1050" width="6" height="8"/><rect x="1074" y="1050" width="6" height="8"/><rect x="1374" y="1050" width="6" height="8"/><rect x="1674" y="1050" width="6" height="8"/><rect x="1974" y="1050" width="6" height="8"/><rect x="2274" y="1050" width="6" height="8"/></g></g>
+  <!-- sodium lamp on the shoulder: the main warm light -->
+  <g><rect x="1540" y="380" width="12" height="540" fill="#2E2B58"/><path d="M1546 384 q0 -40 -60 -40 h-30" stroke="#2E2B58" stroke-width="10" fill="none"/><path d="M1420 340 h80 l-12 16 h-56Z" fill="#3A3768"/><ellipse cx="1460" cy="358" rx="30" ry="6" fill="#FFE2A8"/></g>
+  <circle id="BGID-pool" cx="1460" cy="900" r="520" fill="url(#BGID-glamp)"/>
+  <path id="BGID-cone" d="M1440 360 L1480 360 L1720 920 L1200 920Z" fill="#FFC27A" opacity=".08"/>
+</g>
+</svg>

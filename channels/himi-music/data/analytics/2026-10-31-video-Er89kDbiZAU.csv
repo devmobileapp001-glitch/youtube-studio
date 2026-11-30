@@ -1,0 +1,18 @@
+date,scope,metric,value,note
+2026-10-31,since_publish_1027,impressions,4900,99.4% from YouTube recommendations
+2026-10-31,since_publish_1027,impressions_ctr_pct,3.1,
+2026-10-31,since_publish_1027,views,232,unique viewers 188
+2026-10-31,since_publish_1027,engaged_views,216,
+2026-10-31,since_publish_1027,watch_time_hours,2.2,
+2026-10-31,since_publish_1027,avg_view_duration_sec,36,
+2026-10-31,since_publish_1027,avg_pct_viewed,21.1,
+2026-10-31,since_publish_1027,retention_at_30s_pct,38,YouTube says typical
+2026-10-31,since_publish_1027,traffic_suggested_pct,73.6,
+2026-10-31,since_publish_1027,traffic_browse_pct,11.3,
+2026-10-31,suggested_source,Lamine Yamal - Y QUE FUE? Skills & Goals 2025,6.5,pct of total traffic
+2026-10-31,suggested_source,Oliver Tree - Life Goes On MV,5.9,
+2026-10-31,suggested_source,Kkuek - Can I Hold You?,2.9,
+2026-10-31,suggested_source,Shakira Burna Boy - Dai Dai,2.9,
+2026-10-31,compare_1028,impressions,4500,snapshot 28/10 before thumbnail swap took effect
+2026-10-31,compare_1028,impressions_ctr_pct,3.2,
+2026-10-31,compare_1028,avg_pct_viewed,16.8,

@@ -1,0 +1,106 @@
+<svg width="1920" height="1080" style="overflow:visible">
+  <defs>
+    <linearGradient id="BGID-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C1A3E"/><stop offset=".7" stop-color="#2A2654"/><stop offset="1" stop-color="#302A58"/></linearGradient>
+    <linearGradient id="BGID-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2B3F"/><stop offset="1" stop-color="#241B2C"/></linearGradient>
+    <linearGradient id="BGID-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070B1F"/><stop offset=".6" stop-color="#1A1846"/><stop offset="1" stop-color="#4A3270"/></linearGradient>
+    <radialGradient id="BGID-lampR"><stop offset="0" stop-color="#FFC27A" stop-opacity=".7"/><stop offset=".4" stop-color="#E58A4A" stop-opacity=".22"/><stop offset="1" stop-color="#E58A4A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="BGID-bulb"><stop offset="0" stop-color="#FFF6DA"/><stop offset=".3" stop-color="#FFD48A" stop-opacity=".8"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient>
+    <radialGradient id="BGID-hallR"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".9"/><stop offset="1" stop-color="#C98A50" stop-opacity="0"/></radialGradient>
+    <linearGradient id="BGID-moonB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DB4FF" stop-opacity=".22"/><stop offset="1" stop-color="#9DB4FF" stop-opacity="0"/></linearGradient>
+    <linearGradient id="BGID-box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B08A62"/><stop offset="1" stop-color="#8A6A4C"/></linearGradient>
+    <clipPath id="BGID-win"><rect x="1250" y="170" width="450" height="430" rx="10"/></clipPath>
+  </defs>
+  <!-- wall + floor (floor has horizontal boards only, so character parallax never shows sliding seams) -->
+  <rect x="-500" y="-400" width="2920" height="1190" fill="url(#BGID-wall)"/>
+  <g stroke="#26224C" stroke-width="3" opacity=".6"><path d="M-500 120 H2420"/></g>
+  <rect x="-500" y="790" width="2920" height="700" fill="url(#BGID-floor)"/>
+  <g stroke="#2C2133" stroke-width="4"><path d="M-500 830 H2420 M-500 880 H2420 M-500 945 H2420 M-500 1025 H2420 M-500 1120 H2420 M-500 1240 H2420"/></g>
+  <rect x="-500" y="764" width="2920" height="28" fill="#3D3466"/><rect x="-500" y="760" width="2920" height="6" fill="#4C4380"/>
+
+  <!-- left: emptied bookshelf -->
+  <g><rect x="-330" y="250" width="360" height="530" rx="6" fill="#3A2C40"/><g fill="#2A1F30"><rect x="-310" y="270" width="320" height="140"/><rect x="-310" y="430" width="320" height="140"/><rect x="-310" y="590" width="320" height="170"/></g>
+    <rect x="-300" y="350" width="22" height="60" fill="#4C6AA0"/><rect x="-272" y="364" width="18" height="46" fill="#A8566A" transform="rotate(-18 -263 410)"/><rect x="-120" y="520" width="80" height="50" rx="6" fill="#7E5560"/></g>
+
+  <!-- front door: frame, lit hallway beyond, door panel (BGID-door swings open from its left hinge at x=130) -->
+  <g>
+    <rect x="104" y="176" width="332" height="604" rx="6" fill="#4A3B5C"/>
+    <rect x="128" y="198" width="284" height="566" fill="#5B4A62"/>
+    <rect x="128" y="198" width="284" height="566" fill="url(#BGID-hallR)"/>
+    <rect x="300" y="300" width="70" height="300" rx="4" fill="#3B2F4E" opacity=".7"/><circle cx="355" cy="455" r="6" fill="#C9A27A"/>
+    <circle cx="200" cy="270" r="16" fill="#FFF0C8"/><circle cx="200" cy="270" r="60" fill="#FFD9A0" opacity=".35"/>
+    <rect x="128" y="700" width="284" height="64" fill="#6A4E4A"/>
+    <g id="BGID-door"><rect x="128" y="198" width="284" height="566" fill="#5A4170"/>
+      <rect x="160" y="236" width="220" height="210" rx="8" fill="none" stroke="#4A3460" stroke-width="10"/><rect x="160" y="480" width="220" height="250" rx="8" fill="none" stroke="#4A3460" stroke-width="10"/>
+      <circle cx="378" cy="480" r="14" fill="#D9B27A"/><circle cx="374" cy="476" r="5" fill="#FFF0C8"/><circle cx="270" cy="300" r="7" fill="#1C1630"/>
+      <path d="M350 420 q-30 20 -48 2" stroke="#C9A27A" stroke-width="5" fill="none"/></g>
+  </g>
+  <!-- coat hooks with green jacket + red scarf -->
+  <g><rect x="460" y="300" width="130" height="16" rx="6" fill="#5A3F49"/><circle cx="490" cy="322" r="7" fill="#C9A27A"/><circle cx="560" cy="322" r="7" fill="#C9A27A"/>
+    <path d="M470 322 h44 l18 190 q-40 14 -80 0Z" fill="#337A59"/><path d="M488 330 v170" stroke="#28654A" stroke-width="5"/>
+    <path d="M552 322 q14 80 0 170 l20 10 q14 -90 2 -180Z" fill="#C2492F"/><g stroke="#E86A55" stroke-width="4"><path d="M554 496 v20 M562 498 v20 M570 500 v18"/></g></g>
+
+  <!-- ghost rectangles where posters used to hang + nail holes, one survivor poster -->
+  <g><rect x="640" y="200" width="190" height="250" rx="4" fill="#332F62" opacity=".9"/><circle cx="735" cy="196" r="4" fill="#120F28"/>
+    <rect x="860" y="230" width="150" height="190" rx="4" fill="#332F62" opacity=".9"/><circle cx="935" cy="226" r="4" fill="#120F28"/>
+    <g transform="rotate(-3 1110 320)"><rect x="1040" y="210" width="150" height="210" rx="4" fill="#E7D9BF"/><rect x="1052" y="222" width="126" height="150" fill="#2D4A6A"/>
+      <path d="M1052 372 l40 -70 l26 34 l20 -50 l40 86Z" fill="#1E3348"/><circle cx="1150" cy="250" r="12" fill="#FFF3D6"/>
+      <text x="1115" y="402" text-anchor="middle" font-family="League Gothic" font-size="28" fill="#2A1A14">PINE LAKE</text>
+      <path d="M1180 210 l10 0 0 30Z" fill="#C9B898"/></g></g>
+
+  <!-- window: night city (BGID-far moves at ~0.15x) -->
+  <g clip-path="url(#BGID-win)">
+    <g id="BGID-far">
+      <rect x="1100" y="100" width="760" height="560" fill="url(#BGID-sky)"/>
+      <circle cx="1610" cy="250" r="34" fill="#FFF3D6"/><circle cx="1610" cy="250" r="90" fill="#C9C2FF" opacity=".14"/>
+      <g id="BGID-cloud" fill="#3B3570" opacity=".55"><ellipse cx="1380" cy="240" rx="120" ry="22"/><ellipse cx="1450" cy="226" rx="70" ry="18"/><ellipse cx="1720" cy="300" rx="110" ry="18"/></g>
+      <g fill="#171C46"><rect x="1150" y="420" width="140" height="240"/><rect x="1300" y="360" width="80" height="300"/><rect x="1390" y="440" width="150" height="220"/><rect x="1550" y="380" width="100" height="280"/><rect x="1660" y="460" width="160" height="200"/></g>
+      <path d="M1340 360 v-60" stroke="#171C46" stroke-width="6"/><circle id="BGID-blink" cx="1340" cy="298" r="7" fill="#FF5FA2"/>
+      <g fill="#FFC266"><rect x="1170" y="450" width="14" height="18"/><rect x="1210" y="500" width="14" height="18"/><rect x="1320" y="400" width="12" height="16"/><rect x="1350" y="470" width="12" height="16"/><rect x="1420" y="480" width="14" height="18"/><rect x="1480" y="530" width="14" height="18"/><rect x="1570" y="420" width="12" height="16"/><rect x="1610" y="490" width="12" height="16"/><rect x="1700" y="500" width="14" height="18"/><rect x="1760" y="540" width="14" height="18"/></g>
+      <g fill="#7FD8F0" opacity=".8"><rect x="1250" y="560" width="14" height="18"/><rect x="1520" y="470" width="12" height="16"/></g>
+    </g>
+  </g>
+  <g><path d="M1250 385 h450 M1475 170 v430" stroke="#3A3570" stroke-width="14"/><rect x="1250" y="170" width="450" height="430" rx="10" fill="none" stroke="#3A3570" stroke-width="20"/>
+    <g fill="#CFC6E8" opacity=".9"><rect x="1250" y="170" width="450" height="14"/><rect x="1250" y="188" width="450" height="12"/><rect x="1250" y="204" width="450" height="12"/><rect x="1250" y="220" width="450" height="12"/></g>
+    <path d="M1690 232 v120" stroke="#CFC6E8" stroke-width="3"/><rect x="1684" y="350" width="12" height="20" rx="4" fill="#CFC6E8"/>
+    <rect x="1230" y="596" width="490" height="24" rx="6" fill="#3A3570"/>
+    <rect x="1300" y="560" width="70" height="36" rx="6" fill="#B08A62"/><path d="M1335 560 q-30 -50 -10 -80 q16 30 10 80 q10 -60 40 -70 q0 40 -40 70" fill="#3E7A60"/>
+    <rect x="1560" y="572" width="44" height="24" rx="4" fill="#E8E2F4"/><rect x="1610" y="578" width="40" height="18" rx="4" fill="#7FA068"/></g>
+  <!-- radiator under the window -->
+  <g><rect x="1310" y="650" width="330" height="110" rx="10" fill="#4B4378"/><g stroke="#3A3466" stroke-width="10"><path d="M1340 660 v90 M1380 660 v90 M1420 660 v90 M1460 660 v90 M1500 660 v90 M1540 660 v90 M1580 660 v90 M1620 660 v90"/></g></g>
+  <path id="BGID-beam" d="M1250 180 L1700 180 L1180 1060 L540 1060Z" fill="url(#BGID-moonB)"/>
+
+  <!-- back stacks of moving boxes along the wall -->
+  <g>
+    <ellipse cx="720" cy="792" rx="140" ry="12" fill="#120E20" opacity=".55"/><ellipse cx="1000" cy="792" rx="160" ry="12" fill="#120E20" opacity=".55"/>
+    <!-- stack 1 -->
+    <rect x="610" y="640" width="220" height="150" rx="4" fill="url(#BGID-box)"/><rect x="610" y="640" width="220" height="10" fill="#C9A97A"/><rect x="708" y="640" width="26" height="150" fill="#D8C08E" opacity=".75"/>
+    <text x="664" y="740" text-anchor="middle" font-family="League Gothic" font-size="40" fill="#2A1A14" transform="rotate(-4 664 740)">BOOKS</text>
+    <text x="780" y="760" text-anchor="middle" font-family="League Gothic" font-size="34" fill="#2A1A14">HEAVY</text>
+    <rect x="636" y="520" width="180" height="120" rx="4" fill="url(#BGID-box)"/><rect x="714" y="520" width="24" height="120" fill="#D8C08E" opacity=".75"/>
+    <text x="726" y="606" text-anchor="middle" font-family="League Gothic" font-size="40" fill="#C2492F">FRAGILE</text>
+    <!-- stack 2: SEATTLE — KITCHEN -->
+    <rect x="860" y="610" width="280" height="180" rx="4" fill="url(#BGID-box)"/><rect x="860" y="610" width="280" height="10" fill="#C9A97A"/><rect x="986" y="610" width="28" height="180" fill="#D8C08E" opacity=".6"/>
+    <g transform="rotate(-2 1000 690)"><rect x="880" y="650" width="240" height="84" rx="4" fill="#F1E8D4"/>
+      <text x="1000" y="688" text-anchor="middle" font-family="League Gothic" font-size="40" fill="#1C1630" letter-spacing="1">SEATTLE —</text>
+      <text x="1000" y="726" text-anchor="middle" font-family="League Gothic" font-size="40" fill="#1C1630" letter-spacing="1">KITCHEN</text></g>
+    <path d="M870 760 h60 M1080 770 l40 -20" stroke="#6E5440" stroke-width="3"/>
+    <rect x="900" y="500" width="190" height="110" rx="4" fill="url(#BGID-box)"/><rect x="985" y="500" width="22" height="110" fill="#D8C08E" opacity=".7"/>
+    <text x="946" y="572" text-anchor="middle" font-family="League Gothic" font-size="36" fill="#2A1A14">MISC</text>
+    <!-- tape gun on top -->
+    <g><rect x="1030" y="470" width="50" height="30" rx="6" fill="#C2492F"/><circle cx="1040" cy="480" r="20" fill="#E8D6A8" stroke="#B89A6A" stroke-width="5"/><path d="M1060 500 v18" stroke="#2A1A14" stroke-width="8"/></g>
+  </g>
+  <!-- rolled rug leaning, guitar case -->
+  <g><ellipse cx="1210" cy="792" rx="44" ry="8" fill="#120E20" opacity=".5"/><g transform="rotate(6 1210 790)"><rect x="1180" y="430" width="62" height="360" rx="28" fill="#A8566A"/><g stroke="#8A3F55" stroke-width="6"><path d="M1182 500 h58 M1182 600 h58 M1182 700 h58"/></g><ellipse cx="1211" cy="434" rx="31" ry="12" fill="#C9788A"/><ellipse cx="1211" cy="434" rx="10" ry="4" fill="#5A2A3A"/></g></g>
+  <g transform="rotate(-8 1760 790)"><path d="M1730 790 q-26 -120 -6 -200 q-30 -60 0 -110 q30 -40 60 0 q30 50 0 110 q20 80 -6 200Z" fill="#1E1A36" stroke="#3B3466" stroke-width="5"/><rect x="1745" y="420" width="22" height="70" rx="6" fill="#2A2546"/></g>
+
+  <!-- floor lamp (the warm key light, right) -->
+  <circle id="BGID-lamp" cx="1840" cy="420" r="700" fill="url(#BGID-lampR)"/>
+  <g><ellipse cx="1850" cy="792" rx="60" ry="10" fill="#120E20" opacity=".55"/><ellipse cx="1850" cy="786" rx="52" ry="12" fill="#3B2F46"/><path d="M1850 786 V420" stroke="#5A4A5E" stroke-width="10"/>
+    <path d="M1850 420 q0 -20 -10 -30" stroke="#5A4A5E" stroke-width="8" fill="none"/>
+    <circle id="BGID-glow" cx="1838" cy="380" r="90" fill="url(#BGID-bulb)"/><ellipse cx="1838" cy="378" rx="18" ry="24" fill="#FFF6DA"/></g>
+  <!-- outlet + light switch -->
+  <rect x="460" y="430" width="34" height="56" rx="6" fill="#CFC6E8" opacity=".85"/><rect x="472" y="446" width="10" height="22" rx="3" fill="#8A82AE"/>
+  <rect x="1180" y="690" width="30" height="40" rx="4" fill="#CFC6E8" opacity=".7"/>
+  <!-- dust in the moon beam -->
+  <g fill="#C9D6FF" opacity=".7"><circle id="BGID-d1" cx="1150" cy="420" r="3"/><circle id="BGID-d2" cx="980" cy="560" r="2.5"/><circle id="BGID-d3" cx="1260" cy="660" r="3.5"/><circle id="BGID-d4" cx="860" cy="720" r="2.5"/><circle id="BGID-d5" cx="1380" cy="520" r="2.5"/></g>
+</svg>

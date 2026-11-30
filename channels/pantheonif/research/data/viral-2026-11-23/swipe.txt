@@ -1,0 +1,64 @@
+
+  231 videos across 9 channels, outliers at 2.0x or better
+
+    149.58x    718,000  vs     4,800 median   IFinity                What If You Could Turn Invisible at Will?
+            The Question
+    47.75x    573,000  vs    12,000 median   IFANIME                What If YOU Went Super Saiyan in Real Life?
+            The Question
+    43.67x  29,000,000  vs   664,000 median   Simply Animated [short Make it happen, prove it to yourself
+            Unclassified
+    31.25x    150,000  vs     4,800 median   IFinity                What If You and Your Crush Were Alone?
+            The Question
+    29.41x  2,000,000  vs    68,000 median   Jeremy Bearimy         What IF You Could See Who Has a Crush on You?
+            The Question
+    27.66x  1,300,000  vs    47,000 median   Iflord                 What If You Were Immortal?
+            The Question
+    25.75x    309,000  vs    12,000 median   IFANIME                What If You Had Ultra Instinct?
+            The Question
+    25.42x    122,000  vs     4,800 median   IFinity                What If You Knew Everything in the World?
+            The Question
+    23.62x  1,500,000  vs    63,500 median   DOOMPERK               What If You Had Infinite IQ on a Deserted ISLAND?
+            The Question
+    21.46x    103,000  vs     4,800 median   IFinity                What If You Could Freeze Time?
+            The Question
+    20.47x  1,300,000  vs    63,500 median   DOOMPERK               What If You Had Infinite IQ in PRISON?
+            The Question
+    18.07x  12,000,000  vs   664,000 median   Simply Animated [short Success is earned, never given
+            The Impossible Claim
+    17.65x  1,200,000  vs    68,000 median   Jeremy Bearimy         What IF You Saved Your School From a Shooting?
+            The Question
+    15.06x  10,000,000  vs   664,000 median   Simply Animated [short Great Things Always Start Small
+            Unclassified
+    15.06x  10,000,000  vs   664,000 median   Simply Animated [short Trust the timing of your life
+            Unclassified
+    15.06x  10,000,000  vs   664,000 median   Simply Animated [short Brick by brick
+            Unclassified
+    15.06x  10,000,000  vs   664,000 median   Simply Animated [short Trust that you can achieve it
+            Unclassified
+    15.06x  10,000,000  vs   664,000 median   Simply Animated [short Never miss your next chance
+            The Impossible Claim
+    14.76x  9,800,000  vs   664,000 median   Simply Animated [short 99 Failures Before One Success
+            The List
+    14.71x  1,000,000  vs    68,000 median   Jeremy Bearimy         What IF You Were the ONLY GUY at a Girls Only School
+            The Question
+    14.30x    672,000  vs    47,000 median   Iflord                 What If You Never Missed?
+            The Question
+    13.62x    926,000  vs    68,000 median   Jeremy Bearimy         What IF You Had Creative Mode in Real Life?
+            The Question
+    13.24x    900,000  vs    68,000 median   Jeremy Bearimy         What IF You Could Control Your Luck?
+            The Question
+    11.75x  7,800,000  vs   664,000 median   Simply Animated [short Don't be perfect, be authentic
+            Unclassified
+    11.49x    781,000  vs    68,000 median   Jeremy Bearimy         What IF You Could Learn Anything Instantly?
+            The Question
+
+  skipped 3 channel(s) with under 4 videos collected - a median off one or
+  two videos is not a median: DOOMPERK [shorts] (1), Iflord [shorts] (2), Jeremy Bearimy [shorts] (2)
+
+  formulas among the outliers
+    53x  The Question
+    15x  Unclassified
+     2x  The Impossible Claim
+     2x  The List
+     1x  The Comparison
+

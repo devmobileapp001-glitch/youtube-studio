@@ -1,0 +1,1 @@
+(() => { const d=document.querySelector('ytcp-settings-dialog'); const find=(root,sel)=>{ let r=root.querySelector(sel); if(r) return r; for(const n of root.querySelectorAll('*')){ if(n.shadowRoot){ r=find(n.shadowRoot,sel); if(r) return r; } } return null; }; const li=find(d,'li#channel'); if(li) li.click(); return 'ok'; })()

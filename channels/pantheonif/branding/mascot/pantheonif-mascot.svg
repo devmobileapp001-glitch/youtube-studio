@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 680" width="680" height="680">
+  <title>PantheonIF mascot - Theo</title>
+  <desc>A smug black-head stickman character in navy hoodie with glowing cyan godmark and bronze obol coin, designed as a brand sticker for PantheonIF YouTube channel.</desc>
+  
+  <!-- Sticker base circle -->
+  <circle cx="340" cy="340" r="300" fill="#151b2e" stroke="#ffffff" stroke-width="22"/>
+  
+  <!-- Inner ring accent -->
+  <circle cx="340" cy="340" r="275" fill="none" stroke="#58b8ff" stroke-width="5" opacity="0.5"/>
+  
+  <!-- Background spark accents -->
+  <g fill="#58b8ff" opacity="0.2">
+    <circle cx="170" cy="200" r="7"/>
+    <circle cx="540" cy="170" r="9"/>
+    <circle cx="580" cy="400" r="6"/>
+    <circle cx="130" cy="440" r="8"/>
+    <circle cx="220" cy="550" r="5"/>
+    <circle cx="500" cy="530" r="7"/>
+  </g>
+  
+  <!-- Small stars/sparkles -->
+  <g fill="#f5c66c">
+    <path d="M530 240 L534 252 L546 256 L534 260 L530 272 L526 260 L514 256 L526 252 Z" />
+    <path d="M160 290 L164 300 L174 303 L164 306 L160 316 L156 306 L146 303 L156 300 Z" />
+    <path d="M510 510 L514 520 L524 523 L514 526 L510 536 L506 526 L496 523 L506 520 Z" />
+  </g>
+  
+  <!-- Character body group - larger head, bust-up framing -->
+  <g transform="translate(0, 15)">
+    
+    <!-- Legs shorter because bust shot -->
+    <rect x="285" y="480" width="24" height="90" rx="12" fill="#1f1f24"/>
+    <rect x="371" y="480" width="24" height="90" rx="12" fill="#1f1f24"/>
+    
+    <!-- Shoes -->
+    <ellipse cx="297" cy="575" rx="28" ry="14" fill="#ffffff"/>
+    <ellipse cx="297" cy="575" rx="18" ry="7" fill="#58b8ff"/>
+    <ellipse cx="383" cy="575" rx="28" ry="14" fill="#ffffff"/>
+    <ellipse cx="383" cy="575" rx="18" ry="7" fill="#58b8ff"/>
+    
+    <!-- Hoodie body -->
+    <path d="M245 340 Q235 490 255 520 L425 520 Q445 490 435 340 Q435 300 340 290 Q245 300 245 340" fill="#2b3a63"/>
+    <!-- Hoodie shading -->
+    <path d="M245 340 Q255 430 268 485 L294 480 Q280 410 275 350 Z" fill="#1e2947"/>
+    <path d="M435 340 Q425 430 412 485 L386 480 Q400 410 405 350 Z" fill="#1e2947"/>
+    
+    <!-- Hood pocket -->
+    <path d="M295 450 L385 450 L395 490 L285 490 Z" fill="#233152"/>
+    <path d="M305 452 L375 452 L382 480 L298 480 Z" fill="#1c2845"/>
+    
+    <!-- Hoodie drawstrings -->
+    <path d="M310 350 L308 390" stroke="#e8edf5" stroke-width="5" stroke-linecap="round"/>
+    <path d="M370 350 L372 390" stroke="#e8edf5" stroke-width="5" stroke-linecap="round"/>
+    
+    <!-- Left arm (in pocket) -->
+    <path d="M250 370 Q220 430 258 465 L292 456" fill="#2b3a63"/>
+    <ellipse cx="258" cy="460" rx="16" ry="20" fill="#2b3a63"/>
+    
+    <!-- Right arm raised showing godmark -->
+    <path d="M435 370 Q485 395 495 435 L460 448" fill="#2b3a63"/>
+    <ellipse cx="495" cy="435" rx="20" ry="16" fill="#2b3a63"/>
+    
+    <!-- Godmark on right forearm -->
+    <g transform="translate(455, 405) rotate(12)">
+      <path d="M0 0 L14 -10 L9 5 L24 0 L9 -5 L14 10 Z" fill="#58b8ff"/>
+      <circle cx="12" cy="0" r="9" fill="none" stroke="#58b8ff" stroke-width="2.5"/>
+      <circle cx="12" cy="0" r="16" fill="none" stroke="#58b8ff" stroke-width="1.5" opacity="0.6"/>
+    </g>
+    
+    <!-- Godmark glow -->
+    <circle cx="465" cy="410" r="28" fill="#58b8ff" opacity="0.18"/>
+    <circle cx="465" cy="410" r="45" fill="#58b8ff" opacity="0.1"/>
+    
+    <!-- Neck -->
+    <rect cx="322" cy="260" width="36" height="45" rx="10" fill="#1f1f24"/>
+    
+    <!-- Head - bigger for thumbnail style -->
+    <circle cx="340" cy="210" r="105" fill="#0d0d10"/>
+    
+    <!-- Head highlight (glossy) -->
+    <ellipse cx="300" cy="160" rx="25" ry="16" fill="#3a3a45" opacity="0.75" transform="rotate(-25 300 160)"/>
+    <ellipse cx="312" cy="168" rx="12" ry="6" fill="#6a6a7a" opacity="0.55" transform="rotate(-25 312 168)"/>
+    
+    <!-- Rim light cyan on head -->
+    <path d="M250 210 A95 95 0 0 1 430 210" fill="none" stroke="#58b8ff" stroke-width="3.5" opacity="0.5"/>
+    
+    <!-- Hair spikes -->
+    <path d="M260 150 L248 120 L278 138 L284 110 L308 132 L326 108 L342 134 L365 115 L378 142 L408 130 L400 160 Z" fill="#0d0d10"/>
+    <path d="M265 145 L256 130 L275 140 Z" fill="#181820"/>
+    <path d="M335 115 L342 132 L352 122 Z" fill="#181820"/>
+    <path d="M390 145 L400 132 L395 152 Z" fill="#181820"/>
+    
+    <!-- Eyes - smug half-closed with visible pupils -->
+    <g fill="#ffffff">
+      <path d="M275 215 Q300 208 325 215 Q325 228 300 230 Q275 228 275 215" />
+      <path d="M355 215 Q380 208 405 215 Q405 228 380 230 Q355 228 355 215" />
+    </g>
+    <!-- Pupil dots -->
+    <circle cx="300" cy="220" r="3" fill="#0d0d10"/>
+    <circle cx="380" cy="220" r="3" fill="#0d0d10"/>
+    
+    <!-- Eyebrows - angled confident -->
+    <path d="M272 195 L322 202" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M358 202 L408 195" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+    
+    <!-- Smirk -->
+    <path d="M315 260 Q345 272 375 255" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M370 253 L380 249" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    
+    <!-- Obol coin necklace -->
+    <path d="M320 300 Q340 330 360 300" stroke="#b87333" stroke-width="4.5" fill="none"/>
+    <circle cx="340" cy="315" r="16" fill="#d4954a" stroke="#b87333" stroke-width="3"/>
+    <circle cx="340" cy="315" r="10" fill="none" stroke="#b87333" stroke-width="2"/>
+    <text x="340" y="321" font-family="Georgia, serif" font-size="12" fill="#8b5a1f" text-anchor="middle" font-weight="bold">Θ</text>
+  </g>
+  
+  <!-- PantheonIF wordmark below -->
+  <text x="340" y="610" font-family="Arial, sans-serif" font-size="38" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="2">PANTHEON<tspan fill="#58b8ff">IF</tspan></text>
+</svg>

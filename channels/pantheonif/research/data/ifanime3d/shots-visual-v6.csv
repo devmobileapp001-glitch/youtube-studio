@@ -1,0 +1,201 @@
+video,shot,start_s,end_s,duration_s,subject,action,size_viewed,has_hud_viewed,angle_move_viewed,setting_effect,auto_scale,auto_motion,auto_hud,head_h_median,narration
+6,1,0.0,0.33,0.33,"man in dark coat (stranger) torso, gun-like object",stranger's arm and hand with object sweeps by a yellow house,CU,no,"low, handheld","suburban house, white fence",WS,pull-out,0,1.0,A stranger pulls a gun on you.
+6,2,0.35,0.39,0.04,stranger's arm blur,motion-blur frame in opening,HIT-FRAME,no,1-frame cutaway,street,-,-,-,,(no narration measured)
+6,3,0.38,1.25,0.88,stranger's arm and hand,"arm lifts, hand extended",CU,no,"low, tilt","house roof, sunset",ENV,push-in,0,0.81,A stranger pulls a gun on you.
+6,4,1.25,5.08,3.83,"stranger pointing, then hero with box and neighbour","stranger aims arm; cut to hero worried, SOLD sign, woman in orange",MS,no,"low then eye level, rack focus","street, mailbox",CU,drift,0,0.31,A stranger pulls a gun on you. You're terrified. You can't even move.
+6,5,5.08,5.46,0.38,hero and neighbour,"hero stunned, neighbour behind",CU,no,"eye level, static","street, white fence, cardboard KETTLE box",ENV,drift,0,0.81,You can't even move.
+6,6,5.46,7.17,1.71,"hero face, calm eyes (ultra instinct), motion ring",hero goes expressionless; wind lines,CU,no,"front, push-in",street blur,CU,push-in,0,0.99,"You can't even move. Then, total calm."
+6,7,7.17,8.25,1.08,stranger arm with gun-like blade,arm swings over fence,CU,no,"low, handheld","fence, box",ENV,push-in,0,0.64,"Then, total calm. That's ultra instinct."
+6,8,8.27,8.31,0.04,negative-colour hero + stranger frame,hit-frame inverted colours,HIT-FRAME,no,1-frame cutaway,street,-,-,-,,(no narration measured)
+6,9,8.29,8.33,0.04,"high-contrast black and white, hero side-on","hero, arm swinging at hero, hatch lines",MS,no,"eye level, static","street, mailbox (comic-ink effect)",ENV,pull-out,0,0.46,That's ultra instinct.
+6,10,8.33,9.5,1.17,"hero eyes glint, motion trails","sparkle in eye, hero ducks",MS,no,"eye level, handheld","street, mailbox, KETTLE box",CU,push-in,0,0.34,"That's ultra instinct. Your body moves before you think,"
+6,11,9.5,10.83,1.33,"hero face + box KETTLE, sparks, SOLD","box glints, hero watching",MS,no,"eye level, static","street, tree, white fence",CU,drift,0,0.47,"Your body moves before you think,"
+6,12,10.83,13.83,3.0,"stranger in car/arm, then whip, then woman in orange",whip pan to neighbour at house door shocked,MS,no,"eye level, whip",house yellow door,CU,drift,0,0.31,"Your body moves before you think, but it only protects you. Sam?"
+6,13,13.83,15.04,1.21,"hero walking road, neighbour bun foreground","hero walks away on road, glances",MS,no,"eye level, tracking","road, sunset",WS,drift,0,0.71,Sam? Not your mom.
+6,14,15.04,16.88,1.83,"orange block on kitchen counter, hero arm","orange object rolls, hero hand grabs",CU,no,"eye level, handheld","kitchen, blue cabinets",ENV,tilt-down,1,0.66,"Not your mom. Six days earlier, your mug slips off the counter."
+6,15,16.88,19.04,2.17,"hero arm and block, then hero face holding phone",hero looks down at phone,CU to MS,no,"eye level, push-in",kitchen,ENV,drift,0,0.55,"Six days earlier, your mug slips off the counter."
+6,16,19.04,21.04,2.0,hero hand holds orange cup,orange cup held,CU,no,"eye level, static",kitchen,ENV,drift,0,1.0,"Six days earlier, your mug slips off the counter. You haven't even noticed."
+6,17,21.04,26.54,5.5,"hero white-eyed + cup, toaster","hero lifts cup, toaster bread pops (LONG)",MS,no,"eye level, handheld","kitchen, toaster",CU,drift,0,0.49,"You haven't even noticed. Your hand has. You've spilled this coffee every morning. Today, not a drop."
+6,18,26.54,26.79,0.25,"hero back, toast flies","toast ejects, hero catches",MS,no,"high, static",kitchen checker floor,CU,drift,0,0.41,"Today, not a drop."
+6,19,26.79,28.54,1.75,"hero back, toast, toaster","hero holds toast, floor checker",MS,no,"high, static",kitchen,CU,push-in,0,0.38,"Today, not a drop."
+6,20,28.54,31.04,2.5,"hero (white eyes, calm) holds cup and toast out","arms extended, balancing cup and toast",MS,no,"low, push-in",kitchen blue cabinets,MS,drift,0,0.33,"Today, not a drop. Did I just do that?"
+6,21,31.04,33.92,2.87,"hero holds cup, neighbour carries boxes",woman carrying boxes crosses,WS,no,"eye level, static","kitchen, boxes",MS,pull-out,0,0.2,"Did I just do that? Then, mom walks in. And mom is a hugger."
+6,22,33.92,35.67,1.75,hero + woman at counter,"woman reaches; hero shifts, cup balanced; blur",MS,no,"eye level, handheld",kitchen,MS,pan-right,0,0.27,"And mom is a hugger. Morning, sweetheart."
+6,23,35.67,37.96,2.29,"hero + woman, chip MOM'S HUG DODGED BY HIS OWN BODY",woman hugs; hero evades; chip,MS + HUD,yes,"eye level, push-in",kitchen,MS,static,0,0.23,"Morning, sweetheart."
+6,24,37.96,40.46,2.5,hero face + cup,"hero's arm lifts cup away, calm",CU,no,"eye level, static",kitchen,CU,drift,0,0.5,"Morning, sweetheart. That wasn't me. That was him."
+6,25,40.46,43.71,3.25,"woman face (back), orange hoodie",woman smiles at camera,CU,no,"eye level, push-in",kitchen,ENV,drift,0,0.96,"That was him. Sam, you just dodged your mother. Here's our what if."
+6,26,43.71,49.38,5.67,"ultra-instinct hero streaks; title OUR WHAT-IF AUTOMATIC RESPONSE, HUD BODY 0.12 s vs THOUGHT 0.50 s",title card with hero silhouette; reaction chart,ENV HUD,yes,front on,dark starfield navy,CU,static,1,1.0,Here's our what if. Ultra instinct is an automatic response. Your body reacts on its own.
+6,27,49.38,54.92,5.54,"hero, plate with toast, then fridge 'MOVING DAY IN 8 DAYS'",toast on plate; calendar on fridge,MS to CU,no,"high, tilt","kitchen, fridge",ENV,tilt-up,0,0.19,Your body reacts on its own. It can catch breakfast. It just can't tell a hug from an attack.
+6,28,54.92,57.42,2.5,hero + woman at fridge,"hero shifts arm, woman bends",MS,no,"eye level, static",kitchen,ENV,static,0,0.4,"It just can't tell a hug from an attack. Mom, try to touch me."
+6,29,57.42,59.08,1.67,hero + woman,woman pats hero shoulder,MS,no,"eye level, push-in",kitchen,CU,pull-out,0,0.51,"Mom, try to touch me. Slowly. Sam, I barely moved."
+6,30,59.08,62.42,3.33,hero (white eyes) + woman,"hero tilts, arm drifts",MS,no,"eye level, static",kitchen,WS,drift,0,0.66,"Sam, I barely moved. I thought I could turn it off."
+6,31,62.42,63.58,1.17,"hero, hand on hip",hero stands relaxed,MS,no,"eye level, static",kitchen,ENV,drift,0,0.66,I thought I could turn it off.
+6,32,63.58,67.58,4.0,"hero face, raised hand",hero waves hand,MS,no,"eye level, static",kitchen,CU,drift,0,0.41,I thought I could turn it off. You can't. There's no off switch. Your body does this on its own.
+6,33,67.58,71.58,4.0,"hero + woman, chip 3 IN.",chip 3 IN (distance),WS + HUD,yes,"eye level, static",kitchen,ENV,drift,0,0.3,Your body does this on its own. Look how little you move. Just enough to miss.
+6,34,71.58,74.58,3.0,hero face close,hero blank white eyes,ECU,no,"front, push-in",kitchen,ECU,drift,0,0.73,Just enough to miss. So you try to control it. Hold your breath.
+6,35,74.58,76.46,1.88,hero + woman,hero sways away; ghost trail,MS,no,"eye level, static",kitchen,ENV,drift,0,0.28,Hold your breath. Force the calm.
+6,36,76.46,77.58,1.12,hero + woman,"hero shifts, items on floor",MS,no,"eye level, handheld",kitchen,ENV,drift,0,0.31,"Force the calm. Okay, no more experiments in my kitchen."
+6,37,77.58,78.29,0.71,"woman face, hero passes",woman turns; hero passes,CU,no,"eye level, rack focus",kitchen blur,CU,tilt-down,0,0.61,"Okay, no more experiments in my kitchen."
+6,38,78.29,80.08,1.79,"woman close, looks aside",woman smiles,CU,no,"eye level, static",kitchen,CU,drift,0,0.61,"Okay, no more experiments in my kitchen."
+6,39,80.08,87.08,7.0,"HUD CALM / ANXIOUS lines, CALM HELPS. FORCING IT DOESN'T.",calm vs anxious waveform; message,ENV HUD,yes,front on,navy starfield,ECU,static,1,1.0,"Okay, no more experiments in my kitchen. Bad idea. Faking calm is still nerves. So it glitches. Real calm helps."
+6,40,87.08,90.58,3.5,"woman, hero with box",hero hauls moving box,MS,no,"eye level, handheld",kitchen,ENV,drift,0,0.55,"Real calm helps. Forcing it doesn't. Are you still going to work? Mom, I work at a cafe."
+6,41,90.58,91.17,0.58,"hero and woman, box","hero lifts box, woman helps",MS,no,"eye level, static",kitchen,CU,drift,0,0.4,"Mom, I work at a cafe."
+6,42,91.17,94.08,2.92,hero + box + woman,hero and woman turn together,MS,no,"eye level, pan",kitchen,CU,pull-out,0,0.37,"Mom, I work at a cafe. Today, I can't drop anything."
+6,43,94.08,97.12,3.04,"hero at street by SOLD sign, boy in blue at gate","hero holds cup watching boy; house, white fence",WS,no,"eye level, static","suburb, red-roof house",WS,pan-right,0,0.12,"Today, I can't drop anything. Outside, it keeps working. It watches the street court."
+6,44,97.12,98.71,1.58,"hero with cup, boy runs, ball flies","boy approaches, hero dodges, ball hits",MS,no,"eye level, handheld",front yard,MS,drift,0,0.24,It watches the street court.
+6,45,98.71,98.92,0.21,"hero close at mailbox, boy blue","hero stands calm, cup in hand",MS,no,"eye level, static",front yard,CU,static,0,0.32,It watches the street court.
+6,46,98.92,101.62,2.71,hero and boy,"hero unfazed, boy gestures",MS,no,"eye level, static",front yard,MS,drift,0,0.32,It watches the street court. How did you see that? I didn't.
+6,47,101.62,104.83,3.21,"street, moving truck, cars",red car zooms by in front,WS,no,"low, static",street,ENV,pull-out,0,0.07,I didn't. It even sees the things you've never noticed.
+6,48,104.83,105.38,0.54,"crowd, red car whooshes, blue splash",car passes; blue splash,WS,no,"low, whip",street,ENV,push-in,0,0.07,It even sees the things you've never noticed.
+6,49,105.38,108.71,3.33,hero cup + green-shirt man,"man in green flinches, blue droplets",MS,no,"eye level, static",front yard,MS,static,0,0.29,It even sees the things you've never noticed. Seriously? Sorry. That one wasn't me either.
+6,50,108.71,111.58,2.88,"hero + green man + boy, boxes","hero stands unfazed, man jumpy",MS,no,"eye level, tracking",front yard,CU,pull-out,0,0.32,"That one wasn't me either. For once, you're not the clumsy one."
+6,51,111.58,113.12,1.54,"cafe door opens, hero enters","door wedge, hero appears",MS,no,"low, static","cafe, teal wall, door",WS,tilt-up,0,0.11,"For once, you're not the clumsy one."
+6,52,113.12,114.38,1.25,barista in yellow with coffee machine,barista tends machine,MS,no,"eye level, static",cafe counter,CU,drift,0,0.35,"For once, you're not the clumsy one. Heads up."
+6,53,114.38,115.08,0.71,hero with phone,hero checks phone; ink splash,MS,no,"eye level, handheld",cafe,CU,drift,0,0.37,Heads up.
+6,54,115.08,115.79,0.71,hero face + door flash,"door slams, hero's eyes narrowed",CU,no,"eye level, whip",cafe,CU,push-in,0,0.49,Heads up.
+6,55,115.79,119.92,4.12,"hero at counter, barista",hero at bar holds phone,WS,no,"eye level, push-in","cafe bar, shelves",MS,drift,0,0.18,Heads up. Since when can you catch? Since this morning.
+6,56,119.92,123.42,3.5,hero + barista,"hero holds phone, barista smiles",MS,no,"eye level, static",cafe,CU,drift,0,0.46,"Since this morning. You're 19, and you worry about everything. Today, your hands get there first."
+6,57,123.42,125.42,2.0,hero + barista with tray,barista carries cups tray,WS,no,"eye level, pan","cafe floor, round table",MS,pan-left,0,0.14,"Today, your hands get there first."
+6,58,125.42,125.54,0.12,"hero's arm and barista legs, cup flies",cup tossed,CU,no,"low, handheld",cafe floor,ENV,pull-out,0,0.86,"Today, your hands get there first."
+6,59,125.54,126.79,1.25,hero's hand catches cup,cup in hand,CU,no,"low, static",cafe,ENV,tilt-down,0,0.82,"Today, your hands get there first. Whoa."
+6,60,126.79,127.38,0.58,"hero + barista tray, cups","tray collides, hero leans",MS,no,"eye level, whip",cafe,CU,drift,0,0.31,Whoa.
+6,61,127.38,128.0,0.62,hero and barista swirl,spin blur,MS,no,"eye level, whip",cafe,CU,drift,0,0.3,Whoa.
+6,62,128.0,128.79,0.79,"hero catches cups, mug, purple customer",hero swings; cup mid-air,MS,no,"eye level, handheld","cafe, tables",ENV,push-in,0,0.51,Whoa.
+6,63,128.79,129.42,0.62,hero catches mug,fast motion lines,MS,no,"eye level, handheld",cafe,ENV,push-in,0,0.58,Whoa. Did he just?
+6,64,129.42,133.04,3.62,hero holds two mugs (calm),hero balances mugs; eyes blank,MS,no,"low, static","cafe, shelves",MS,drift,0,0.29,Did he just? This is the anime hero you always wanted to be.
+6,65,133.04,140.54,7.5,HUD WHAT ELSE COULD YOU DO? SPORTS NO PROB / STUNTS MOVIES? / CAPPUCCINOS CURRENT JOB (crossed),three cards slide in,ENV HUD,yes,front on,navy starfield,CU,static,1,1.0,This is the anime hero you always wanted to be. You start wondering what else you could do. Sports? Stunts? Something better paid than carrying cappuccinos?
+6,66,140.54,141.79,1.25,"purple man, hero and barista with cup",purple waves; hero small,WS,no,"eye level, static","cafe, checker floor",CU,pull-out,0,0.31,Something better paid than carrying cappuccinos?
+6,67,141.79,143.12,1.33,white cup on table edge tipping,cup slides and falls,CU,no,"low, rack focus",cafe table,ENV,drift,0,0.21,Something better paid than carrying cappuccinos? My coffee.
+6,68,143.12,144.54,1.42,hero holds two cups (white eyes),hero snatches cups mid-air,MS,no,"eye level, handheld",cafe bar,ENV,push-in,0,1.0,My coffee. Your hands are full.
+6,69,144.54,146.79,2.25,hero legs and cup flies,saucer and cup spin to foot,CU,no,"low, tracking",cafe floor,ENV,tilt-down,0,1.0,Your hands are full. So your body finds another way.
+6,70,146.79,147.21,0.42,"cup landing on shoe, speed lines","cup lands on hero shoe, saucer spins",CU,no,"low, handheld",cafe floor,ENV,tilt-up,0,1.0,So your body finds another way.
+6,71,147.21,147.62,0.42,"cup on shoe, saucer wobbles","cup stays, plate spins on ground",CU,no,"low, static",cafe floor,ENV,tilt-up,0,0.72,So your body finds another way.
+6,72,147.62,148.92,1.29,"cup on shoe, plate settles","cup still, broken pieces on floor",CU,no,"low, static",cafe floor,ENV,drift,0,0.68,So your body finds another way.
+6,73,148.92,151.92,3.0,"cafe wide, hero on tiptoe, purple, barista",hero balances; barista in yellow enters,WS,no,"eye level, static","cafe tables, checker floor",MS,static,0,0.19,So your body finds another way. But even ultra instinct runs out of limbs.
+6,74,151.92,154.71,2.79,"barista in yellow, facing hero","barista smiles, hands hang",MS,no,"eye level, static",cafe,CU,static,0,0.39,But even ultra instinct runs out of limbs. Great. The saucer's coming out of your pay.
+6,75,154.71,156.79,2.08,"hero holding cup on toe, purple, barista back","hero balances on one leg with cup, menu board",MS,no,"eye level, tilt","cafe, menu board",MS,push-in,0,0.21,The saucer's coming out of your pay. But I saved three cups.
+6,76,156.79,159.75,2.96,barista close smiling,barista shy,MS,no,"eye level, static",cafe,CU,drift,0,0.41,But I saved three cups. Sure. Who's drinking the one on your shoe?
+6,77,159.75,163.92,4.17,"hero balanced, purple customer",hero balance on toes with cups,WS,no,"eye level, static",cafe,ENV,static,0,0.12,Who's drinking the one on your shoe? Sorry. Can I post that? Only the cup part.
+6,78,163.92,170.33,6.42,"phone video 12,399 to 12,400 VIEWS, THE KID NOBODY CAN TOUCH",phone shows clip; trending chips; comments,ENV HUD,yes,"front on, phone frame",navy starfield,MS,static,1,1.0,"Only the cup part. By lunch, the whole neighborhood has seen that video. They call you the kid nobody can touch."
+6,79,170.33,174.33,4.0,"hero at SOLD sign, passer in pink",hero stands; girl walks by,WS,no,"eye level, static","suburb, white fence",MS,pan-right,0,0.14,"They call you the kid nobody can touch. So you take the long way home, hoping nobody recognizes you."
+6,80,174.33,177.04,2.71,"hero with cup, girl in pink",girl bumps; hero side-step; cup stays,MS,no,"eye level, handheld","front yard, SOLD",ENV,pull-out,0,0.24,"So you take the long way home, hoping nobody recognizes you. Aren't you the cup guy?"
+6,81,177.04,179.33,2.29,"house, moving van, hero walks",small hero crosses yard,WS,no,"eye level, static",suburb street,ENV,pan-right,1,0.06,Aren't you the cup guy? No.
+6,82,179.33,181.0,1.67,hero by boxes,hero leans against wall,MS,no,"eye level, static","new flat, boxes",MS,drift,0,0.18,No.
+6,83,181.0,184.33,3.33,hero and mum at kitchen,mum pours; hero sits,MS,no,"eye level, static","kitchen, boxes",MS,drift,0,0.24,No. Did something chase you? Kind of...
+6,84,184.33,185.5,1.17,mum smiling holds bottle,"bottle flips, mum surprised",MS,no,"eye level, static","kitchen, window plant",CU,drift,0,0.33,Kind of...
+6,85,185.52,185.56,0.04,"hero swings bottle, soft frame",one-frame blur,HIT-FRAME,no,1-frame cutaway,kitchen,-,-,-,,(no narration measured)
+6,86,185.54,189.92,4.38,"hero with bottle, boxes",hero swings water bottle,MS,no,"eye level, tracking",boxes,CU,drift,0,0.34,Your reflexes got an upgrade. Your lungs didn't.
+6,87,189.92,195.54,5.62,"HUD THE CUP VIDEO 12,420 to 729,175 to 1.2M VIEWS, comments, FIGHT OFFER $5,000","view counter explodes, offers",ENV HUD,yes,front on,navy starfield,ECU,static,1,1.0,"Your lungs didn't. By the next morning, a million people have watched you catch three cups without looking."
+6,88,195.54,201.17,5.62,"hero at table with papers + HUD NEW APARTMENT DEPOSIT $2,000, YOUR SAVINGS $400, SHORT $1,600, MOVING DAY IN 5 DAYS",bills panel,MS + HUD,yes,"high 3/4, static",kitchen table,CU,static,1,0.39,"By the next morning, a million people have watched you catch three cups without looking. Which is great, because in five days you move out and you're $1600 short."
+6,89,201.17,204.08,2.92,"cafe; hero small, woman in pink",woman pays at counter,WS,no,"eye level, static",cafe,MS,static,0,0.13,"Which is great, because in five days you move out and you're $1600 short. You're the kid from the cup video. Coffee?"
+6,90,204.08,207.83,3.75,"woman in pink (small), hero's head large",hero's head obscures; they chat,MS,no,"low, over-shoulder",cafe,CU,drift,0,0.68,Coffee? $5000. One fight. Three rounds.
+6,91,207.83,210.33,2.5,"hero face white eyes, box",hero stares deadpan with banana nearby,CU,no,"eye level, static",cafe counter,ECU,drift,0,0.7,Three rounds. I've never hit anyone in my life.
+6,92,210.33,213.25,2.92,woman in magenta close,"smiles, arms hang",MS,no,"eye level, static",cafe,ENV,static,0,1.0,I've never hit anyone in my life. You don't have to. Just don't get hit.
+6,93,213.25,214.92,1.67,hero face with dollar-sign eyes,$ eyes pop then white eyes; deadpan,ECU,no,"front, push-in","cafe, banana",ECU,push-in,0,0.93,Just don't get hit.
+6,94,214.92,222.83,7.92,"hero and barista, cash on counter",barista hands cash; hero takes,MS,no,"eye level, push-in",cafe counter,MS,static,0,0.28,Just don't get hit. You? In a fight? You apologized to Doors. Doors used to hit me first.
+6,95,222.83,226.33,3.5,"gym: boxing ring, red coach, DAY 1",hero joins gym; coach in red on ring,WS,no,"high 3/4, push-in","boxing gym, ring, punch bags",CU,pan-left,0,0.32,"Doors used to hit me first. Three days until the fight, and your coach thinks you're a joke."
+6,96,226.33,229.08,2.75,coach face (red hoodie),coach smiles up at camera,CU,no,"low, static","gym, red wall",ECU,drift,0,0.68,"Three days until the fight, and your coach thinks you're a joke. The promoter sent me a waiter."
+6,97,229.08,230.58,1.5,hero + coach,"hero smiling, coach blurred",CU,no,"eye level, static",gym,WS,drift,0,0.7,The promoter sent me a waiter. Barista.
+6,98,230.58,232.5,1.92,coach and hero shake hands,handshake,MS,no,"eye level, static","gym, table",CU,drift,0,0.34,"Barista. Nice to meet you, Barista."
+6,99,232.5,233.75,1.25,"hero deadpan, coach reaches",hero's white eyes,MS,no,"eye level, handheld",gym,ENV,push-in,1,0.88,"Nice to meet you, Barista. Huh."
+6,100,233.75,235.33,1.58,coach with hero (large head right),coach smiles at camera,MS,no,"eye level, static",gym ring,CU,drift,0,0.44,Huh. Hit the bag.
+6,101,235.33,244.83,9.5,hero in boxing gloves vs coach at punch bag,hero jabs; coach ducks; bag swings (LONG),WS,no,"eye level, static","gym, punch bags",ENV,drift,0,0.64,Hit the bag. On purpose? Everything's on purpose. Told you. You're a...
+6,102,244.83,245.67,0.83,"hero gloves, coach tumbles, motion blur",hero swings; coach falls,MS,no,"eye level, whip",gym,ENV,pull-out,0,0.64,You're a...
+6,103,245.67,247.83,2.17,"hero with blue gloves, white eyes",hero stands ready,MS,no,"low, push-in","gym, ring",WS,drift,0,0.54,You're a... Sorry. Dodge.
+6,104,247.83,249.83,2.0,"hero with red headband, DAY 2",hero tied headband; eyes glow,ECU,no,"front, push-in",gym red wall,ENV,drift,0,0.36,"Dodge. Today, you don't get to look."
+6,105,249.83,254.5,4.67,"hero in headband, tennis balls fly","hero stands calm, bag behind",WS,no,"eye level, static",gym ring,ENV,drift,0,0.32,"Today, you don't get to look. Boxers trained for years to see a punch coming. You don't see it."
+6,106,254.5,259.5,5.0,hero dodges tennis balls,balls fly; hero sways,MS,no,"eye level, handheld",gym,MS,pull-out,0,0.14,You don't see it. Your body has already moved. Okay. That's not normal.
+6,107,259.5,260.0,0.5,"hero close, balls blur","hero ducks, glove pops",CU,no,"low, handheld",gym,ENV,drift,0,0.39,That's not normal.
+6,108,260.0,261.0,1.0,hero headband close with a green ball,ball skims past eye,ECU,no,"low, static",gym,ENV,static,0,0.31,That's not normal. Was that the last one?
+6,109,261.0,262.42,1.42,"coach in red, yellow bucket","coach stands, bucket of balls",MS,no,"eye level, static",gym doorway,CU,drift,0,0.37,Was that the last one?
+6,110,262.42,264.92,2.5,"ring from above, DAY 3, 4 fighters",hero surrounded by 3 sparring partners,WS,no,"top-down, static",boxing ring,ENV,drift,0,0.87,Was that the last one? Three of us. Let's see you dodge this.
+6,111,264.92,267.08,2.17,hero between green and grey fighters,"they punch, hero ducks",MS,no,"eye level, handheld",ring,CU,drift,0,0.37,Let's see you dodge this. Ow!
+6,112,267.08,268.67,1.58,"ring corner high, blue and grey fighters",they miss; grey fighter stumbles,MS,no,"high, tilt",ring,MS,push-in,0,0.29,Ow! You hit me!
+6,113,268.67,270.71,2.04,ring with 4 fighters,"blue fighter falls, others stand",WS,no,"high, static",ring,ENV,drift,0,0.41,You hit me!
+6,114,270.71,271.67,0.96,"ring, fighters down","two fighters on floor, hero stands",WS,no,"high, static",ring,ENV,static,0,0.41,You hit me!
+6,115,271.67,272.67,1.0,"orange-hoodie person, phone","looks at phone, smiles",CU,no,"eye level, static",gym,CU,push-in,0,0.56,You hit me! I'm posting this.
+6,116,272.67,273.67,1.0,boxer in purple blur,"trainer glances, eyes dart",CU,no,"eye level, handheld",gym,MS,drift,0,1.0,I'm posting this.
+6,117,273.67,276.25,2.58,coach in red + orange mate,"smiles, rim glow",MS,no,"eye level, push-in",gym,ENV,static,0,0.37,"I'm posting this. Okay, superstar. Can you hit?"
+6,118,276.25,278.58,2.33,hero ring side; big gold rim head foreground,"foreground head silhouette, rim light, green fighter",MS,no,"eye level, handheld",ring corner,ECU,drift,0,0.8,Can you hit? Never needed to.
+6,119,278.58,284.54,5.96,"ring with fallen boxers, 3 standing","aftermath, hero stands",WS,no,"high, static",boxing ring,ENV,static,0,0.36,Never needed to. Three days. Nobody lands a single punch. And you never throw one.
+6,120,284.54,291.21,6.67,"HUD FIGHT NIGHT 3 ROUNDS: THE KID NOBODY CAN TOUCH vs BRICK, PRIZE $5,000, then dark arena","VS card, then arena spotlight; hero small (LONG)",ENV HUD to WS,yes,front on then high,"black arena, crowd silhouettes",CU,static,1,1.0,And you never throw one. In the blue corner. The kid nobody can touch. And in the red corner. Rick.
+6,121,291.21,291.79,0.58,hero face scared (eyes wide),"hero panics, crowd behind",CU,no,"front, static",dark arena,MS,drift,0,1.0,Rick.
+6,122,291.79,293.08,1.29,"hero + HUD BRAIN SCAN: FEAR 0%, THINKING MAX, REFLEX LOW",brain scan panel,CU + HUD,yes,"front, static",arena,MS,drift,0,1.0,Rick. Ultra instinct needs a quiet head.
+6,123,293.08,293.29,0.21,"hero face, panel, blur","blur wipe, scan bars shift",CU + HUD,yes,"front, whip",arena,CU,push-in,0,1.0,Ultra instinct needs a quiet head.
+6,124,293.29,300.38,7.08,hero + HUD ULTRA INSTINCT OFFLINE; FEAR 87%; opponent BRICK appears,brain turns brown; fear bar to 87%; opponent faces him,CU + HUD to MS,yes,"front, push-in",arena ring,MS,drift,0,1.0,"Ultra instinct needs a quiet head. Right now, yours is screaming. Then the first punch comes. And your body stops waiting for the blink."
+6,125,300.38,302.38,2.0,hero and Brick punching,"Brick's glove in front, hero worried",MS,no,"eye level, handheld",ring,ECU,drift,0,0.94,And your body stops waiting for the blink.
+6,126,302.38,307.54,5.17,hero face + HUD BRAIN SCAN: DANGER MAX; DODGED 3/6 THROWN 0,hero dodges; Brick spins; counter chip,MS,no,"eye level, tilt, orbit",ring spot,CU,drift,0,0.34,And your body stops waiting for the blink. Nothing lands. Stand still. He's open.
+6,127,307.54,309.21,1.67,"Brick surprised, DODGED 6 THROWN 0",Brick stunned smile,MS,no,"low, static",ring corner,ENV,drift,1,0.63,He's open. Hit him!
+6,128,309.21,310.21,1.0,"hero eyes white, glove",hero stares; Brick's glove,CU,no,"eye level, handheld",ring,ECU,drift,0,0.69,But a punch isn't a reflex.
+6,129,310.21,317.46,7.25,"hero vs Brick + HUD BRAIN SCAN PUNCH = A REFLEX? A DECISION, ULTRA INSTINCT SHUTTING DOWN",HUD explains; hero hesitates (LONG),MS + HUD,yes,"eye level, static",ring,ECU,static,0,0.78,But a punch isn't a reflex. You have to decide to throw it. And deciding switches ultra instinct off.
+6,130,317.46,318.21,0.75,"Brick face, ULTRA INSTINCT: OFF red text",text red; Brick smirk,CU + HUD,yes,"eye level, push-in",ring,ENV,drift,0,0.69,And deciding switches ultra instinct off. Was that it?
+6,131,318.21,319.58,1.38,"hero and Brick wide, eyes in sky",Brick throws punch; hero stiff,WS,no,"eye level, static","ring, stool",ENV,drift,0,0.5,Was that it?
+6,132,319.58,320.88,1.29,"Brick arms up, bored","Brick laughs, arms wide",MS,no,"low, static",ring corner,ENV,push-in,1,0.66,Was that it? What was that?
+6,133,320.88,322.12,1.25,"hero afraid, Brick glove",hero shocked eyes,CU,no,"eye level, handheld",ring,ENV,push-in,0,0.66,What was that? It turned off.
+6,134,322.12,326.79,4.67,"hero afraid, fists coming",hero flinches; rim head right,CU,no,"eye level, static",ring,ENV,drift,0,1.0,It turned off. So you stop thinking. You just breathe. And it comes back.
+6,135,326.79,328.88,2.08,"hero vs Brick + HUD DANGER MAX, THINKING OFF, REFLEX MAX, ULTRA INSTINCT ONLINE",spotlight; hero's body moves on its own,MS + HUD,yes,"eye level, static",ring spotlight,ENV,pull-out,0,0.49,And it comes back. That's it! Keep moving!
+6,136,328.88,329.92,1.04,eyes only on dark screen,calm eyes and mouth on black,ECU,no,"front, static",black,ECU,static,1,1.0,Keep moving! The kid is back!
+6,137,329.92,333.88,3.96,hero + I'M... WINNING?! bubble,thought bubble; THINKING OFF,CU + HUD,yes,"eye level, static",ring,WS,static,0,0.25,The kid is back! Then you see yourself winning. And you think about it.
+6,138,333.88,338.71,4.83,"hero back, Brick glove",hero standing; Brick's red glove,MS,no,"eye level, handheld",ring,ENV,drift,0,1.0,And you think about it. The first person to ever touch you picked a really bad moment.
+6,139,338.71,342.0,3.29,"hero vs Brick, third man",they stand off,WS,no,"eye level, static","ring, ref",WS,drift,0,0.48,The first person to ever touch you picked a really bad moment. Now you're angry. And angry people make decisions.
+6,140,342.0,343.75,1.75,"hero vs Brick glove touch, text DECIDED TO HIT ULTRA INSTINCT: OFF","hero throws a punch, text red",MS,no,"eye level, static",ring spotlight,ENV,drift,0,0.56,And angry people make decisions.
+6,141,343.75,344.5,0.75,hero swings and Brick punches back,"hero hit, slowmo smear, red text",MS,no,"eye level, handheld",ring,ENV,push-in,0,0.68,And angry people make decisions.
+6,142,344.5,346.0,1.5,"Brick standing, hero falling, referee","hero collapses, shoes up",WS,no,"low, static",ring,ENV,tilt-up,0,0.74,And angry people make decisions.
+6,143,346.0,347.0,1.0,"hero down, referee waves","hero on floor, ref counts",WS,no,"low, whip",ring,ENV,pan-left,0,0.39,And angry people make decisions.
+6,144,347.0,350.33,3.33,"top-down hero on floor, count 1 to 5 to 10",knockout count,MS,no,"top-down, static",ring,ENV,tilt-down,0,1.0,And angry people make decisions. Nine. Ten.
+6,145,350.33,353.67,3.33,"Brick arm up victorious, hero down at left",Brick wins; hero lies,WS,no,"eye level, static","ring, crowd",ENV,static,0,0.58,Ten. And your winner. Rick.
+6,146,353.67,363.67,10.0,"locker room: hero on bench with $500, Brick",hero gets $500; Brick laughs (LONG),MS,no,"eye level, static","locker room, blue lockers",ENV,static,1,0.92,"Rick. Never needed to, huh? Turns out I needed to."
+6,147,363.67,368.21,4.54,hero sits on bed,hero hangs head,MS,no,"high 3/4, static","apartment bedroom, window",MS,static,0,0.23,Turns out I needed to. The fight lasted six minutes. Your body is still paying for it.
+6,148,368.21,375.21,7.0,"HUD WHAT ULTRA INSTINCT COSTS: NERVOUS SYSTEM FULL SPEED, THE BILL 1 FIGHT 5 MIN (heat, muscles, food, sleep)",bill card slides in (LONG),ENV HUD,yes,front on,navy starfield,ECU,static,1,1.0,Your body is still paying for it. Ultra instinct runs your whole body at full speed. And full speed sends you a bill. Bill 1.
+6,149,375.21,377.12,1.92,hero covers eye with note (paper),"hero rubs eye, kitchen",MS,no,"eye level, static","kitchen, boxes",ENV,static,0,0.21,Bill 1. Heat. Your brain is 2% of your body.
+6,150,377.12,387.83,10.71,"HUD BODY WEIGHT, BRAIN 2%, BILL 01 HEAT 6:00 FLAT OUT 39.4°C",brain glows red; thermometer (LONG),ENV HUD,yes,front on,navy starfield,CU,static,1,1.0,Your brain is 2% of your body. But it burns 20% of your energy. Push it flat out for six minutes and you hit 39 degrees. That's a fever. The steam is that heat escaping.
+6,151,387.83,392.92,5.08,hero with paper on eye,hero tries to read,MS,no,"eye level, static",kitchen,ENV,static,0,0.23,The steam is that heat escaping. It also bursts the tiny veins in your nose.
+6,152,392.92,395.46,2.54,hero from side on bed,hero stands,MS,no,"eye level, static","bedroom, framed pictures",MS,drift,0,0.21,It also bursts the tiny veins in your nose. Bill 2. Your muscles. Every dodge is a full speed move your muscles never trained for.
+6,153,395.46,405.58,10.12,"HUD BILL 02 MUSCLES: DODGES THIS WEEK 3, muscle fibre tear graph","fibre circle, curve (LONG)",ENV HUD,yes,front on,navy starfield,CU,static,1,1.0,Every dodge is a full speed move your muscles never trained for. Each one rips tiny tears in the fibers. They hurt most the next morning. That was my breakfast.
+6,154,405.58,411.33,5.75,hero by boxes (stairs of boxes),hero stands facing box stack,MS,no,"eye level, static",bedroom,MS,drift,0,0.21,That was my breakfast.
+6,155,411.33,413.75,2.42,"hero at kitchen table, woman standing",hero eats; woman watches,WS,no,"eye level, push-in",kitchen,MS,drift,0,0.25,That was my breakfast. My brain sprinted all week.
+6,156,413.75,416.58,2.83,"hero eating, forks, plate stack",hero shovels food,MS,no,"eye level, static",kitchen,CU,static,1,0.49,My brain sprinted all week.
+6,157,416.58,418.96,2.38,woman face,"woman amazed, raising hand",MS,no,"low, static",kitchen door,CU,static,0,0.38,My brain sprinted all week. Then it can sprint to the store. Bill 3.
+6,158,418.96,420.96,2.0,kitchen wide,"hero eating at table, woman at counter",WS,no,"eye level, static",kitchen,MS,static,0,0.19,"Bill 3. Food. A normal person burns about 2,000 calories a day."
+6,159,420.96,430.67,9.71,"HUD BILL 03 FOOD: NORMAL PERSON 2,000 kcal/day vs YOU 9,000 x4.5, MARATHON RUNNER",calorie bars (LONG),ENV HUD,yes,front on,navy starfield,ECU,static,1,1.0,"A normal person burns about 2,000 calories a day. A brain on red alert burns like a marathon runner. You burned 9,000. Bill 4."
+6,160,430.67,433.92,3.25,"kitchen wide, hero eating",stack of plates grows,WS,no,"eye level, push-in",kitchen,MS,push-in,0,0.23,Bill 4.
+6,161,433.92,436.12,2.21,hero face at night window (blue),"hero eyes half shut, moth",CU,no,"front, static",night window,CU,drift,1,0.92,Bill 4. Sleep.
+6,162,436.12,448.25,12.12,"HUD BILL 04 SLEEP: DEEP SLEEP 0 MIN, ULTRA INSTINCT ALWAYS ON",sleep graph; zigzag (LONG),ENV HUD,yes,front on,navy panel,CU,static,1,1.0,Sleep. Your reflexes never switch off. Every buzz. Every creak. Your body reacts. So you never reach deep sleep. The part that repairs your muscles and cools your brain.
+6,163,448.25,452.04,3.79,hero face blue night,"insomnia eyes, moth flutters",CU,no,"front, static",night window,ECU,drift,1,0.98,The part that repairs your muscles and cools your brain. The mosquito never got you. Neither did sleep.
+6,164,452.04,462.04,10.0,"HUD EVERYTHING THAT WENT RIGHT THIS WEEK: 4 caught clips, IT CATCHES.",photo cards of catches; message,ENV HUD,yes,front on,navy starfield,WS,static,1,1.0,Neither did sleep. But look at everything that went right this week. You never decided to catch any of it. Your reflexes can't punch. But they catch anything. Kettle in this one.
+6,165,462.04,467.46,5.42,"hero with box, woman with box",they carry boxes up the yard,WS,no,"eye level, static","suburb, SOLD sign, red-roof house",WS,static,0,0.11,Kettle in this one. Don't turn it upside down.
+6,166,467.46,471.62,4.17,"hero and woman, boxes",hero hands box; woman smiles,MS,no,"eye level, handheld",front yard,CU,pan-left,0,0.34,Don't turn it upside down. Wasn't going to.
+6,167,471.62,477.46,5.83,"hero with box, truck at right","hero walks, mover appears",MS,no,"eye level, tracking","yard, moving truck",WS,pan-right,0,0.12,"Wasn't going to. Deposits in my bag. Mom, that's your savings. You'll pay me back after the rematch. Hey."
+6,168,477.46,478.71,1.25,"hero and woman from behind, another mover",hero and woman watch,MS,no,"eye level, static",yard,MS,drift,0,0.2,Hey.
+6,169,478.71,479.96,1.25,"woman smiles, hero's head foreground",woman holds purple bag,MS,no,"eye level, static",yard,MS,pan-left,0,0.26,Hey.
+6,170,479.96,481.38,1.42,"hero and woman, red-cap stranger runs in",stranger in red cap races by (blur),WS,no,"eye level, tracking",front yard,WS,drift,0,0.11,Hey.
+6,171,481.38,483.71,2.33,"hero, woman, stranger approaching",stranger closes in,WS,no,"eye level, static",front yard,WS,push-in,0,0.1,Hey. Don't move.
+6,172,483.71,485.79,2.08,stranger's arm with knife-like item,"knife-like blade hangs, arm low",CU,no,"low, static",white fence,ENV,drift,0,0.28,Don't move. Take the bag.
+6,173,485.79,487.46,1.67,"hero looks calm then panics, woman behind",hero puts arm out to protect woman,CU,no,"eye level, handheld",front yard,ENV,drift,0,0.98,Take the bag.
+6,174,487.46,491.21,3.75,"hero shielding woman, SOLD sign","hero arm out, woman holds bag",MS,no,"eye level, static",yard,MS,drift,0,0.64,Take the bag. Just let us go.
+6,175,491.21,491.88,0.67,stranger (red cap) pointing,"stranger points; hero, woman in background",MS,no,"low, static","house, sunset",WS,drift,0,0.43,Just let us go. I said don't move.
+6,176,491.88,494.12,2.25,stranger pointing at hero (low angle),stranger extends arm,MS,no,"low, push-in",house,ENV,static,0,0.91,I said don't move. Sam?
+6,177,494.12,496.12,2.0,"hero blurred rack-focus, SOLD, woman",hero worried; arm thrusts from front,CU,no,"eye level, rack focus",street,CU,drift,0,0.32,Sam?
+6,178,496.12,496.5,0.38,"hero face scared, woman",hero eyes wide,CU,no,"eye level, static",street,ENV,pan-left,0,0.81,Sam?
+6,179,496.5,498.21,1.71,"hero face calm (ultra instinct), motion ring","eyes flat, ring pulse",CU,no,"front, push-in",street,CU,push-in,0,0.99,Sam?
+6,180,498.21,499.29,1.08,stranger arm w/ blade,swing over box,CU,no,"low, handheld",fence,ENV,tilt-down,0,0.64,Sam?
+6,181,499.29,499.33,0.04,"inverted-colour flash, stranger, blade",negative image; blade swing,MS,no,"eye level, static",street,CU,pull-out,0,0.37,Sam?
+6,182,499.36,499.4,0.04,black/white hero and stranger with blade,hit-frame (ink) before dodge,HIT-FRAME,no,1-frame cutaway,street,-,-,-,,(no narration measured)
+6,183,499.38,500.54,1.17,"hero eyes glint, arm blur",hero ducks blade,MS,no,"eye level, handheld","street, KETTLE box",CU,push-in,0,0.34,Sam?
+6,184,500.54,501.88,1.33,"hero face, box, sparks",box sparkles; hero calm,MS,no,"eye level, static","street, SOLD",CU,drift,0,0.47,Sam?
+6,185,501.88,504.88,3.0,"stranger pushes (arm out), whip, woman at door",whip pan to woman shocked,MS,no,"eye level, whip",house yellow door,CU,drift,0,0.32,Sam? Ultra Instinct saved you.
+6,186,504.88,506.08,1.21,hero walking road; woman foreground,hero walks away,MS,no,"eye level, tracking",road,ENV,drift,1,0.72,Ultra Instinct saved you.
+6,187,506.08,510.21,4.12,"woman and hero + HUD ULTRA INSTINCT - THE RULES: PROTECTS YOU check, PROTECTS HER X",rule panel; hero fist in foreground,MS + HUD,yes,"eye level, static","yard, SOLD",CU,static,0,0.36,Ultra Instinct saved you. It doesn't protect her. And you can't punch him.
+6,188,510.21,514.71,4.5,"hero face + HUD PUNCH HIM = A DECISION, DECISION + ULTRA INSTINCT: OFF",rule panel; hero blank face,CU + HUD,yes,"front, push-in",street,CU,static,1,1.0,"And you can't punch him. The moment you decide to, it's gone. So you don't decide to hit anybody."
+6,189,514.71,518.71,4.0,stranger with cap and chips PUNCH (X) vs CATCH,decision icons flip from PUNCH to CATCH,MS + HUD,yes,"eye level, static","yard, truck",CU,static,0,0.39,So you don't decide to hit anybody. You just want the gun. Kid! That was insane!
+6,190,518.71,519.38,0.67,"hero dashes in, stranger's arm","hero blur in, stranger holds blade",MS,no,"eye level, whip","yard, truck, white fence",MS,tilt-up,0,0.21,Kid! That was insane!
+6,191,519.38,519.96,0.58,"hero vs stranger, motion","hero leaps, grabs stranger's arm",WS,no,"eye level, handheld",yard,WS,pan-right,0,0.12,Kid! That was insane!
+6,192,519.96,520.71,0.75,"hero grabs blade, spinning","hero spins, mover steps back",MS,no,"eye level, whip",yard,MS,pan-left,0,0.26,Kid! That was insane!
+6,193,520.71,521.88,1.17,stranger flung to ground,"stranger falls, shoes up",WS,no,"eye level, static",yard,WS,push-in,0,0.13,Kid! That was insane!
+6,194,521.88,522.88,1.0,"hero poses (ghost image), arms out",hero ghost trail then solid pose,MS,no,"low, static",truck side,MS,drift,0,0.21,Kid! That was insane!
+6,195,522.88,526.88,4.0,"stranger on ground, hero crouches",mover and stranger down,WS,no,"eye level, static","yard, truck",ENV,drift,0,0.0,Kid! That was insane!
+6,196,526.88,529.42,2.54,"group: mover orange, woman running in, hero crouch",woman rushes in,MS,no,"eye level, handheld",yard,MS,drift,0,0.2,Kid! That was insane! You caught a gun?
+6,197,529.42,531.21,1.79,woman face + arm,"woman smiles, relieved",CU,no,"eye level, static",yard,ECU,drift,0,0.63,"You caught a gun? Technically, it was a catch."
+6,198,531.21,533.92,2.71,hero face calm,"stare, eyes blank",CU,no,"front, static",truck blue,WS,drift,0,0.86,"Technically, it was a catch. On day one, Ultra Instinct dodged her."
+6,199,533.92,538.04,4.12,"group + phone HUD THE KID WHO CAUGHT A GUN 0 to 615,336 to 3,100,000 views + comments","viral counters, group hugs hero",MS + HUD,yes,"eye level, static",yard,ENV,static,0,0.83,"On day one, Ultra Instinct dodged her."
+6,200,538.04,560.46,22.42,HUD BRAIN SCAN INCOMING MOM FEAR WANT DECIDING CATCH ✓; then wide yard (end screen LONG 22 s),hero hugged by mom; HUD resolves; wide end card,MS + HUD to WS,yes,"eye level, slow pull-out","yard, truck, SOLD",CU,drift,0,0.51,"On day one, Ultra Instinct dodged her. You were scared, so it saw a threat. But it never listened to your decisions. It listens to what you want. And right now, you want her. You'll never control it. "

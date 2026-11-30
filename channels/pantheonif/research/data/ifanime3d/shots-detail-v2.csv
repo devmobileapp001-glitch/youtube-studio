@@ -1,0 +1,129 @@
+n,start,end,dur,frames,scale,hud,head_h_med,head_cx,head_cy,luma,sat,palette,vignette,motion,pan_pct_width_s,tilt_pct_height_s,zoom_pct_s,flow_med,narration
+1,0.0,0.6,0.6,18,ENV,0,0.33,0.5,0.64,0.26,0.29,cool,0.71,pan-right,-10.1,3.4,4.22,0.64,You see the same cat walk past the door. Twice.
+2,0.6,1.2,0.6,18,WS,0,1.0,0.44,0.55,0.15,0.28,dark,0.37,push-in,-0.8,0.7,5.89,0.28,You see the same cat walk past the door. Twice.
+3,1.2,1.87,0.67,20,ENV,0,0.06,0.5,0.03,0.29,0.19,cool,0.6,pan-left,33.1,-0.7,3.92,2.76,You see the same cat walk past the door. Twice.
+4,1.87,2.43,0.57,18,CU,0,1.0,0.55,0.54,0.12,0.23,dark,0.48,static,1.8,0.3,-0.07,0.11,You see the same cat walk past the door. Twice.
+5,2.43,3.13,0.7,21,ENV,0,0.06,0.5,0.41,0.26,0.18,cool,0.59,pan-right,-26.2,3.8,7.91,1.67,You see the same cat walk past the door. Twice.
+6,3.13,4.5,1.37,40,ENV,0,0.06,0.5,0.03,0.38,0.29,warm,0.69,push-in,3.3,0.3,3.89,0.23,You see the same cat walk past the door. Twice.
+7,4.5,5.77,1.27,38,ENV,0,0.06,0.5,0.03,0.3,0.31,warm,0.52,drift,2.5,0.1,2.92,0.15,You see the same cat walk past the door. Twice.
+8,5.77,6.37,0.6,18,ENV,0,0.41,0.48,0.95,0.43,0.31,warm,0.84,push-in,-3.1,0.5,6.98,0.25,You see the same cat walk past the door. Twice.
+9,6.37,9.83,3.47,105,ENV,0,0.06,0.5,0.03,0.32,0.3,warm,0.49,drift,1.7,0.1,2.2,0.16,You see the same cat walk past the door. Twice. Same steps. Same tail flick. Same tiny sneeze.
+10,9.83,10.87,1.03,30,ENV,0,0.41,0.48,0.95,0.43,0.29,warm,0.88,push-in,1.3,0.2,3.53,0.15,Same steps. Same tail flick. Same tiny sneeze.
+11,10.87,11.57,0.7,21,ENV,0,0.06,0.5,0.03,0.28,0.33,warm,0.46,drift,-2.2,0.2,1.62,0.16,Same steps. Same tail flick. Same tiny sneeze.
+12,11.57,13.43,1.87,57,ENV,0,0.21,0.5,0.96,0.37,0.31,warm,0.74,push-in,0.7,0.2,3.01,0.17,"Same steps. Same tail flick. Same tiny sneeze. Okay, that's weird."
+13,13.43,19.9,6.47,193,ENV,0,0.07,0.5,0.03,0.27,0.3,cool,0.68,push-in,-1.3,0.2,3.1,0.17,"Okay, that's weird. At the bus stop, a man tells the sky it's a nice day. Nice day for it. Nice day for it."
+14,19.9,20.93,1.03,32,ENV,0,0.84,0.51,0.27,0.2,0.4,dark,0.46,pan-left,9.2,0.1,0.74,0.5,Nice day for it. Nice day for it.
+15,20.93,22.63,1.7,51,ENV,1,0.62,0.88,0.53,0.24,0.35,dark,0.78,pan-left,6.0,0.1,1.97,0.37,Nice day for it. Nice day for it.
+16,22.63,25.57,2.93,87,ENV,1,0.22,0.46,0.94,0.29,0.38,cool,0.72,push-in,-1.4,0.0,3.76,0.17,Nice day for it. Nice day for it. Twins. Cool. Nice day for it.
+17,25.57,30.07,4.5,135,ENV,0,0.06,0.5,0.03,0.27,0.3,cool,0.67,drift,-2.6,0.1,-0.56,0.54,"Twins. Cool. Nice day for it. Theo, those are triplets."
+18,30.07,33.73,3.67,111,ENV,0,0.1,0.5,0.5,0.35,0.35,cool,0.69,pan-right,-5.0,0.8,2.7,0.32,"Theo, those are triplets. Then you turn around too fast, and the street behind you isn't finished yet."
+19,33.73,35.17,1.43,42,ENV,0,0.06,0.5,0.03,0.3,0.25,cool,0.61,pan-right,-5.5,2.3,-1.53,0.31,"Then you turn around too fast, and the street behind you isn't finished yet."
+20,35.17,35.97,0.8,24,ENV,1,0.06,0.5,0.03,0.4,0.44,cool,0.85,drift,-0.5,0.2,0.66,0.55,"Then you turn around too fast, and the street behind you isn't finished yet."
+21,35.97,38.23,2.27,69,ENV,0,0.06,0.5,0.03,0.3,0.28,cool,0.84,pan-right,-4.5,0.8,2.55,0.27,"Then you turn around too fast, and the street behind you isn't finished yet. Windows pop in. A tree grows its leaves. A car fills in its color."
+22,38.23,41.93,3.7,111,ENV,0,0.08,0.5,0.04,0.28,0.33,cool,0.89,push-in,-2.2,1.4,3.64,0.58,"Windows pop in. A tree grows its leaves. A car fills in its color. Dude, why are you staring at a building? Because it just loaded."
+23,41.93,46.13,4.2,126,ENV,0,0.06,0.5,0.97,0.37,0.35,cool,0.77,static,-0.1,0.2,1.31,0.1,"Dude, why are you staring at a building? Because it just loaded."
+24,46.13,51.6,5.47,163,ENV,0,0.06,0.5,0.03,0.34,0.36,neutral,0.8,tilt-up,-4.7,8.9,-0.68,0.45,"Dude, why are you staring at a building? Because it just loaded. So, what if we live in a simulation? That night, you test it. You look away from your shelf, then snap back."
+25,51.6,56.73,5.13,155,ENV,1,0.92,0.35,0.39,0.18,0.36,dark,0.98,static,-0.4,0.0,1.03,0.05,"That night, you test it. You look away from your shelf, then snap back."
+27,56.77,66.27,9.5,285,CU,1,1.0,0.49,0.49,0.14,0.38,dark,0.53,static,-0.0,0.0,0.28,0.03,"That night, you test it. You look away from your shelf, then snap back. For one frame, every book is a blank gray box. It only draws what someone is looking at. In 2003, an Oxford philosopher named Ni"
+28,66.27,70.1,3.83,115,ENV,1,0.85,0.5,0.4,0.24,0.41,dark,0.1,static,0.1,-0.0,0.09,0.04,"In 2003, an Oxford philosopher named Nick Bostrom made a famous argument. If the future can run worlds like ours, we're almost certainly inside one."
+29,70.1,75.07,4.97,149,ENV,1,0.81,0.3,0.3,0.18,0.37,dark,0.63,drift,-0.7,1.5,0.75,0.14,"If the future can run worlds like ours, we're almost certainly inside one. The next morning, Theo shows up with a giant bag of rice."
+30,75.07,79.3,4.23,127,ENV,0,0.55,0.62,0.17,0.27,0.31,warm,0.87,static,1.0,0.0,-0.59,0.07,"The next morning, Theo shows up with a giant bag of rice. You said test it. So, let's test it."
+31,79.3,82.53,3.23,98,ENV,0,0.13,0.55,0.96,0.42,0.24,warm,0.61,static,-0.2,0.1,0.61,0.05,"You said test it. So, let's test it. He dumps it from the top of a chair. Thousands of grains at once."
+32,82.53,85.37,2.83,84,ENV,0,0.23,0.54,0.94,0.35,0.3,warm,0.66,push-in,-0.3,2.6,3.22,0.23,He dumps it from the top of a chair. Thousands of grains at once.
+33,85.37,86.3,0.93,28,ENV,0,0.3,0.5,0.87,0.26,0.37,warm,0.84,push-in,-0.5,0.3,5.19,0.42,He dumps it from the top of a chair. Thousands of grains at once.
+34,86.3,89.87,3.57,107,ENV,0,0.36,0.57,0.05,0.27,0.34,warm,0.65,drift,-0.3,0.7,2.34,0.16,He dumps it from the top of a chair. Thousands of grains at once. And the whole world stutters.
+35,89.87,91.13,1.27,39,ENV,0,0.09,0.5,0.97,0.36,0.28,warm,0.72,push-in,-2.2,0.0,3.39,0.17,"And the whole world stutters. Too much at once, and it lags. Everyone freezes. Except you."
+36,91.13,92.6,1.47,43,ENV,0,0.28,0.52,0.88,0.31,0.34,warm,0.51,static,0.0,0.1,3.09,0.09,"Too much at once, and it lags. Everyone freezes. Except you."
+37,92.6,94.1,1.5,45,ENV,0,0.85,0.78,0.35,0.27,0.31,warm,0.66,static,0.5,0.2,1.82,0.07,"Too much at once, and it lags. Everyone freezes. Except you."
+38,94.1,97.9,3.8,114,ENV,0,0.79,0.73,0.36,0.27,0.32,warm,0.6,drift,1.0,0.3,0.96,0.14,"Too much at once, and it lags. Everyone freezes. Except you. Whoa! Did the kitchen just buffer?"
+39,97.9,100.7,2.8,84,ENV,0,0.28,0.54,0.95,0.37,0.3,warm,0.57,static,0.0,0.1,1.46,0.05,Whoa! Did the kitchen just buffer? You saw that?
+40,100.7,102.03,1.33,41,ENV,0,0.24,0.62,0.92,0.3,0.31,warm,0.93,static,-0.1,0.2,2.21,0.1,You saw that? I saw you teleport two steps to the left.
+41,102.03,105.47,3.43,102,ENV,0,0.69,0.72,0.28,0.28,0.32,warm,0.75,static,-0.8,-0.0,1.19,0.05,I saw you teleport two steps to the left. But every glitch you use leaves a little mark. You don't notice it. Not yet.
+42,105.47,108.87,3.4,102,ENV,0,0.15,0.59,0.95,0.31,0.31,warm,0.95,static,0.2,0.0,0.04,0.08,But every glitch you use leaves a little mark. You don't notice it. Not yet.
+43,108.87,112.27,3.4,102,ENV,0,0.22,0.5,0.04,0.33,0.31,warm,0.68,static,0.4,0.1,0.96,0.06,But every glitch you use leaves a little mark. You don't notice it. Not yet.
+44,112.27,114.1,1.83,55,ENV,1,0.06,0.5,0.03,0.37,0.34,cool,1.02,static,-1.0,-0.4,0.82,0.07,"But every glitch you use leaves a little mark. You don't notice it. Not yet. And at first, it's the best thing that's ever happened to you."
+45,114.1,115.9,1.8,54,ENV,1,0.06,0.5,0.03,0.34,0.4,cool,0.83,static,-1.5,-0.7,0.49,0.12,"And at first, it's the best thing that's ever happened to you."
+46,115.9,117.67,1.77,53,ENV,0,0.38,0.53,0.94,0.36,0.39,cool,0.86,static,0.1,0.2,2.38,0.09,"Hit the vending machine on the exact right frame, and it drops two sodas. Then four. Then nine."
+47,117.67,118.37,0.7,21,ENV,0,0.69,0.51,0.88,0.34,0.42,cool,0.7,push-in,-0.9,-1.1,6.28,0.38,"Hit the vending machine on the exact right frame, and it drops two sodas. Then four. Then nine."
+48,118.37,118.97,0.6,18,ENV,1,0.06,0.5,0.03,0.38,0.37,cool,0.74,push-in,-2.7,-0.3,7.66,0.26,"Hit the vending machine on the exact right frame, and it drops two sodas. Then four. Then nine."
+49,118.97,120.07,1.1,33,ENV,0,0.66,0.45,0.22,0.38,0.35,cool,2.2,push-in,-0.2,-0.9,4.72,0.17,"Hit the vending machine on the exact right frame, and it drops two sodas. Then four. Then nine."
+50,120.07,120.83,0.77,24,ENV,1,0.35,0.56,0.95,0.35,0.39,cool,1.02,push-in,-0.2,-0.5,4.18,0.2,"Hit the vending machine on the exact right frame, and it drops two sodas. Then four. Then nine."
+51,120.83,123.13,2.3,69,ENV,0,0.64,0.47,0.19,0.39,0.33,cool,1.17,drift,0.2,0.4,0.63,0.25,"Hit the vending machine on the exact right frame, and it drops two sodas. Then four. Then nine."
+52,123.13,124.13,1.0,30,ENV,0,0.06,0.5,0.03,0.4,0.32,cool,1.17,push-in,-2.3,-0.3,3.51,0.17,
+53,124.13,129.2,5.07,151,ENV,1,0.49,0.57,0.94,0.33,0.38,cool,0.77,static,0.1,-0.2,0.79,0.06,"In the lunch line, you wait until nobody's looking. And suddenly, you're at the front."
+54,129.2,130.87,1.67,50,ENV,0,0.06,0.5,0.03,0.36,0.3,warm,0.7,static,0.9,0.0,1.02,0.05,"In the lunch line, you wait until nobody's looking. And suddenly, you're at the front."
+55,130.87,132.83,1.97,60,ENV,0,0.06,0.5,0.03,0.37,0.28,warm,0.68,static,-1.1,-0.1,2.29,0.11,"In the lunch line, you wait until nobody's looking. And suddenly, you're at the front. Weren't you just... Never mind."
+56,132.83,134.43,1.6,48,ENV,0,0.06,0.5,0.03,0.42,0.27,warm,0.94,static,-0.1,0.0,1.14,0.05,Weren't you just... Never mind.
+57,134.43,137.87,3.43,102,ENV,1,0.06,0.5,0.03,0.37,0.33,cool,0.86,static,-0.8,-0.2,1.45,0.08,Weren't you just... Never mind. You learn to drop your phone on the exact right frame. Two phones hit the floor.
+58,137.87,139.47,1.6,48,ENV,1,0.06,0.5,0.03,0.32,0.45,cool,0.63,drift,-0.0,-0.6,2.45,0.14,You learn to drop your phone on the exact right frame. Two phones hit the floor.
+59,139.47,141.13,1.67,51,ENV,1,0.39,0.57,0.06,0.37,0.34,cool,1.14,static,0.0,-0.1,2.52,0.12,You learn to drop your phone on the exact right frame. Two phones hit the floor. Okay. Do that with my 20 bucks.
+60,141.13,143.97,2.83,84,ENV,1,0.06,0.5,0.03,0.36,0.46,cool,0.92,static,-0.0,0.2,0.71,0.08,Okay. Do that with my 20 bucks. Counterfeiting is still a crime in a simulation.
+61,143.97,157.7,13.73,412,ENV,0,0.32,0.5,0.96,0.28,0.33,cool,0.7,static,-0.2,0.0,0.67,0.1,"Counterfeiting is still a crime in a simulation. You even try walking through a wall. Halfway works. Please tell me you can get out of there. Define out. Behind the school, there's a corner nobody fin"
+62,157.7,161.4,3.7,111,ENV,0,0.26,0.54,0.96,0.41,0.37,warm,0.61,static,0.3,0.1,0.26,0.04,"Behind the school, there's a corner nobody finished building. Run into it at the right angle, and the wall launches you onto the roof."
+63,161.4,163.67,2.27,68,ENV,0,0.06,0.5,0.03,0.3,0.39,green,0.84,pan-right,-17.5,0.4,2.63,1.24,"Run into it at the right angle, and the wall launches you onto the roof."
+64,163.67,165.47,1.8,54,ENV,0,0.12,0.51,0.96,0.42,0.37,warm,0.55,drift,-0.4,0.4,-0.38,0.19,"Run into it at the right angle, and the wall launches you onto the roof. That is not how jumping works. It is now."
+65,165.47,168.0,2.53,76,ENV,0,0.06,0.5,0.03,0.29,0.4,cool,0.9,static,-0.0,0.0,1.95,0.06,That is not how jumping works. It is now.
+66,168.0,174.37,6.37,191,ENV,0,0.08,0.5,0.97,0.48,0.36,warm,0.45,static,-0.6,0.2,0.34,0.1,"That is not how jumping works. It is now. And from up there, the hills on the horizon look strangely flat. That weekend, you want to know how big the world really is."
+67,174.37,176.2,1.83,55,ENV,0,0.83,0.51,0.36,0.19,0.33,dark,0.4,push-in,0.2,0.4,9.59,0.26,"That weekend, you want to know how big the world really is."
+68,176.2,188.53,12.33,371,ENV,0,0.23,0.42,0.93,0.34,0.43,neutral,0.55,drift,-0.1,0.1,0.43,0.38,"That weekend, you want to know how big the world really is. So you keep driving, past the last gas station, past the last sign, until the road just ends."
+69,188.53,193.0,4.47,133,ENV,0,0.07,0.5,0.97,0.43,0.43,cool,0.81,static,-0.3,0.0,0.36,0.04,"So you keep driving, past the last gas station, past the last sign, until the road just ends. The sky is a wall. The sky is a wall."
+70,193.0,194.93,1.93,59,ENV,0,0.55,0.32,0.83,0.29,0.39,neutral,0.77,drift,-0.6,-0.2,2.99,0.14,The sky is a wall. The sky is a wall. You throw a rock at the clouds. Plink.
+71,194.93,195.93,1.0,30,ENV,0,0.06,0.5,0.03,0.45,0.45,neutral,0.59,push-in,-0.3,5.2,11.7,0.87,You throw a rock at the clouds. Plink.
+72,195.93,197.07,1.13,33,ENV,0,0.65,0.36,0.83,0.25,0.37,neutral,0.77,static,-0.8,-0.2,2.76,0.11,You throw a rock at the clouds. Plink. They didn't even make it round.
+73,197.07,204.83,7.77,234,ENV,0,0.2,0.46,0.96,0.4,0.44,cool,0.76,pan-left,4.5,-0.0,-0.79,0.28,"They didn't even make it round. Okay. I believe you. I really, really believe you."
+74,204.83,211.43,6.6,198,ENV,0,1.0,0.5,0.53,0.23,0.35,dark,0.3,static,-0.5,-0.0,0.22,0.08,"At dinner, your mom sets the table. One plate. Just hers. Mom, you forgot me."
+75,211.43,213.57,2.13,63,ENV,0,1.0,0.3,0.55,0.27,0.32,warm,0.53,static,0.2,0.1,1.68,0.06,"Mom, you forgot me."
+76,213.57,217.1,3.53,106,ENV,0,0.69,0.78,0.26,0.26,0.32,warm,0.59,static,-1.9,-0.0,0.92,0.12,"Mom, you forgot me. Oh, sweetie. I didn't even see you come in. Above your head, there's a number you've never seen before."
+77,217.1,221.6,4.5,135,ENV,0,1.0,0.28,0.53,0.28,0.31,warm,0.54,static,0.1,0.1,0.75,0.03,"Above your head, there's a number you've never seen before. At Harvard, scientists ask people to count basketball passes in a video."
+78,221.6,231.87,10.27,308,ENV,0,0.86,0.52,0.8,0.31,0.24,warm,0.49,static,-0.0,0.1,0.84,0.07,"At Harvard, scientists ask people to count basketball passes in a video. Half of them never saw a man in a gorilla suit walk right through the middle."
+79,231.87,233.9,2.03,61,ENV,0,0.41,0.44,0.91,0.3,0.34,warm,0.67,static,0.0,0.1,2.0,0.07,Half of them never saw a man in a gorilla suit walk right through the middle. Brains skip what they don't expect. That's why nobody else sees the glitches.
+80,233.9,247.63,13.73,413,ENV,0,0.06,0.5,0.33,0.25,0.34,dark,0.64,static,0.0,0.0,1.32,0.07,"Brains skip what they don't expect. That's why nobody else sees the glitches. And now, they're starting to skip you. Theo? Here. Great. That's everyone. I'm right here. Even cameras start skipping you"
+81,247.63,248.67,1.03,30,ENV,0,1.0,0.5,0.49,0.39,0.23,warm,0.7,static,-0.4,0.2,2.39,0.1,Even cameras start skipping you.
+82,248.67,248.97,0.3,9,ENV,0,1.0,0.5,0.5,0.46,0.16,warm,0.46,drift,-0.6,-1.7,1.44,0.14,Even cameras start skipping you.
+83,248.97,269.27,20.3,609,ENV,1,0.87,0.5,0.28,0.19,0.36,dark,0.69,static,-0.1,0.0,0.99,0.06,"Even cameras start skipping you. Dude, you're buffering. Then your reflection starts running late. Half a second. Then a whole one. In a game, when the system finds a bug, it fixes it. And in this wor"
+84,269.27,282.67,13.4,402,ENV,0,0.11,0.49,0.96,0.29,0.29,cool,0.71,drift,-3.1,-0.3,1.05,0.41,"And in this world, the bug is you. So you stop. No more glitches. For two whole weeks. But you can't stop seeing them. Glitches show up right before something breaks. And right under that one, someone"
+85,282.67,284.77,2.1,63,ENV,0,0.12,0.5,0.97,0.34,0.3,cool,0.94,static,0.0,-0.2,2.62,0.1,You promised yourself no more glitches. Your legs didn't get the memo.
+86,284.77,311.6,26.83,805,ENV,0,0.11,0.5,0.96,0.29,0.31,cool,0.63,static,-0.1,0.0,0.62,0.12,You promised yourself no more glitches. Your legs didn't get the memo. You pull her back. The pot smashes right where she was standing. Thank you. I... Sorry. Have we met? She's looking right through 
+87,311.6,314.77,3.17,95,ENV,0,0.06,0.5,0.03,0.5,0.44,warm,1.06,static,-0.1,0.1,0.96,0.04,You missed practice. Again.
+88,314.77,318.47,3.7,111,ENV,0,0.06,0.5,0.03,0.5,0.44,warm,0.79,static,-0.0,0.1,0.83,0.04,"You missed practice. Again. Theo, what happens when nobody sees me at all? Do I just get deleted?"
+89,318.47,320.53,2.07,63,ENV,0,0.06,0.5,0.03,0.47,0.47,warm,0.82,static,-0.3,0.1,1.67,0.07,"Do I just get deleted? Then I'll just keep looking at you. Forever, weirdo."
+90,320.53,322.63,2.1,63,ENV,0,0.06,0.5,0.03,0.5,0.42,warm,0.93,static,-0.0,0.3,1.73,0.06,"Then I'll just keep looking at you. Forever, weirdo."
+91,322.63,326.17,3.53,105,ENV,0,0.06,0.5,0.03,0.49,0.44,warm,1.12,static,-0.1,0.2,1.46,0.05,"Then I'll just keep looking at you. Forever, weirdo."
+92,326.17,328.9,2.73,82,ENV,0,0.06,0.5,0.03,0.5,0.43,warm,0.94,static,-0.0,0.1,1.04,0.04,"Then I'll just keep looking at you. Forever, weirdo. You laugh. But you don't really believe him."
+93,328.9,333.77,4.87,146,ENV,0,0.11,0.49,0.97,0.49,0.46,warm,1.07,static,-0.1,0.1,0.52,0.04,You laugh. But you don't really believe him.
+94,333.77,337.9,4.13,124,ENV,0,0.06,0.5,0.03,0.24,0.24,dark,0.91,static,-0.5,0.0,0.7,0.04,"You laugh. But you don't really believe him. Three nights later, you stop at the corner store for snacks. The number over your head says nine."
+95,337.9,340.1,2.2,66,ENV,0,0.19,0.41,0.94,0.24,0.29,dark,1.09,static,-0.1,-0.0,0.93,0.04,The number over your head says nine.
+96,340.1,340.83,0.73,23,ENV,0,0.26,0.49,0.96,0.24,0.27,dark,1.0,push-in,-0.8,-1.8,5.39,0.24,The number over your head says nine. Nobody move. Open the register.
+97,340.83,345.5,4.67,139,ENV,0,0.43,0.51,0.13,0.22,0.34,dark,0.92,pan-right,-20.8,0.0,1.56,1.15,Nobody move. Open the register.
+98,345.5,351.47,5.97,179,ENV,0,0.19,0.5,0.94,0.29,0.26,cool,0.78,static,0.3,0.4,0.98,0.06,"Nobody move. Open the register. Theo steps in front of the cashier. Hey, easy. Nobody needs to be a hero."
+99,351.47,358.97,7.5,225,ENV,0,0.42,0.5,0.42,0.21,0.3,dark,0.84,static,0.0,0.0,0.19,0.05,"Hey, easy. Nobody needs to be a hero. The gun swings toward Theo. One more glitch, and you could be gone for good. But you know the rule. Too much at once, and it lags."
+100,358.97,360.7,1.73,52,ENV,0,0.27,0.39,0.06,0.25,0.31,cool,0.77,static,-0.2,0.4,1.92,0.07,"But you know the rule. Too much at once, and it lags."
+101,360.7,361.77,1.07,32,ENV,0,0.78,0.73,0.79,0.17,0.28,dark,0.83,push-in,2.0,1.5,10.85,0.36,"But you know the rule. Too much at once, and it lags. He pulls the trigger, just as you tear down the whole shelf."
+102,361.77,362.53,0.77,24,ENV,0,0.38,0.24,0.65,0.28,0.35,cool,0.73,push-in,-0.4,-0.1,9.22,0.29,"He pulls the trigger, just as you tear down the whole shelf."
+103,362.53,366.83,4.3,129,ENV,0,0.06,0.5,0.03,0.26,0.19,cool,0.57,drift,-3.1,0.7,1.55,0.3,"He pulls the trigger, just as you tear down the whole shelf. And the world freezes."
+104,366.83,368.17,1.33,39,WS,0,1.0,0.43,0.56,0.15,0.26,dark,0.36,drift,-0.6,0.8,2.84,0.15,Everything moves in slow motion. Everything except you.
+105,368.17,369.5,1.33,40,ENV,0,0.85,0.49,0.63,0.23,0.29,dark,1.03,pan-right,-4.7,1.5,1.68,0.33,Everything moves in slow motion. Everything except you.
+106,369.5,370.63,1.13,35,MS,0,1.0,0.55,0.54,0.12,0.2,dark,0.47,static,0.9,0.7,0.03,0.08,Everything moves in slow motion. Everything except you.
+107,370.63,374.07,3.43,102,ENV,0,0.06,0.5,0.03,0.29,0.2,warm,0.6,pull-out,-0.8,-0.7,-10.73,0.4,"Everything moves in slow motion. Everything except you. In the real world, nobody can dodge a bullet."
+108,374.07,378.5,4.43,133,ENV,0,0.09,0.49,0.97,0.3,0.21,warm,0.66,pan-left,9.0,1.7,1.79,0.55,"In the real world, nobody can dodge a bullet."
+109,378.5,389.27,10.77,323,ENV,0,0.06,0.5,0.03,0.28,0.19,cool,0.68,drift,1.1,-0.1,2.46,0.34,"In the real world, nobody can dodge a bullet. But this isn't the real world. You push Theo to the floor, out of the bullet's path. You pull the gun right out of his hand."
+110,389.27,393.4,4.13,124,ENV,0,0.09,0.5,0.97,0.25,0.18,dark,0.76,drift,-2.5,1.4,2.48,0.2,You pull the gun right out of his hand. Then the frames catch up.
+111,393.4,394.13,0.73,23,ENV,0,0.75,0.38,0.86,0.24,0.28,dark,0.64,pull-out,0.7,0.9,-8.0,0.4,Then the frames catch up.
+112,394.13,395.23,1.1,33,ENV,0,0.33,0.49,0.12,0.17,0.22,dark,0.52,drift,2.1,2.3,-1.03,0.47,Then the frames catch up.
+113,395.23,395.73,0.5,15,ENV,0,0.38,0.59,0.9,0.24,0.26,dark,1.1,push-in,2.7,3.6,6.08,0.4,Then the frames catch up.
+114,395.73,396.17,0.43,12,ENV,0,0.52,0.69,0.17,0.24,0.32,dark,0.81,push-in,-0.1,-1.4,6.24,0.25,Then the frames catch up.
+115,396.17,399.53,3.37,102,ENV,0,0.46,0.42,0.5,0.23,0.31,dark,0.71,drift,0.0,0.0,-0.05,0.17,Then the frames catch up. What? Where's my... Theo is okay. The cashier is okay.
+116,399.53,402.53,3.0,90,ENV,0,0.35,0.52,0.1,0.22,0.25,dark,0.74,static,0.1,-0.0,0.6,0.05,Theo is okay. The cashier is okay. And you are fading.
+117,402.53,406.33,3.8,114,ENV,0,0.19,0.53,0.36,0.24,0.27,dark,0.67,drift,0.6,-0.1,0.29,0.26,And you are fading. Where'd the other kid go?
+118,406.33,411.17,4.83,144,ENV,0,0.65,0.34,0.8,0.23,0.21,dark,0.6,static,0.1,-1.0,0.46,0.07,Where'd the other kid go? Three percent. Two. One. Hey! Hey! I see you!
+119,411.17,417.57,6.4,192,ENV,0,0.74,0.54,0.53,0.23,0.18,dark,1.09,static,0.0,0.1,0.18,0.03,Hey! Hey! I see you! I'm not taking my eyes off you. Not for one second.
+120,417.57,422.27,4.7,141,ENV,0,0.06,0.5,0.03,0.26,0.21,cool,0.66,static,-0.1,0.0,0.29,0.07,I'm not taking my eyes off you. Not for one second. It only draws what someone is looking at. You're staring.
+121,422.27,423.87,1.6,48,ENV,0,0.06,0.5,0.03,0.29,0.2,green,0.58,static,0.0,0.1,1.12,0.04,"You're staring. Forever, remember? Weirdo."
+122,423.87,426.6,2.73,82,ENV,0,0.06,0.5,0.03,0.3,0.19,green,0.69,static,0.0,0.0,0.92,0.03,"Forever, remember? Weirdo."
+123,426.6,427.63,1.03,32,ENV,0,0.06,0.5,0.03,0.29,0.2,cool,0.6,static,0.0,0.0,1.98,0.06,"Forever, remember? Weirdo."
+124,427.63,432.53,4.9,147,ENV,0,1.0,0.57,0.45,0.22,0.34,dark,0.35,static,-0.1,-0.5,0.62,0.11,"Forever, remember? Weirdo. Outside, police lights wash over the street. So, is the moon real?"
+125,432.53,434.93,2.4,72,ENV,0,1.0,0.65,0.47,0.33,0.28,cool,0.54,static,0.0,-0.2,0.64,0.05,"So, is the moon real? You look up. The moon flickers, then finishes loading."
+126,434.93,436.0,1.07,31,ENV,0,0.13,0.42,0.04,0.41,0.26,cool,0.79,drift,0.9,-0.7,-0.35,0.37,"You look up. The moon flickers, then finishes loading."
+127,436.0,439.1,3.1,93,ENV,1,0.53,0.5,0.2,0.16,0.53,dark,0.17,static,0.0,0.0,0.0,0.03,"You look up. The moon flickers, then finishes loading."
+128,439.1,444.57,5.47,164,ENV,0,0.46,0.52,0.8,0.23,0.29,dark,0.51,static,-0.0,0.1,0.97,0.09,"You look up. The moon flickers, then finishes loading. Maybe the world is fake, but the people who keep looking at you aren't. Would you want to know if the world was fake? Tell us in the comments."
+129,444.57,455.1,10.53,316,CU,1,1.0,0.5,0.47,0.12,0.48,dark,0.93,static,-0.0,0.6,0.24,0.1,Would you want to know if the world was fake? Tell us in the comments. And if you'd have seen the glitches too. Hit like and subscribe for more What Ifs.

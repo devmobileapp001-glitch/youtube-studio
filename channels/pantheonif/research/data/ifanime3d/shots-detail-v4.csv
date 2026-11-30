@@ -1,0 +1,179 @@
+n,start,end,dur,frames,scale,hud,head_h_med,head_cx,head_cy,luma,sat,palette,vignette,motion,pan_pct_width_s,tilt_pct_height_s,zoom_pct_s,flow_med,narration
+1,0.0,2.21,2.21,54,CU,0,0.36,0.37,0.78,0.34,0.4,cool,1.06,push-in,1.7,1.4,4.08,0.33,"You wake up tomorrow, and there's a glowing blue window floating over your bed."
+2,2.21,4.21,2.0,48,ENV,1,0.27,0.51,0.19,0.36,0.49,cool,0.93,push-in,0.5,2.2,4.84,0.19,"You wake up tomorrow, and there's a glowing blue window floating over your bed."
+3,4.21,6.62,2.42,57,ENV,1,0.36,0.61,0.24,0.35,0.44,cool,1.05,push-in,-0.9,0.9,4.98,0.16,"You wake up tomorrow, and there's a glowing blue window floating over your bed. It's asking if you want to become a player."
+4,6.62,6.75,0.12,3,ENV,1,0.37,0.41,0.75,0.41,0.44,cool,1.22,push-in,4.1,5.0,32.58,0.96,
+6,6.79,7.21,0.42,11,WS,0,0.41,0.4,0.8,0.49,0.49,cool,1.15,push-in,2.1,2.1,16.22,0.85,That's the system from solo leveling.
+7,7.21,9.29,2.08,49,WS,1,0.15,0.04,0.94,0.42,0.36,cool,0.99,push-in,5.2,1.3,3.54,0.4,That's the system from solo leveling. Your life now works like a video game.
+8,9.29,13.58,4.29,104,MS,1,0.2,0.93,0.63,0.35,0.43,cool,0.52,drift,-1.0,-0.6,-0.18,0.46,"Your life now works like a video game. You level up, and there's no cap."
+9,13.58,15.0,1.42,33,ENV,1,0.0,0.0,0.0,0.49,0.42,cool,0.96,pan-left,5.4,-0.4,-0.1,0.72,"You level up, and there's no cap. You could lift a car, learn anything in a weekend, walk through doors nobody else can open."
+10,15.0,16.79,1.79,43,ENV,0,0.06,0.09,0.07,0.58,0.23,cool,1.33,pan-left,7.4,0.6,-4.04,0.67,"You could lift a car, learn anything in a weekend, walk through doors nobody else can open."
+11,16.79,19.21,2.42,59,ENV,1,0.82,0.32,0.5,0.27,0.71,cool,0.26,push-in,-0.6,1.0,9.04,0.3,"You could lift a car, learn anything in a weekend, walk through doors nobody else can open. But the system gives orders."
+12,19.21,23.0,3.79,90,CU,0,0.31,0.95,0.32,0.29,0.59,neutral,0.65,pull-out,0.2,-1.2,-5.43,0.17,"But the system gives orders. Ignore them, and it punishes you."
+13,23.0,25.96,2.96,72,ENV,0,0.06,0.09,0.06,0.56,0.27,cool,0.97,static,-1.0,0.1,1.12,0.1,"Ignore them, and it punishes you. So what if you actually got it? Let's level you up. Because one of your five stats is far more dangerous than the other four."
+14,25.96,29.83,3.88,93,CU,1,0.57,0.61,0.29,0.46,0.43,cool,1.56,static,0.1,0.3,1.24,0.08,Because one of your five stats is far more dangerous than the other four.
+15,29.83,31.12,1.29,30,ENV,0,0.06,0.09,0.06,0.5,0.3,cool,0.83,push-in,-4.4,4.5,3.59,0.47,It's not strength.
+16,31.12,32.54,1.42,34,ENV,0,0.15,0.77,0.45,0.56,0.37,cool,1.05,drift,2.9,0.4,0.08,0.34,"It's not strength. Here's how it works. The system gives you a status screen, like a character in a game."
+17,32.54,36.33,3.79,92,ENV,0,0.0,0.0,0.0,0.52,0.32,cool,0.72,pan-left,6.7,-0.1,0.77,0.49,"The system gives you a status screen, like a character in a game."
+18,36.33,39.0,2.67,63,WS,0,0.57,0.78,0.76,0.48,0.41,cool,1.35,static,-0.4,-0.0,2.8,0.11,"Level one, five stats."
+19,39.0,43.25,4.25,102,ENV,0,0.19,0.82,0.89,0.58,0.26,neutral,1.11,drift,-1.9,0.5,1.85,0.16,"Strength. Agility, which is how fast your body reacts."
+20,43.25,49.12,5.88,141,MS,0,0.16,0.55,0.31,0.56,0.33,cool,1.12,pan-right,-7.8,0.6,0.62,0.56,"Agility, which is how fast your body reacts. Vitality. How much damage you can take. Sense, which sharpens your senses. And intelligence."
+21,49.12,50.67,1.54,37,CU,0,0.49,0.4,0.52,0.53,0.29,cool,1.33,push-in,6.0,-2.3,7.09,0.58,And intelligence. Let's say a normal adult scores about 10 in each one.
+22,50.67,56.46,5.79,140,CU,0,0.58,0.81,0.51,0.51,0.29,cool,0.95,drift,-0.4,0.2,1.21,0.13,"Let's say a normal adult scores about 10 in each one. That's you, right now. There are two ways to raise them."
+23,56.46,60.04,3.58,85,ENV,0,0.07,0.08,0.96,0.57,0.22,cool,1.27,drift,0.7,0.3,1.55,0.32,"There are two ways to raise them. Every time you level up, all five go up by one, and your body fully heals."
+24,60.04,60.79,0.75,18,ENV,0,0.16,0.66,0.8,0.58,0.22,cool,1.08,drift,0.8,-1.3,0.71,0.14,"Every time you level up, all five go up by one, and your body fully heals."
+25,60.79,65.54,4.75,114,CU,1,0.58,0.79,0.48,0.48,0.32,cool,1.03,drift,1.3,-1.4,0.35,0.16,"Every time you level up, all five go up by one, and your body fully heals. Every bruise, every bit of tiredness."
+26,65.54,69.62,4.08,98,ENV,0,0.07,0.75,0.54,0.57,0.25,cool,1.35,drift,0.7,-0.1,2.9,0.14,"Every bruise, every bit of tiredness. Gone. And once a day, you get three free points to put wherever you want."
+27,69.62,73.92,4.29,103,MS,0,0.58,0.29,0.46,0.49,0.35,cool,1.49,static,-0.6,0.0,1.66,0.12,"And once a day, you get three free points to put wherever you want. But in the series, levels come from one thing."
+28,73.92,78.58,4.67,113,ENV,1,1.0,0.5,0.48,0.15,0.81,dark,0.43,static,-0.3,-0.4,0.7,0.11,"But in the series, levels come from one thing. Killing monsters. And in real life, the scariest thing on your street is a pigeon."
+29,78.58,82.83,4.25,102,ENV,0,0.05,0.18,0.75,0.6,0.24,cool,0.99,drift,1.8,0.1,0.05,0.15,"And in real life, the scariest thing on your street is a pigeon. So for now, the only way up is the hard way."
+30,82.83,86.17,3.33,79,CU,0,0.33,0.51,0.48,0.57,0.28,green,1.53,pan-left,8.3,0.1,-0.53,0.63,"So for now, the only way up is the hard way."
+31,86.17,88.75,2.58,62,CU,1,0.36,0.72,0.42,0.41,0.39,cool,1.59,pan-left,6.8,0.5,0.75,0.53,"So for now, the only way up is the hard way. The first thing it gives you is a job. The daily quest."
+32,88.75,90.5,1.75,42,ENV,0,0.5,0.65,0.46,0.44,0.42,cool,1.72,drift,-1.5,3.0,-0.26,0.26,The daily quest. A hundred push-ups.
+33,90.5,95.42,4.92,118,CU,1,0.5,0.24,0.72,0.47,0.4,cool,0.86,drift,-2.1,-0.5,-1.29,0.31,A hundred push-ups. A hundred sit-ups. A hundred squats. And a 10 kilometer run.
+34,95.42,100.62,5.21,125,ENV,0,0.5,0.88,0.41,0.52,0.35,cool,0.76,static,-0.5,0.4,1.65,0.09,And a 10 kilometer run. Every day. You get 24 hours. That's a lot more than it sounds.
+35,100.62,107.5,6.88,165,ENV,1,1.0,0.5,0.48,0.14,0.81,dark,0.47,drift,-0.2,-0.3,0.43,0.17,That's a lot more than it sounds. Harvard researchers followed over a thousand firefighters for 10 years. The ones who could do 40 push-ups had 96% fewer heart problems than the ones who couldn't do 1
+36,107.5,114.12,6.62,159,ENV,0,0.06,0.07,0.06,0.52,0.32,cool,0.97,drift,1.0,1.0,-0.26,0.57,The ones who could do 40 push-ups had 96% fewer heart problems than the ones who couldn't do 10.
+37,114.12,119.71,5.58,135,ENV,0,0.06,0.09,0.06,0.58,0.37,cool,1.45,drift,-0.2,-0.0,2.66,0.12,40 was the healthy number. The system wants a hundred. Before breakfast. And the run alone takes a normal person about an hour.
+38,119.71,123.21,3.5,84,ENV,0,0.06,0.08,0.06,0.58,0.37,cool,0.88,pull-out,2.7,6.7,-20.01,1.02,"And the run alone takes a normal person about an hour. So on day one, you give up at 23 push-ups."
+39,123.21,127.29,4.08,97,ENV,0,0.0,0.0,0.0,0.55,0.35,cool,1.09,pull-out,4.3,1.3,-3.29,0.52,"So on day one, you give up at 23 push-ups."
+40,127.29,128.71,1.42,35,ENV,0,0.07,0.11,0.07,0.35,0.61,neutral,1.1,push-in,-0.8,-0.2,7.0,0.36,"At midnight, the system keeps its promise."
+41,128.71,132.04,3.33,79,ENV,0,0.07,0.08,0.07,0.44,0.43,warm,0.83,static,0.1,-0.6,-0.09,0.09,"At midnight, the system keeps its promise. The penalty zone."
+42,132.04,139.08,7.04,170,ENV,0,0.05,0.08,0.06,0.61,0.3,warm,0.96,drift,0.1,-0.0,-0.24,0.18,The penalty zone. Four hours in a desert. Running from centipedes the size of a bus. And here's the real life problem.
+43,139.08,149.21,10.12,243,ENV,1,1.0,0.5,0.68,0.13,0.69,dark,0.91,static,0.3,0.1,1.8,0.09,"And here's the real life problem. You don't dream it. You actually vanish. At two in the morning, your mom checks on you. And your bed is empty. You never skip a day again."
+44,149.21,151.5,2.29,54,ENV,0,0.06,0.07,0.06,0.55,0.32,cool,0.92,drift,3.4,0.2,-0.97,0.84,You never skip a day again.
+45,151.5,154.21,2.71,66,ENV,0,0.06,0.08,0.07,0.52,0.27,cool,1.18,push-in,2.2,1.4,5.13,0.42,But finish it and the system pays you.
+46,154.21,161.58,7.38,177,WS,0,0.09,0.48,0.28,0.52,0.29,cool,1.06,pan-left,10.5,-1.4,0.13,0.73,"But finish it and the system pays you. First, a full recovery. The second the quest ends, your legs stop burning. Like you never ran."
+47,161.58,165.0,3.42,81,CU,0,0.41,0.69,0.3,0.5,0.35,cool,0.91,pan-left,4.9,0.0,-0.42,0.39,Then the three points. It doesn't sound like much. But three a day is over a thousand a year.
+48,165.0,168.33,3.33,81,ENV,1,1.0,0.5,0.48,0.18,0.77,dark,0.31,drift,-0.4,-0.5,0.78,0.24,But three a day is over a thousand a year. Put them all in one stat and a 10 becomes more than a thousand.
+49,168.33,172.79,4.46,106,ENV,0,0.0,0.0,0.0,0.53,0.27,cool,0.94,tilt-up,-0.0,6.9,1.15,0.28,Put them all in one stat and a 10 becomes more than a thousand. And some days there's a random box.
+50,172.79,175.54,2.75,66,ENV,0,0.21,0.7,0.72,0.45,0.34,cool,1.06,push-in,-0.5,-1.2,5.17,0.21,And some days there's a random box. Remember how levels only come from monsters?
+51,175.54,178.67,3.12,75,MS,0,0.24,0.51,0.66,0.48,0.31,cool,1.07,pan-right,-8.8,0.1,-1.53,0.63,"Remember how levels only come from monsters? Inside your box, there's a key."
+52,178.67,181.67,3.0,72,CU,0,0.52,0.75,0.47,0.48,0.27,cool,0.87,push-in,1.6,11.4,8.63,0.56,"Inside your box, there's a key."
+53,181.67,195.62,13.96,335,ENV,1,1.0,0.52,0.5,0.16,0.72,dark,0.51,drift,0.4,0.1,-0.76,0.13,"In the series, the system hands out keys to instant dungeons. Private worlds that only the player can enter. In our version, the key fits any door. Even your closet. Inside, something is waiting."
+54,195.62,198.29,2.67,64,CU,1,0.33,0.9,0.87,0.3,0.68,cool,0.36,push-in,-0.4,3.8,5.47,0.33,"Inside, something is waiting. A wolf."
+55,198.29,209.25,10.96,263,ENV,1,1.0,0.5,0.5,0.15,0.79,dark,0.45,drift,0.3,-0.1,0.61,0.25,A wolf. A real one can run at about 60 kilometers an hour. Usain Bolt tops out at 44. You can't outrun it. So you fight.
+56,209.25,209.67,0.42,10,MS,1,1.0,0.51,0.56,0.13,0.83,dark,0.81,pull-out,-1.9,-6.6,-10.18,0.83,
+57,209.67,213.21,3.54,86,CU,1,1.0,0.55,0.52,0.11,0.87,dark,0.62,drift,-0.0,-0.1,2.76,0.24,"And right when you're losing,"
+58,213.21,214.29,1.08,25,WS,1,1.0,0.64,0.46,0.2,0.74,dark,1.09,push-in,-1.3,1.0,8.17,0.47,that's the trick nobody tells you about.
+59,214.29,217.08,2.79,68,WS,1,1.0,0.76,0.52,0.27,0.69,cool,1.31,pan-left,9.0,0.2,-0.02,0.76,that's the trick nobody tells you about. A level up heals you completely.
+60,217.08,225.04,7.96,190,ENV,1,1.0,0.5,0.52,0.17,0.8,dark,0.46,drift,-0.2,-0.8,0.5,0.41,A level up heals you completely. Even in the middle of a fight. So the wolves keep coming and you keep getting stronger. Level 5.
+61,225.04,227.54,2.5,60,MS,1,0.86,0.17,0.74,0.3,0.68,cool,0.44,pan-right,-9.1,-2.0,-4.95,1.02,Level 5. 10.
+62,227.54,229.12,1.58,38,ENV,1,1.0,0.85,0.56,0.32,0.63,cool,0.59,pan-left,12.2,0.9,-1.78,0.88,"15. By the end of the night,"
+63,229.12,236.42,7.29,175,ENV,1,1.0,0.59,0.62,0.13,0.81,dark,0.82,drift,-0.0,2.4,0.41,0.21,"By the end of the night, you take down the boss of the dungeon with your bare hands."
+64,236.42,237.33,0.92,23,ECU,1,1.0,0.7,0.57,0.18,0.77,dark,1.16,push-in,5.7,-1.3,5.37,0.43,
+65,237.33,237.75,0.42,9,ENV,1,1.0,0.9,0.54,0.32,0.63,cool,0.83,pan-left,11.0,-3.5,-5.66,0.78,Level 18.
+66,237.75,239.33,1.58,39,ENV,1,0.18,0.2,0.92,0.32,0.63,cool,0.52,pan-left,10.5,-7.2,-0.66,0.8,Level 18. You walk out of your closet at sunrise.
+67,239.33,244.67,5.33,127,ENV,0,0.0,0.0,0.0,0.53,0.22,cool,1.04,drift,-1.1,-0.0,1.55,0.15,You walk out of your closet at sunrise. And the system has your daily quest ready. That's your new life.
+68,244.67,246.38,1.71,41,ENV,1,0.06,0.08,0.07,0.4,0.38,cool,0.96,static,0.0,0.0,-0.08,0.04,That's your new life. Monsters at night.
+69,246.38,247.58,1.21,30,ENV,0,0.0,0.0,0.0,0.54,0.27,cool,1.0,drift,0.3,1.4,-2.03,0.64,Monsters at night. Push-ups in the morning.
+70,247.58,249.12,1.54,36,ENV,1,0.06,0.08,0.07,0.4,0.35,cool,1.0,static,-0.0,0.0,-0.21,0.02,Push-ups in the morning. And it only gets harder.
+71,249.12,259.54,10.42,250,ENV,1,1.0,0.51,0.47,0.18,0.78,dark,0.47,static,-0.2,-0.2,0.86,0.1,"And it only gets harder. Every level needs more experience than the last. In the original story, by level 60, a single level takes about nine dungeons. But you keep going."
+72,259.54,264.58,5.04,122,ENV,0,0.0,0.0,0.0,0.48,0.29,cool,1.28,drift,-0.3,-1.2,-1.13,0.12,"But you keep going. Weeks later, you're sitting on hundreds of free points. Which leaves the real question."
+73,264.58,266.58,2.0,48,MS,1,0.28,0.36,0.54,0.47,0.34,cool,1.07,push-in,-0.7,0.2,6.15,0.25,Which leaves the real question.
+74,266.58,268.79,2.21,52,WS,0,0.11,0.5,0.45,0.58,0.33,cool,0.93,pan-left,8.9,-0.9,-1.77,0.72,Where do you put them? Let's try every stat.
+75,268.79,273.17,4.38,105,CU,0,0.46,0.52,0.48,0.58,0.33,cool,2.01,push-in,-0.3,0.2,4.07,0.17,Let's try every stat. One at a time. All in.
+76,273.17,277.29,4.12,99,ENV,0,0.0,0.0,0.0,0.6,0.34,cool,0.88,pan-left,6.9,-0.7,-3.65,0.6,"Strength first. Each point makes your muscles stronger. Somewhere around 20,"
+77,277.29,281.58,4.29,104,ENV,0,0.0,0.0,0.0,0.59,0.28,cool,0.86,drift,2.9,-1.8,-1.95,0.38,"Somewhere around 20, you're lifting what world champions lift. The deadlift world record is 501 kilos."
+78,281.58,285.54,3.96,94,ENV,0,0.0,0.0,0.0,0.57,0.31,cool,0.86,push-in,0.3,-0.1,3.17,0.22,The deadlift world record is 501 kilos. Keep going and you're picking up the front of a car.
+79,285.54,288.75,3.21,77,ENV,1,0.0,0.0,0.0,0.54,0.35,cool,0.91,pan-left,5.4,-0.4,-1.65,0.66,Keep going and you're picking up the front of a car. Then the whole car.
+80,288.75,291.17,2.42,58,ENV,0,0.0,0.0,0.0,0.54,0.43,cool,1.17,drift,-1.1,1.7,2.54,0.29,Then the whole car. But here's what nobody thinks about.
+81,291.17,295.71,4.54,110,CU,0,0.3,0.63,0.85,0.59,0.26,cool,0.95,drift,1.3,0.1,1.0,0.14,But here's what nobody thinks about. The system makes you stronger. It doesn't make you heavier.
+82,295.71,297.79,2.08,49,MS,0,0.23,0.5,0.13,0.57,0.28,cool,1.06,push-in,0.5,-0.1,6.58,0.22,It doesn't make you heavier. Try to push a truck and you slide backwards.
+83,297.79,300.92,3.12,75,CU,1,0.38,0.86,0.69,0.55,0.3,cool,0.61,drift,0.7,-0.0,0.33,0.24,"Try to push a truck and you slide backwards. To push anything, your feet need grip."
+84,300.92,308.33,7.42,179,ENV,1,1.0,0.5,0.47,0.18,0.77,dark,0.49,static,-0.3,-0.3,1.1,0.06,"To push anything, your feet need grip. And grip comes from your weight. You still weigh 70 kilos. Strength gives you the power."
+85,308.33,311.96,3.62,87,MS,0,0.22,0.47,0.45,0.53,0.38,green,0.95,drift,3.2,1.1,-0.6,0.29,Strength gives you the power. Not the footing to use it. Remember that.
+86,311.96,314.33,2.38,57,ENV,0,0.63,0.95,0.29,0.53,0.34,cool,1.0,push-in,1.0,1.6,6.7,0.22,Remember that. It matters later.
+87,314.33,317.17,2.83,67,ENV,1,0.0,0.0,0.0,0.43,0.34,cool,1.19,drift,3.6,-0.5,-0.75,0.52,Agility makes your body react faster. Most people need about a quarter of a second
+88,317.17,321.79,4.62,111,ENV,1,1.0,0.5,0.48,0.15,0.79,dark,0.47,static,-0.3,-0.1,0.75,0.07,"Most people need about a quarter of a second to react to something they see. In the Olympics,"
+89,321.79,328.42,6.62,159,ENV,0,0.0,0.0,0.0,0.54,0.49,cool,1.05,push-in,3.8,0.2,3.2,0.37,"In the Olympics, a sprinter who reacts faster than a tenth of a second is disqualified for a false start. The rule says no human can."
+90,328.42,331.17,2.75,66,ENV,1,1.0,0.5,0.46,0.17,0.78,dark,0.19,static,-0.1,-0.2,0.82,0.07,"The rule says no human can. With enough agility, you'd break that rule."
+91,331.17,334.17,3.0,72,ENV,0,0.0,0.0,0.0,0.51,0.28,cool,0.9,drift,-1.3,-0.5,1.29,0.23,"With enough agility, you'd break that rule. In online games, everyone else would look like they're lagging."
+92,334.17,338.33,4.17,101,ENV,0,0.0,0.0,0.0,0.6,0.24,cool,0.6,drift,1.3,0.6,2.2,0.26,"In online games, everyone else would look like they're lagging. Until you hit a wall nobody expects."
+93,338.33,342.5,4.17,99,ENV,0,0.0,0.0,0.0,0.47,0.28,cool,0.97,static,0.6,-0.1,2.97,0.11,Until you hit a wall nobody expects. Your screen. A normal monitor shows a new picture about every 16 milliseconds.
+94,342.5,347.17,4.67,112,ENV,1,1.0,0.5,0.48,0.15,0.81,dark,0.35,static,-0.3,-0.2,0.58,0.09,A normal monitor shows a new picture about every 16 milliseconds. Get faster than that and you're the one waiting.
+95,347.17,352.0,4.83,116,ENV,0,0.0,0.0,0.0,0.45,0.31,cool,0.88,drift,-3.2,-0.4,-1.88,0.33,Get faster than that and you're the one waiting. For your own computer. So you'd stop playing games
+96,352.0,357.17,5.17,124,ENV,0,0.28,0.45,0.69,0.61,0.27,cool,1.17,pull-out,-26.2,-5.5,-16.91,2.15,So you'd stop playing games and start walking through rush hour like everyone else is standing still.
+97,357.17,362.83,5.67,137,ENV,0,0.06,0.07,0.06,0.61,0.26,cool,1.05,pan-left,4.9,-0.4,-1.33,0.44,and start walking through rush hour like everyone else is standing still. Vitality is how much your body can take and how fast it fixes itself. A broken arm normally takes six to eight weeks to heal.
+98,362.83,368.88,6.04,144,ENV,1,1.0,0.49,0.46,0.18,0.76,dark,0.47,static,-0.0,-0.2,0.72,0.07,"A broken arm normally takes six to eight weeks to heal. With high vitality, one night's sleep."
+99,368.88,370.21,1.33,33,ENV,0,0.0,0.0,0.0,0.72,0.14,warm,1.14,static,0.0,-0.4,0.54,0.08,"With high vitality, one night's sleep. In the series, the player's body even regrows a lost leg."
+100,370.21,374.46,4.25,102,ENV,1,1.0,0.5,0.47,0.15,0.81,dark,0.3,static,-0.1,-0.6,0.61,0.05,"In the series, the player's body even regrows a lost leg. You'd stop getting sick."
+101,374.46,379.38,4.92,117,ENV,0,0.07,0.08,0.07,0.52,0.26,cool,1.0,pull-out,-21.4,-1.3,-18.98,1.46,"You'd stop getting sick. The flu, food poisoning, none of it sticks. Your body treats anything toxic as something to delete."
+102,379.38,383.0,3.62,87,ENV,0,0.07,0.07,0.06,0.55,0.4,cool,1.06,drift,2.4,-0.5,0.42,0.3,Your body treats anything toxic as something to delete. Which comes with one funny side effect.
+103,383.0,385.83,2.83,69,ENV,1,0.0,0.0,0.0,0.51,0.31,cool,0.73,drift,2.5,-0.1,-0.34,0.23,Which comes with one funny side effect. Alcohol is a poison.
+104,385.83,388.42,2.58,61,CU,1,0.35,0.6,0.7,0.48,0.37,cool,0.94,drift,-2.3,1.4,2.44,0.28,"Alcohol is a poison. So you can never get drunk, not even a little."
+105,388.42,391.67,3.25,78,ENV,0,0.06,0.09,0.07,0.44,0.35,cool,0.88,pull-out,-3.8,-0.1,-16.07,0.57,"So you can never get drunk, not even a little."
+106,391.67,394.88,3.21,77,MS,0,0.27,0.49,0.55,0.56,0.39,cool,1.18,pan-left,8.2,0.2,1.94,0.62,Sense sharpens all five of your senses and it adds a sixth one.
+107,394.88,398.08,3.21,78,MS,0,0.24,0.4,0.51,0.56,0.39,green,0.99,push-in,1.5,0.3,3.8,0.17,Sense sharpens all five of your senses and it adds a sixth one. Danger. A dog's nose is thousands of times more sensitive than yours.
+108,398.08,404.5,6.42,153,ENV,0,0.14,0.2,0.86,0.59,0.27,green,0.95,push-in,-3.2,0.4,3.83,0.3,"A dog's nose is thousands of times more sensitive than yours. With enough sense, you'd catch up. You'd hear a phone vibrate two floors down."
+109,404.5,407.71,3.21,78,ENV,0,0.0,0.0,0.0,0.57,0.33,cool,1.03,tilt-down,0.0,-18.3,0.36,0.73,You'd hear a phone vibrate two floors down. And that sixth sense is the one that saves lives.
+110,407.71,411.29,3.58,85,ENV,0,0.11,0.16,0.78,0.59,0.27,green,1.0,static,0.8,-0.1,-0.28,0.09,And that sixth sense is the one that saves lives. You'd know a car is about to run the red light before the driver even moves his foot.
+111,411.29,413.71,2.42,59,ENV,1,0.12,0.75,0.83,0.48,0.37,cool,1.04,push-in,3.0,-0.5,4.36,0.36,You'd know a car is about to run the red light before the driver even moves his foot.
+112,413.71,414.25,0.54,12,ENV,0,0.03,0.08,0.76,0.58,0.29,cool,0.81,pan-left,5.2,0.2,0.16,0.43,You'd know a car is about to run the red light before the driver even moves his foot.
+113,414.25,414.33,0.08,3,ENV,1,0.68,0.44,0.54,0.42,0.52,cool,1.19,push-in,5.1,-9.5,6.34,5.34,You'd know a car is about to run the red light before the driver even moves his foot.
+114,414.33,414.5,0.17,3,ENV,0,0.87,0.35,0.45,0.57,0.84,warm,0.91,pull-out,-7.0,85.6,-54.52,6.4,You'd know a car is about to run the red light before the driver even moves his foot.
+115,414.5,417.5,3.0,72,ENV,0,0.0,0.0,0.0,0.58,0.27,cool,0.91,pan-left,6.0,-0.1,0.43,0.43,You'd know a car is about to run the red light before the driver even moves his foot. But senses don't come with an off switch.
+116,417.5,433.17,15.67,376,ENV,1,0.68,0.49,0.72,0.13,0.78,dark,0.81,static,-0.2,-0.3,0.43,0.11,But senses don't come with an off switch. Every dripping tap. Every neighbor's TV. Every smell in a city of millions. All of it. All night long. The most useful stat in the game is also the loudest.
+117,433.17,435.5,2.33,56,ENV,0,0.06,0.08,0.06,0.43,0.28,cool,1.04,pan-left,7.2,0.2,2.14,0.54,"The most useful stat in the game is also the loudest. And finally, intelligence. In the series, it only powers your magic."
+118,435.5,442.42,6.92,166,ENV,1,1.0,0.5,0.48,0.15,0.81,dark,0.23,static,-0.3,-0.3,0.69,0.06,"In the series, it only powers your magic. But in real life, let's say it does exactly what it says. Learning Spanish takes an English speaker around 600 hours of classes."
+119,442.42,447.25,4.83,116,ENV,0,0.0,0.0,0.0,0.5,0.25,warm,0.98,pan-left,12.9,-0.1,-1.11,1.04,"Learning Spanish takes an English speaker around 600 hours of classes. With enough intelligence, a weekend."
+120,447.25,452.25,5.0,120,ENV,0,0.06,0.08,0.07,0.44,0.33,cool,0.79,drift,-2.1,-1.8,1.71,0.48,"With enough intelligence, a weekend. A medical degree, a month. Now go further."
+121,452.25,460.21,7.96,192,ENV,1,1.0,0.5,0.49,0.16,0.78,dark,0.43,static,-0.1,-0.3,0.42,0.04,"Now go further. There's a list of seven math problems so hard that solving just one pays a million dollars. In more than 25 years, only one has been solved."
+122,460.21,467.0,6.79,162,ENV,0,0.0,0.0,0.0,0.58,0.24,cool,1.34,static,0.9,-0.2,0.92,0.12,"In more than 25 years, only one has been solved. And the man who solved it turned the money down. At the top of this stat, you'd clear the whole list before lunch."
+123,467.0,470.96,3.96,96,ENV,0,0.0,0.0,0.0,0.58,0.19,cool,1.25,pan-left,5.8,-0.1,-0.97,0.51,"At the top of this stat, you'd clear the whole list before lunch. And that's why it's the dangerous one."
+124,470.96,478.46,7.5,180,ENV,1,1.0,0.5,0.48,0.13,0.82,dark,0.41,drift,-0.3,-0.5,0.54,0.23,And that's why it's the dangerous one. Strength lets you hit one person. An idea reaches eight billion. You could design a cure nobody else could.
+125,478.46,483.75,5.29,126,ENV,0,0.06,0.08,0.07,0.41,0.45,cool,0.79,drift,-0.7,-0.6,-2.11,0.19,You could design a cure nobody else could. Or a weapon nobody could stop. And every government on earth would want to know which one you're working on.
+126,483.75,488.0,4.25,102,ENV,1,0.06,0.08,0.07,0.38,0.45,cool,1.37,drift,2.2,-0.1,1.92,0.23,And every government on earth would want to know which one you're working on. That's the stat I warned you about.
+127,488.0,490.12,2.12,51,ENV,1,0.37,0.42,0.51,0.36,0.45,cool,1.16,drift,-1.9,0.1,0.01,0.2,That's the stat I warned you about.
+128,490.12,494.08,3.96,96,ENV,1,0.65,0.49,0.75,0.21,0.55,dark,0.98,push-in,1.2,-0.4,3.54,0.17,"Now imagine you never stop. No level cap, remember?"
+129,494.08,494.88,0.79,18,ENV,1,0.44,0.46,0.89,0.21,0.57,dark,0.97,pan-left,6.2,-0.8,-2.11,0.44,"No level cap, remember? Level 100."
+130,494.88,496.67,1.79,43,ENV,1,0.6,0.42,0.83,0.18,0.65,dark,0.86,pull-out,7.6,-0.7,-5.77,0.57,Level 100. Every stat maxed.
+131,496.67,497.71,1.04,26,CU,1,0.6,0.25,0.6,0.19,0.66,dark,0.84,push-in,5.4,-1.0,5.78,0.44,Every stat maxed. You wouldn't be the strongest human.
+132,497.71,499.92,2.21,52,ENV,0,0.06,0.07,0.06,0.56,0.39,cool,0.96,pan-left,7.6,3.2,3.57,0.92,You wouldn't be the strongest human. Or the fastest.
+133,499.92,501.54,1.62,39,ENV,0,0.0,0.0,0.0,0.57,0.45,cool,0.82,pan-right,-14.2,-0.5,-4.78,1.68,Or the fastest. Or the smartest.
+134,501.54,503.17,1.62,39,MS,0,0.14,0.17,0.51,0.58,0.17,cool,0.82,pan-right,-6.7,0.1,-0.97,0.49,Or the smartest. You'd be all of them.
+135,503.17,505.92,2.75,66,ENV,1,0.06,0.06,0.06,0.46,0.34,cool,0.86,pan-left,13.4,-3.3,-2.0,0.97,You'd be all of them. At once. And the system isn't done with you.
+136,505.92,508.5,2.58,62,MS,0,0.2,0.67,0.6,0.5,0.31,green,1.0,pan-right,-5.0,2.3,1.55,0.43,And the system isn't done with you.
+137,508.5,510.92,2.42,58,ENV,0,0.06,0.78,0.89,0.47,0.36,cool,0.86,pan-left,7.0,0.2,-3.79,0.51,The ground starts shaking. And a building down the street comes down.
+138,510.92,511.29,0.38,9,ENV,0,0.62,0.73,0.57,0.58,0.27,cool,0.91,pull-out,0.4,1.4,-3.7,0.34,And a building down the street comes down.
+139,511.29,513.75,2.46,59,MS,0,0.14,0.63,0.45,0.58,0.23,cool,0.71,tilt-down,-0.4,-4.6,0.15,0.21,And a building down the street comes down.
+140,513.75,514.21,0.46,12,ENV,0,0.88,0.18,0.52,0.58,0.22,cool,0.7,pull-out,-1.4,16.6,-28.13,1.2,
+141,514.21,517.33,3.12,75,ENV,0,0.0,0.0,0.0,0.55,0.26,warm,1.73,push-in,-1.7,3.0,4.49,0.52,Rescue teams talk about the first 72 hours.
+142,517.33,520.92,3.58,85,ENV,0,0.0,0.0,0.0,0.6,0.14,cool,1.13,drift,-0.7,-1.0,1.0,0.2,"Rescue teams talk about the first 72 hours. After that, the chances of pulling someone out alive drop fast."
+143,520.92,525.38,4.46,107,ENV,0,0.0,0.0,0.0,0.62,0.11,green,0.94,drift,2.1,-0.1,2.15,0.2,"After that, the chances of pulling someone out alive drop fast."
+144,525.38,526.96,1.58,39,MS,0,0.36,0.47,0.43,0.43,0.37,neutral,1.12,push-in,0.6,-0.9,8.6,0.31,The system gives you 10 minutes.
+145,526.96,529.42,2.46,58,ENV,0,0.06,0.07,0.07,0.52,0.22,cool,0.98,pull-out,18.1,-23.7,-22.4,2.43,The system gives you 10 minutes.
+146,529.42,535.83,6.42,155,ENV,0,0.0,0.0,0.0,0.6,0.12,cool,0.91,drift,1.4,-0.7,0.73,0.21,"First, rescuers ask the whole street to go quiet so they can listen for people under the rubble. You don't need the quiet."
+147,535.83,538.25,2.42,57,CU,1,0.43,0.51,0.6,0.49,0.24,cool,1.47,push-in,-0.1,3.9,4.62,0.24,You don't need the quiet. Your sense picks out seven heartbeats under six floors of concrete.
+148,538.25,542.88,4.62,111,ENV,0,0.07,0.08,0.07,0.46,0.18,cool,1.02,drift,-0.1,-3.8,-0.13,0.19,Your sense picks out seven heartbeats under six floors of concrete. Your intelligence sees which slab is holding up the rest.
+149,542.88,546.5,3.62,87,ENV,0,0.1,0.68,0.75,0.56,0.21,cool,0.91,drift,1.6,-0.1,1.18,0.39,Your intelligence sees which slab is holding up the rest. Pull the wrong one and the whole pile comes down on them.
+150,546.5,550.12,3.62,87,ENV,0,0.0,0.0,0.0,0.55,0.23,warm,1.07,static,-0.8,0.2,1.99,0.12,Pull the wrong one and the whole pile comes down on them. Your strength lifts the right one.
+151,550.12,552.58,2.46,60,ENV,0,0.07,0.81,0.92,0.53,0.39,cool,0.82,push-in,-0.0,3.6,5.16,0.25,Your strength lifts the right one. About four tons.
+152,552.58,555.17,2.58,61,ENV,0,0.07,0.35,0.9,0.54,0.29,cool,1.33,push-in,4.3,-5.5,3.32,0.75,"About four tons. And this time, you've got your back against a steel beam."
+153,555.17,558.88,3.71,89,ENV,0,0.54,0.84,0.38,0.55,0.26,cool,1.01,push-in,-0.1,0.3,4.45,0.2,"And this time, you've got your back against a steel beam."
+154,558.88,559.58,0.71,18,ENV,0,0.06,0.07,0.07,0.52,0.37,cool,1.14,tilt-up,0.7,7.9,4.33,0.98,
+155,559.58,560.46,0.88,21,ENV,0,0.06,0.08,0.07,0.55,0.39,cool,0.91,tilt-up,0.2,11.4,3.59,0.49,
+156,560.46,562.46,2.0,48,ENV,0,0.13,0.9,0.79,0.55,0.27,cool,1.1,push-in,0.3,2.7,6.23,0.38,
+157,562.46,563.88,1.42,33,ENV,0,0.05,0.1,0.86,0.59,0.2,cool,0.96,drift,-0.2,1.5,-2.82,0.24,
+158,563.88,570.04,6.17,148,ENV,0,0.07,0.09,0.07,0.57,0.24,cool,1.04,pan-left,5.4,-0.1,0.3,0.49,Then an aftershock. Your agility gets you through the falling concrete with a little girl in your arms.
+159,570.04,571.62,1.58,38,WS,0,0.11,0.48,0.61,0.58,0.2,cool,1.0,drift,-0.1,0.2,-1.7,0.16,
+160,571.62,574.21,2.58,63,ENV,0,0.0,0.0,0.0,0.57,0.16,cool,1.04,push-in,-13.7,1.2,10.12,1.04,Six out. One to go.
+161,574.21,576.0,1.79,42,CU,0,0.32,0.48,0.57,0.49,0.28,neutral,1.83,push-in,-0.0,-0.8,9.15,0.32,Nine seconds left.
+162,576.0,578.0,2.0,48,ENV,0,0.07,0.08,0.07,0.28,0.15,cool,0.82,pull-out,1.2,-1.1,-3.65,1.04,
+163,578.0,578.25,0.25,6,ENV,1,1.0,0.21,0.46,0.57,0.25,cool,0.63,pull-out,-0.7,-0.8,-4.33,0.78,
+164,578.25,579.42,1.17,28,ENV,1,1.0,0.2,0.45,0.58,0.24,cool,0.57,drift,-0.2,-2.6,-0.2,0.22,
+165,579.42,581.83,2.42,59,ENV,0,0.0,0.0,0.0,0.63,0.12,cool,0.91,push-in,-0.0,1.9,6.91,0.24,And your vitality is the only reason you get back up.
+166,581.83,585.71,3.88,93,ENV,0,0.0,0.0,0.0,0.55,0.36,cool,0.86,drift,0.1,2.1,1.52,0.21,And your vitality is the only reason you get back up.
+167,585.71,588.29,2.58,61,ENV,0,0.11,0.58,0.29,0.52,0.26,cool,0.94,static,0.5,-0.2,0.28,0.1,
+168,588.29,590.21,1.92,47,ENV,0,0.0,0.0,0.0,0.61,0.13,cool,1.02,push-in,-11.5,0.3,7.26,0.93,Seven people go home tonight.
+169,590.21,593.33,3.12,75,MS,0,0.23,0.48,0.51,0.59,0.4,cool,1.18,push-in,5.4,-0.7,6.54,0.41,"Seven people go home tonight. Because every morning, you did a hundred pushups."
+170,593.33,593.79,0.46,10,ENV,0,0.0,0.0,0.0,0.52,0.3,cool,0.81,tilt-up,2.6,12.3,-4.01,0.88,So what would you really be?
+171,593.79,594.29,0.5,12,ENV,0,0.89,0.07,0.55,0.51,0.21,cool,0.96,static,0.0,0.1,0.19,0.05,So what would you really be?
+172,594.29,594.75,0.46,11,MS,0,0.17,0.51,0.64,0.58,0.33,cool,0.9,drift,-0.4,-0.7,-0.84,0.15,So what would you really be?
+173,594.75,595.25,0.5,12,MS,0,0.27,0.41,0.62,0.46,0.35,cool,1.6,static,-0.1,-0.2,-0.26,0.06,So what would you really be?
+174,595.25,595.75,0.5,12,CU,0,0.37,0.52,0.48,0.57,0.37,cool,1.48,static,-0.0,0.5,0.07,0.04,So what would you really be?
+175,595.75,605.67,9.92,238,ENV,0,0.0,0.0,0.0,0.58,0.27,neutral,0.76,drift,3.1,0.7,-1.02,0.58,"So what would you really be? Not a hero with a cape. Someone who does a hundred pushups every morning, disappears into a closet every night, and gets a little stronger every single day. And you'd get "
+176,605.67,608.88,3.21,77,CU,0,0.53,0.74,0.71,0.49,0.39,cool,1.23,drift,3.9,-0.2,-1.78,0.33,And you'd get to choose exactly what you become. So here's my question.
+177,608.88,614.83,5.96,144,MS,0,0.33,0.5,0.49,0.55,0.35,cool,1.03,static,0.0,-0.1,0.71,0.05,So here's my question. Thousands of points. Five stats. Where are you putting yours? Tell me in the comments.
+178,614.83,616.29,1.46,34,CU,0,0.39,0.5,0.15,0.52,0.37,cool,0.78,tilt-down,0.1,-15.5,1.57,0.6,Tell me in the comments.
+179,616.29,631.29,15.0,360,ENV,1,1.0,0.42,0.57,0.12,0.74,dark,1.22,static,-0.0,-0.1,0.01,0.06,

@@ -1,0 +1,82 @@
+// "Power Test" pilot (approved v14, 2026-11-09): a STORY file for the sp3d engine. Everything reusable lives in ../sp3d/.
+// New films copy this file: change CAST, SETS, SHOTS and the onFrame effects; nothing else.
+import * as THREE from "three";
+import { makeFilm, Shot } from "../sp3d/Film";
+import { V3, sm, cl, mx, mv, kick } from "../sp3d/util";
+import { Pose, blink, WALK_CYCLE_M } from "../sp3d/character";
+import { buildBedroom, buildKitchen } from "../sp3d/sets/rooms";
+
+export const SPK_FRAMES = 630;
+const kitPoses = (e: { theo?: Partial<Pose>; max?: Partial<Pose>; mom?: Partial<Pose> }, f: number) => ({
+  theo: { x: 0.62, z: -0.3, ry: -0.25, expr: "neutral", blink: blink(f, 3), ...e.theo } as Pose,
+  max: { x: -0.95, z: -0.15, ry: 0.3, expr: "smile", blink: blink(f, 17), ...e.max } as Pose,
+  mom: { x: 1.65, z: -0.5, ry: -0.35, expr: "smile", blink: blink(f, 29), ...e.mom } as Pose,
+});
+const FAR: Pose = { x: 0, z: 0, expr: "neutral", vis: false };
+const TB = { x: -0.95, y: -0.16, z: -0.62, sit: 1 };
+const SHOTS: Shot[] = [
+  { a: 0, b: 130, set: "bed", at: (fl, n, f) => {
+    const p = sm((fl - 28) / 55);
+    return { cam: { pos: mv([0.15, 0.98, 1.85], [-0.45, 0.95, 1.1], sm(n)), look: [-0.95, 0.95, -0.62], fov: 40, roll: 2.5, shake: kick(fl, 38, 0.02), dof: 7, focus: [-0.95, 1.25, -0.62] },
+      poses: { theo: { ...TB, lean: 0.12, hp: 0.45 - 0.2 * p, expr: p > 0.2 ? "determined" : "neutral", blink: blink(f, 5), power: p,
+        aL: [0.95, 0.2, 0.1], aR: [0.95, -0.2, 0.1], eL: 1.15, eR: 1.15 }, max: FAR, mom: FAR } };
+  } },
+  { a: 130, b: 215, set: "bed", at: (fl, n, f) => ({
+    cam: { pos: mv([-0.62, 1.12, 0.6], [-0.78, 1.16, 0.3], sm(n)), look: [-0.95, 1.12, -0.62], fov: 40, roll: -3, shake: kick(fl, 20, 0.02), dof: 11, focus: [-0.95, 1.25, -0.62] },
+    poses: { theo: { ...TB, lean: 0.18 + 0.06 * sm(n), hp: 0.12, expr: fl < 30 ? "determined" : "shock", blink: blink(f, 9), power: 1,
+      aL: [1.15, 0.25, 0.1], aR: [1.2, -0.25, 0.1], eL: 1.0, eR: 1.0 }, max: FAR, mom: FAR } }) },
+  { a: 215, b: 305, set: "kit", at: (fl, n, f) => {
+    // walk-in toward the camera, camera tracks back ahead of him (reference t29-31 s); feet planted: z advances WALK_CYCLE_M per cycle
+    const cyc = 1.2 * 30, ph = fl / cyc, z = -1.85 + ph * WALK_CYCLE_M, x = 1.55;
+    return { cam: { pos: [x + mx(0.5, 0.3, n), 0.75, z + mx(3.6, 3.1, sm(n))], look: [x - 0.1, 0.55, z], fov: 40, roll: 2, dof: 5, focus: [x, 0.9, z] },
+      poses: kitPoses({ theo: { x, z, ry: 0, walk: ph, expr: fl < 45 ? "neutral" : "smile", blink: blink(f, 3) },
+        max: { x: -0.12, z: -0.12, ry: 0.5, expr: "smile", hy: 0.3 }, mom: { x: -0.85, z: -0.6, ry: 0.6, expr: "worry", hy: 0.35 } }, f) };
+  } },
+  { a: 305, b: 410, set: "kit", at: (fl, n, f) => ({
+    cam: { pos: mv([0.15, 1.18, 1.75], [-0.1, 1.16, 1.4], sm(n)), look: [-0.05, 1.08, -0.3], fov: 40, roll: 3, dof: 9, focus: [-0.15, 1.25, -0.15] },
+    poses: kitPoses({ theo: { x: 0.62, z: -0.2, ry: -0.2, expr: fl < 55 ? "worry" : "relief", hp: 0.05 }, mom: { x: -0.85, z: -0.6, ry: 0.25, expr: fl < 60 ? "cry" : "relief", aL: [1.5, 0.3, 0.2], aR: [1.5, -0.3, 0.2], eL: 1.6, eR: 1.6 }, max: { x: -0.12, z: -0.12, ry: 0.1, expr: "smile", hy: 0.25 } }, f) }) },
+  { a: 410, b: 530, set: "kit", at: (fl, n, f) => {
+    const up = sm((fl - 20) / 18), ig = fl - 50;
+    return { cam: { pos: mv([0.1, 1.28, 1.45], [0.28, 1.25, 1.0], sm(n)), look: [0.3, 0.98, -0.55], fov: 40, roll: -3, shake: kick(fl, 50, 0.025), dof: 6, focus: [0.4, 1.0, -0.5] },
+      fire: ig, hand: up,
+      poses: kitPoses({ theo: { expr: ig < 0 ? "determined" : "grin", power: sm(ig / 20), rim: "#ff9a3a", aL: [1.25 * up, 0.55, 0.1], eL: 0.4 * up, hp: 0.15, hy: 0.35 * up },
+        max: { expr: ig < 6 ? "smile" : "shock" }, mom: { expr: "smile" } }, f) };
+  } },
+  { a: 530, b: 630, set: "kit", at: (fl, n, f) => {
+    const a = mx(0.55, -0.2, sm(n)), ex = fl > 10;
+    return { cam: { pos: [Math.sin(a) * 3.3, mx(1.6, 1.2, sm(n)), -0.45 + Math.cos(a) * 3.3], look: [0.2, 0.62, -0.5], fov: 44, roll: 3, dof: 4, focus: [0.3, 1.1, -0.4] }, fire: 999,
+      poses: kitPoses({ theo: { expr: "grin", hp: -0.05, aL: [0.1, 0.5, 0.1], aR: [0.5 + 0.5 * Math.sin(fl * 0.2), 0.5, 0.1] }, max: { x: -0.7, z: -0.15, expr: ex ? "shock" : "smile", aL: [1.0, 0.4, 0.1], aR: [1.0, -0.4, 0.1], eL: 0.8, eR: 0.8 },
+        mom: { x: 1.45, z: -0.75, expr: "grin", aL: [2.6, 0.2, 0.1], aR: [2.6, -0.2, 0.1], eL: 0.4, eR: 0.4, bob: 0.02 * Math.abs(Math.sin(fl * 0.3)) } }, f) };
+  } },
+];
+
+export const Spk = makeFilm({
+  frames: SPK_FRAMES,
+  cast: {
+    theo: { hoodie: "#4a5a80", pants: "#2a2a3e", hair: "#e3a356", kind: "crown" },
+    max: { hoodie: "#c8341a", pants: "#3a3346", hair: "#d8661e", kind: "tuft" },
+    mom: { hoodie: "#d08c8a", pants: "#4a4570", hair: "#eeac48", kind: "bob" },
+  },
+  sets: [
+    // the bed is a seat: sitting on it is what the script asks for, so sitters may touch it (nobody may walk through it)
+    { id: "bed", build: buildBedroom, offset: 0, bg: "#14204a", env: 0.08, camDy: 0.08, seat: (b) => b.max.x < 0.45 && b.min.z > -2.5 && b.max.z < -0.4 && b.max.y < 1.1 },
+    { id: "kit", build: buildKitchen, offset: 40, bg: "#e9dcb4", env: 0.3, camDy: 0.26 },
+  ],
+  shots: SHOTS,
+  setup: ({ scene, sets }) => {
+    const hflame = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffc060").multiplyScalar(2.4) })); hflame.scale.set(1, 1.5, 1); scene.add(hflame);
+    const hglow = (sets.kit.glows[0] as THREE.Mesh).clone(); hglow.scale.setScalar(2.2); scene.add(hglow);
+    return { hflame, hglow };
+  },
+  onFrame: ({ f, out, set, sets, chars, cam, extra }) => {
+    const kit = set.id === "kit", K = sets.kit, B = sets.bed;
+    B.fill.intensity = !kit ? 3.2 * (out.poses.theo.power ?? 0) : 0; // Theo's power lights the bedroom
+    // candles: the fire spreads from Theo's finger to three candles
+    const fire = (out.fire as number | undefined) ?? -1;
+    (K.flames as THREE.Mesh[]).forEach((m, i) => { const on = fire >= 22 + i * 12; m.visible = on && kit; K.glows[i].visible = on && kit; if (on) { const fk = 1 + 0.12 * Math.sin(f * 0.9 + i * 2); m.scale.set(fk, 1.7 * fk, fk); K.glows[i].scale.setScalar(1 + 0.08 * Math.sin(f * 0.7 + i)); } });
+    K.candleLight.intensity = kit ? 2.2 * cl((fire - 20) / 40) : 0;
+    const hp = new THREE.Vector3(); chars.theo.armL.hand.getWorldPosition(hp);
+    const hv = kit && ((out.hand as number | undefined) ?? 0) > 0.6 && fire >= 0 && fire < 32; extra.hflame.visible = hv; extra.hglow.visible = hv;
+    if (hv) { const k = cl(fire / 14) * (1 + 0.1 * Math.sin(f)); extra.hflame.position.set(hp.x, hp.y + 0.1, hp.z + 0.04); extra.hflame.scale.set(k, 1.5 * k, k); extra.hglow.position.set(hp.x, hp.y + 0.1, hp.z + 0.1); extra.hglow.lookAt(cam.position); extra.hglow.scale.setScalar(1.6 * k + 0.01); }
+  },
+});

@@ -1,0 +1,95 @@
+<svg width="1920" height="1080">
+    <defs>
+      <linearGradient id="BGID-dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E2258"/><stop offset=".45" stop-color="#4A3A78"/><stop offset=".75" stop-color="#B8708F"/><stop offset="1" stop-color="#FFC27A"/></linearGradient>
+      <radialGradient id="BGID-sunG"><stop offset="0" stop-color="#FFF0C2" stop-opacity=".95"/><stop offset=".3" stop-color="#FFC27A" stop-opacity=".5"/><stop offset="1" stop-color="#FFC27A" stop-opacity="0"/></radialGradient>
+      <linearGradient id="BGID-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B1A3E"/><stop offset="1" stop-color="#2C2856"/></linearGradient>
+      <linearGradient id="BGID-beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC27A" stop-opacity=".30"/><stop offset="1" stop-color="#FFC27A" stop-opacity="0"/></linearGradient>
+      <radialGradient id="BGID-pend"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".55"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient>
+      <radialGradient id="BGID-neonG"><stop offset="0" stop-color="#FF5FA2" stop-opacity=".55"/><stop offset="1" stop-color="#FF5FA2" stop-opacity="0"/></radialGradient>
+      <linearGradient id="BGID-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9CCE0"/><stop offset=".5" stop-color="#6F7396"/><stop offset="1" stop-color="#A9ADC8"/></linearGradient>
+      <linearGradient id="BGID-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BFE9FF" stop-opacity=".28"/><stop offset="1" stop-color="#BFE9FF" stop-opacity=".06"/></linearGradient>
+      <clipPath id="BGID-win"><rect x="140" y="150" width="1280" height="450"/></clipPath>
+    </defs>
+    <!-- back wall -->
+    <rect width="1920" height="1080" fill="url(#BGID-wall)"/>
+    <rect y="0" width="1920" height="36" fill="#14132F"/>
+    <!-- window: street at dawn (far layer, moves on its own) -->
+    <g clip-path="url(#BGID-win)">
+      <g id="BGID-out">
+        <rect x="0" y="120" width="1600" height="520" fill="url(#BGID-dawn)"/>
+        <circle id="BGID-sun" cx="420" cy="560" r="230" fill="url(#BGID-sunG)"/><circle cx="420" cy="560" r="46" fill="#FFF0C2"/>
+        <g fill="#3A2E62" opacity=".85"><rect x="40" y="330" width="170" height="300"/><rect x="230" y="280" width="120" height="350"/><rect x="560" y="300" width="160" height="330"/><rect x="740" y="360" width="140" height="270"/><rect x="900" y="250" width="110" height="380"/><rect x="1030" y="320" width="190" height="310"/><rect x="1240" y="290" width="130" height="340"/><rect x="1390" y="350" width="180" height="280"/></g>
+        <g fill="#FFC266" opacity=".8"><rect x="70" y="370" width="16" height="20"/><rect x="130" y="430" width="16" height="20"/><rect x="260" y="320" width="14" height="18"/><rect x="300" y="400" width="14" height="18"/><rect x="600" y="350" width="16" height="20"/><rect x="660" y="420" width="16" height="20"/><rect x="930" y="300" width="14" height="18"/><rect x="1070" y="370" width="16" height="20"/><rect x="1150" y="440" width="16" height="20"/><rect x="1270" y="340" width="14" height="18"/><rect x="1430" y="400" width="16" height="20"/></g>
+        <g fill="#7FD8F0" opacity=".5"><rect x="780" y="400" width="14" height="18"/><rect x="960" y="380" width="14" height="18"/><rect x="1300" y="420" width="14" height="18"/></g>
+        <!-- sidewalk + street outside -->
+        <rect x="0" y="540" width="1600" height="100" fill="#2A2650"/><rect x="0" y="530" width="1600" height="12" fill="#4A4382"/>
+        <g><rect x="1180" y="400" width="10" height="140" fill="#4A4382"/><path d="M1166 400 h38 l-6 -14 h-26Z" fill="#4A4382"/><circle cx="1185" cy="402" r="40" fill="#FFD9A0" opacity=".35"/></g>
+        <g><rect x="470" y="470" width="70" height="66" rx="8" fill="#2E5E8E"/><rect x="476" y="482" width="58" height="10" fill="#1E3E66"/><text x="505" y="520" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="15" fill="#DDE6FF">NEWS</text></g>
+        <!-- passers-by (silhouettes) -->
+        <g id="BGID-ppl" fill="#1B1638">
+          <g id="BGID-p1"><rect x="300" y="420" width="36" height="96" rx="18"/><rect x="304" y="510" width="10" height="26" rx="5"/><rect x="322" y="510" width="10" height="26" rx="5"/></g>
+          <g id="BGID-p2"><rect x="860" y="430" width="34" height="88" rx="17"/><rect x="864" y="512" width="10" height="24" rx="5"/><rect x="880" y="512" width="10" height="24" rx="5"/><rect x="890" y="450" width="22" height="30" rx="4" fill="#2A2350"/></g>
+          <g id="BGID-p3"><rect x="1300" y="424" width="38" height="94" rx="19"/><rect x="1304" y="512" width="10" height="24" rx="5"/><rect x="1324" y="512" width="10" height="24" rx="5"/><path d="M1296 432 q22 -26 46 0Z" fill="#2A2350"/></g>
+        </g>
+        <g id="BGID-car"><rect x="-260" y="560" width="250" height="56" rx="20" fill="#3C82C6"/><path d="M-220 562 q30 -46 80 -48 h50 q36 2 60 48Z" fill="#2F6FB0"/><path d="M-196 560 q22 -32 56 -34 h20 v34Z M-112 526 h22 q24 2 42 34 h-64Z" fill="#9DB4FF" opacity=".55"/><circle cx="-210" cy="616" r="20" fill="#141228"/><circle cx="-60" cy="616" r="20" fill="#141228"/><circle cx="-16" cy="580" r="7" fill="#FFF0C2"/></g>
+      </g>
+      <rect x="140" y="150" width="1280" height="450" fill="url(#BGID-glass)"/>
+      <path d="M180 170 l160 410 M260 170 l40 100 M1000 170 l150 410" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="18"/>
+    </g>
+    <!-- window frame + mullions -->
+    <g fill="#3A3570"><rect x="120" y="134" width="1320" height="22" rx="4"/><rect x="120" y="594" width="1320" height="26" rx="4"/><rect x="120" y="134" width="22" height="486"/><rect x="1418" y="134" width="22" height="486"/><rect x="552" y="150" width="18" height="450"/><rect x="984" y="150" width="18" height="450"/></g>
+    <rect x="120" y="612" width="1320" height="8" fill="url(#BGID-chrome)"/>
+    <!-- blinds rolled at the top -->
+    <g fill="#E8E2F4" opacity=".55"><rect x="146" y="156" width="402" height="20" rx="6"/><rect x="574" y="156" width="406" height="20" rx="6"/><rect x="1006" y="156" width="408" height="20" rx="6"/></g>
+    <!-- neon OPEN sign hanging in the window -->
+    <g id="BGID-neon"><path d="M1196 160 v40 M1336 160 v40" stroke="#6F7396" stroke-width="3"/>
+      <ellipse cx="1266" cy="236" rx="160" ry="80" fill="url(#BGID-neonG)"/>
+      <rect x="1166" y="200" width="200" height="74" rx="37" fill="#14112E" fill-opacity=".7" stroke="#FF5FA2" stroke-width="5"/>
+      <text x="1266" y="252" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="44" fill="#FF8CC0" stroke="#FF5FA2" stroke-width="1.5" letter-spacing="6">OPEN</text></g>
+    <!-- wainscot under the window -->
+    <rect y="620" width="1440" height="110" fill="#2A4E5C"/><g stroke="#335F6E" stroke-width="5"><path d="M0 650 H1440 M0 690 H1440"/></g><rect y="724" width="1440" height="8" fill="url(#BGID-chrome)"/>
+    <!-- right wall: menu board, clock, shelf, counter -->
+    <rect x="1440" y="36" width="480" height="700" fill="#252250"/>
+    <g><circle cx="1600" cy="96" r="44" fill="#F3E3C8" stroke="#141A3E" stroke-width="8"/>
+      <line id="BGID-hh" x1="1600" y1="96" x2="1600" y2="68" stroke="#141A3E" stroke-width="8" stroke-linecap="round" transform="rotate(230 1600 96)"/>
+      <line id="BGID-mh" x1="1600" y1="96" x2="1600" y2="60" stroke="#141A3E" stroke-width="5" stroke-linecap="round" transform="rotate(240 1600 96)"/>
+      <line id="BGID-sh" x1="1600" y1="102" x2="1600" y2="58" stroke="#FF2E88" stroke-width="2.5" stroke-linecap="round"/><circle cx="1600" cy="96" r="5" fill="#141A3E"/></g>
+    <g><rect x="1478" y="156" width="420" height="200" rx="12" fill="#14132F" stroke="#5A4F8A" stroke-width="8"/>
+      <text x="1688" y="200" text-anchor="middle" font-family="League Gothic" font-size="40" fill="#FFD891" letter-spacing="4">MENU</text>
+      <g data-layout-ignore font-family="Nunito" font-weight="800" font-size="20" fill="#EDE6FF"><text x="1500" y="238">EGGS ANY STYLE</text><text x="1500" y="268">PANCAKES (3)</text><text x="1500" y="298">BOTTOMLESS COFFEE</text><text x="1500" y="328">PIE OF THE DAY</text></g>
+      <g data-layout-ignore font-family="Nunito" font-weight="800" font-size="20" fill="#7FD8F0" text-anchor="end"><text x="1878" y="238">6.50</text><text x="1878" y="268">5.75</text><text x="1878" y="298">2.00</text><text x="1878" y="328">4.25</text></g></g>
+    <g><rect x="1470" y="410" width="440" height="12" rx="4" fill="#4A3F6E"/>
+      <g fill="#F4F1EA"><rect x="1490" y="378" width="34" height="32" rx="6"/><rect x="1534" y="378" width="34" height="32" rx="6"/><rect x="1578" y="378" width="34" height="32" rx="6"/></g>
+      <g fill="#B8456F"><rect x="1640" y="372" width="26" height="38" rx="5"/><rect x="1672" y="372" width="26" height="38" rx="5"/></g>
+      <rect x="1730" y="366" width="60" height="44" rx="6" fill="#3E7A70"/><path d="M1760 366 q-24 -40 -6 -60 q10 30 6 60 q8 -44 30 -54 q-2 34 -30 54" fill="#3E7A60"/></g>
+    <!-- counter -->
+    <rect x="1440" y="560" width="480" height="20" rx="4" fill="url(#BGID-chrome)"/><rect x="1440" y="580" width="480" height="160" fill="#B8456F"/><g stroke="#9C3A5E" stroke-width="6"><path d="M1440 620 H1920 M1440 680 H1920"/></g><rect x="1440" y="734" width="480" height="8" fill="url(#BGID-chrome)"/>
+    <!-- pie case -->
+    <g><rect x="1490" y="548" width="200" height="14" rx="6" fill="#C9CCE0"/>
+      <path d="M1500 548 Q1500 440 1590 436 Q1680 440 1680 548Z" fill="#BFE9FF" fill-opacity=".14" stroke="#C9CCE0" stroke-width="5"/>
+      <path d="M1530 500 h120 v8 h-120Z" fill="#C9CCE0"/>
+      <path d="M1540 500 q50 -30 100 0Z" fill="#E8B46A"/><path d="M1552 492 l14 -8 M1580 486 l14 -2 M1610 486 l12 4" stroke="#B8456F" stroke-width="5"/>
+      <path d="M1524 546 q66 -36 132 0Z" fill="#F3D9A0"/><path d="M1540 538 l22 -12 M1590 526 l2 12 M1630 530 l-10 10" stroke="#C98A10" stroke-width="5"/>
+      <path d="M1520 460 q20 -18 40 -10" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="5" fill="none"/></g>
+    <!-- coffee pot on warmer -->
+    <g id="BGID-pot"><rect x="1730" y="550" width="120" height="12" rx="4" fill="#3A3570"/><circle cx="1790" cy="548" r="10" fill="#FF5F5F"/>
+      <path d="M1756 548 q-12 -40 6 -64 h56 q18 24 6 64Z" fill="#BFE9FF" fill-opacity=".25" stroke="#C9CCE0" stroke-width="4"/><path d="M1758 520 q-6 26 2 28 h60 q8 -2 2 -28Z" fill="#4A2A18"/>
+      <rect x="1758" y="472" width="64" height="14" rx="5" fill="#1E1E2A"/><path d="M1824 490 q26 4 22 30 q-4 10 -18 8" stroke="#1E1E2A" stroke-width="8" fill="none"/></g>
+    <g id="BGID-potSteam" stroke="#E8E2F4" stroke-width="5" fill="none" stroke-linecap="round" opacity=".45"><path d="M1782 466 q-10 -16 0 -30 q10 -14 0 -28"/><path d="M1800 462 q10 -16 0 -30 q-10 -14 0 -28"/></g>
+    <!-- stools -->
+    <g><rect x="1514" y="772" width="14" height="140" fill="#6F7396"/><ellipse cx="1521" cy="770" rx="58" ry="16" fill="#B8456F"/><ellipse cx="1521" cy="764" rx="58" ry="14" fill="#D25A86"/><ellipse cx="1521" cy="912" rx="44" ry="10" fill="#6F7396"/>
+      <rect x="1744" y="772" width="14" height="140" fill="#6F7396"/><ellipse cx="1751" cy="770" rx="58" ry="16" fill="#B8456F"/><ellipse cx="1751" cy="764" rx="58" ry="14" fill="#D25A86"/><ellipse cx="1751" cy="912" rx="44" ry="10" fill="#6F7396"/></g>
+    <!-- floor: checker tiles in perspective -->
+    <rect y="732" width="1920" height="348" fill="#2B2547"/>
+    <g fill="#3B3360"><path d="M0 732 L120 732 L60 820 L-80 820Z M240 732 L360 732 L330 820 L180 820Z M480 732 L600 732 L600 820 L440 820Z M720 732 L840 732 L870 820 L710 820Z M960 732 L1080 732 L1140 820 L980 820Z M1200 732 L1320 732 L1410 820 L1250 820Z M1440 732 L1560 732 L1680 820 L1520 820Z M1680 732 L1800 732 L1950 820 L1790 820Z"/>
+      <path d="M-80 820 L60 820 L-20 940 L-200 940Z M180 820 L330 820 L290 940 L100 940Z M440 820 L600 820 L600 940 L400 940Z M710 820 L870 820 L910 940 L700 940Z M980 820 L1140 820 L1220 940 L1000 940Z M1250 820 L1410 820 L1530 940 L1300 940Z M1520 820 L1680 820 L1840 940 L1600 940Z" transform="translate(70 0)"/>
+      <path d="M-200 940 L-20 940 L-120 1080 L-330 1080Z M100 940 L290 940 L240 1080 L10 1080Z M400 940 L600 940 L600 1080 L360 1080Z M700 940 L910 940 L960 1080 L700 1080Z M1000 940 L1220 940 L1320 1080 L1040 1080Z M1300 940 L1530 940 L1680 1080 L1380 1080Z M1600 940 L1840 940 L2040 1080 L1720 1080Z"/></g>
+    <!-- sun beam across the room -->
+    <path id="BGID-beamP" d="M140 600 L700 150 L1420 150 L1300 1080 L-100 1080Z" fill="url(#BGID-beam)"/>
+    <!-- pendant lamps -->
+    <g id="BGID-pl1"><path d="M480 36 v74" stroke="#6F7396" stroke-width="4"/><path d="M440 110 h80 l-10 -20 h-60Z" fill="#3F8F6A"/><circle cx="480" cy="114" r="12" fill="#FFF0C2"/><circle cx="480" cy="130" r="170" fill="url(#BGID-pend)"/></g>
+    <g id="BGID-pl2"><path d="M1000 36 v74" stroke="#6F7396" stroke-width="4"/><path d="M960 110 h80 l-10 -20 h-60Z" fill="#3F8F6A"/><circle cx="1000" cy="114" r="12" fill="#FFF0C2"/><circle cx="1000" cy="130" r="170" fill="url(#BGID-pend)"/></g>
+    <g id="BGID-pl3"><path d="M1680 36 v40" stroke="#6F7396" stroke-width="4"/><path d="M1650 76 h60 l-8 -16 h-44Z" fill="#3F8F6A"/><circle cx="1680" cy="80" r="9" fill="#FFF0C2"/></g>
+    <!-- dust motes in the sunbeam -->
+    <g fill="#FFE7C2" opacity=".75"><circle id="BGID-d1" cx="700" cy="400" r="3"/><circle id="BGID-d2" cx="820" cy="520" r="2.5"/><circle id="BGID-d3" cx="620" cy="620" r="3.5"/><circle id="BGID-d4" cx="960" cy="360" r="2.5"/><circle id="BGID-d5" cx="1080" cy="600" r="3"/><circle id="BGID-d6" cx="540" cy="480" r="2"/></g>
+  </svg>

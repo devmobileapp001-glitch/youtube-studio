@@ -1,0 +1,54 @@
+// <TITLE> — story file for the sp3d engine (copy to ~/cartoon-shorts/src/videos/<slug>/<Name>.tsx, rename .txt -> .tsx).
+// A film is DATA: CAST + SETS + SHOTS (+ optional setup/onFrame for one-off effects). The engine does everything else:
+// look, outline, lighting, shadows, AO, DOF, bloom, letterbox, walking, sitting, collisions, blinks, idle life.
+import * as THREE from "three";
+import { makeFilm, Shot } from "../sp3d/Film";
+import { V3, sm, cl, mx, mv, kick } from "../sp3d/util";
+import { Pose, blink, WALK_CYCLE_M } from "../sp3d/character";
+import { buildBedroom, buildKitchen } from "../sp3d/sets/rooms";
+
+export const FRAMES = 300; // 30 fps; picture length must equal the last shot's b
+
+// ---- helper: one place for everyone's default spot in a set (override per shot)
+const P = (e: { a?: Partial<Pose>; b?: Partial<Pose> }, f: number) => ({
+  a: { x: -0.4, z: -0.3, ry: 0.2, expr: "neutral", blink: blink(f, 3), ...e.a } as Pose,
+  b: { x: 0.45, z: -0.35, ry: -0.2, expr: "smile", blink: blink(f, 17), ...e.b } as Pose,
+});
+
+// ---- shots: a/b = frame range; at(fl, n, f): fl = frame in shot, n = 0..1 progress, f = film frame.
+// Camera numbers are in SET space (the engine adds the set offset). Eye level of a standing character ~1.5 m, head centre ~1.52.
+// Mid shot of two people: cam z ~1.6-2.0 m in front, fov 40. Full body: ~3.2 m, look y ~0.8. Close-up: 0.8-1.0 m, dof 10-12.
+const SHOTS: Shot[] = [
+  { a: 0, b: 120, set: "kit", at: (fl, n, f) => ({
+    cam: { pos: mv([0.0, 1.45, 2.2], [0.0, 1.42, 1.8], sm(n)), look: [0, 1.25, -0.3], fov: 40, roll: 2, dof: 8, focus: [0, 1.4, -0.3] },
+    poses: P({ a: { expr: fl < 40 ? "neutral" : "shock" } }, f) }) },
+  { a: 120, b: 210, set: "kit", at: (fl, n, f) => {
+    // walk: z advances WALK_CYCLE_M per cycle; cycle = 1.2 s (36 f). Never ease a walk.
+    const ph = fl / 36, z = -1.8 + ph * WALK_CYCLE_M, x = 1.55;
+    return { cam: { pos: [x + 0.4, 0.75, z + 3.4], look: [x - 0.1, 0.55, z], fov: 40, roll: 2, dof: 5, focus: [x, 0.9, z] },
+      poses: P({ a: { x, z, ry: 0, walk: ph, expr: "smile" }, b: { vis: false } }, f) };
+  } },
+  { a: 210, b: 300, set: "bed", at: (fl, n, f) => ({
+    cam: { pos: mv([0.2, 1.05, 1.9], [-0.4, 1.05, 1.2], sm(n)), look: [-0.95, 1.05, -0.62], fov: 40, roll: 2.5, shake: kick(fl, 30, 0.02), dof: 7, focus: [-0.95, 1.35, -0.62] },
+    poses: { a: { x: -0.95, y: -0.16, z: -0.62, sit: 1, expr: "determined", power: sm((fl - 20) / 40), aL: [0.95, 0.2, 0.1], aR: [0.95, -0.2, 0.1], eL: 1.15, eR: 1.15 } as Pose,
+      b: { x: 0, z: 0, expr: "neutral", vis: false } } }) },
+];
+
+export const Film = makeFilm({
+  frames: FRAMES,
+  cast: { // kind: "crown" (finger tufts), "tuft" (curly balls), "bob" (helmet bob)
+    a: { hoodie: "#4a5a80", pants: "#2a2a3e", hair: "#e3a356", kind: "crown" },
+    b: { hoodie: "#c8341a", pants: "#3a3346", hair: "#d8661e", kind: "tuft" },
+  },
+  sets: [
+    { id: "kit", build: buildKitchen, offset: 40, bg: "#e9dcb4", env: 0.3 },
+    // seat(): colliders that may be sat on. Here: the bed in the bedroom set.
+    { id: "bed", build: buildBedroom, offset: 0, bg: "#14204a", env: 0.08, seat: (b) => b.max.x < 0.45 && b.min.z > -2.5 && b.max.z < -0.4 && b.max.y < 1.1 },
+  ],
+  shots: SHOTS,
+  // setup/onFrame: only for effects the engine does not know (fire, magic, props that move). Example: power lights the room.
+  onFrame: ({ out, set, sets }) => { if (sets.bed.fill) sets.bed.fill.intensity = set.id === "bed" ? 3.2 * (out.poses.a?.power ?? 0) : 0; },
+});
+// Register in src/Root.tsx:
+//   import { Film as <Name>, FRAMES as <NAME>_FRAMES } from "./videos/<slug>/<Name>";
+//   <Composition id="<Name>" component={<Name>} durationInFrames={<NAME>_FRAMES} fps={30} width={1920} height={1080} />

@@ -1,0 +1,86 @@
+<svg width="1920" height="1080"><defs>
+<linearGradient id="BGID-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D1A40"/><stop offset="1" stop-color="#2A2654"/></linearGradient>
+<linearGradient id="BGID-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262043"/><stop offset="1" stop-color="#16122C"/></linearGradient>
+<linearGradient id="BGID-mir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A3F78"/><stop offset=".5" stop-color="#2B2F63"/><stop offset="1" stop-color="#363A72"/></linearGradient>
+<radialGradient id="BGID-cone"><stop offset="0" stop-color="#FFC27A" stop-opacity=".55"/><stop offset=".5" stop-color="#E58A4A" stop-opacity=".16"/><stop offset="1" stop-color="#E58A4A" stop-opacity="0"/></radialGradient>
+<radialGradient id="BGID-pool"><stop offset="0" stop-color="#FFC27A" stop-opacity=".28"/><stop offset="1" stop-color="#FFC27A" stop-opacity="0"/></radialGradient>
+<radialGradient id="BGID-neonG"><stop offset="0" stop-color="#FF5FA2" stop-opacity=".45"/><stop offset="1" stop-color="#FF5FA2" stop-opacity="0"/></radialGradient>
+</defs>
+<!-- wall -->
+<rect x="-300" y="-300" width="2520" height="1700" fill="url(#BGID-wall)"/>
+<rect x="-300" y="-300" width="2520" height="330" fill="#17143A"/>
+<g stroke="#2F2A5E" stroke-width="10"><path d="M-300 30 H2220"/></g>
+<g stroke="#241F4A" stroke-width="6"><path d="M-300 -40 H2220 M80 -300 V30 M560 -300 V30 M1040 -300 V30 M1520 -300 V30 M2000 -300 V30"/></g>
+<!-- windows: city at night (far layer, hazy) -->
+<g>
+<rect x="40" y="110" width="760" height="330" rx="10" fill="#0E1233"/>
+<circle cx="640" cy="180" r="34" fill="#FFF3D6" opacity=".85"/><circle cx="640" cy="180" r="80" fill="#C9C2FF" opacity=".12"/>
+<g fill="#1A1F4C"><rect x="50" y="270" width="110" height="170"/><rect x="170" y="230" width="80" height="210"/><rect x="262" y="300" width="140" height="140"/><rect x="414" y="250" width="96" height="190"/><rect x="520" y="320" width="130" height="120"/><rect x="660" y="280" width="130" height="160"/></g>
+<g fill="#FFC266" opacity=".7"><rect x="70" y="300" width="10" height="14"/><rect x="110" y="340" width="10" height="14"/><rect x="190" y="260" width="10" height="14"/><rect x="220" y="320" width="10" height="14"/><rect x="290" y="330" width="10" height="14"/><rect x="440" y="280" width="10" height="14"/><rect x="470" y="350" width="10" height="14"/><rect x="560" y="350" width="10" height="14"/><rect x="690" y="310" width="10" height="14"/><rect x="740" y="370" width="10" height="14"/></g>
+<g fill="#7FD8F0" opacity=".5"><rect x="330" y="360" width="10" height="14"/><rect x="600" y="390" width="10" height="14"/></g>
+<rect x="40" y="110" width="760" height="330" fill="#3B2A63" opacity=".25"/>
+<g stroke="#3A3570" stroke-width="14"><path d="M293 110 V440 M547 110 V440"/></g>
+<rect x="40" y="110" width="760" height="330" rx="10" fill="none" stroke="#3A3570" stroke-width="18"/>
+<rect x="24" y="436" width="792" height="20" rx="6" fill="#3A3570"/>
+</g>
+<!-- neon sign -->
+<circle id="BGID-neonGlow" cx="1130" cy="150" r="190" fill="url(#BGID-neonG)"/>
+<g id="BGID-neon"><rect x="990" y="96" width="280" height="108" rx="20" fill="none" stroke="#FF5FA2" stroke-width="7"/>
+<text x="1130" y="172" text-anchor="middle" font-family="League Gothic" font-size="72" letter-spacing="6" fill="#FFB3D4">GYM 24/7</text></g>
+<!-- poster -->
+<g><rect x="870" y="250" width="150" height="210" rx="6" fill="#E8E2F4"/><rect x="884" y="264" width="122" height="120" fill="#3B2A63"/>
+<path d="M904 360 l30 -60 l20 34 l16 -22 l26 48Z" fill="#7FD8F0" opacity=".8"/><text x="945" y="414" text-anchor="middle" font-family="League Gothic" font-size="30" fill="#2A1460">LIFT. REST.</text><text x="945" y="446" text-anchor="middle" font-family="League Gothic" font-size="30" fill="#D94848">REPEAT.</text></g>
+<!-- wall clock: 8:05 PM -->
+<g><circle cx="1360" cy="150" r="46" fill="#F3E3C8" stroke="#141A3E" stroke-width="7"/><g stroke="#141A3E" stroke-width="4"><path d="M1360 110 v8 M1400 150 h-8 M1360 190 v-8 M1320 150 h8"/></g>
+<line x1="1360" y1="150" x2="1340" y2="134" stroke="#141A3E" stroke-width="7" stroke-linecap="round"/><line id="BGID-min" x1="1360" y1="150" x2="1366" y2="116" stroke="#141A3E" stroke-width="5" stroke-linecap="round"/></g>
+<!-- mirror wall -->
+<rect x="1080" y="240" width="840" height="420" rx="6" fill="url(#BGID-mir)"/>
+<g fill="#C9D6FF" opacity=".08"><path d="M1180 240 l120 0 l-200 420 l-120 0Z"/><path d="M1520 240 l50 0 l-200 420 l-50 0Z"/><path d="M1740 240 l130 0 l-200 420 l-130 0Z"/></g>
+<g stroke="#4A4F8C" stroke-width="6"><path d="M1360 240 V660 M1640 240 V660"/></g>
+<rect x="1080" y="240" width="840" height="420" rx="6" fill="none" stroke="#4A4382" stroke-width="10"/>
+<!-- reflection hints in the mirror -->
+<g opacity=".35"><rect x="1700" y="520" width="150" height="16" rx="8" fill="#5A5498"/><circle cx="1210" cy="600" r="28" fill="#5A5498"/></g>
+<!-- weight plates on wall pegs -->
+<g><rect x="836" y="500" width="10" height="70" fill="#4A4382"/><circle cx="880" cy="530" r="40" fill="#1E1A3A" stroke="#3A3570" stroke-width="6"/><circle cx="880" cy="530" r="10" fill="#4A4382"/><circle cx="960" cy="540" r="32" fill="#1E1A3A" stroke="#3A3570" stroke-width="6"/><circle cx="960" cy="540" r="8" fill="#4A4382"/><circle cx="1026" cy="550" r="24" fill="#D94848" stroke="#A63C2A" stroke-width="5"/><circle cx="1026" cy="550" r="6" fill="#4A4382"/></g>
+<!-- baseboard -->
+<rect x="-300" y="660" width="2520" height="60" fill="#211B3C"/><rect x="-300" y="660" width="2520" height="8" fill="#3A3570"/>
+<!-- floor: rubber tiles -->
+<rect x="-300" y="720" width="2520" height="680" fill="url(#BGID-floor)"/>
+<g stroke="#2E2752" stroke-width="4"><path d="M-300 780 H2220 M-300 860 H2220 M-300 960 H2220 M-300 1080 H2220"/>
+<path d="M120 720 L60 1100 M420 720 L390 1100 M720 720 L716 1100 M1020 720 L1044 1100 M1320 720 L1372 1100 M1620 720 L1700 1100 M1920 720 L2030 1100"/></g>
+<ellipse cx="420" cy="900" rx="520" ry="120" fill="url(#BGID-pool)"/><ellipse cx="1500" cy="900" rx="520" ry="120" fill="url(#BGID-pool)"/>
+<!-- squat rack (left) -->
+<g><rect x="70" y="300" width="22" height="560" fill="#4A4382"/><rect x="250" y="300" width="22" height="560" fill="#4A4382"/><rect x="60" y="290" width="222" height="20" rx="6" fill="#5A5498"/>
+<g fill="#2E2A55"><rect x="92" y="420" width="14" height="10"/><rect x="236" y="420" width="14" height="10"/><rect x="92" y="480" width="14" height="10"/><rect x="236" y="480" width="14" height="10"/><rect x="92" y="540" width="14" height="10"/><rect x="236" y="540" width="14" height="10"/></g>
+<rect x="10" y="478" width="320" height="12" rx="6" fill="#C9C3D8"/><rect x="18" y="440" width="34" height="88" rx="8" fill="#1E1A3A"/><rect x="290" y="440" width="34" height="88" rx="8" fill="#1E1A3A"/>
+<ellipse cx="171" cy="862" rx="140" ry="14" fill="#0B0A1E" opacity=".45"/></g>
+<!-- dumbbell rack -->
+<g><ellipse cx="560" cy="862" rx="250" ry="16" fill="#0B0A1E" opacity=".45"/>
+<path d="M330 700 L790 700 L790 716 L330 716Z" fill="#5A5498"/><path d="M330 780 L790 780 L790 796 L330 796Z" fill="#5A5498"/>
+<rect x="344" y="716" width="16" height="146" fill="#4A4382"/><rect x="760" y="716" width="16" height="146" fill="#4A4382"/>
+<g fill="#1E1A3A" stroke="#3A3570" stroke-width="3"><rect x="350" y="670" width="22" height="32" rx="6"/><rect x="400" y="670" width="22" height="32" rx="6"/><rect x="440" y="666" width="26" height="36" rx="6"/><rect x="496" y="666" width="26" height="36" rx="6"/><rect x="540" y="662" width="30" height="40" rx="6"/><rect x="600" y="662" width="30" height="40" rx="6"/><rect x="650" y="658" width="34" height="44" rx="7"/><rect x="714" y="658" width="34" height="44" rx="7"/>
+<rect x="350" y="746" width="34" height="36" rx="7"/><rect x="420" y="746" width="34" height="36" rx="7"/><rect x="480" y="742" width="38" height="40" rx="8"/><rect x="556" y="742" width="38" height="40" rx="8"/><rect x="620" y="738" width="42" height="44" rx="8"/><rect x="704" y="738" width="42" height="44" rx="8"/></g>
+<g stroke="#9A93B5" stroke-width="7"><path d="M372 686 h28 M466 684 h30 M570 682 h30 M684 680 h30 M384 764 h36 M518 762 h38 M662 760 h42"/></g>
+<g font-family="Nunito" font-weight="900" font-size="15" fill="#B9A6FF"><text x="380" y="730">10</text><text x="476" y="730">15</text><text x="574" y="730">20</text><text x="690" y="730">25</text></g></g>
+<!-- water fountain + towel bin -->
+<g><rect x="826" y="680" width="70" height="180" rx="10" fill="#C9C3D8"/><rect x="820" y="672" width="82" height="20" rx="8" fill="#E8E2F4"/><circle cx="861" cy="700" r="8" fill="#7FD8F0"/>
+<rect x="908" y="760" width="90" height="100" rx="10" fill="#3B4A86"/><path d="M914 760 q20 -30 40 0 q20 -26 38 0" fill="#F4F1EA"/><text x="953" y="820" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="18" fill="#E8E2F4">TOWELS</text>
+<ellipse cx="900" cy="862" rx="110" ry="12" fill="#0B0A1E" opacity=".4"/></g>
+<!-- treadmill (right) -->
+<g id="BGID-tread"><ellipse cx="1610" cy="880" rx="300" ry="20" fill="#0B0A1E" opacity=".5"/>
+<path d="M1380 860 L1840 860 L1860 830 L1400 830Z" fill="#2B2752"/><rect x="1400" y="814" width="440" height="22" rx="10" fill="#141A3E"/>
+<g id="BGID-belt" stroke="#3A3570" stroke-width="5"><path d="M1420 825 h10 M1470 825 h10 M1520 825 h10 M1570 825 h10 M1620 825 h10 M1670 825 h10 M1720 825 h10 M1770 825 h10 M1820 825 h10"/></g>
+<path d="M1800 820 L1770 560 L1800 556 L1832 820Z" fill="#4A4382"/><rect x="1700" y="520" width="150" height="70" rx="12" fill="#232953"/><rect x="1712" y="530" width="126" height="46" rx="6" fill="#0B0A26"/>
+<text id="BGID-speed" x="1775" y="562" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="26" fill="#7FD8F0">6.5 MPH</text>
+<path d="M1700 590 L1600 600" stroke="#5A5498" stroke-width="12" stroke-linecap="round"/></g>
+<!-- kettlebells -->
+<g fill="#1E1A3A"><circle cx="1110" cy="842" r="22"/><circle cx="1170" cy="836" r="28"/><circle cx="1240" cy="830" r="34"/></g>
+<g fill="none" stroke="#1E1A3A" stroke-width="9"><path d="M1098 826 q12 -26 24 0 M1154 814 q16 -30 32 0 M1220 802 q20 -36 40 0"/></g>
+<rect x="1060" y="852" width="230" height="10" rx="5" fill="#0B0A1E" opacity=".4"/>
+<!-- hanging lamps (main light, top left to right) -->
+<g><rect x="476" y="-300" width="8" height="350" fill="#3A3570"/><path d="M430 50 h100 l26 40 h-152Z" fill="#E8C47A"/><ellipse cx="480" cy="92" rx="70" ry="8" fill="#FFF3D6"/>
+<rect x="1436" y="-300" width="8" height="300" fill="#3A3570"/><path d="M1390 0 h100 l26 40 h-152Z" fill="#E8C47A"/><ellipse cx="1440" cy="42" rx="70" ry="8" fill="#FFF3D6"/></g>
+<circle id="BGID-lamp" cx="480" cy="140" r="640" fill="url(#BGID-cone)"/><circle id="BGID-lamp2" cx="1440" cy="90" r="520" fill="url(#BGID-cone)" opacity=".7"/>
+<!-- dust in the light -->
+<g fill="#FFE7B8" opacity=".6"><circle id="BGID-d1" cx="520" cy="300" r="3"/><circle id="BGID-d2" cx="430" cy="420" r="2.5"/><circle id="BGID-d3" cx="610" cy="520" r="3"/><circle id="BGID-d4" cx="1400" cy="300" r="2.5"/><circle id="BGID-d5" cx="1480" cy="430" r="3"/></g>
+</svg>

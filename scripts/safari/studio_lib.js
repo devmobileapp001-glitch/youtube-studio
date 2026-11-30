@@ -1,0 +1,2 @@
+const all=(root,sel,acc=[])=>{ root.querySelectorAll(sel).forEach(e=>acc.push(e)); root.querySelectorAll('*').forEach(n=>{ if(n.shadowRoot) all(n.shadowRoot,sel,acc); }); return acc; };
+const fire=(el)=>{ el.scrollIntoView({block:'center'}); const r=el.getBoundingClientRect(); const o={bubbles:true,composed:true,cancelable:true,clientX:r.x+r.width/2,clientY:r.y+r.height/2,view:window}; ['pointerdown','mousedown','pointerup','mouseup','click'].forEach(ev=>el.dispatchEvent(new (ev.startsWith('pointer')?PointerEvent:MouseEvent)(ev,o))); };

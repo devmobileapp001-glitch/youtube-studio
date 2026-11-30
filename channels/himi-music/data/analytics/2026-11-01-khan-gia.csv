@@ -1,0 +1,15 @@
+date,scope,metric,value,note
+2026-11-01,channel_28d_1004_1031,monthly_audience,429,
+2026-11-01,channel_28d_1004_1031,new_viewers_pct,99.1,
+2026-11-01,channel_28d_1004_1031,geo_vietnam_views_pct,31.0,top country
+2026-11-01,channel_28d_1004_1031,geo_india_views_pct,0.7,
+2026-11-01,channel_28d_1004_1031,geo_iraq_views_pct,0.0,
+2026-11-01,channel_28d_1004_1031,geo_rest_pct,68.3,scattered/unattributed - no single country listed
+2026-11-01,channel_28d_1004_1031,age_25_34_pct,58.9,
+2026-11-01,channel_28d_1004_1031,age_35_44_pct,41.1,
+2026-11-01,channel_28d_1004_1031,female_pct,54.1,
+2026-11-01,channel_28d_1004_1031,device_mobile_pct,54.3,
+2026-11-01,channel_28d_1004_1031,device_computer_pct,27.8,
+2026-11-01,channel_28d_1004_1031,device_tv_pct,13.0,
+2026-11-01,channel_28d_1004_1031,views_no_subtitles_pct,86.9,subtitles not uploaded yet
+2026-11-01,channel_28d_1004_1031,views_en_subtitles_pct,3.2,

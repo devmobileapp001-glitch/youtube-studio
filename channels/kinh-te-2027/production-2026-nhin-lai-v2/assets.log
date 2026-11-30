@@ -1,0 +1,11 @@
+images ['n1_courtroom', 'n2_tanker', 'n3_rocket', 'n4_moon', 'n5_stadium', 'n6_glacier', 'n7_polling', 'n8_seismo']
+muse {'n1_courtroom': 296, 'n2_tanker': 297, 'n3_rocket': 298, 'n4_moon': 299, 'n5_stadium': 300, 'n6_glacier': 301, 'n7_polling': 302, 'n8_seismo': 303}
+n1_courtroom frames 240
+n2_tanker frames 240
+n3_rocket frames 240
+n4_moon frames 240
+n5_stadium frames 240
+n6_glacier frames 240
+n7_polling frames 240
+n8_seismo frames 240
+ALL DONE

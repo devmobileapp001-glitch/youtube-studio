@@ -1,0 +1,37 @@
+<svg width="1920" height="1080"><defs>
+<linearGradient id="BGID-kw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2246"/><stop offset="1" stop-color="#352A50"/></linearGradient>
+<radialGradient id="BGID-kl"><stop offset="0" stop-color="#FFC27A" stop-opacity=".55"/><stop offset="1" stop-color="#FFC27A" stop-opacity="0"/></radialGradient>
+<radialGradient id="BGID-tv"><stop offset="0" stop-color="#8FB8FF" stop-opacity=".45"/><stop offset="1" stop-color="#8FB8FF" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="-300" y="-300" width="2520" height="1700" fill="url(#BGID-kw)"/>
+<g stroke="#3E3258" stroke-width="2"><path d="M-300 520 H2220"/></g>
+<g fill="#40345E" opacity=".6"><rect x="-300" y="520" width="2520" height="330"/></g>
+<g stroke="#4A3D68" stroke-width="3"><path d="M-280 520 V850"/><path d="M-190 520 V850"/><path d="M-100 520 V850"/><path d="M-10 520 V850"/><path d="M80 520 V850"/><path d="M170 520 V850"/><path d="M260 520 V850"/><path d="M350 520 V850"/><path d="M440 520 V850"/><path d="M530 520 V850"/><path d="M620 520 V850"/><path d="M710 520 V850"/><path d="M800 520 V850"/><path d="M890 520 V850"/><path d="M980 520 V850"/><path d="M1070 520 V850"/><path d="M1160 520 V850"/><path d="M1250 520 V850"/><path d="M1340 520 V850"/><path d="M1430 520 V850"/><path d="M1520 520 V850"/><path d="M1610 520 V850"/><path d="M1700 520 V850"/><path d="M1790 520 V850"/><path d="M1880 520 V850"/><path d="M1970 520 V850"/><path d="M2060 520 V850"/><path d="M2150 520 V850"/><path d="M-300 560 H2220"/><path d="M-300 605 H2220"/><path d="M-300 650 H2220"/><path d="M-300 695 H2220"/><path d="M-300 740 H2220"/><path d="M-300 785 H2220"/><path d="M-300 830 H2220"/></g>
+<!-- upper cabinets -->
+<g fill="#5A4A6E"><rect x="80" y="140" width="220" height="200" rx="8"/><rect x="310" y="140" width="220" height="200" rx="8"/><rect x="1380" y="140" width="220" height="200" rx="8"/><rect x="1610" y="140" width="220" height="200" rx="8"/></g>
+<g fill="#C9A27A"><rect x="280" y="230" width="10" height="40" rx="5"/><rect x="320" y="230" width="10" height="40" rx="5"/><rect x="1580" y="230" width="10" height="40" rx="5"/><rect x="1620" y="230" width="10" height="40" rx="5"/></g>
+<!-- window with night + curtain -->
+<rect x="700" y="130" width="520" height="330" rx="14" fill="#141A3E"/><circle cx="1100" cy="210" r="34" fill="#FFF3D6"/><path d="M700 300 h520 M960 130 v330" stroke="#5A4A6E" stroke-width="12"/>
+<rect x="700" y="130" width="520" height="330" rx="14" fill="none" stroke="#5A4A6E" stroke-width="16"/>
+<path id="BGID-curt" d="M690 120 q30 160 0 350 h70 q-20 -170 0 -350Z" fill="#C96A8A"/>
+<!-- counter -->
+<rect x="-300" y="600" width="2520" height="30" fill="#7A5A6E"/><rect x="-300" y="630" width="2520" height="230" fill="#5A4A6E"/>
+<g stroke="#4A3D5E" stroke-width="4"><path d="M300 630 V860 M640 630 V860 M1280 630 V860 M1620 630 V860"/></g>
+<!-- kettle with steam, mugs, fruit bowl, fridge with photos, small TV -->
+<g><path d="M360 600 q0 -80 60 -80 q60 0 60 80Z" fill="#D94848"/><path d="M480 560 q30 0 30 30" stroke="#D94848" stroke-width="10" fill="none"/><rect x="400" y="508" width="40" height="14" rx="6" fill="#2A1A24"/>
+<path id="BGID-steam" d="M500 540 q-14 -24 0 -46 q14 -22 0 -44" stroke="#FFFFFF" stroke-width="6" fill="none" opacity=".55"/></g>
+<g><rect x="560" y="560" width="44" height="40" rx="8" fill="#F4F1EA"/><rect x="620" y="566" width="40" height="34" rx="8" fill="#FFC93C"/></g>
+<g><ellipse cx="840" cy="598" rx="80" ry="16" fill="#C9A27A"/><circle cx="810" cy="580" r="20" fill="#FF8C42"/><circle cx="846" cy="574" r="22" fill="#D94848"/><circle cx="880" cy="584" r="18" fill="#FFE14F"/></g>
+<g><rect x="1660" y="300" width="220" height="560" rx="18" fill="#E8E2F4"/><path d="M1660 520 h220" stroke="#C9C3D8" stroke-width="6"/><rect x="1680" y="380" width="10" height="80" rx="5" fill="#9A93B5"/>
+<rect x="1730" y="560" width="60" height="70" fill="#F4F1EA" transform="rotate(-6 1760 595)"/><rect x="1736" y="566" width="48" height="40" fill="#8457FF" transform="rotate(-6 1760 595)"/>
+<rect x="1800" y="600" width="56" height="66" fill="#F4F1EA" transform="rotate(5 1828 633)"/><circle cx="1760" cy="540" r="10" fill="#FF5F5F"/></g>
+<g><rect x="1300" y="470" width="220" height="140" rx="12" fill="#0B0A1E"/><rect id="BGID-tvs" x="1314" y="484" width="192" height="112" rx="6" fill="#3A5AA0"/>
+<text x="1410" y="550" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#FFFFFF">EVENING NEWS</text><circle id="BGID-tvg" cx="1410" cy="540" r="380" fill="url(#BGID-tv)"/></g>
+<g><circle cx="1180" cy="560" r="0"/></g>
+<!-- ceiling lamp -->
+<rect x="954" y="-40" width="12" height="80" fill="#3A3570"/><path d="M900 40 h120 l-24 40 h-72Z" fill="#E8C47A"/><circle id="BGID-lamp" cx="960" cy="200" r="560" fill="url(#BGID-kl)"/>
+<!-- wall clock 9:00 -->
+<g><circle cx="560" cy="380" r="56" fill="#F3E3C8" stroke="#2A1A24" stroke-width="7"/><line x1="560" y1="380" x2="530" y2="380" stroke="#2A1A24" stroke-width="8" stroke-linecap="round"/><line x1="560" y1="380" x2="560" y2="340" stroke="#2A1A24" stroke-width="5" stroke-linecap="round"/></g>
+<!-- table -->
+<rect x="-300" y="860" width="2520" height="440" fill="#3B2C3E"/>
+</svg>

@@ -1,0 +1,8 @@
+date,scope,metric,value,note
+2026-10-31,first_10h,impressions,8,realtime estimate
+2026-10-31,first_10h,impressions_ctr_pct,12.5,1 click of 8 impressions - tiny sample
+2026-10-31,first_10h,views,5,
+2026-10-31,first_10h,avg_view_duration_sec,118,from impressions views
+2026-10-31,first_10h,traffic_browse_pct,40,
+2026-10-31,first_10h,traffic_channel_pages_pct,40,
+2026-10-31,first_10h,traffic_search_pct,20,

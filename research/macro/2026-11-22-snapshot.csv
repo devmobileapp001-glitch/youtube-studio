@@ -1,0 +1,22 @@
+indicator,value,unit,as_of,comparison,source
+cpi_yoy,3.72,percent,2026-09-01,FRED thieu CPI 2025-10 nen khong tinh duoc yoy thang 10; thang 10 m/m +0.35 percent; 3m annualized 5.72 percent (tinh toan tu 2026-07 den 2026-10),FRED CPIAUCSL (tinh toan; SUA 22/11: ban dau ghi 4.08 do lech 13 thang)
+core_pce_yoy,3.12,percent,2026-09-01,,FRED PCEPILFE (tinh toan)
+fed_funds_effective,3.88,percent,2026-10-01,3.63 in 2026-08,FRED FEDFUNDS
+fed_hike_odds_dec_2026,95,percent,2026-11-18,CME FedWatch qua 24/7 Wall St,web search
+unemployment_rate,4.1,percent,2026-10-01,4.5 12 thang truoc,FRED UNRATE
+payroll_change_last_month,165,thousand,2026-10-01,6 thang: 63 31 -10 186 60 165,FRED PAYEMS
+initial_claims,203000,persons,2026-11-14,thap quanh 190-203 N,FRED ICSA
+gdp_q3_annualized,3.4,percent,2026-07-01,yoy 2.1,FRED GDPC1 (tinh toan)
+us10y_yield,5.04,percent,2026-11-19,4.12 mot nam truoc,FRED DGS10
+us2y_yield,4.76,percent,2026-11-19,,FRED DGS2
+curve_10y_2y,0.29,percentage_points,2026-11-20,,FRED T10Y2Y
+sp500,7175.83,index,2026-11-19,-8.2 percent tu dinh 7818.93 (2026-10-06); +8.0 percent 1 nam,FRED SP500
+vix,28.44,index,2026-11-19,19.3 o 2026-11-13,FRED VIXCLS
+bitcoin_usd,60071,usd,2026-11-21,-51.8 percent tu dinh 124720 (2025-10-05),FRED CBBTCUSD
+gold_usd_oz,3538,usd,2026-11-21,-36 percent tu dinh 5589 (2026-01-28); thap nhat 14 thang,Kitco/CNBC qua web search (nguon khac nhau chenh lech)
+usd_broad_index,122.65,index,2026-11-13,121.05 mot nam truoc,FRED DTWEXBGS
+avg_hourly_earnings_yoy,3.12,percent,2026-10-01,Sep 3.16; real wage Sep = -0.56 percentage points (AHE yoy tru CPI yoy),FRED CES0500000003 (tinh toan)
+mortgage_30y,7.28,percent,2026-11-19,7.11 o 2026-11-12,FRED MORTGAGE30US
+high_yield_spread,3.52,percentage_points,2026-11-19,3.43 o 2026-11-17,FRED BAMLH0A0HYM2
+consumer_sentiment,48.0,index,2026-10-01,51.7 o 2026-08,FRED UMCSENT (U Michigan)
+credit_card_rate,21.19,percent,2026-08-01,,FRED TERMCBCCALLNS

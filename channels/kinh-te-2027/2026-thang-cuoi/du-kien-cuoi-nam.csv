@@ -1,0 +1,17 @@
+item,value_2026,value_2027,deadline,source,status
+401k_employee_limit_usd,24500,25500,2026-12-31,IRS IR-2026-136,verified_primary
+catch_up_50plus_usd,,8500,,IRS IR-2026-136,verified_primary
+catch_up_age_60_63_usd,,11750,,IRS IR-2026-136 via news,check
+ira_limit_usd,7500,7500,2027-04-15,IRS IR-2026-136,verified_primary
+standard_deduction_mfj_usd,32200,33200,,IRS Rev Proc 2026-35,verified_primary
+standard_deduction_single_usd,,16600,,IRS Rev Proc 2026-35,verified_primary
+standard_deduction_hoh_usd,,24925,,IRS Rev Proc 2026-35,verified_primary
+aca_open_enrollment_end,,,2027-01-15,HealthCare.gov via PBS,check
+aca_enroll_for_jan1_coverage,,,2026-12-15,HealthCare.gov via PBS,check
+aca_median_proposed_premium_increase_pct,,15,,KFF via blog,weak_source
+aca_oop_max_single_usd,10600,12000,,blog,weak_source
+charitable_floor_pct_agi,0.5,0.5,,OBBBA via Aprio,check
+opportunity_zone_deferred_gain_recognized,,,2026-12-31,Aprio,check
+annual_gift_exclusion_usd,19000,,,HB Wealth,check
+estate_exemption_usd,15000000,,,HB Wealth,check
+w2_filing_deadline,,,2027-02-01,Aprio,check

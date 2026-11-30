@@ -1,0 +1,114 @@
+n,start,end,dur,frames,scale,hud,head_h_med,head_cx,head_cy,luma,sat,palette,vignette,motion,pan_pct_width_s,tilt_pct_height_s,zoom_pct_s,flow_med,narration
+1,0.0,1.79,1.79,43,ENV,0,0.68,0.59,0.5,0.43,0.47,cool,1.64,push-in,0.3,0.6,3.65,0.27,558 a.m. Three nights without sleep.
+2,1.79,3.54,1.75,42,ENV,1,0.72,0.41,0.32,0.28,0.57,cool,1.2,drift,-0.3,-0.4,1.48,0.21,Three nights without sleep.
+3,3.54,5.42,1.88,45,ENV,0,0.53,0.38,0.81,0.35,0.46,cool,0.92,push-in,-1.0,1.0,3.31,0.64,Three nights without sleep. FBI! Search warrant!
+4,5.42,11.75,6.33,152,ECU,0,1.0,0.73,0.51,0.21,0.44,dark,0.54,drift,0.5,0.1,-1.34,0.27,"FBI! Search warrant! Your notebook kills. Write a name, picture the face, and that person dies. And the FBI just found you."
+5,11.75,14.0,2.25,54,ENV,1,0.27,0.43,0.52,0.37,0.36,cool,1.43,push-in,0.0,1.6,4.05,0.33,And the FBI just found you.
+6,14.0,16.29,2.29,55,MS,1,0.61,0.75,0.68,0.23,0.43,dark,1.06,drift,-0.6,1.1,2.75,0.25,And the FBI just found you. The agent in charge is showing you her name.
+7,16.29,17.92,1.62,39,ENV,1,0.54,0.47,0.37,0.29,0.44,cool,2.33,push-in,0.1,1.7,5.14,0.26,The agent in charge is showing you her name.
+8,17.92,19.08,1.17,29,ENV,0,0.77,0.26,0.6,0.28,0.6,cool,0.53,push-in,3.4,-7.1,6.47,1.2,The agent in charge is showing you her name. On purpose. And you write it anyway.
+9,19.08,20.25,1.17,27,ENV,0,1.0,0.69,0.56,0.33,0.52,green,0.8,tilt-up,4.8,18.2,7.7,2.23,On purpose. And you write it anyway.
+10,20.25,23.17,2.92,70,CU,0,0.51,0.47,0.26,0.38,0.37,cool,1.16,drift,0.4,-0.4,0.22,0.18,"On purpose. And you write it anyway. Sam? 40 seconds. If it works, she's dead."
+11,23.17,24.42,1.25,30,MS,1,0.21,0.89,0.19,0.27,0.36,cool,0.33,static,0.0,-0.1,0.68,0.07,"If it works, she's dead."
+12,24.42,25.54,1.12,27,ENV,0,1.0,0.57,0.48,0.25,0.68,dark,2.64,push-in,0.2,7.5,7.91,1.24,"If it works, she's dead. And maybe the case dies with her."
+13,25.54,26.92,1.38,33,MS,1,0.88,0.47,0.45,0.27,0.53,cool,2.2,push-in,-0.9,2.5,9.95,0.7,And maybe the case dies with her.
+14,26.92,27.0,0.08,2,ENV,1,0.17,0.18,0.39,0.39,0.41,cool,1.56,pull-out,10.1,19.7,-28.87,3.63,And maybe the case dies with her.
+15,27.0,27.12,0.12,3,ENV,0,0.0,0.0,0.0,0.99,0.0,neutral,1.0,static,0.0,0.0,0.0,0.0,And maybe the case dies with her.
+16,27.12,27.54,0.42,10,ENV,0,0.33,0.17,0.87,0.36,0.5,neutral,1.93,action/shake,3.2,1.4,-2.81,2.1,And maybe the case dies with her.
+17,27.54,27.79,0.25,6,ECU,0,1.0,0.5,0.5,0.0,0.81,dark,105.29,static,0.0,0.0,0.0,0.0,And maybe the case dies with her.
+18,27.79,35.29,7.5,180,ENV,0,0.0,0.0,0.0,0.6,0.36,warm,1.32,push-in,1.4,1.1,4.93,0.17,"And maybe the case dies with her. So, what if you found a death note? In real life. Three weeks ago, you thought this notebook was a joke."
+19,35.29,39.79,4.5,108,MS,0,0.25,0.5,0.66,0.49,0.48,green,0.99,static,-0.3,0.2,0.68,0.07,"Three weeks ago, you thought this notebook was a joke. Ow! Okay, who's filming?"
+20,39.79,41.96,2.17,53,ENV,0,1.0,0.51,0.52,0.3,0.64,cool,4.95,push-in,0.0,-0.8,3.3,0.17,"Okay, who's filming? A death note. Like the anime."
+21,41.96,44.46,2.5,60,ENV,0,0.99,0.29,0.51,0.39,0.52,cool,0.86,static,-0.1,-0.7,0.02,0.09,Like the anime. Even the rules are the same.
+22,44.46,45.29,0.83,19,MS,0,0.26,0.5,0.52,0.45,0.5,green,1.1,drift,-1.0,0.2,0.96,0.12,Even the rules are the same.
+23,45.29,46.79,1.5,36,ENV,0,1.0,0.8,0.51,0.47,0.36,cool,0.79,push-in,-0.1,0.3,8.37,0.27,Even the rules are the same. Three hours.
+24,46.79,50.29,3.5,84,MS,0,0.22,0.36,0.62,0.46,0.44,warm,0.93,static,0.0,0.2,1.7,0.07,Three hours. He's got the pharmacist in there. You don't believe it.
+25,50.29,53.62,3.33,80,ENV,1,0.99,0.54,0.48,0.27,0.5,cool,1.81,drift,0.0,-0.3,2.1,0.28,"You don't believe it. That's exactly why you try it. If it's fake, nobody gets hurt."
+26,53.62,56.54,2.92,70,ENV,0,0.84,0.19,0.55,0.37,0.6,warm,0.55,drift,2.6,-0.6,0.07,0.41,"If it's fake, nobody gets hurt. Kurt Vail. You picture his face from the news"
+27,56.54,58.04,1.5,36,ECU,1,1.0,0.5,0.47,0.15,0.78,dark,1.23,static,0.0,1.1,1.01,0.12,You picture his face from the news and start a timer.
+28,58.04,61.96,3.92,95,ENV,1,0.28,0.33,0.57,0.43,0.41,warm,1.01,static,0.1,0.2,1.04,0.06,and start a timer. See? Nothing. Nothing what? Homework.
+29,61.96,64.08,2.12,51,ECU,1,1.0,0.5,0.46,0.14,0.79,dark,1.85,static,-0.0,0.6,0.25,0.07,Homework.
+30,64.08,67.75,3.67,87,ENV,0,0.09,0.46,0.21,0.52,0.35,green,0.8,static,-0.1,0.0,2.3,0.1,"Homework. Wait, the suspect just collapsed. Police are going in."
+31,67.75,70.25,2.5,60,ECU,0,1.0,0.43,0.5,0.3,0.51,cool,1.27,push-in,-0.1,-0.3,7.64,0.27,Police are going in. Thank God.
+32,70.25,74.25,4.0,96,MS,0,0.21,0.32,0.5,0.46,0.46,warm,0.99,drift,3.2,1.2,-0.1,0.46,Thank God. 40 seconds after you wrote his name. To the second.
+33,74.25,78.17,3.92,94,MS,0,0.27,0.47,0.4,0.49,0.34,cool,1.16,drift,-0.1,0.1,0.55,0.43,To the second. That's adrenaline.
+34,78.17,92.62,14.46,347,ECU,0,1.0,0.51,0.5,0.1,0.27,dark,0.37,static,-0.0,0.0,-0.08,0.06,"That's adrenaline. Your body thinks you're fighting for your life, so it shuts your stomach down. It doesn't know the weapon was a pen. In seconds, your heart goes from 70 beats a minute to over 150. "
+35,92.62,92.96,0.33,9,MS,0,0.74,0.48,0.62,0.39,0.41,cool,2.52,tilt-down,1.5,-6.1,-2.19,0.91,Like you just sprinted without moving.
+36,92.96,94.08,1.12,27,CU,0,0.72,0.45,0.62,0.37,0.43,cool,1.26,drift,-0.3,-0.5,1.33,0.5,Like you just sprinted without moving. Coincidence.
+37,94.08,94.29,0.21,4,CU,0,0.72,0.45,0.63,0.37,0.43,cool,1.27,push-in,2.1,1.2,4.24,0.55,Coincidence.
+38,94.29,96.17,1.88,45,ENV,0,0.24,0.7,0.9,0.7,0.17,cool,0.72,drift,0.2,-0.7,0.73,0.58,Coincidence. People have heart attacks.
+39,96.17,99.92,3.75,90,ECU,0,1.0,0.29,0.51,0.43,0.42,cool,0.97,drift,-0.6,1.5,1.3,0.33,People have heart attacks. Then you read the first page again. All of it this time.
+40,99.92,103.67,3.75,90,ENV,0,0.0,0.0,0.0,0.71,0.19,neutral,0.69,drift,0.2,0.7,2.26,0.46,"All of it this time. Your first instinct is to burn it. But a little voice asks, what if you need it?"
+41,103.67,105.79,2.12,51,MS,0,0.25,0.47,0.27,0.6,0.32,neutral,1.29,drift,0.6,1.2,1.8,0.42,"But a little voice asks, what if you need it?"
+42,105.79,110.5,4.71,113,CU,0,0.52,0.53,0.38,0.59,0.28,cool,2.23,static,0.2,-0.1,1.58,0.11,"Sam, you okay? Fine. Something I ate."
+43,110.5,142.83,32.33,777,ECU,0,1.0,0.5,0.5,0.09,0.25,dark,0.54,static,0.0,0.0,0.0,0.01,"Something I ate. You don't burn it. You hide it. Here's how it works. Rule one, a name and a face. Otherwise, every John Smith on earth would be in trouble. Remember that part. It matters later. Rule "
+44,142.83,150.12,7.29,174,ENV,1,1.0,0.59,0.52,0.17,0.5,dark,1.37,static,-0.0,0.2,1.1,0.05,"you forget everything you did with it. Then, at three in the morning, a new thought shows up. Three people are alive because of you."
+45,150.12,152.62,2.5,60,ENV,0,0.67,0.23,0.56,0.3,0.48,cool,0.9,static,-0.3,0.2,3.37,0.12,Three people are alive because of you. Here's something psychologists found.
+46,152.62,176.58,23.96,576,WS,1,0.89,0.5,0.59,0.18,0.54,dark,0.76,static,0.1,0.1,0.32,0.05,"Here's something psychologists found. Secrets don't wear you out because you hide them. They wear you out because your mind keeps going back to them. Jay, if I showed you something, you can't tell any"
+47,176.58,178.88,2.29,54,ENV,1,1.0,0.37,0.6,0.26,0.55,cool,1.08,drift,-0.0,-0.1,2.81,0.14,I wrote his name at 614. Brother.
+48,178.88,184.71,5.83,141,ENV,1,0.64,0.74,0.79,0.18,0.53,dark,0.7,static,0.1,0.3,2.73,0.09,Brother. Plenty of real killers got caught because they told one friend. You just told yours.
+49,184.71,189.29,4.58,109,CU,0,0.35,0.13,0.49,0.44,0.46,warm,0.78,push-in,0.0,-0.1,3.5,0.13,"You just told yours. And then, Linda says, was that my last cookie? Was it?"
+50,189.29,190.17,0.88,21,ENV,0,0.92,0.38,0.47,0.36,0.41,cool,1.74,static,-0.1,0.1,0.2,0.02,Was it? It was.
+51,190.17,202.62,12.46,299,ECU,0,1.0,0.55,0.5,0.14,0.4,dark,0.88,static,-0.0,0.1,0.43,0.02,"It was. Psychologists tested this, make people feel powerful and they grab the last cookie and chew with their mouth open. Here's the part nobody admits. Your first thought isn't justice."
+52,202.62,204.71,2.08,51,ENV,0,0.5,0.77,0.77,0.33,0.45,cool,1.37,static,-0.3,0.6,2.04,0.09,Your first thought isn't justice. It's the guy who stole your bike.
+53,204.71,213.46,8.75,210,CU,0,1.0,0.5,0.5,0.1,0.27,dark,0.34,static,0.0,0.0,0.0,0.0,It's the guy who stole your bike. One psychologist asked thousands of people. Most had imagined killing someone. Imagining it is normal. Doing it isn't.
+54,213.46,219.92,6.46,154,ECU,1,0.67,0.79,0.67,0.3,0.48,cool,0.85,static,0.1,0.1,1.78,0.06,"Doing it isn't. That's messed up. So someone should do something. Someone, not you."
+55,219.92,223.04,3.12,75,ENV,1,0.87,0.55,0.68,0.18,0.61,dark,1.15,static,-0.2,-0.0,1.05,0.06,"Someone, not you. First, it's only people who killed someone and walked free."
+56,223.04,225.96,2.92,71,ENV,1,0.97,0.5,0.76,0.2,0.63,dark,0.77,static,-0.1,0.2,1.79,0.09,"First, it's only people who killed someone and walked free. Then, people who probably did."
+57,225.96,228.88,2.92,69,MS,0,1.0,0.53,0.45,0.22,0.51,dark,0.12,drift,0.1,-0.5,1.39,0.13,"Then, people who probably did. Every name makes the next one easier."
+58,228.88,235.33,6.46,156,ENV,0,1.0,0.56,0.48,0.26,0.55,cool,0.19,drift,1.0,-1.6,-2.14,0.17,"Every name makes the next one easier. Five names in two weeks. The first one shook. The fifth, you wrote over cereal."
+59,235.33,240.12,4.79,114,ENV,1,0.61,0.22,0.8,0.29,0.58,cool,1.94,static,-0.0,0.4,1.3,0.08,"The fifth, you wrote over cereal. How many? Five. All guilty. Says who?"
+60,240.12,244.5,4.38,105,ENV,0,0.0,0.0,0.0,0.56,0.35,warm,1.27,push-in,0.1,0.9,6.72,0.25,Says who? The fifth offender this month to die of sudden cardiac arrest.
+61,244.5,271.17,26.67,640,ECU,0,1.0,0.5,0.5,0.07,0.35,dark,0.26,static,0.0,0.0,0.0,0.01,"to die of sudden cardiac arrest. Five. Out of 30,000 cardiac arrests a month. Could be chance. Then the autopsies come back. Healthy hearts, no poison. The CDC's first guess is a virus. Then, an analy"
+62,271.17,273.5,2.33,56,CU,0,0.32,0.14,0.69,0.63,0.32,warm,1.14,push-in,0.0,0.3,3.69,0.15,"Kira, everyone's seen the anime. Two million. Jay."
+63,273.5,275.88,2.38,57,WS,0,0.99,0.21,0.47,0.3,0.37,cool,1.26,push-in,-1.2,0.1,3.43,0.14,Jay. I'm just saying the number.
+64,275.88,284.83,8.96,216,CU,1,0.56,0.53,0.45,0.31,0.53,cool,1.1,static,-0.1,0.0,1.61,0.07,To the person the internet calls Kira. You're not a god. You're a person with a routine. And routines can be found.
+65,284.83,288.79,3.96,94,ENV,1,0.74,0.78,0.61,0.5,0.23,cool,0.91,pull-out,1.0,-1.3,-3.39,0.15,"And routines can be found. Ma'am, the press release has your name. It has a name."
+66,288.79,295.88,7.08,170,ECU,0,1.0,0.5,0.5,0.05,0.37,dark,0.3,static,0.0,0.0,0.0,0.01,It has a name. Agent Reyes uses three tricks. Trick one. Every region's news shows a different escaped killer.
+67,295.88,297.29,1.42,34,ENV,1,0.8,0.5,0.82,0.22,0.58,dark,0.57,push-in,-0.0,0.6,3.32,0.16,Every region's news shows a different escaped killer. Your local news shows Ray Dolan.
+68,297.29,299.21,1.92,47,WS,0,1.0,0.51,0.49,0.28,0.5,cool,0.09,drift,0.3,-0.5,2.7,0.23,Your local news shows Ray Dolan. You write him down that night.
+69,299.21,314.62,15.42,369,CU,0,1.0,0.49,0.5,0.09,0.4,dark,0.19,static,0.0,0.0,0.0,0.0,"You write him down that night. Only yours died. You didn't fall for a trap. You fell for a wanted poster. Oh no. Trick two. Nobody ever dies while you're in class. So, Kira is young, keeps a schedule,"
+70,314.62,319.62,5.0,120,ENV,1,0.52,0.48,0.47,0.46,0.24,cool,1.92,drift,-0.2,0.1,1.1,0.12,and lives in your time zone. Search records? Millions of people Google these guys. It's noise.
+71,319.62,331.92,12.29,295,ECU,0,1.0,0.49,0.5,0.09,0.36,dark,0.3,static,0.0,0.0,0.01,0.02,"It's noise. Trick three fails. Your searches hide in the crowd. For now. One night, an apartment fire kills two people. Within an hour, the internet has a name and a face."
+72,331.92,338.38,6.46,155,ENV,1,0.88,0.65,0.58,0.21,0.58,dark,0.82,static,-0.1,0.3,0.2,0.03,"Within an hour, the internet has a name and a face. He killed two people. Bro, wait. Did he? It's everywhere."
+73,338.38,342.33,3.96,96,ENV,1,0.47,0.15,0.8,0.31,0.51,cool,0.17,static,0.1,0.5,2.46,0.1,"It's everywhere. Your rule was guilty for sure. 48,000 people sound pretty sure."
+74,342.33,346.29,3.96,94,ENV,1,1.0,0.49,0.53,0.19,0.59,dark,1.01,drift,0.2,0.7,1.3,0.17,"48,000 people sound pretty sure. And if Kira waits, he runs."
+75,346.29,349.0,2.71,65,WS,0,1.0,0.52,0.53,0.28,0.51,cool,0.1,drift,0.1,-0.3,1.94,0.2,"And if Kira waits, he runs. Two S's."
+76,349.0,354.67,5.67,136,CU,1,0.43,0.64,0.44,0.39,0.43,cool,1.47,static,-0.1,0.6,1.24,0.1,"Two S's. Police have arrested the arson suspect. Separately, Daniel Moss, a nurse wrongly accused online,"
+77,354.67,360.88,6.21,149,MS,0,0.14,0.39,0.64,0.56,0.4,warm,1.01,static,0.0,0.2,0.81,0.05,"Separately, Daniel Moss, a nurse wrongly accused online, died overnight of a heart attack. He was 29. Nights at St. Mary's."
+78,360.88,366.71,5.83,141,ENV,0,0.0,0.0,0.0,0.46,0.39,warm,0.98,static,0.1,0.1,0.78,0.04,Nights at St. Mary's. Like me. All because of one stupid post.
+79,366.71,373.17,6.46,154,ENV,0,0.0,0.0,0.0,0.69,0.43,warm,1.06,static,-0.1,0.0,0.34,0.04,All because of one stupid post. Daniel Moss was a nurse. The internet said... The internet said... You wrote...
+80,373.17,387.96,14.79,356,ENV,0,1.0,0.68,0.51,0.29,0.33,cool,0.81,static,-0.0,-0.1,0.38,0.03,You wrote... He was a nurse. Reyes sees what you missed. Nobody ever saw the arsonist's face. And he's alive. Everyone saw Daniel's. So Kira needs a face. And Kira believes the internet.
+81,387.96,407.96,20.0,480,ECU,0,1.0,0.5,0.5,0.07,0.36,dark,0.32,static,0.0,0.0,0.0,0.0,"And Kira believes the internet. Remember those useless searches? Daniel was guilty online for only 41 minutes. Not millions of searches. A few thousand. So, Reyes asks Google for all of them. It's cal"
+82,407.96,417.96,10.0,240,ECU,1,1.0,0.72,0.51,0.13,0.46,dark,0.82,static,-0.1,0.1,0.71,0.03,"She only needed you to check one. Guilt replays it on a loop. You stop eating, you stop sleeping. One night awake, and your brain works like a drunk one. You're on night three."
+83,417.96,428.38,10.42,249,MS,0,0.21,0.85,0.45,0.64,0.41,warm,0.87,static,0.0,0.1,0.76,0.04,"You're on night three. They finally put a camera on the light pole out front. About time with this Kira thing. How long has that van been there? It's the Henderson's plumber, Sam."
+84,428.38,432.96,4.58,111,MS,0,0.79,0.45,0.47,0.38,0.37,warm,1.64,drift,-0.1,0.8,2.35,0.12,"It's the Henderson's plumber, Sam. Your brain sees danger everywhere. Except where it actually is."
+85,432.96,438.0,5.04,120,CU,0,0.54,0.49,0.48,0.62,0.42,warm,2.22,static,-0.1,0.6,1.7,0.1,"Except where it actually is. Whoever Kira is, somebody raised them. I keep thinking about her."
+86,438.0,440.04,2.04,49,MS,0,1.0,0.47,0.43,0.36,0.35,warm,1.1,static,-0.4,0.0,2.61,0.12,I keep thinking about her. Maybe she doesn't know.
+87,440.04,444.21,4.17,101,ECU,0,0.7,0.49,0.48,0.59,0.41,warm,2.83,static,-0.1,0.0,0.68,0.06,"Maybe she doesn't know. Mothers always know. Sooner or later, get some sleep."
+88,444.21,450.04,5.83,139,ENV,1,1.0,0.74,0.35,0.15,0.77,dark,1.17,static,0.6,0.1,1.81,0.05,"Sooner or later, get some sleep. And Jay still isn't answering. $2 million. One phone call."
+89,450.04,453.0,2.96,71,ENV,0,0.87,0.27,0.59,0.38,0.51,warm,0.3,drift,-0.1,1.4,2.86,0.36,One phone call. You're awake when they come. Your rule was only criminals.
+90,453.0,459.29,6.29,151,ENV,0,0.72,0.36,0.62,0.32,0.53,cool,0.98,push-in,0.5,0.8,3.37,0.34,Your rule was only criminals. But you're on night three. You're not thinking anymore. You're cornered.
+91,459.29,459.42,0.12,3,ENV,0,0.0,0.0,0.0,0.99,0.0,neutral,1.0,static,0.0,0.0,0.0,0.0,You're cornered.
+92,459.42,459.88,0.46,11,ENV,0,0.0,0.0,0.0,0.36,0.52,neutral,1.48,drift,-1.8,0.7,-1.45,0.37,You're cornered.
+93,459.88,462.5,2.62,63,ENV,0,0.88,0.4,0.6,0.27,0.62,green,1.98,tilt-down,0.3,-6.1,-2.94,0.89,You're cornered.
+94,462.5,462.71,0.21,6,ECU,0,1.0,0.5,0.5,0.0,0.61,dark,24.15,static,0.0,0.0,0.0,0.0,You're cornered.
+95,462.71,463.83,1.12,27,MS,1,0.21,0.5,0.45,0.49,0.37,cool,0.66,drift,0.3,0.5,0.94,0.24,You're cornered.
+96,463.83,468.0,4.17,99,CU,0,0.36,0.48,0.32,0.57,0.32,warm,1.31,tilt-down,-0.0,-4.9,0.43,0.25,You're cornered. I waited a full minute. Just in case. How?
+97,468.0,473.88,5.88,141,ECU,1,0.99,0.49,0.51,0.46,0.48,warm,3.19,static,0.1,0.1,1.24,0.06,How? Ellen Reyes isn't my name. It's the one I gave Kira. That camera's been watching your window for three days.
+98,473.88,477.17,3.29,79,ENV,1,0.0,0.0,0.0,0.23,0.38,dark,0.51,static,0.1,0.1,0.35,0.04,That camera's been watching your window for three days. It just watched you write my name.
+99,477.17,482.58,5.42,131,CU,1,0.32,0.91,0.85,0.43,0.37,cool,0.65,static,-0.2,-0.3,-0.52,0.12,It just watched you write my name. Pole cameras are real. Police mount them on streetlights and watch a house for months.
+100,482.58,490.92,8.33,199,MS,0,0.22,0.35,0.58,0.49,0.39,cool,1.25,static,0.3,0.0,0.52,0.09,Police mount them on streetlights and watch a house for months. I can't prove a notebook kills people. No court can. But you just tried to kill a federal agent. On camera.
+101,490.92,492.17,1.25,30,ECU,0,1.0,0.54,0.56,0.38,0.47,cool,3.68,tilt-up,0.7,4.2,-2.56,0.47,On camera. It's a notebook.
+102,492.17,496.54,4.38,105,ECU,1,1.0,0.45,0.5,0.36,0.5,cool,1.96,push-in,0.2,0.0,3.1,0.12,It's a notebook. Doesn't matter if the weapon works. Only that you believed it would.
+103,496.54,504.46,7.92,191,ECU,0,1.0,0.72,0.5,0.32,0.34,neutral,0.75,static,-0.1,0.2,0.06,0.06,Only that you believed it would. Lawyers call this an impossible attempt. A curse alone is usually too silly to prosecute. Not one with a body count.
+104,504.46,507.38,2.92,69,MS,0,1.0,0.12,0.52,0.53,0.43,cool,0.28,drift,-0.3,2.1,0.16,0.19,Not one with a body count. Seven names in your handwriting.
+105,507.38,511.12,3.75,90,ENV,0,0.93,0.82,0.4,0.47,0.4,cool,0.77,push-in,-0.6,-0.1,4.28,0.21,Seven names in your handwriting. Who told you? Was it Jay? Nobody had to.
+106,511.12,517.17,6.04,145,CU,1,0.34,0.25,0.59,0.37,0.43,cool,0.63,static,0.1,0.1,0.43,0.11,Nobody had to. Jay never called. Your own searches did. Sam?
+107,517.17,523.88,6.71,161,CU,0,0.36,0.21,0.65,0.39,0.22,cool,0.57,static,-0.1,0.2,1.49,0.08,"Sam? Page one says, if you give it up, you forget. All of it. Want to? Then I'd forget Daniel."
+108,523.88,539.67,15.79,379,ENV,1,0.0,0.0,0.0,0.39,0.29,cool,0.96,static,0.0,-0.3,-0.12,0.07,"Then I'd forget Daniel. Yes. No. Somebody should remember him. In real life, Kira goes to federal prison, 23 hours a day alone. And one rule just for you. Nobody tells you their name."
+109,539.67,544.67,5.0,120,ENV,1,0.34,0.85,0.86,0.29,0.34,cool,1.17,static,0.7,0.1,-0.05,0.08,Nobody tells you their name. They told me not to say my name in here. You don't have to. I know it.
+110,544.67,547.5,2.83,68,ENV,1,0.99,0.47,0.41,0.36,0.28,cool,1.34,static,0.1,0.2,0.26,0.09,I know it. The only name you'll ever write again.
+111,547.5,551.33,3.83,93,ENV,1,0.74,0.47,0.62,0.47,0.32,cool,0.47,drift,0.4,0.6,0.99,0.16,The only name you'll ever write again. Not to kill him. To remember him.
+112,551.33,556.54,5.21,124,MS,1,0.23,0.68,0.41,0.33,0.25,cool,0.94,drift,-1.0,-0.5,-2.49,0.12,"To remember him. So, would you pick up the notebook? Or leave it on the ground? Tell us in the comments."
+113,556.54,557.12,0.58,14,ECU,0,1.0,0.5,0.5,0.08,0.88,dark,0.0,static,0.0,0.0,0.0,0.0,Tell us in the comments.

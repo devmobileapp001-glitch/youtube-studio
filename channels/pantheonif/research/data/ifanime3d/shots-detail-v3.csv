@@ -1,0 +1,160 @@
+n,start,end,dur,frames,scale,hud,head_h_med,head_cx,head_cy,luma,sat,palette,vignette,motion,pan_pct_width_s,tilt_pct_height_s,zoom_pct_s,flow_med,narration
+1,0.0,7.0,7.0,168,ENV,0,0.0,0.0,0.0,0.52,0.34,cool,0.86,drift,0.5,-1.8,-0.97,0.32,"Admit it. At some point, you've clenched your fists, screamed at the ceiling, and tried to go Super Saiyan."
+2,7.0,13.38,6.38,153,ENV,0,0.0,0.0,0.0,0.53,0.24,cool,2.41,drift,0.2,0.3,0.14,0.38,"At some point, you've clenched your fists, screamed at the ceiling, and tried to go Super Saiyan. Nothing happened. So what if it had? What if you actually went Super Saiyan? You could jump higher tha"
+4,13.42,13.46,0.04,2,ENV,0,0.25,0.12,0.25,0.45,0.31,green,1.12,push-in,1.3,17.5,108.43,4.83,You could jump higher than the Empire State Building.
+5,13.46,14.38,0.92,21,ENV,0,0.0,0.0,0.0,0.57,0.31,warm,0.77,drift,-0.0,-1.1,-2.91,0.52,You could jump higher than the Empire State Building.
+6,14.38,15.79,1.42,34,ENV,0,0.0,0.0,0.0,0.56,0.37,warm,0.78,pan-left,4.2,2.3,-2.33,0.85,You could jump higher than the Empire State Building.
+7,15.79,15.83,0.04,2,WS,0,1.0,0.6,0.45,0.3,0.47,cool,0.52,pull-out,4.9,-17.2,-37.08,6.36,You could jump higher than the Empire State Building.
+9,15.92,19.0,3.08,74,ENV,0,0.0,0.0,0.0,0.44,0.45,cool,0.93,push-in,-0.1,12.8,19.65,2.31,You could jump higher than the Empire State Building. Handgun bullets would bounce off your chest.
+10,19.0,21.96,2.96,72,WS,0,0.11,0.59,0.29,0.49,0.48,warm,0.84,drift,-0.1,-3.8,-0.1,0.66,Handgun bullets would bounce off your chest. You could outrun a passenger jet.
+11,21.96,25.54,3.58,85,ENV,0,0.0,0.0,0.0,0.59,0.3,warm,0.7,pull-out,-10.2,2.7,-11.87,1.03,You could outrun a passenger jet. On foot. But one thing could still kill you.
+12,25.54,27.88,2.33,56,ENV,0,0.36,0.5,0.47,0.54,0.5,warm,1.69,drift,0.1,-0.9,1.81,0.9,But one thing could still kill you. So let's work it out.
+13,27.88,28.12,0.25,6,ECU,0,1.0,0.5,0.5,0.0,0.0,dark,0.0,static,0.0,0.0,0.0,0.0,So let's work it out.
+14,28.12,30.71,2.58,63,WS,0,0.09,0.72,0.56,0.56,0.42,warm,1.17,drift,-1.8,-0.5,-2.07,0.3,So let's work it out. With real numbers. Here's how it works.
+15,30.71,32.21,1.5,36,ENV,0,0.07,0.8,0.23,0.35,0.34,cool,0.76,drift,0.4,-1.8,1.43,0.23,Here's how it works. Dragon Ball's official guidebooks say Super Saiyan multiplies your power by 50.
+16,32.21,46.67,14.46,346,ENV,1,0.59,0.68,0.48,0.3,0.45,cool,1.5,drift,0.8,-0.2,0.44,0.24,"Dragon Ball's official guidebooks say Super Saiyan multiplies your power by 50. For a human body, that gives us three rules. You're 50 times stronger, 50 times faster, and 50 times tougher. But it's 5"
+17,46.67,50.0,3.33,80,ENV,0,0.07,0.83,0.42,0.53,0.35,cool,0.87,drift,-0.4,-2.2,-1.29,0.37,"But it's 50 times you, not Goku. Where you start matters a lot."
+18,50.0,56.0,6.0,144,ENV,1,0.59,0.68,0.48,0.3,0.45,cool,1.35,drift,0.5,-0.1,0.83,0.25,Where you start matters a lot. We'll test all three. Two of them hold up. The third one has a hole in it.
+19,56.0,60.29,4.29,103,WS,0,0.15,0.52,0.39,0.44,0.38,cool,0.74,drift,0.1,-1.9,-0.82,0.69,The third one has a hole in it. And that hole is what kills you.
+20,60.29,62.67,2.38,57,ENV,0,0.21,0.32,0.87,0.51,0.44,cool,0.89,static,0.5,0.8,0.93,0.1,"Rule one, stronger. If you've never trained, you can probably deadlift about your own body weight."
+21,62.67,67.54,4.88,117,ENV,0,0.3,0.03,0.3,0.48,0.43,cool,0.87,drift,-0.6,0.5,0.08,0.12,"If you've never trained, you can probably deadlift about your own body weight. Call it 180 pounds."
+22,67.54,69.21,1.67,41,ENV,0,1.0,0.07,0.52,0.26,0.36,cool,0.94,action/shake,0.2,2.6,0.07,1.45,"Call it 180 pounds. Transformed, that's 9,000."
+23,69.21,72.42,3.21,76,ENV,0,0.23,0.24,0.64,0.53,0.44,cool,0.77,tilt-up,0.1,6.9,1.79,0.83,"Transformed, that's 9,000. Enough to pick up a Hummer EV, one of the heaviest cars on the road."
+24,72.42,77.08,4.67,113,ENV,0,0.0,0.0,0.0,0.58,0.35,cool,1.09,drift,0.7,0.1,0.13,0.37,"Enough to pick up a Hummer EV, one of the heaviest cars on the road. Now take the heaviest deadlift in history."
+25,77.08,83.71,6.62,159,CU,1,0.53,0.77,0.75,0.36,0.44,cool,0.9,drift,0.1,1.1,0.03,0.2,"Now take the heaviest deadlift in history. Halfthor Bjornsson, over 1,100 pounds. Super Saiyan Halfthor lifts 28 tons."
+26,83.71,89.21,5.5,132,ENV,1,0.59,0.68,0.49,0.45,0.35,cool,1.75,drift,1.0,-0.5,0.24,0.2,Super Saiyan Halfthor lifts 28 tons. A humpback whale. Same transformation.
+27,89.21,96.0,6.79,162,ENV,0,0.27,0.03,0.74,0.53,0.36,neutral,0.76,drift,-0.2,0.0,0.12,0.43,"Same transformation. A truck for you, a whale for him. That's what years in the gym are worth. But here's the catch."
+28,96.0,101.29,5.29,127,ENV,1,0.0,0.0,0.0,0.56,0.25,cool,1.58,pan-right,-4.6,-0.1,-0.02,0.46,"But here's the catch. Lifting it is easy. Holding on is the hard part. Grab it by the bumper, and the bumper comes off."
+29,101.29,102.88,1.58,38,ENV,1,0.25,0.2,0.72,0.46,0.34,cool,0.98,drift,0.8,-1.7,-0.94,0.61,"Grab it by the bumper, and the bumper comes off."
+30,102.88,103.67,0.79,19,ENV,1,0.15,0.15,0.34,0.49,0.32,cool,0.87,pull-out,0.0,0.0,-4.09,0.45,"Grab it by the bumper, and the bumper comes off."
+31,103.67,105.67,2.0,48,ENV,1,0.0,0.0,0.0,0.53,0.29,cool,1.18,drift,0.5,-1.9,-0.43,0.33,"Grab it by the bumper, and the bumper comes off. Grab the roof, and your fingers go straight through the metal."
+32,105.67,109.29,3.62,87,CU,0,0.31,0.87,0.84,0.56,0.27,cool,0.8,drift,-1.4,0.4,-2.57,0.32,"Grab the roof, and your fingers go straight through the metal. You got stronger."
+33,109.29,112.25,2.96,71,WS,1,0.31,0.05,0.9,0.49,0.32,cool,0.85,drift,0.7,-3.3,0.18,0.77,You got stronger. The truck didn't. So strength isn't what makes you dangerous.
+34,112.25,115.08,2.83,69,ENV,0,0.0,0.0,0.0,0.57,0.32,cool,0.89,drift,0.1,1.5,-0.4,0.14,So strength isn't what makes you dangerous. Speed is.
+35,115.08,116.04,0.96,22,ENV,1,0.28,0.47,0.46,0.43,0.36,cool,1.7,tilt-up,-0.3,4.1,0.1,0.26,"Speed is. Rule two, faster."
+36,116.04,119.75,3.71,89,ENV,0,0.05,0.47,0.16,0.61,0.35,warm,0.84,drift,-1.0,-1.7,-1.55,0.28,"Rule two, faster. Flat out. A healthy guy in his 20s sprints at about 16 miles per hour."
+37,119.75,119.83,0.08,3,ENV,0,0.24,0.37,0.12,0.59,0.39,warm,1.31,pull-out,102.4,-1.8,-98.53,14.26,A healthy guy in his 20s sprints at about 16 miles per hour.
+38,119.83,126.33,6.5,156,WS,0,0.13,0.47,0.35,0.63,0.29,warm,0.85,drift,-2.1,-0.6,-2.93,1.16,"A healthy guy in his 20s sprints at about 16 miles per hour. Go Super Saiyan, and you hit 800. That's the speed of sound."
+39,126.33,128.54,2.21,52,ENV,0,0.0,0.0,0.0,0.61,0.36,cool,0.9,pan-right,-4.3,0.5,-1.34,2.66,That's the speed of sound. A passenger jet cruises at around 570.
+40,128.54,134.58,6.04,146,ENV,0,0.0,0.0,0.0,0.62,0.31,cool,0.98,pan-right,-9.6,1.1,-2.99,1.04,A passenger jet cruises at around 570. You'd leave it behind. On foot. You'd drag a sonic boom behind you the whole way.
+41,134.58,145.21,10.62,255,ENV,0,0.0,0.0,0.0,0.61,0.33,cool,0.91,action/shake,-3.5,0.0,0.21,1.36,You'd drag a sonic boom behind you the whole way. Your shoes wouldn't make it to the end of the street. And Usain Bolt? He'd hit almost twice the speed of sound. But speed has a price.
+42,145.21,147.42,2.21,52,WS,0,0.13,0.35,0.54,0.66,0.33,warm,0.95,pull-out,-0.3,-0.7,-3.84,0.81,"But speed has a price. At that speed, the air hits you like a wall,"
+43,147.42,155.17,7.75,186,WS,0,0.12,0.67,0.44,0.63,0.23,warm,0.92,drift,-0.7,-0.1,-1.34,1.04,"At that speed, the air hits you like a wall, and pushing through it for just one minute burns more than two months of food. So that's why Goku eats like that."
+44,155.17,157.75,2.58,62,WS,0,0.12,0.47,0.32,0.63,0.33,warm,0.81,drift,0.3,0.0,-2.06,0.21,So that's why Goku eats like that. So you're faster than sound.
+45,157.75,161.21,3.46,84,WS,0,0.11,0.5,0.4,0.62,0.44,warm,1.13,drift,1.0,-1.2,1.1,0.28,So you're faster than sound. Can you fly? No.
+46,161.21,178.29,17.08,409,ENV,1,0.59,0.68,0.47,0.47,0.47,neutral,1.57,drift,0.6,-0.1,0.71,0.21,"No. In Dragon Ball, flying is a key technique you have to learn. Goten went Super Saiyan as a little kid, and Gohan still had to teach him how to fly. Same with ki blasts. Yell Kamehameha all you want"
+47,178.29,182.5,4.21,101,WS,0,0.1,0.5,0.48,0.6,0.46,cool,0.91,drift,0.1,0.6,-0.18,0.28,"But you don't need to fly, because speed does something strange to a jump."
+48,182.5,183.42,0.92,22,ENV,0,0.0,0.0,0.0,0.62,0.42,cool,0.87,static,-0.0,0.1,-0.06,0.01,because speed does something strange to a jump. How high you go depends on how fast you leave the ground.
+49,183.42,185.0,1.58,38,ENV,1,0.26,0.09,0.24,0.51,0.44,cool,0.87,tilt-down,-11.1,-32.5,-3.88,2.83,How high you go depends on how fast you leave the ground.
+50,185.0,188.54,3.54,85,ENV,1,0.75,0.07,0.38,0.48,0.36,cool,0.62,drift,-0.2,-2.4,0.99,0.26,How high you go depends on how fast you leave the ground. And the height grows with that speed squared.
+51,188.54,189.08,0.54,14,ENV,0,0.0,0.0,0.0,0.55,0.39,cool,0.94,tilt-up,0.2,8.9,-0.02,1.85,And the height grows with that speed squared.
+52,189.08,202.79,13.71,328,ENV,1,0.59,0.68,0.48,0.45,0.49,cool,2.07,drift,1.1,-0.1,0.78,0.17,"And the height grows with that speed squared. So 50 times the speed doesn't give you 50 times the height. It gives you 2,500 times. The average guy jumps about 18 inches. Take a guess how high that ge"
+53,202.79,209.79,7.0,168,ENV,0,0.0,0.0,0.0,0.58,0.37,cool,1.03,tilt-up,-0.8,9.5,-0.1,1.08,"Take a guess how high that gets you. With no air in the way, almost three-quarters of a mile. Higher than the tallest building on Earth."
+54,209.79,218.46,8.67,209,ENV,1,0.59,0.68,0.47,0.46,0.48,cool,1.97,drift,1.0,-0.0,0.77,0.16,"Higher than the tallest building on Earth. Real air steals more than half of that. You'd top out around 1,200 feet. The roof of the Empire State Building."
+55,218.46,221.12,2.67,63,ENV,0,0.0,0.0,0.0,0.56,0.4,cool,0.9,tilt-up,-0.1,13.9,0.11,0.53,The roof of the Empire State Building.
+56,221.12,222.54,1.42,34,ENV,1,0.0,0.0,0.0,0.45,0.45,cool,0.39,drift,-0.8,-2.8,-0.74,0.73,The roof of the Empire State Building. In one jump.
+57,222.54,222.62,0.08,2,ENV,1,0.09,0.02,0.32,0.53,0.32,cool,0.83,tilt-up,9.8,22.7,13.45,4.4,In one jump.
+58,222.62,224.75,2.12,51,ENV,0,0.0,0.0,0.0,0.61,0.21,cool,0.95,pull-out,0.0,-7.3,-5.27,2.88,"In one jump. Coming down, the air holds you to just over 100 miles per hour."
+59,224.75,226.46,1.71,42,ENV,0,0.0,0.0,0.0,0.6,0.19,warm,1.11,pull-out,5.7,-0.1,-4.78,0.49,"Coming down, the air holds you to just over 100 miles per hour."
+60,226.46,230.83,4.38,105,ENV,0,0.0,0.0,0.0,0.62,0.16,cool,0.87,tilt-down,2.8,-21.0,12.19,0.97,"Coming down, the air holds you to just over 100 miles per hour. Your legs can take that."
+61,230.83,232.58,1.75,42,ENV,1,0.0,0.0,0.0,0.46,0.33,cool,0.81,push-in,2.1,-29.7,18.11,3.65,Your legs can take that.
+63,232.62,233.42,0.79,19,ENV,1,0.12,0.56,0.05,0.46,0.35,cool,1.07,static,0.2,-0.1,0.8,0.1,Your legs can take that. The sidewalk can't.
+64,233.42,234.88,1.46,35,ENV,1,0.22,0.16,0.83,0.44,0.33,cool,0.72,tilt-down,1.9,-10.8,-5.54,0.75,The sidewalk can't. Now put that same squared rule into a punch.
+65,234.88,238.08,3.21,78,ENV,0,0.0,0.0,0.0,0.63,0.19,warm,1.03,drift,0.1,-0.1,-0.51,0.17,Now put that same squared rule into a punch. An untrained punch moves at about 18 miles per hour.
+66,238.08,240.25,2.17,51,CU,1,0.91,0.64,0.44,0.53,0.33,cool,1.59,drift,-0.7,0.2,0.4,0.18,An untrained punch moves at about 18 miles per hour.
+67,240.25,242.17,1.92,46,ENV,0,0.84,0.59,0.41,0.54,0.35,cool,2.07,static,0.0,-0.0,0.07,0.03,An untrained punch moves at about 18 miles per hour. Yours would move faster than a handgun bullet.
+68,242.17,245.04,2.88,69,ENV,1,0.59,0.68,0.48,0.46,0.39,cool,2.19,drift,1.8,-0.3,1.12,0.3,Yours would move faster than a handgun bullet. You know the crack of a whip?
+69,245.04,246.88,1.83,44,MS,0,0.15,0.5,0.37,0.62,0.22,warm,0.99,drift,3.7,0.5,-0.04,0.34,You know the crack of a whip? That's the tip breaking the sound barrier.
+70,246.88,251.33,4.46,108,ENV,1,0.59,0.68,0.48,0.46,0.38,cool,1.89,drift,0.7,-0.1,0.79,0.19,That's the tip breaking the sound barrier. A tiny sonic boom. Every punch you throw would make that sound.
+71,251.33,254.17,2.83,67,MS,0,0.24,0.66,0.48,0.62,0.25,neutral,1.09,pan-left,4.8,-0.3,-1.82,0.57,Every punch you throw would make that sound. And a punch's energy grows with its speed squared too.
+72,254.17,270.42,16.25,390,ENV,1,0.59,0.68,0.48,0.46,0.37,cool,2.11,drift,0.9,-0.1,-0.05,0.19,"And a punch's energy grows with its speed squared too. You don't hit 50 times harder. You hit with 2,500 times the energy. That's a car slamming into a wall at 60 miles per hour. Packed into one fist."
+73,270.42,272.25,1.83,44,MS,0,0.15,0.68,0.31,0.63,0.24,warm,0.99,drift,-0.1,-0.6,-1.07,0.27,You wouldn't dent the wall. You'd go straight through it.
+74,272.25,272.33,0.08,3,ENV,0,0.0,0.0,0.0,0.37,0.22,cool,0.92,push-in,-8.9,-0.2,31.91,2.62,You'd go straight through it.
+75,272.33,274.79,2.46,58,ENV,0,0.71,0.47,0.49,0.62,0.16,neutral,1.04,static,0.0,-0.1,-1.37,0.11,"You'd go straight through it. So, stronger than a truck, faster than sound,"
+76,274.79,277.62,2.83,68,ENV,0,0.0,0.0,0.0,0.57,0.35,cool,1.1,pan-left,4.5,0.9,-0.11,0.42,"So, stronger than a truck, faster than sound,"
+77,277.62,278.88,1.25,30,ENV,0,0.0,0.0,0.0,0.61,0.36,cool,0.87,pull-out,-2.8,-0.6,-4.36,2.15,"So, stronger than a truck, faster than sound, and a punch like a car crash."
+78,278.88,280.17,1.29,31,ENV,0,0.0,0.0,0.0,0.62,0.16,warm,1.0,push-in,-4.3,1.4,8.21,1.33,and a punch like a car crash. But the real question isn't what you can break.
+79,280.17,288.96,8.79,212,ENV,0,0.21,0.12,0.92,0.41,0.24,warm,0.93,drift,-0.0,-2.2,-0.11,0.65,But the real question isn't what you can break. It's what can break you. Rule 3. Tougher. Start with bullets. Forensic tests show a handgun bullet needs only about 200 feet per second
+80,288.96,295.79,6.83,163,ENV,1,0.57,0.6,0.82,0.24,0.48,dark,1.32,drift,0.7,-1.3,0.51,0.39,"Forensic tests show a handgun bullet needs only about 200 feet per second to break human skin. Make your skin 50 times tougher,"
+81,295.79,301.17,5.38,129,ENV,0,0.08,0.85,0.46,0.35,0.23,cool,0.74,drift,0.1,-0.2,-1.22,0.33,"Make your skin 50 times tougher, and that line moves to around 1,400. A 9mm fires at about 1,200."
+82,301.17,304.21,3.04,74,ENV,1,0.56,0.61,0.83,0.24,0.47,dark,1.19,drift,0.6,-1.2,0.51,0.38,"A 9mm fires at about 1,200. So handgun rounds bounce."
+83,304.21,305.79,1.58,37,MS,0,0.15,0.84,0.23,0.58,0.24,green,0.98,tilt-down,0.4,-8.0,1.87,0.73,So handgun rounds bounce.
+84,305.79,310.42,4.62,111,ENV,0,0.0,0.0,0.0,0.53,0.23,neutral,1.02,drift,0.0,-2.9,0.51,0.78,So handgun rounds bounce. They sting. They bruise. But they don't get in.
+85,310.42,311.75,1.33,32,ENV,0,0.13,0.5,0.43,0.64,0.21,warm,1.07,static,0.0,0.9,-1.08,0.05,"But they don't get in. An AR-15 fires at over 3,000."
+86,311.75,316.12,4.38,105,ENV,1,0.56,0.55,0.84,0.23,0.45,dark,1.17,drift,0.6,-0.0,-0.34,0.44,"An AR-15 fires at over 3,000. Those go in."
+87,316.12,316.71,0.58,15,ENV,1,0.56,0.59,0.83,0.25,0.43,dark,1.13,drift,-0.6,0.2,0.68,0.61,Those go in. A pistol is a nuisance.
+88,316.71,320.58,3.88,93,ENV,0,0.4,0.53,0.37,0.45,0.29,neutral,1.25,action/shake,0.6,-2.2,2.1,1.36,A pistol is a nuisance. A rifle is a problem. Then the army sends a tank.
+89,320.58,323.17,2.58,61,ENV,0,0.0,0.0,0.0,0.6,0.22,warm,0.8,drift,-1.2,0.8,-0.87,0.24,Then the army sends a tank. A modern battle tank weighs about 70 tons.
+90,323.17,326.83,3.67,89,ENV,0,0.0,0.0,0.0,0.56,0.28,warm,0.74,drift,0.3,0.0,0.1,0.15,A modern battle tank weighs about 70 tons. You can lift 4.5 tons.
+91,326.83,328.75,1.92,45,ENV,0,0.18,0.74,0.23,0.58,0.43,green,1.04,drift,1.2,0.3,1.08,0.29,You can lift 4.5 tons. Even Super Saiyan Half-Thor with his whale couldn't flip it.
+92,328.75,333.71,4.96,120,ENV,1,0.59,0.66,0.47,0.46,0.42,warm,1.7,drift,0.4,-0.2,1.12,0.27,"Even Super Saiyan Half-Thor with his whale couldn't flip it. Its main gun fires at over 5,000 feet per second."
+93,333.71,337.0,3.29,78,ENV,0,0.0,0.0,0.0,0.62,0.11,warm,0.88,static,0.7,-0.2,-0.36,0.09,"Its main gun fires at over 5,000 feet per second. That round goes straight through you."
+94,337.0,339.5,2.5,60,ENV,1,0.59,0.68,0.48,0.44,0.41,neutral,1.9,drift,0.0,-0.6,0.49,0.32,That round goes straight through you. But it has to hit you first.
+95,339.5,341.58,2.08,51,CU,0,0.53,0.5,0.33,0.57,0.37,neutral,1.78,drift,0.0,-0.6,0.73,0.12,But it has to hit you first. The turret takes about 9 seconds to spin all the way around.
+96,341.58,345.46,3.88,93,ENV,0,0.36,0.78,0.83,0.45,0.29,cool,0.88,drift,1.3,-0.1,-2.61,0.21,The turret takes about 9 seconds to spin all the way around. You can run a full circle around the tank in under 1.
+97,345.46,355.62,10.17,243,ENV,0,0.0,0.0,0.0,0.56,0.28,warm,1.08,drift,0.1,-0.0,0.67,0.3,You can run a full circle around the tank in under 1. It can't even keep you in its sights. So you can't beat the tank. And the tank can't hit you. Unless you stop holding back.
+98,355.62,357.62,2.0,48,CU,0,0.31,0.52,0.39,0.57,0.4,neutral,1.37,drift,0.4,-0.8,-0.03,1.11,Unless you stop holding back. Because Super Saiyan has more levels.
+99,357.62,360.33,2.71,66,MS,1,0.23,0.55,0.46,0.51,0.37,cool,1.04,push-in,1.8,0.1,4.07,0.79,"Because Super Saiyan has more levels. According to the guidebooks,"
+100,360.33,367.83,7.5,180,ENV,1,0.59,0.68,0.48,0.39,0.5,cool,1.67,drift,1.0,-0.1,0.81,0.3,"According to the guidebooks, Super Saiyan 2 is 100 times your base. Super Saiyan 3 is 400. Remember the squared rule?"
+101,367.83,369.25,1.42,33,ENV,1,0.28,0.18,0.81,0.33,0.57,cool,0.59,pull-out,-0.3,1.4,-3.77,0.56,Remember the squared rule?
+102,369.25,371.83,2.58,63,ENV,1,0.59,0.68,0.48,0.38,0.51,cool,1.62,drift,0.6,-0.3,1.1,0.29,Remember the squared rule? This is where it explodes.
+103,371.83,378.62,6.79,162,ENV,1,0.59,0.68,0.47,0.38,0.52,cool,1.67,drift,1.3,-0.2,1.22,0.33,"This is where it explodes. In Super Saiyan 2, your punch carries 10,000 times its normal energy. A few hundred grams of TNT in one fist."
+104,378.62,382.5,3.88,93,ENV,0,0.0,0.0,0.0,0.43,0.49,warm,0.91,drift,0.4,0.1,1.47,0.34,"A few hundred grams of TNT in one fist. Your skinline moves to around 1,900 feet per second."
+106,382.54,382.62,0.08,2,ENV,0,0.0,0.0,0.0,0.67,0.48,neutral,1.02,tilt-down,14.4,-49.3,-19.18,4.21,"Your skinline moves to around 1,900 feet per second."
+107,382.62,383.92,1.29,31,ENV,1,0.08,0.73,0.46,0.34,0.61,cool,0.99,push-in,-1.1,-3.7,5.47,0.83,"Your skinline moves to around 1,900 feet per second."
+108,383.92,391.33,7.42,179,ENV,1,0.59,0.68,0.48,0.39,0.49,cool,1.59,drift,0.8,-0.1,0.87,0.28,"Your skinline moves to around 1,900 feet per second. An AK still gets in. Barely. Super Saiyan 3 is something else."
+109,391.33,392.92,1.58,37,ENV,1,0.2,0.85,0.5,0.39,0.53,cool,0.96,tilt-down,0.2,-6.4,0.9,0.62,Super Saiyan 3 is something else.
+110,392.92,395.58,2.67,65,ENV,1,0.19,0.86,0.67,0.32,0.56,cool,0.52,pan-left,5.2,3.8,0.39,0.99,"Super Saiyan 3 is something else. You'd run at over 6,000 miles per hour."
+111,395.58,401.21,5.62,135,ENV,1,0.4,0.68,0.44,0.41,0.54,cool,0.96,drift,-1.9,-0.5,-0.09,1.14,"You'd run at over 6,000 miles per hour. Eight times the speed of sound. Your jump?"
+112,401.21,401.67,0.46,10,ENV,1,0.21,0.22,0.81,0.35,0.55,cool,0.44,drift,-0.0,-2.8,-1.5,0.42,Your jump?
+113,401.67,402.62,0.96,23,ECU,1,1.0,0.76,0.56,0.15,0.7,dark,1.07,static,-0.0,-1.1,-0.13,0.04,"Your jump? Without air, 45 miles up."
+114,402.62,410.5,7.88,189,ENV,1,0.59,0.68,0.49,0.39,0.5,cool,1.95,drift,1.0,0.0,0.61,0.3,"Without air, 45 miles up. To the edge of space. Even with the air fighting you. Almost a mile. Twice the height of the Burj Khalifa."
+115,410.5,416.71,6.21,150,ENV,1,0.22,0.57,0.9,0.27,0.66,cool,0.62,drift,2.2,-0.2,0.88,0.48,"Twice the height of the Burj Khalifa. Your punch hits like 6 kilos of TNT. And your skinline passes 3,800 feet per second."
+116,416.71,417.0,0.29,6,MS,1,0.26,0.83,0.12,0.42,0.51,cool,0.82,tilt-down,-3.0,-33.8,-16.6,3.95,"And your skinline passes 3,800 feet per second."
+117,417.0,424.75,7.75,186,ENV,1,0.59,0.68,0.48,0.39,0.49,cool,1.69,drift,1.2,-0.2,0.65,0.27,"And your skinline passes 3,800 feet per second. Rifles bounce. Even a 50 caliber bounces."
+118,424.75,426.33,1.58,39,ENV,0,0.0,0.0,0.0,0.55,0.41,cool,0.7,pan-left,4.4,-3.5,-1.59,1.68,Even a 50 caliber bounces. Only the tank round still gets through.
+119,426.33,430.62,4.29,102,ENV,1,0.59,0.68,0.48,0.38,0.5,cool,1.64,drift,0.7,-0.1,1.26,0.29,Only the tank round still gets through. If it ever catches you. The cost?
+120,430.62,431.96,1.33,33,CU,0,0.58,0.48,0.51,0.55,0.46,neutral,1.69,drift,0.7,0.8,1.42,0.33,The cost?
+121,431.96,442.5,10.54,252,ENV,1,0.59,0.68,0.48,0.39,0.51,cool,1.57,drift,0.8,-0.3,0.71,0.33,"The cost? Running at that speed burns about a century of food. Every minute. In the show, Super Saiyan 3 drains Goku so fast, he can barely hold it. Now you know why."
+122,442.5,443.42,0.92,22,WS,1,0.39,0.91,0.18,0.41,0.58,cool,0.5,tilt-down,1.3,-30.8,-2.32,1.6,Now you know why.
+123,443.42,444.29,0.88,21,CU,1,0.32,0.48,0.34,0.33,0.63,cool,0.96,static,0.6,-0.7,1.23,0.09,"Now you know why. At your strongest, an army can barely touch you."
+124,444.29,447.92,3.62,87,MS,1,0.3,0.1,0.47,0.33,0.55,cool,0.54,tilt-up,-0.3,4.3,1.09,0.61,"At your strongest, an army can barely touch you. Which is exactly why the world reaches for its last option."
+125,447.92,451.71,3.79,92,ENV,1,0.19,0.56,0.41,0.36,0.57,cool,1.32,tilt-up,0.3,11.1,1.03,0.62,Which is exactly why the world reaches for its last option. A nuclear bomb.
+126,451.71,460.12,8.42,201,ENV,0,0.0,0.0,0.0,0.6,0.38,warm,1.05,drift,0.6,0.4,0.18,0.38,A nuclear bomb. Let's go back to regular Super Saiyan. Could you outrun it? With a warning? Easily. You'd be two miles away in about ten seconds.
+127,460.12,467.12,7.0,168,ENV,1,0.59,0.67,0.48,0.46,0.49,warm,2.2,drift,0.8,-0.3,0.62,0.25,You'd be two miles away in about ten seconds. It'd cost you over a week of food. But you'd live. But nobody sends you a warning.
+128,467.12,469.42,2.29,55,CU,0,0.31,0.5,0.32,0.6,0.38,warm,1.31,drift,-0.4,-2.8,-1.38,0.83,"But nobody sends you a warning. And once it goes off,"
+129,469.42,469.67,0.25,6,ENV,0,0.0,0.0,0.0,0.99,0.0,neutral,1.0,static,0.0,0.0,0.0,0.0,"And once it goes off,"
+130,469.67,476.21,6.54,158,ENV,0,0.0,0.0,0.0,0.59,0.37,warm,1.06,static,-0.0,-0.8,0.68,0.07,"And once it goes off, the flash and most of the radiation reach you at the speed of light. Nobody outruns light."
+131,476.21,479.33,3.12,75,ENV,1,0.59,0.67,0.48,0.46,0.48,warm,2.0,drift,1.0,-0.2,0.85,0.24,Nobody outruns light. At any level. So you'd have to survive it.
+132,479.33,486.21,6.88,165,ENV,0,0.18,0.91,0.25,0.45,0.41,warm,0.86,drift,0.1,-0.2,1.05,0.27,So you'd have to survive it. Time to check rule three. The shockwave is a hit.
+133,486.21,501.67,15.46,370,ENV,1,0.59,0.66,0.48,0.47,0.46,warm,1.58,drift,0.9,-0.2,0.67,0.3,"The shockwave is a hit. And rule three covers hits. You'd survive it far closer than any human ever could. The heat burns skin. And your skin is 50 times tougher. Even right under the bomb, you come t"
+134,501.67,505.17,3.5,84,WS,0,0.13,0.5,0.36,0.59,0.39,warm,1.05,drift,2.9,-0.1,0.59,0.41,But radiation is different. It doesn't hit you. It goes through you and breaks the DNA inside every cell.
+135,505.17,517.0,11.83,284,ENV,0,0.16,0.5,0.45,0.59,0.44,warm,1.06,drift,0.9,-0.6,0.6,0.28,"It goes through you and breaks the DNA inside every cell. Your muscles got 50 times stronger. Your DNA didn't. That's the hole in rule three. In Hiroshima, people one kilometer from ground zero took a"
+136,517.0,527.04,10.04,241,ENV,1,1.0,0.5,0.49,0.19,0.58,dark,0.41,static,0.0,-0.2,0.35,0.04,"In Hiroshima, people one kilometer from ground zero took about four and a half gray of radiation. For a normal human, that's around a lethal dose. You'd be standing much closer."
+137,527.04,531.46,4.42,107,ENV,0,0.0,0.0,0.0,0.6,0.33,warm,0.92,drift,0.7,-0.4,-1.17,0.23,You'd be standing much closer. You'd walk out of the explosion. And the radiation would kill you within days.
+138,531.46,534.58,3.12,75,ECU,0,0.65,0.51,0.49,0.55,0.38,warm,2.92,static,0.3,0.9,0.29,0.09,And the radiation would kill you within days. And no level fixes that.
+139,534.58,536.79,2.21,52,ENV,1,0.59,0.68,0.48,0.44,0.48,warm,2.0,drift,1.1,-0.4,0.63,0.15,And no level fixes that. Super Saiyan 3 makes your body 400 times stronger.
+140,536.79,537.29,0.5,12,WS,0,0.13,0.52,0.61,0.59,0.33,cool,0.85,static,0.7,0.8,0.33,0.08,Super Saiyan 3 makes your body 400 times stronger.
+141,537.29,541.04,3.75,90,WS,0,0.13,0.51,0.53,0.6,0.32,warm,0.87,tilt-down,-0.6,-6.6,-1.65,0.7,Super Saiyan 3 makes your body 400 times stronger. Your DNA stays exactly the same.
+142,541.04,544.08,3.04,74,ENV,1,0.59,0.68,0.48,0.46,0.48,warm,2.11,drift,0.6,-0.6,0.9,0.23,Your DNA stays exactly the same. Even Goku has this weakness.
+143,544.08,546.46,2.38,57,CU,0,0.43,0.51,0.28,0.59,0.42,warm,1.26,drift,0.4,0.3,0.65,0.29,"Even Goku has this weakness. In the middle of a Super Saiyan fight, he nearly died from a heart virus."
+144,546.46,554.29,7.83,187,ENV,1,0.59,0.68,0.46,0.45,0.47,warm,1.44,drift,1.1,-0.4,0.5,0.31,"In the middle of a Super Saiyan fight, he nearly died from a heart virus. Everything that hits you, you can take. Everything that works inside you, radiation, poison, sickness, hits you like a normal "
+145,554.29,560.92,6.62,159,ENV,1,0.59,0.69,0.48,0.47,0.47,warm,1.61,drift,0.8,-0.2,0.58,0.21,"Everything that works inside you, radiation, poison, sickness, hits you like a normal human. So what would you really be?"
+146,560.92,563.38,2.46,59,ENV,0,0.3,0.36,0.63,0.55,0.35,warm,1.59,push-in,-2.7,-0.7,8.11,0.4,"So what would you really be? You could lift a Hummer, outrun a jet, land on the roof of the Empire State,"
+147,563.38,567.5,4.12,99,ENV,0,0.0,0.0,0.0,0.61,0.31,cool,0.93,action/shake,-0.2,2.2,-2.24,1.3,"You could lift a Hummer, outrun a jet, land on the roof of the Empire State,"
+148,567.5,568.71,1.21,30,ENV,0,0.0,0.0,0.0,0.6,0.19,warm,1.11,pull-out,5.7,1.4,-4.48,0.47,"You could lift a Hummer, outrun a jet, land on the roof of the Empire State,"
+149,568.71,569.62,0.92,21,ENV,0,0.0,0.0,0.0,0.62,0.14,cool,0.88,drift,0.5,-2.8,0.17,0.24,"You could lift a Hummer, outrun a jet, land on the roof of the Empire State, throw punches that crack the sound barrier, shrug off a pistol, and run circles around a tank."
+150,569.62,572.83,3.21,78,ENV,0,0.18,0.49,0.48,0.62,0.16,neutral,1.03,drift,1.4,-0.2,-1.51,0.6,"throw punches that crack the sound barrier, shrug off a pistol, and run circles around a tank."
+151,572.83,574.25,1.42,33,MS,0,0.16,0.84,0.24,0.58,0.24,green,0.99,tilt-down,0.4,-5.4,2.4,0.71,"throw punches that crack the sound barrier, shrug off a pistol, and run circles around a tank."
+152,574.25,576.71,2.46,60,ENV,0,0.0,0.0,0.0,0.56,0.27,warm,0.95,action/shake,-0.1,-0.5,0.57,1.32,"throw punches that crack the sound barrier, shrug off a pistol, and run circles around a tank. Go Super Saiyan 3 and even a 50 cal bounces, the strongest human who ever lived."
+153,576.71,578.0,1.29,30,ENV,1,0.21,0.85,0.52,0.38,0.53,cool,0.96,tilt-down,0.4,-6.2,0.14,0.69,"Go Super Saiyan 3 and even a 50 cal bounces, the strongest human who ever lived."
+154,578.0,580.42,2.42,58,ENV,0,0.0,0.0,0.0,0.55,0.41,cool,0.71,pan-left,4.5,-2.5,-1.62,1.67,"Go Super Saiyan 3 and even a 50 cal bounces, the strongest human who ever lived."
+155,580.42,580.71,0.29,8,ENV,1,0.0,0.0,0.0,0.46,0.51,cool,1.15,drift,1.6,-1.4,2.02,0.37,"Go Super Saiyan 3 and even a 50 cal bounces, the strongest human who ever lived."
+156,580.71,583.75,3.04,72,ENV,0,0.23,0.49,0.95,0.62,0.22,cool,0.76,drift,0.7,0.7,-1.15,0.27,"Go Super Saiyan 3 and even a 50 cal bounces, the strongest human who ever lived. But not a god."
+157,583.75,585.29,1.54,37,CU,0,0.35,0.5,0.53,0.58,0.36,warm,1.6,drift,0.8,-1.5,0.15,0.89,But not a god. A rifle can still hurt you.
+158,585.29,592.38,7.08,170,ENV,1,0.59,0.68,0.48,0.46,0.47,warm,1.84,drift,0.2,-0.0,1.72,0.23,"A rifle can still hurt you. A virus can still take you down. And one bomb ends the war. And remember, it's all 50 times you."
+159,592.38,595.79,3.42,82,MS,0,0.27,0.05,0.57,0.57,0.43,warm,0.85,drift,0.5,-2.4,-1.61,0.76,"And remember, it's all 50 times you. If you're planning to try it tonight, hit the gym first."
+160,595.79,599.5,3.71,89,ENV,1,0.57,0.17,0.55,0.41,0.41,cool,1.81,drift,1.2,-0.3,0.82,0.23,"If you're planning to try it tonight, hit the gym first. Here's my question."
+161,599.5,607.88,8.38,201,ENV,1,0.59,0.68,0.49,0.44,0.42,warm,1.37,static,1.1,0.1,0.15,0.11,"Here's my question. Would you rather go Super Saiyan with zero-key training, or train your key for years and never transform? Tell me in the comments."
+162,607.88,609.33,1.46,36,ENV,0,0.23,0.41,0.59,0.56,0.33,warm,1.64,drift,-1.1,-1.4,-0.11,0.12,Tell me in the comments.
+163,609.33,624.33,15.0,359,CU,0,0.37,0.14,0.67,0.53,0.37,warm,0.9,static,1.5,-0.1,0.26,0.11,

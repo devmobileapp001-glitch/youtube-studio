@@ -1,0 +1,197 @@
+n,start,end,dur,frames,scale,hud,head_h_med,head_cx,head_cy,luma,sat,palette,vignette,motion,pan_pct_width_s,tilt_pct_height_s,zoom_pct_s,flow_med,narration
+1,0.0,0.33,0.33,9,WS,0,1.0,0.64,0.48,0.57,0.33,neutral,2.6,pull-out,-14.4,-42.8,-30.26,4.8,A stranger pulls a gun on you.
+3,0.38,1.25,0.88,21,ENV,0,0.81,0.82,0.39,0.51,0.38,cool,1.13,push-in,2.2,-1.2,14.97,0.88,A stranger pulls a gun on you.
+4,1.25,5.08,3.83,93,CU,0,0.31,0.52,0.43,0.57,0.43,warm,1.69,drift,1.1,0.3,-0.1,0.24,A stranger pulls a gun on you. You're terrified. You can't even move.
+5,5.08,5.46,0.38,9,ENV,0,0.81,0.51,0.5,0.53,0.48,warm,1.9,drift,4.0,-0.5,2.3,0.31,You can't even move.
+6,5.46,7.17,1.71,40,CU,0,0.99,0.53,0.48,0.42,0.35,green,2.84,push-in,1.7,-0.2,4.4,0.23,"You can't even move. Then, total calm."
+7,7.17,8.25,1.08,26,ENV,0,0.64,0.7,0.63,0.5,0.25,cool,1.33,push-in,1.6,-4.1,3.16,0.77,"Then, total calm. That's ultra instinct."
+9,8.29,8.33,0.04,2,ENV,0,0.46,0.1,0.7,0.57,0.13,warm,1.43,pull-out,4.5,47.1,-133.64,5.84,That's ultra instinct.
+10,8.33,9.5,1.17,27,CU,0,0.34,0.27,0.66,0.47,0.19,green,0.99,push-in,-8.6,11.3,21.87,0.95,"That's ultra instinct. Your body moves before you think,"
+11,9.5,10.83,1.33,33,CU,0,0.47,0.88,0.68,0.55,0.29,warm,0.78,drift,0.2,0.8,1.0,0.15,"Your body moves before you think,"
+12,10.83,13.83,3.0,72,CU,0,0.31,0.51,0.41,0.62,0.26,warm,1.06,drift,-0.7,-0.1,1.82,0.26,"Your body moves before you think, but it only protects you. Sam?"
+13,13.83,15.04,1.21,28,WS,0,0.71,0.09,0.56,0.48,0.33,warm,1.35,drift,1.1,0.7,1.22,0.26,Sam? Not your mom.
+14,15.04,16.88,1.83,44,ENV,1,0.66,0.86,0.68,0.4,0.46,cool,0.88,tilt-down,-3.5,-28.8,-4.99,1.68,"Not your mom. Six days earlier, your mug slips off the counter."
+15,16.88,19.04,2.17,52,ENV,0,0.55,0.49,0.19,0.48,0.43,cool,1.6,drift,-2.9,1.5,-0.4,0.33,"Six days earlier, your mug slips off the counter."
+16,19.04,21.04,2.0,48,ENV,0,1.0,0.64,0.64,0.48,0.59,cool,0.92,drift,1.0,-0.2,-0.04,0.19,"Six days earlier, your mug slips off the counter. You haven't even noticed."
+17,21.04,26.54,5.5,132,CU,0,0.49,0.53,0.19,0.48,0.46,cool,1.25,drift,0.5,0.2,2.02,0.31,"You haven't even noticed. Your hand has. You've spilled this coffee every morning. Today, not a drop."
+18,26.54,26.79,0.25,6,CU,0,0.41,0.45,0.16,0.59,0.31,warm,1.07,drift,-0.9,2.3,-0.13,0.29,"Today, not a drop."
+19,26.79,28.54,1.75,42,CU,0,0.38,0.45,0.15,0.6,0.31,warm,1.07,push-in,-0.2,-0.5,5.39,0.21,"Today, not a drop."
+20,28.54,31.04,2.5,60,MS,0,0.33,0.52,0.15,0.47,0.49,cool,1.16,drift,0.0,0.6,2.98,0.19,"Today, not a drop. Did I just do that?"
+21,31.04,33.92,2.87,69,MS,0,0.2,0.7,0.31,0.62,0.41,warm,1.27,pull-out,6.3,0.9,-6.61,0.89,"Did I just do that? Then, mom walks in. And mom is a hugger."
+22,33.92,35.67,1.75,42,MS,0,0.27,0.74,0.16,0.52,0.41,cool,1.13,pan-right,-9.2,-0.3,0.29,0.67,"And mom is a hugger. Morning, sweetheart."
+23,35.67,37.96,2.29,56,MS,0,0.23,0.59,0.17,0.49,0.42,cool,1.2,static,-0.6,0.0,0.08,0.08,"Morning, sweetheart."
+24,37.96,40.46,2.5,60,CU,0,0.5,0.52,0.21,0.46,0.48,cool,1.24,drift,0.0,0.3,2.36,0.19,"Morning, sweetheart. That wasn't me. That was him."
+25,40.46,43.71,3.25,78,ENV,0,0.96,0.52,0.35,0.54,0.43,warm,2.58,drift,-0.5,0.7,1.93,0.17,"That was him. Sam, you just dodged your mother. Here's our what if."
+26,43.71,49.38,5.67,135,CU,1,1.0,0.51,0.51,0.11,0.66,dark,0.46,static,-0.2,-0.3,-0.18,0.06,Here's our what if. Ultra instinct is an automatic response. Your body reacts on its own.
+27,49.38,54.92,5.54,133,ENV,0,0.19,0.03,0.22,0.66,0.22,warm,0.68,tilt-up,0.0,4.0,1.76,0.7,Your body reacts on its own. It can catch breakfast. It just can't tell a hug from an attack.
+28,54.92,57.42,2.5,60,ENV,0,0.4,0.74,0.22,0.58,0.4,warm,0.84,static,0.5,-0.1,0.32,0.09,"It just can't tell a hug from an attack. Mom, try to touch me."
+29,57.42,59.08,1.67,41,CU,0,0.51,0.74,0.24,0.5,0.41,warm,0.86,pull-out,-5.6,0.5,-8.87,0.76,"Mom, try to touch me. Slowly. Sam, I barely moved."
+30,59.08,62.42,3.33,79,WS,0,0.66,0.88,0.21,0.53,0.35,warm,0.64,drift,1.4,0.9,-0.46,0.3,"Sam, I barely moved. I thought I could turn it off."
+31,62.42,63.58,1.17,29,ENV,0,0.66,0.9,0.22,0.51,0.34,warm,0.63,drift,0.3,0.5,-0.46,0.13,I thought I could turn it off.
+32,63.58,67.58,4.0,96,CU,0,0.41,0.52,0.34,0.6,0.42,warm,1.09,drift,-0.2,0.4,-0.56,0.13,I thought I could turn it off. You can't. There's no off switch. Your body does this on its own.
+33,67.58,71.58,4.0,96,ENV,0,0.3,0.72,0.11,0.57,0.39,warm,0.86,drift,-0.5,1.5,-0.83,0.14,Your body does this on its own. Look how little you move. Just enough to miss.
+34,71.58,74.58,3.0,72,ECU,0,0.73,0.54,0.33,0.56,0.34,cool,6.07,drift,0.1,0.8,2.3,0.62,Just enough to miss. So you try to control it. Hold your breath.
+35,74.58,76.46,1.88,45,ENV,0,0.28,0.69,0.21,0.56,0.39,warm,0.89,drift,-0.2,3.7,0.58,0.4,Hold your breath. Force the calm.
+36,76.46,77.58,1.12,27,ENV,0,0.31,0.73,0.19,0.57,0.4,warm,1.03,drift,-0.8,1.4,-0.17,0.16,"Force the calm. Okay, no more experiments in my kitchen."
+37,77.58,78.29,0.71,16,CU,0,0.61,0.52,0.3,0.46,0.43,cool,2.23,tilt-down,24.5,-85.8,-8.77,4.55,"Okay, no more experiments in my kitchen."
+38,78.29,80.08,1.79,44,CU,0,0.61,0.52,0.3,0.49,0.42,green,1.97,drift,0.4,0.2,1.71,0.12,"Okay, no more experiments in my kitchen."
+39,80.08,87.08,7.0,168,ECU,1,1.0,0.49,0.5,0.11,0.65,dark,0.48,static,-0.0,-0.2,-0.08,0.1,"Okay, no more experiments in my kitchen. Bad idea. Faking calm is still nerves. So it glitches. Real calm helps."
+40,87.08,90.58,3.5,84,ENV,0,0.55,0.53,0.26,0.49,0.39,cool,1.17,drift,0.1,-0.1,1.22,0.28,"Real calm helps. Forcing it doesn't. Are you still going to work? Mom, I work at a cafe."
+41,90.58,91.17,0.58,13,CU,0,0.4,0.83,0.17,0.57,0.42,warm,0.97,drift,0.4,-1.6,-0.4,0.15,"Mom, I work at a cafe."
+42,91.17,94.08,2.92,71,CU,0,0.37,0.37,0.25,0.5,0.44,cool,0.91,pull-out,-13.2,1.3,-9.84,1.13,"Mom, I work at a cafe. Today, I can't drop anything."
+43,94.08,97.12,3.04,72,WS,0,0.12,0.28,0.39,0.7,0.32,green,1.08,pan-right,-11.1,0.2,1.84,0.8,"Today, I can't drop anything. Outside, it keeps working. It watches the street court."
+44,97.12,98.71,1.58,39,MS,0,0.24,0.45,0.27,0.61,0.37,green,1.05,drift,-1.2,1.7,1.24,0.34,It watches the street court.
+45,98.71,98.92,0.21,4,CU,0,0.32,0.24,0.18,0.61,0.36,green,0.99,static,0.6,-0.1,0.5,0.09,It watches the street court.
+46,98.92,101.62,2.71,65,MS,0,0.32,0.24,0.19,0.61,0.35,green,0.98,drift,1.5,0.2,1.13,0.15,It watches the street court. How did you see that? I didn't.
+47,101.62,104.83,3.21,78,ENV,0,0.07,0.91,0.43,0.67,0.28,green,0.77,pull-out,-0.8,0.1,-3.59,0.36,I didn't. It even sees the things you've never noticed.
+48,104.83,105.38,0.54,12,ENV,0,0.07,0.85,0.43,0.64,0.34,green,0.77,push-in,13.3,-1.5,25.57,1.31,It even sees the things you've never noticed.
+49,105.38,108.71,3.33,81,MS,0,0.29,0.31,0.38,0.55,0.36,green,1.02,static,-0.5,0.5,1.18,0.11,It even sees the things you've never noticed. Seriously? Sorry. That one wasn't me either.
+50,108.71,111.58,2.88,69,CU,0,0.32,0.5,0.35,0.47,0.38,green,1.24,pull-out,-0.1,-1.6,-6.6,0.32,"That one wasn't me either. For once, you're not the clumsy one."
+51,111.58,113.12,1.54,36,WS,0,0.11,0.46,0.45,0.72,0.39,cool,1.09,tilt-up,3.8,5.1,-2.77,0.73,"For once, you're not the clumsy one."
+52,113.12,114.38,1.25,30,CU,0,0.35,0.48,0.28,0.7,0.26,warm,1.47,drift,-1.5,-0.6,2.98,0.27,"For once, you're not the clumsy one. Heads up."
+53,114.38,115.08,0.71,18,CU,0,0.37,0.63,0.44,0.67,0.41,cool,1.1,drift,-2.9,3.0,-1.57,0.59,Heads up.
+54,115.08,115.79,0.71,16,CU,0,0.49,0.49,0.44,0.63,0.42,cool,2.19,push-in,-10.6,3.7,6.39,1.07,Heads up.
+55,115.79,119.92,4.12,99,MS,0,0.18,0.52,0.45,0.67,0.43,warm,1.06,drift,2.2,-0.0,-1.39,0.5,Heads up. Since when can you catch? Since this morning.
+56,119.92,123.42,3.5,84,CU,0,0.46,0.52,0.2,0.54,0.49,cool,1.3,drift,1.2,0.1,1.82,0.17,"Since this morning. You're 19, and you worry about everything. Today, your hands get there first."
+57,123.42,125.42,2.0,48,MS,0,0.14,0.69,0.36,0.66,0.43,warm,0.92,pan-left,7.7,-0.0,0.39,0.62,"Today, your hands get there first."
+58,125.42,125.54,0.12,3,ENV,0,0.86,0.76,0.66,0.34,0.47,cool,1.01,pull-out,-5.1,0.1,-9.96,0.65,"Today, your hands get there first."
+59,125.54,126.79,1.25,30,ENV,0,0.82,0.81,0.64,0.4,0.69,cool,1.07,tilt-down,-0.7,-5.5,-0.1,0.77,"Today, your hands get there first. Whoa."
+60,126.79,127.38,0.58,14,CU,0,0.31,0.43,0.21,0.62,0.38,warm,1.3,drift,-2.1,1.0,-1.86,0.29,Whoa.
+61,127.38,128.0,0.62,15,CU,0,0.3,0.35,0.14,0.64,0.41,neutral,1.32,drift,-0.3,0.4,2.17,0.34,Whoa.
+62,128.0,128.79,0.79,19,ENV,0,0.51,0.46,0.12,0.46,0.45,warm,1.81,push-in,0.9,0.7,4.86,0.53,Whoa.
+63,128.79,129.42,0.62,15,ENV,0,0.58,0.45,0.12,0.45,0.47,warm,1.92,push-in,-0.6,0.9,4.32,0.33,Whoa. Did he just?
+64,129.42,133.04,3.62,87,MS,0,0.29,0.51,0.41,0.6,0.4,warm,1.23,drift,2.6,-3.1,1.94,0.28,Did he just? This is the anime hero you always wanted to be.
+65,133.04,140.54,7.5,180,CU,1,1.0,0.5,0.52,0.11,0.66,dark,0.38,static,0.0,0.0,-0.07,0.01,This is the anime hero you always wanted to be. You start wondering what else you could do. Sports? Stunts? Something better paid than carrying cappuccinos?
+66,140.54,141.79,1.25,30,CU,0,0.31,0.24,0.37,0.61,0.44,warm,1.18,pull-out,3.1,-0.1,-3.84,0.38,Something better paid than carrying cappuccinos?
+67,141.79,143.12,1.33,32,ENV,0,0.21,0.57,0.91,0.55,0.49,warm,0.7,drift,1.0,2.0,-1.5,0.61,Something better paid than carrying cappuccinos? My coffee.
+68,143.12,144.54,1.42,34,ENV,0,1.0,0.48,0.21,0.49,0.31,cool,1.27,push-in,0.3,0.0,3.1,0.31,My coffee. Your hands are full.
+69,144.54,146.79,2.25,54,ENV,0,1.0,0.81,0.53,0.3,0.43,cool,0.69,tilt-down,-4.9,-6.6,0.63,0.56,Your hands are full. So your body finds another way.
+70,146.79,147.21,0.42,11,ENV,0,1.0,0.76,0.33,0.3,0.43,cool,0.73,tilt-up,-1.0,6.2,1.33,0.85,So your body finds another way.
+71,147.21,147.62,0.42,9,ENV,0,0.72,0.92,0.32,0.34,0.45,warm,0.85,tilt-up,-1.1,4.1,-0.09,0.32,So your body finds another way.
+72,147.62,148.92,1.29,31,ENV,0,0.68,0.92,0.32,0.39,0.6,warm,0.98,drift,-0.7,0.1,1.91,0.14,So your body finds another way.
+73,148.92,151.92,3.0,72,MS,0,0.19,0.61,0.09,0.49,0.49,warm,1.57,static,0.1,-0.0,1.76,0.1,So your body finds another way. But even ultra instinct runs out of limbs.
+74,151.92,154.71,2.79,68,CU,0,0.39,0.5,0.25,0.66,0.45,warm,1.54,static,0.3,-0.1,0.29,0.1,But even ultra instinct runs out of limbs. Great. The saucer's coming out of your pay.
+75,154.71,156.79,2.08,49,MS,0,0.21,0.91,0.09,0.46,0.51,warm,0.81,push-in,0.3,0.3,3.79,0.13,The saucer's coming out of your pay. But I saved three cups.
+76,156.79,159.75,2.96,71,CU,0,0.41,0.5,0.24,0.66,0.46,warm,1.5,drift,-0.3,0.6,0.58,0.16,But I saved three cups. Sure. Who's drinking the one on your shoe?
+77,159.75,163.92,4.17,100,ENV,0,0.12,0.14,0.07,0.47,0.49,warm,1.14,static,0.1,0.0,1.2,0.07,Who's drinking the one on your shoe? Sorry. Can I post that? Only the cup part.
+78,163.92,170.33,6.42,155,MS,1,1.0,0.54,0.5,0.15,0.64,dark,0.49,static,0.0,0.1,-0.05,0.1,"Only the cup part. By lunch, the whole neighborhood has seen that video. They call you the kid nobody can touch."
+79,170.33,174.33,4.0,96,MS,0,0.14,0.27,0.39,0.7,0.33,green,1.05,pan-right,-11.2,0.2,-1.37,0.77,"They call you the kid nobody can touch. So you take the long way home, hoping nobody recognizes you."
+80,174.33,177.04,2.71,64,ENV,0,0.24,0.33,0.35,0.65,0.37,green,1.1,pull-out,-9.3,-3.3,-13.5,0.74,"So you take the long way home, hoping nobody recognizes you. Aren't you the cup guy?"
+81,177.04,179.33,2.29,56,ENV,1,0.06,0.66,0.47,0.67,0.29,green,0.79,pan-right,-12.1,0.4,6.27,0.93,Aren't you the cup guy? No.
+82,179.33,181.0,1.67,39,MS,0,0.18,0.38,0.43,0.76,0.43,warm,0.98,drift,-0.4,2.8,1.15,0.27,No.
+83,181.0,184.33,3.33,81,MS,0,0.24,0.77,0.41,0.62,0.44,warm,0.97,drift,-0.5,0.7,1.56,0.3,No. Did something chase you? Kind of...
+84,184.33,185.5,1.17,27,CU,0,0.33,0.51,0.25,0.54,0.4,neutral,1.3,drift,-0.7,0.6,1.93,0.23,Kind of...
+86,185.54,189.92,4.38,105,CU,0,0.34,0.5,0.24,0.73,0.43,warm,1.23,drift,0.6,2.8,0.24,0.59,Your reflexes got an upgrade. Your lungs didn't.
+87,189.92,195.54,5.62,135,ECU,1,1.0,0.5,0.5,0.11,0.67,dark,0.17,static,-0.0,0.0,-0.02,0.06,"Your lungs didn't. By the next morning, a million people have watched you catch three cups without looking."
+88,195.54,201.17,5.62,135,CU,1,0.39,0.79,0.3,0.41,0.5,cool,1.45,static,-0.1,0.3,1.25,0.08,"By the next morning, a million people have watched you catch three cups without looking. Which is great, because in five days you move out and you're $1600 short."
+89,201.17,204.08,2.92,71,MS,0,0.13,0.55,0.46,0.7,0.4,warm,1.11,static,0.2,0.3,1.55,0.09,"Which is great, because in five days you move out and you're $1600 short. You're the kid from the cup video. Coffee?"
+90,204.08,207.83,3.75,90,CU,0,0.68,0.71,0.51,0.27,0.38,cool,1.72,drift,-0.5,-0.3,2.01,0.15,Coffee? $5000. One fight. Three rounds.
+91,207.83,210.33,2.5,60,ECU,0,0.7,0.56,0.38,0.6,0.34,neutral,3.06,drift,0.2,-0.1,2.44,0.12,Three rounds. I've never hit anyone in my life.
+92,210.33,213.25,2.92,69,ENV,0,1.0,0.46,0.36,0.33,0.4,cool,2.65,static,0.0,0.3,0.42,0.1,I've never hit anyone in my life. You don't have to. Just don't get hit.
+93,213.25,214.92,1.67,40,ECU,0,0.93,0.54,0.46,0.52,0.35,cool,2.61,push-in,0.5,-0.5,5.82,0.24,Just don't get hit.
+94,214.92,222.83,7.92,191,MS,0,0.28,0.69,0.33,0.77,0.23,warm,1.55,static,0.0,-0.0,0.11,0.07,Just don't get hit. You? In a fight? You apologized to Doors. Doors used to hit me first.
+95,222.83,226.33,3.5,84,CU,0,0.32,0.36,0.7,0.45,0.36,warm,0.9,pan-left,4.0,1.5,1.66,0.4,"Doors used to hit me first. Three days until the fight, and your coach thinks you're a joke."
+96,226.33,229.08,2.75,66,ECU,0,0.68,0.52,0.38,0.43,0.4,warm,3.0,drift,-0.0,0.8,1.14,0.14,"Three days until the fight, and your coach thinks you're a joke. The promoter sent me a waiter."
+97,229.08,230.58,1.5,36,WS,0,0.7,0.08,0.69,0.41,0.3,cool,1.2,drift,0.0,0.5,0.67,0.18,The promoter sent me a waiter. Barista.
+98,230.58,232.5,1.92,45,CU,0,0.34,0.31,0.27,0.57,0.28,cool,0.8,drift,0.9,-0.2,1.5,0.22,"Barista. Nice to meet you, Barista."
+99,232.5,233.75,1.25,30,ENV,1,0.88,0.32,0.37,0.41,0.32,cool,1.14,push-in,-0.6,0.1,5.68,0.28,"Nice to meet you, Barista. Huh."
+100,233.75,235.33,1.58,39,CU,0,0.44,0.79,0.81,0.54,0.38,warm,1.28,drift,0.9,0.3,1.27,0.2,Huh. Hit the bag.
+101,235.33,244.83,9.5,228,ENV,0,0.64,0.5,0.33,0.34,0.36,cool,1.19,drift,-0.1,0.1,0.74,0.35,Hit the bag. On purpose? Everything's on purpose. Told you. You're a...
+102,244.83,245.67,0.83,19,ENV,0,0.64,0.62,0.31,0.35,0.36,cool,1.08,pull-out,14.1,2.4,-9.71,1.5,You're a...
+103,245.67,247.83,2.17,53,WS,0,0.54,0.92,0.24,0.36,0.44,cool,1.39,drift,-0.3,-0.9,0.63,0.19,You're a... Sorry. Dodge.
+104,247.83,249.83,2.0,48,ENV,0,0.36,0.53,0.2,0.36,0.62,warm,1.77,drift,-0.1,-0.4,1.53,0.13,"Dodge. Today, you don't get to look."
+105,249.83,254.5,4.67,111,ENV,0,0.32,0.96,0.86,0.49,0.54,warm,1.24,drift,0.1,0.3,-0.14,0.21,"Today, you don't get to look. Boxers trained for years to see a punch coming. You don't see it."
+106,254.5,259.5,5.0,120,MS,0,0.14,0.48,0.58,0.4,0.39,warm,0.98,pull-out,2.6,0.7,-4.65,0.44,You don't see it. Your body has already moved. Okay. That's not normal.
+107,259.5,260.0,0.5,12,ENV,0,0.39,0.57,0.76,0.4,0.38,cool,2.17,drift,-0.2,-2.2,0.1,0.12,That's not normal.
+108,260.0,261.0,1.0,24,ENV,0,0.31,0.56,0.49,0.39,0.39,cool,2.31,static,-0.6,0.5,0.34,0.11,That's not normal. Was that the last one?
+109,261.0,262.42,1.42,34,CU,0,0.37,0.84,0.84,0.39,0.31,cool,1.12,drift,0.6,0.7,-0.13,0.12,Was that the last one?
+110,262.42,264.92,2.5,60,ENV,0,0.87,0.18,0.62,0.52,0.31,warm,0.52,drift,-0.0,1.1,-0.77,0.21,Was that the last one? Three of us. Let's see you dodge this.
+111,264.92,267.08,2.17,53,CU,0,0.37,0.52,0.76,0.37,0.43,warm,1.42,drift,-0.3,1.0,-1.7,0.31,Let's see you dodge this. Ow!
+112,267.08,268.67,1.58,37,MS,0,0.29,0.45,0.87,0.47,0.4,warm,0.96,push-in,-0.7,3.3,3.49,0.37,Ow! You hit me!
+113,268.67,270.71,2.04,50,ENV,0,0.41,0.81,0.83,0.56,0.35,warm,0.8,drift,-0.3,0.8,1.75,0.25,You hit me!
+114,270.71,271.67,0.96,22,ENV,0,0.41,0.83,0.83,0.56,0.36,warm,0.81,static,0.0,0.2,0.83,0.09,You hit me!
+115,271.67,272.67,1.0,24,CU,0,0.56,0.5,0.41,0.63,0.28,warm,3.33,push-in,-0.9,-0.3,3.09,0.16,You hit me! I'm posting this.
+116,272.67,273.67,1.0,24,MS,0,1.0,0.7,0.41,0.19,0.52,dark,1.07,drift,0.2,-1.1,0.57,0.15,I'm posting this.
+117,273.67,276.25,2.58,62,ENV,0,0.37,0.19,0.86,0.54,0.27,cool,1.28,static,0.0,0.5,0.62,0.1,"I'm posting this. Okay, superstar. Can you hit?"
+118,276.25,278.58,2.33,57,ECU,0,0.8,0.79,0.67,0.32,0.52,green,0.69,drift,0.2,-0.1,1.0,0.17,Can you hit? Never needed to.
+119,278.58,284.54,5.96,142,ENV,0,0.36,0.66,0.86,0.52,0.35,warm,0.86,static,0.1,0.2,2.06,0.11,Never needed to. Three days. Nobody lands a single punch. And you never throw one.
+120,284.54,291.21,6.67,161,CU,1,1.0,0.51,0.51,0.14,0.61,dark,0.34,static,-0.1,0.3,-0.06,0.07,And you never throw one. In the blue corner. The kid nobody can touch. And in the red corner. Rick.
+121,291.21,291.79,0.58,13,MS,0,1.0,0.5,0.44,0.12,0.53,dark,2.73,drift,0.8,-0.1,1.5,0.13,Rick.
+122,291.79,293.08,1.29,32,MS,0,1.0,0.5,0.44,0.13,0.55,dark,2.57,drift,-1.2,-0.2,-0.74,0.15,Rick. Ultra instinct needs a quiet head.
+123,293.08,293.29,0.21,4,CU,0,1.0,0.49,0.47,0.13,0.57,dark,2.52,push-in,0.2,1.5,3.22,0.13,Ultra instinct needs a quiet head.
+124,293.29,300.38,7.08,170,MS,0,1.0,0.48,0.49,0.15,0.54,dark,1.24,drift,-0.9,0.3,0.38,0.16,"Ultra instinct needs a quiet head. Right now, yours is screaming. Then the first punch comes. And your body stops waiting for the blink."
+125,300.38,302.38,2.0,48,ECU,0,0.94,0.86,0.46,0.33,0.35,cool,0.91,drift,0.1,-0.1,0.53,0.23,And your body stops waiting for the blink.
+126,302.38,307.54,5.17,124,CU,0,0.34,0.83,0.14,0.45,0.21,cool,0.66,drift,0.3,-1.4,2.14,0.74,And your body stops waiting for the blink. Nothing lands. Stand still. He's open.
+127,307.54,309.21,1.67,41,ENV,1,0.63,0.69,0.68,0.15,0.64,dark,0.66,drift,-0.4,0.9,2.68,0.14,He's open. Hit him!
+128,309.21,310.21,1.0,24,ECU,0,0.69,0.81,0.31,0.35,0.27,cool,0.91,drift,1.9,0.5,1.72,0.26,But a punch isn't a reflex.
+129,310.21,317.46,7.25,174,ECU,0,0.78,0.8,0.42,0.33,0.28,cool,0.81,static,0.0,0.0,0.01,0.04,But a punch isn't a reflex. You have to decide to throw it. And deciding switches ultra instinct off.
+130,317.46,318.21,0.75,18,ENV,0,0.69,0.6,0.38,0.21,0.28,dark,0.78,drift,0.9,1.3,2.38,0.19,And deciding switches ultra instinct off. Was that it?
+131,318.21,319.58,1.38,33,ENV,0,0.5,0.78,0.25,0.31,0.36,cool,1.36,drift,2.6,0.5,1.77,0.23,Was that it?
+132,319.58,320.88,1.29,30,ENV,1,0.66,0.67,0.65,0.16,0.66,dark,0.95,push-in,-0.7,1.8,5.7,0.24,Was that it? What was that?
+133,320.88,322.12,1.25,30,ENV,0,0.66,0.46,0.56,0.27,0.4,cool,1.0,push-in,-1.6,-0.0,3.1,0.38,What was that? It turned off.
+134,322.12,326.79,4.67,112,ENV,0,1.0,0.9,0.51,0.32,0.27,cool,1.16,drift,1.1,1.1,0.13,0.26,It turned off. So you stop thinking. You just breathe. And it comes back.
+135,326.79,328.88,2.08,50,ENV,0,0.49,0.87,0.29,0.47,0.2,cool,0.78,pull-out,3.3,1.1,-3.44,0.46,And it comes back. That's it! Keep moving!
+136,328.88,329.92,1.04,25,ECU,1,1.0,0.51,0.51,0.09,0.77,dark,0.47,static,0.0,-0.1,0.57,0.02,Keep moving! The kid is back!
+137,329.92,333.88,3.96,95,WS,0,0.25,0.82,0.2,0.37,0.19,cool,1.11,static,-0.0,0.0,0.02,0.01,The kid is back! Then you see yourself winning. And you think about it.
+138,333.88,338.71,4.83,117,ENV,0,1.0,0.46,0.35,0.23,0.33,dark,1.96,drift,0.0,0.6,0.97,0.15,And you think about it. The first person to ever touch you picked a really bad moment.
+139,338.71,342.0,3.29,78,WS,0,0.48,0.94,0.25,0.31,0.24,cool,0.94,drift,-0.2,0.2,0.72,0.12,The first person to ever touch you picked a really bad moment. Now you're angry. And angry people make decisions.
+140,342.0,343.75,1.75,42,ENV,0,0.56,0.05,0.3,0.33,0.25,cool,0.87,drift,0.3,0.5,1.01,0.15,And angry people make decisions.
+141,343.75,344.5,0.75,18,ENV,0,0.68,0.37,0.32,0.18,0.2,dark,1.32,push-in,7.5,0.4,4.81,0.74,And angry people make decisions.
+142,344.5,346.0,1.5,36,ENV,0,0.74,0.54,0.36,0.24,0.38,dark,2.39,tilt-up,1.6,4.2,0.62,0.34,And angry people make decisions.
+143,346.0,347.0,1.0,24,ENV,0,0.39,0.65,0.15,0.25,0.46,dark,1.99,pan-left,8.1,-0.5,0.42,0.85,And angry people make decisions.
+144,347.0,350.33,3.33,81,ENV,0,1.0,0.95,0.49,0.6,0.28,cool,0.91,tilt-down,0.3,-9.3,-2.49,0.48,And angry people make decisions. Nine. Ten.
+145,350.33,353.67,3.33,79,ENV,0,0.58,0.51,0.26,0.25,0.43,dark,1.27,static,-0.1,0.5,1.85,0.08,Ten. And your winner. Rick.
+146,353.67,363.67,10.0,240,ENV,1,0.92,0.81,0.4,0.19,0.68,dark,1.09,static,0.1,0.2,0.33,0.07,"Rick. Never needed to, huh? Turns out I needed to."
+147,363.67,368.21,4.54,110,MS,0,0.23,0.44,0.28,0.4,0.5,cool,1.61,static,0.3,0.7,0.48,0.12,Turns out I needed to. The fight lasted six minutes. Your body is still paying for it.
+148,368.21,375.21,7.0,168,ECU,1,1.0,0.52,0.5,0.1,0.68,dark,0.44,static,0.0,0.0,-0.13,0.01,Your body is still paying for it. Ultra instinct runs your whole body at full speed. And full speed sends you a bill. Bill 1.
+149,375.21,377.12,1.92,45,ENV,0,0.21,0.4,0.51,0.68,0.43,warm,1.09,static,0.0,-0.1,0.88,0.07,Bill 1. Heat. Your brain is 2% of your body.
+150,377.12,387.83,10.71,258,CU,1,1.0,0.51,0.5,0.11,0.67,dark,0.33,static,0.0,0.0,-0.05,0.02,Your brain is 2% of your body. But it burns 20% of your energy. Push it flat out for six minutes and you hit 39 degrees. That's a fever. The steam is that heat escaping.
+151,387.83,392.92,5.08,121,ENV,0,0.23,0.38,0.51,0.68,0.44,warm,1.09,static,-0.1,-0.1,1.22,0.09,The steam is that heat escaping. It also bursts the tiny veins in your nose.
+152,392.92,395.46,2.54,62,MS,0,0.21,0.35,0.14,0.35,0.55,warm,0.89,drift,0.2,0.5,0.05,0.22,It also bursts the tiny veins in your nose. Bill 2. Your muscles. Every dodge is a full speed move your muscles never trained for.
+153,395.46,405.58,10.12,243,CU,1,1.0,0.5,0.51,0.1,0.68,dark,0.35,static,0.0,0.0,-0.07,0.02,Every dodge is a full speed move your muscles never trained for. Each one rips tiny tears in the fibers. They hurt most the next morning. That was my breakfast.
+154,405.58,411.33,5.75,138,MS,0,0.21,0.35,0.14,0.36,0.63,warm,1.0,drift,-0.0,0.1,0.2,0.21,That was my breakfast.
+155,411.33,413.75,2.42,57,MS,0,0.25,0.91,0.26,0.51,0.48,warm,0.75,drift,0.2,-0.1,1.96,0.13,That was my breakfast. My brain sprinted all week.
+156,413.75,416.58,2.83,69,CU,1,0.49,0.51,0.44,0.37,0.52,cool,1.64,static,0.2,0.1,0.83,0.08,My brain sprinted all week.
+157,416.58,418.96,2.38,57,CU,0,0.38,0.49,0.44,0.71,0.44,warm,1.51,static,-0.2,0.2,0.33,0.11,My brain sprinted all week. Then it can sprint to the store. Bill 3.
+158,418.96,420.96,2.0,48,MS,0,0.19,0.84,0.27,0.52,0.48,warm,0.72,static,-0.2,-0.1,2.81,0.11,"Bill 3. Food. A normal person burns about 2,000 calories a day."
+159,420.96,430.67,9.71,232,ECU,1,1.0,0.51,0.5,0.09,0.68,dark,0.37,static,0.0,0.0,-0.06,0.01,"A normal person burns about 2,000 calories a day. A brain on red alert burns like a marathon runner. You burned 9,000. Bill 4."
+160,430.67,433.92,3.25,78,MS,0,0.23,0.91,0.24,0.52,0.49,warm,0.68,push-in,-0.2,0.2,4.22,0.15,Bill 4.
+161,433.92,436.12,2.21,53,CU,1,0.92,0.36,0.62,0.16,0.71,dark,1.42,drift,-0.4,-0.5,0.82,0.27,Bill 4. Sleep.
+162,436.12,448.25,12.12,291,CU,1,1.0,0.5,0.49,0.11,0.67,dark,0.31,static,0.0,0.0,-0.07,0.02,Sleep. Your reflexes never switch off. Every buzz. Every creak. Your body reacts. So you never reach deep sleep. The part that repairs your muscles and cools your brain.
+163,448.25,452.04,3.79,91,ECU,1,0.98,0.32,0.58,0.15,0.7,dark,1.25,drift,-0.4,0.1,0.66,0.46,The part that repairs your muscles and cools your brain. The mosquito never got you. Neither did sleep.
+164,452.04,462.04,10.0,240,WS,1,1.0,0.5,0.51,0.18,0.62,dark,0.43,static,0.0,0.0,-0.16,0.01,Neither did sleep. But look at everything that went right this week. You never decided to catch any of it. Your reflexes can't punch. But they catch anything. Kettle in this one.
+165,462.04,467.46,5.42,131,WS,0,0.11,0.59,0.41,0.68,0.38,warm,1.33,static,-0.3,0.1,0.23,0.06,Kettle in this one. Don't turn it upside down.
+166,467.46,471.62,4.17,99,CU,0,0.34,0.53,0.27,0.54,0.47,warm,1.7,pan-left,6.5,0.8,0.49,0.49,Don't turn it upside down. Wasn't going to.
+167,471.62,477.46,5.83,141,WS,0,0.12,0.42,0.4,0.72,0.31,neutral,1.16,pan-right,-8.5,0.1,-0.23,0.59,"Wasn't going to. Deposits in my bag. Mom, that's your savings. You'll pay me back after the rematch. Hey."
+168,477.46,478.71,1.25,30,MS,0,0.2,0.57,0.37,0.68,0.31,green,1.28,drift,-0.2,-0.6,0.18,0.14,Hey.
+169,478.71,479.96,1.25,30,MS,0,0.26,0.86,0.34,0.68,0.36,green,0.86,pan-left,15.2,-2.4,1.26,1.16,Hey.
+170,479.96,481.38,1.42,33,WS,0,0.11,0.57,0.37,0.72,0.31,neutral,1.21,drift,-2.8,-0.5,-1.37,0.24,Hey.
+171,481.38,483.71,2.33,57,WS,0,0.1,0.77,0.36,0.72,0.31,neutral,1.08,push-in,1.8,0.6,3.56,0.3,Hey. Don't move.
+172,483.71,485.79,2.08,49,ENV,0,0.28,0.57,0.87,0.67,0.23,green,1.94,drift,0.4,0.0,1.79,0.15,Don't move. Take the bag.
+173,485.79,487.46,1.67,41,ENV,0,0.98,0.59,0.38,0.37,0.51,green,1.76,drift,0.4,-2.2,0.91,0.25,Take the bag.
+174,487.46,491.21,3.75,90,MS,0,0.64,0.7,0.66,0.56,0.44,green,1.22,drift,0.4,0.2,0.61,0.12,Take the bag. Just let us go.
+175,491.21,491.88,0.67,15,WS,0,0.43,0.63,0.33,0.5,0.38,cool,0.94,drift,0.5,-0.8,0.28,0.17,Just let us go. I said don't move.
+176,491.88,494.12,2.25,54,ENV,0,0.91,0.66,0.51,0.49,0.38,cool,0.9,static,0.4,0.1,1.18,0.1,I said don't move. Sam?
+177,494.12,496.12,2.0,48,CU,0,0.32,0.52,0.43,0.56,0.43,warm,1.75,drift,0.8,0.3,2.0,0.19,Sam?
+178,496.12,496.5,0.38,9,ENV,0,0.81,0.52,0.5,0.53,0.46,warm,1.91,pan-left,4.0,-0.7,2.14,0.32,Sam?
+179,496.5,498.21,1.71,42,CU,0,0.99,0.53,0.48,0.42,0.34,green,2.84,push-in,1.6,-0.2,4.26,0.23,Sam?
+180,498.21,499.29,1.08,25,ENV,0,0.64,0.7,0.62,0.49,0.25,cool,1.34,tilt-down,1.6,-6.4,2.61,0.87,Sam?
+181,499.29,499.33,0.04,2,CU,0,0.37,0.43,0.74,0.55,0.17,cool,1.29,pull-out,23.8,28.1,-100.02,6.45,Sam?
+183,499.38,500.54,1.17,28,CU,0,0.34,0.27,0.66,0.46,0.2,cool,1.0,push-in,-9.3,10.8,20.23,0.9,Sam?
+184,500.54,501.88,1.33,32,CU,0,0.47,0.88,0.68,0.54,0.28,green,0.78,drift,0.2,0.9,0.93,0.15,Sam?
+185,501.88,504.88,3.0,72,CU,0,0.32,0.51,0.41,0.61,0.26,warm,1.06,drift,-0.9,-0.1,1.79,0.26,Sam? Ultra Instinct saved you.
+186,504.88,506.08,1.21,30,ENV,1,0.72,0.09,0.56,0.48,0.34,warm,1.35,drift,0.1,0.7,0.73,0.25,Ultra Instinct saved you.
+187,506.08,510.21,4.12,99,CU,0,0.36,0.11,0.56,0.47,0.37,green,0.76,static,0.1,0.1,0.99,0.09,Ultra Instinct saved you. It doesn't protect her. And you can't punch him.
+188,510.21,514.71,4.5,108,CU,1,1.0,0.62,0.44,0.34,0.39,cool,2.06,static,0.4,0.1,0.32,0.1,"And you can't punch him. The moment you decide to, it's gone. So you don't decide to hit anybody."
+189,514.71,518.71,4.0,96,CU,0,0.39,0.9,0.83,0.6,0.41,warm,0.98,static,0.1,0.1,0.42,0.06,So you don't decide to hit anybody. You just want the gun. Kid! That was insane!
+190,518.71,519.38,0.67,15,MS,0,0.21,0.15,0.27,0.65,0.33,cool,0.74,tilt-up,-2.9,10.1,3.81,0.47,Kid! That was insane!
+191,519.38,519.96,0.58,15,WS,0,0.12,0.5,0.34,0.68,0.31,cool,0.98,pan-right,-26.3,1.0,-0.25,2.1,Kid! That was insane!
+192,519.96,520.71,0.75,18,MS,0,0.26,0.66,0.5,0.64,0.27,green,0.89,pan-left,20.6,0.6,4.68,1.61,Kid! That was insane!
+193,520.71,521.88,1.17,27,WS,0,0.13,0.9,0.82,0.73,0.3,green,1.23,push-in,0.5,0.4,5.32,0.29,Kid! That was insane!
+194,521.88,522.88,1.0,24,MS,0,0.21,0.52,0.24,0.63,0.36,cool,1.41,drift,-1.5,2.3,-1.1,0.85,Kid! That was insane!
+195,522.88,526.88,4.0,96,ENV,0,0.0,0.0,0.0,0.76,0.28,green,1.2,drift,0.3,-0.3,0.44,0.16,Kid! That was insane!
+196,526.88,529.42,2.54,61,MS,0,0.2,0.7,0.27,0.66,0.34,green,1.56,drift,0.3,-0.4,-0.48,0.21,Kid! That was insane! You caught a gun?
+197,529.42,531.21,1.79,44,ECU,0,0.63,0.52,0.33,0.56,0.53,warm,2.7,drift,-0.1,0.0,0.55,0.12,"You caught a gun? Technically, it was a catch."
+198,531.21,533.92,2.71,64,WS,0,0.86,0.44,0.56,0.36,0.46,cool,1.62,drift,0.3,-0.1,0.83,0.25,"Technically, it was a catch. On day one, Ultra Instinct dodged her."
+199,533.92,538.04,4.12,99,ENV,0,0.83,0.79,0.57,0.52,0.44,cool,1.03,static,0.0,-0.4,0.88,0.1,"On day one, Ultra Instinct dodged her."
+200,538.04,560.46,22.42,538,CU,0,0.51,0.73,0.38,0.47,0.41,cool,1.62,drift,0.4,-0.7,-0.29,0.14,"On day one, Ultra Instinct dodged her. You were scared, so it saw a threat. But it never listened to your decisions. It listens to what you want. And right now, you want her. You'll never control it. "

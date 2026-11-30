@@ -1,0 +1,52 @@
+Interest rates are rising again, gold has lost more than a third of its value, and paychecks are losing to prices. Here are 7 signs the 2027 economy won't be what you think.
+From the Fed's U-turn to a trillion-dollar AI bet and a U.S.–China deadline on January 10, 2027, every sign is built on public data.
+
+In 2026, the things people bought to feel safe fell the hardest. Gold dropped from its January record. Bitcoin lost about half from its peak. U.S. stocks slipped from their October high. And Americans aged 20 to 24 are unemployed at more than twice the overall rate.
+In this video: why the Federal Reserve turned from cutting to hiking, why safe havens cracked, why a raise isn't keeping up with prices, the quiet hiring freeze hitting young workers, Big Tech's capital spending on AI, the IMF's forecast for a slower China and euro area, and the trade-truce date most people aren't watching.
+The predictions in this video ("The prediction: …") are our channel's own views based on the data. They are not forecasts from any official source.
+
+Chapters
+0:00 Gold's record, and a date in January
+0:47 Sign 1: The U-turn
+1:30 Sign 2: The safe havens crack
+2:11 Sign 3: The paycheck is losing
+2:38 Sign 4: The silent signal
+3:32 Sign 5: The trillion-dollar bet
+4:21 Sign 6: The engine slows
+4:48 Sign 7: January 10
+5:28 Seven signs, one deadline
+
+Data as of
+Market figures on screen are as of Nov 19–21, 2026 (S&P 500 and 2-year Treasury: Nov 19; gold: Nov 20 close; Bitcoin: Nov 21). Economic data are the latest releases available on Nov 23, 2026. The countdown on screen is counted from Nov 23, 2026. Facts checked again on Nov 24, 2026.
+
+Sources
+- FRED, Federal funds rate (FEDFUNDS): https://fred.stlouisfed.org/series/FEDFUNDS
+- Federal Reserve, FOMC statement (Sep 16, 2026): https://federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm
+- Trading Economics, CME FedWatch odds for December (Nov 17, 2026): https://tradingeconomics.com/united-states/implied-rates/news/602003
+- FRED, Consumer Price Index (CPIAUCSL): https://fred.stlouisfed.org/series/CPIAUCSL
+- FRED, Core PCE price index (PCEPILFE): https://fred.stlouisfed.org/series/PCEPILFE
+- FRED, Average hourly earnings (CES0500000003): https://fred.stlouisfed.org/series/CES0500000003
+- CBS News, gold's record high: https://www.cbsnews.com/news/highest-gold-price-in-history-how-its-changed-from-2025-to-2026
+- Kitco, gold after the slide (Nov 20, 2026): https://www.kitco.com/news/article/2026-11-20/wall-street-stays-bearish-after-golds-slide-3500-main-street-pessimism
+- Investing.com, gold at a 14-month low: https://www.investing.com/news/commodities-news/gold-slides-to-14mth-low-set-for-weekly-drop-amid-fed-hike-bets-5040648
+- FRED, Bitcoin price, Coinbase (CBBTCUSD): https://fred.stlouisfed.org/series/CBBTCUSD
+- FRED, S&P 500 (SP500): https://fred.stlouisfed.org/series/SP500
+- FRED, 2-year Treasury yield (DGS2): https://fred.stlouisfed.org/series/DGS2
+- FRED, Unemployment rate (UNRATE): https://fred.stlouisfed.org/series/UNRATE
+- FRED, Unemployment rate, ages 20–24 (LNS14024887): https://fred.stlouisfed.org/series/LNS14024887
+- FRED, Information-sector jobs (USINFO): https://fred.stlouisfed.org/series/USINFO
+- Fortune, Goldman Sachs 2027 outlook on AI and jobs (Nov 16, 2026): https://fortune.com/2026/11/16/why-no-ai-layoff-wave-goldman-sachs-outlook-recession-jobs/
+- CNBC, Big Tech capital spending, 2027 estimates (Apr 30, 2026): https://www.cnbc.com/2026/04/30/ai-boom-big-tech-capital-expenditures-now-seen-topping-1-trillion-in-2027-.html
+- Forbes, Big Tech's AI spending (Oct 7, 2026): https://www.forbes.com/sites/jasonkirsch/2026/10/07/big-tech-will-spend-over-700-billion-on-ai-this-year-follow-the-money-not-the-hype/
+- IMF, World Economic Outlook (Oct 2026): https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026
+- CNBC, IMF forecasts at the annual meetings (Oct 12, 2026): https://www.cnbc.com/2026/10/12/imf-world-bank-annual-meetings-october-bangkok-asia-.html
+- China Briefing, APEC 2026 and the U.S.–China talks (Nov 20, 2026): https://www.china-briefing.com/news/apec-2026-in-shenzhen-what-the-leaders-meeting-and-trump-xi-talks-mean-for-business/
+- Supply Chain Dive, U.S. and China extend the trade truce: https://www.supplychaindive.com/news/us-china-officially-extend-trade-war-truce-by-2-months/874107/
+- Global Times, China's tariff on U.S. goods (Nov 2026): https://www.globaltimes.cn/page/202611/1373924.shtml
+
+Notes
+This video is general information, not financial advice. We don't recommend buying or selling anything.
+Some visuals are AI-generated illustrations, not footage of real events. The narration uses an AI text-to-speech voice, and the background music is AI-generated.
+The predictions are our channel's opinion, based on the data above.
+
+#Economy #Inflation #InterestRates
