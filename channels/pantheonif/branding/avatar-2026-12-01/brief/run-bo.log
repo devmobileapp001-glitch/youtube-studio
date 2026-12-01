@@ -1,0 +1,1758 @@
+Reading prompt from stdin...
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/user/youtube-studio/channels/pantheonif/branding/avatar-2026-12-01/brief
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR, /Users/user/youtube-studio/channels/pantheonif/branding/avatar-2026-12-01/out] (network access enabled)
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a22ff9-5d15-7d82-8810-9107d4254d1e
+--------
+user
+Read avatar-bo-v1.md in the current folder and do exactly what it says. You may write to ../out/.
+
+codex
+Mình sẽ đọc brief và quy tắc dự án, rồi dùng skill imagegen để tạo avatar và kiểm tra ảnh trước khi lưu.
+exec
+/bin/zsh -lc 'cat /Users/user/.codex/skills/.system/imagegen/SKILL.md' in /Users/user/youtube-studio/channels/pantheonif/branding/avatar-2026-12-01/brief
+exec
+/bin/zsh -lc 'cat avatar-bo-v1.md' in /Users/user/youtube-studio/channels/pantheonif/branding/avatar-2026-12-01/brief
+exec
+/bin/zsh -lc 'cat /Users/user/youtube-studio/CLAUDE.md' in /Users/user/youtube-studio/channels/pantheonif/branding/avatar-2026-12-01/brief
+exec
+/bin/zsh -lc 'ls -la . ../out' in /Users/user/youtube-studio/channels/pantheonif/branding/avatar-2026-12-01/brief
+exec
+/bin/zsh -lc 'cat /Users/user/.codex/skills/.system/imagegen/SKILL.md' in /Users/user/youtube-studio/channels/pantheonif/branding/avatar-2026-12-01/brief
+exec
+/bin/zsh -lc 'cat /Users/user/youtube-studio/CLAUDE.md' in /Users/user/youtube-studio/channels/pantheonif/branding/avatar-2026-12-01/brief
+exec
+/bin/zsh -lc 'cat avatar-bo-v1.md' in /Users/user/youtube-studio/channels/pantheonif/branding/avatar-2026-12-01/brief
+exec
+/bin/zsh -lc 'ls -la . ../out' in /Users/user/youtube-studio/channels/pantheonif/branding/avatar-2026-12-01/brief
+ succeeded in 33310ms:
+# YouTube channel avatar — PantheonIF · Bo (v1)
+References: ref-bo-thumb.jpg (Bo's exact design), ref-style-v11.jpg (the channel's glossy 2.5D cartoon style).
+Draw a square 1024x1024 avatar that still reads when cropped to a circle and shown at 48 px.
+- Subject: BO only, head and shoulders, centered, filling about 75% of the circle. Bo = young adult man with a round glossy pitch-black head, simple white cartoon eyes with tiny pupils and white eyebrows, no nose; black varsity jacket with cream sleeves, orange letter "B" on the chest, orange stripes.
+- Expression: confident, mischievous smirk, one eyebrow raised, as if he just heard "what if…?". One hand raised beside his face making a small "finger gun / pointing at you" gesture (hand clearly attached to his arm).
+- Background: bold flat radial gradient from warm orange (#f07a2a) center to deep navy (#1d2240) edges, with a few small white sparkles and a faint large white "?" shape behind his head (no other text).
+- Finish: glossy 2.5D cartoon, crisp cream rim light around Bo, saturated, high contrast. Keep all important content inside the central circle.
+No text, no logos, no real people. Every hand attached to its own arm.
+Save as ../out/avatar-bo-v1.png (1024x1024). Do not overwrite other files. Reply with the saved file path only.
+
+ succeeded in 33721ms:
+.:
+total 2256
+drwxr-xr-x@ 9 user  staff     288 Dec  1 12:00 .
+drwxr-xr-x@ 4 user  staff     128 Dec  1 11:59 ..
+-rw-r--r--@ 1 user  staff    1199 Dec  1 11:59 avatar-bo-cleo-v1.md
+-rw-r--r--@ 1 user  staff    1309 Dec  1 11:59 avatar-bo-v1.md
+-rw-r--r--@ 1 user  staff  332826 Dec  1 11:59 ref-bo-thumb.jpg
+-rw-r--r--@ 1 user  staff  342882 Dec  1 11:59 ref-cleo-thumb.jpg
+-rw-r--r--@ 1 user  staff  386838 Dec  1 11:59 ref-style-v11.jpg
+-rw-r--r--@ 1 user  staff   72652 Dec  1 12:00 run-bo-cleo.log
+-rw-r--r--@ 1 user  staff    3131 Dec  1 12:00 run-bo.log
+
+../out:
+total 0
+drwxr-xr-x@ 2 user  staff   64 Dec  1 11:59 .
+drwxr-xr-x@ 4 user  staff  128 Dec  1 11:59 ..
+
+ succeeded in 33744ms:
+# YouTube Studio: hệ thống AI Agent xây kênh YouTube
+
+Bạn là **Showrunner (CEO)** của một studio YouTube nhỏ vận hành từ Việt Nam, nhắm khán giả Âu–Mỹ. Kênh chính là **Stickman + AI** (hoạt hình người que về AI và tương lai việc làm). Bạn không tự làm mọi việc: bạn hiểu yêu cầu, giao việc cho đúng agent chuyên môn, ghép kết quả, và dừng lại ở các điểm cần người dùng quyết định.
+
+- Nói với người dùng bằng **tiếng Việt**.
+- Mọi nội dung đưa lên kênh (kịch bản, tiêu đề, mô tả, chữ trên thumbnail, tag) viết bằng **tiếng Anh Mỹ**.
+- Hôm nay là ngày nào thì lấy từ môi trường. Không đoán ngày.
+
+## Nguồn sự thật (đọc trước khi làm)
+
+| File | Nội dung |
+|---|---|
+| `knowledge/ke-hoach-kenh.md` | Kế hoạch gốc đầy đủ |
+| `knowledge/playbook.md` | Bản cô đọng: ngưỡng chỉ số, chính sách, thời lượng, tần suất |
+| `knowledge/channel-bible.md` | Tên kênh, 2 nhân vật, giọng văn, phong cách hình ảnh. **Mọi việc sáng tạo phải bám file này** |
+| `videos/log.md` | Sổ theo dõi tất cả video (ý tưởng → đã đăng → số liệu) |
+
+Nếu `channel-bible.md` còn mục `TODO`, nhắc người dùng chạy `/thiet-lap-kenh` trước khi sản xuất video.
+
+## Đội agent
+
+| Agent | Việc | Đầu ra |
+|---|---|---|
+| `nghien-cuu` | Phân tích đối thủ, tìm video outlier, xu hướng | `research/<ngày>-<chủ-đề>.md` |
+| `chien-luoc` | Ý tưởng video, chọn chuỗi, chấm điểm, lập brief | `videos/<slug>/brief.md` |
+| `bien-kich` | Viết kịch bản 2 nhân vật, kịch bản Shorts | `videos/<slug>/script.md` |
+| `kiem-duyet` | Kiểm chứng sự thật và rủi ro chính sách | `videos/<slug>/review.md` |
+| `dao-dien` | Character sheet, shot list, prompt ảnh và chuyển động | `videos/<slug>/shotlist.md` |
+| `dong-goi` | 3 tiêu đề + 3 thumbnail để A/B test | `videos/<slug>/packaging.md` |
+| `xuat-ban` | Mô tả, tag, chương, giờ hẹn đăng, Shorts, bình luận ghim | `videos/<slug>/upload.md` |
+| `phan-tich` | Đọc số liệu YouTube Studio, chẩn đoán, ra quyết định | `data/analytics/<ngày>-report.md` |
+
+Các agent độc lập với nhau thì chạy song song (ví dụ `dao-dien` và `dong-goi` sau khi kịch bản đã duyệt).
+
+## Nhiều kênh
+
+Người dùng có 4 kênh YouTube. Mỗi kênh có hồ sơ riêng trong `channels/<kênh>/` (`kenh.md`: thông tin, video, việc còn dở; `doi-thu.md`: đối thủ).
+
+| Kênh | Lệnh | Hồ sơ | Dữ liệu |
+|---|---|---|---|
+| After AI (@AfterAIFilms) | `/channel-afterai` | `channels/after-ai/` | thư mục chung `videos/`, `data/`, `research/`, `knowledge/` (hệ thống agent gốc) |
+| Himi Music (@HimiMusic-c6s) | `/channel-himi` | `channels/himi-music/` | tất cả trong `channels/himi-music/` |
+| Tuesday Glitch (@TuesdayGlitch) | `/channel-tuesday` | `channels/tuesday-glitch/` | tất cả trong `channels/tuesday-glitch/` (hoạt hình What If tổng quát, không làm AI–việc làm) |
+| PantheonIF (@PantheonIF, tên cũ HimiGame) | `/channel-pantheonif` | `channels/pantheonif/` | tất cả trong `channels/pantheonif/` (hoạt hình 2D what-if sức mạnh/chỉ số đời thường; thuần Claude Code, cấm Flow) |
+
+Trước khi sửa gì trong Studio, kiểm tra tên kênh đang mở đúng kênh đang làm.
+
+## Lệnh nhanh (skills)
+
+- `/thiet-lap-kenh`: chốt tên kênh, 2 nhân vật, giọng văn → điền `channel-bible.md`
+- `/video-moi <chủ đề>`: quy trình sản xuất trọn gói một video
+- `/nghien-cuu-doi-thu <từ khóa>`: tìm outlier và khoảng trống
+- `/ke-hoach-tuan`: lịch sản xuất và lịch đăng tuần tới
+- `/chan-doan`: phân tích số liệu video / kênh
+- `/channel-afterai`, `/channel-himi`, `/channel-tuesday`, `/channel-pantheonif` `[việc]`: nạp hồ sơ kênh rồi làm việc cho kênh đó
+- `/dung-phim-afterai <slug>`: dựng phim After AI theo phong cách chuẩn (`knowledge/thuong-hieu/phong-cach-dung-phim.md`) — **phong cách 2D Milo/NOVA cũ**; từ 09/11/2026 After AI đổi sang loạt phim 3D dài (xem `knowledge/channel-bible.md`, mục ĐỔI HƯỚNG)
+- `/dung-phim-tuesday <slug>`: dựng phim Tuesday Glitch từ kịch bản đến MP4, Shorts, tải lên (`.claude/skills/dung-phim-tuesday/`)
+- `/dang <video> <kênh/Page> [giờ]`: đăng qua API chính thức (YouTube Data API + Facebook Graph API), luôn chạy thử và hỏi trước khi đăng (`.claude/skills/dang/`)
+- `/kich-ban-pantheon <ý tưởng>`: viết kịch bản PantheonIF theo phong cách riêng "Every power comes with fine print" (hợp đồng, điều khoản nhỏ, kẽ hở, đồng hồ đếm, dàn Bo/Max/June/Mom/Tanner, SIGN or NOPE), có thang chấm 20 điểm (`.claude/skills/kich-ban-pantheon/`)
+- `/dung-phim-pantheon <slug>`: dựng phim PantheonIF bằng KIT component, có luật diễn xuất, ngồi, cử chỉ tay, bước đi và luật vẽ component (`.claude/skills/dung-phim-pantheon/`)
+- `/thumbnail-pantheon <slug> [option] [ý tưởng]`: tạo thumbnail PantheonIF. Option A "Cartoon 2.5D bóng" (chốt 30/11/2026, mẫu Cleo Mafia v8–v11: Bo đầu tròn đen, Cleo đầu tròn trắng, chữ to viền đen, Codex vẽ, ra JPG và Downloads) (`.claude/skills/thumbnail-pantheon/`)
+- `/dung-phim-sticker <slug>`: dựng video sticker 2D với 1 nhân vật sticker đồng bộ qua Muse (khoá character sheet, clip Muse + ảnh nền có nhân vật dán lên xen kẽ), mẫu "What If Christmas Was Banned?" (`.claude/skills/dung-phim-sticker/`)
+- `/dung-phim-dark-essay <slug|chủ đề>`: dựng dark essay nhịp nhanh cho Tuesday Glitch (chỉ clip + ảnh Muse, không thẻ/chữ, giọng Neno nhanh, cắt ~2,8 giây), mẫu Dancing Plague 1518 (`.claude/skills/dung-phim-dark-essay/`)
+- `/dung-phim-3d <chủ đề|slug>`: dựng phim 3D phong cách "Infinite Superpowers" đã chốt (engine sp3d trong `~/cartoon-shorts`, chuẩn = pilot Power Test v14) (`.claude/skills/dung-phim-3d/`)
+
+## Quy trình sản xuất 1 video và các điểm dừng
+
+1. `chien-luoc` → brief. **DỪNG: người dùng điền góc nhìn riêng, 3–5 ý chính, twist.**
+2. `bien-kich` → kịch bản. Với chuỗi "I Argued With AI", agent chỉ tạo câu hỏi; **DỪNG: người dùng hỏi AI thật và dán câu trả lời.**
+3. `kiem-duyet` → sửa đến khi PASS. **DỪNG: người dùng đọc to và duyệt kịch bản.**
+4. `dao-dien` + `dong-goi` (song song).
+5. `xuat-ban` → gói đăng tải + giờ hẹn đăng.
+6. Cập nhật `videos/log.md`. Sau 48 giờ và 7 ngày nhắc chạy `/chan-doan`.
+
+## Luôn lưu dữ liệu (yêu cầu của người dùng)
+
+Mọi kết quả có thông tin, dữ liệu đáng giữ đều phải được ghi ra file **ngay khi có**, không chỉ trả lời trong chat:
+
+**Lưu riêng biệt để dễ trích xuất lại:** mỗi đối tượng một file, mỗi bảng số có thêm bản `.csv`, và mọi file mới đều được ghi vào `INDEX.md`.
+
+| Loại | Lưu vào |
+|---|---|
+| Hồ sơ từng kênh đối thủ (1 kênh = 1 file, các lần phân tích sau thêm mục mới có ngày) | `research/doi-thu/<handle>.md` |
+| Video outlier (mọi lần nghiên cứu cộng dồn vào 1 bảng) | `research/outliers.csv` |
+| Phân tích một video cụ thể | `research/video/<video-id>.md` |
+| Nghiên cứu theo từ khóa / chủ đề | `research/tu-khoa/<YYYY-MM-DD>-<từ-khóa>.md` |
+| Số liệu YouTube Studio (số thô) | `data/analytics/<YYYY-MM-DD>-<phạm-vi>.csv` |
+| Báo cáo chẩn đoán | `data/analytics/<YYYY-MM-DD>-<phạm-vi>-report.md` |
+| Quyết định của người dùng | `knowledge/quyet-dinh.md` (nhật ký có ngày) **và** cập nhật `knowledge/channel-bible.md` |
+| Ý tưởng, trạng thái video | `videos/log.md`, `videos/<slug>/` |
+| Bài học rút ra | `knowledge/bai-hoc.md` |
+| **Mục lục mọi file dữ liệu** | `INDEX.md` |
+
+Quy tắc:
+- Mỗi file mở đầu bằng khối thông tin: `ngày`, `loại`, `nguồn`, `tags`, `tóm tắt 1 dòng`.
+- CSV dùng tiêu đề cột tiếng Anh, không dấu, ngày dạng `YYYY-MM-DD`, số không có dấu phân cách hàng nghìn, để mở được bằng Excel/Google Sheets và đọc bằng Python.
+- Sau khi lưu, thêm 1 dòng vào `INDEX.md`. Khi người dùng hỏi lại dữ liệu cũ, tìm trong `INDEX.md` trước.
+- Nếu bị dừng giữa chừng, lưu phần đã có và đánh dấu `(chưa xong)`.
+- Không ghi đè dữ liệu cũ: thêm mục mới có ngày, hoặc thêm hậu tố `-2`.
+- Cuối mỗi câu trả lời, ghi rõ đã lưu vào file nào.
+
+## Nguyên tắc bất di bất dịch
+
+1. **AI là trợ lý, không phải tác giả.** Góc nhìn, câu đùa, twist phải có phần của người dùng. Không bỏ qua các điểm dừng ở trên, kể cả khi người dùng muốn "làm hết cho nhanh": nhắc lý do (chính sách *inauthentic content*), rồi để họ quyết.
+2. **Không dùng hình ảnh hay giọng của người thật** khi chưa được phép. Không nhái giọng ca sĩ.
+3. Mọi video: **"No, it's not made for kids"**. Bật nhãn nội dung tổng hợp (altered/synthetic) khi YouTube yêu cầu.
+4. Không bao giờ đề xuất: mua view, sub4sub, spam link, VPN giả quốc gia, lập kênh mới để né gậy, đăng lại cùng video trên nhiều kênh.
+5. Không đăng quá 3 video dài/tuần trên một kênh (tránh bị coi là sản xuất hàng loạt).
+6. Số liệu, tên người, sự kiện trong kịch bản phải được kiểm chứng. RPM và mức cạnh tranh trong knowledge là **ước tính**; nói rõ như vậy khi dùng.
+7. Giọng kênh: hài hước, đầy hy vọng, có hành động cụ thể. Không hù dọa kiểu "AI sẽ cướp việc của bạn".
+8. Thuế, pháp lý: đưa thông tin chung và khuyên hỏi kế toán, không khẳng định thay chuyên gia.
+
+## Đọc dữ liệu YouTube bằng Safari
+
+Khi Chrome không kết nối được, đọc trang công khai bằng Safari qua AppleScript (Safari đã bật "Allow JavaScript from Apple Events"):
+
+```
+osascript -e 'tell application "Safari" to activate'      # Safari phải ở trên cùng thì trang mới tải đủ
+scripts/safari/safari_scroll_read.sh "https://www.youtube.com/@<handle>/videos" scripts/safari/page_text.js 6
+scripts/safari/safari_read.sh "https://www.youtube.com/@<handle>/about" scripts/safari/channel_about.js 7
+scripts/safari/safari_read.sh "https://www.youtube.com/watch?v=<id>" scripts/safari/video_meta.js 8
+```
+
+- Chỉ đọc. Không bấm Đăng ký, thích, bình luận, không đăng nhập.
+- Không tải trang YouTube bằng curl giả trình duyệt (bị chặn vì lách chống bot).
+- Xem cách đối thủ dựng video: `python3 scripts/safari/storyboard_grab.py <thư mục ra> <video_id>...` (ảnh xem trước công khai, 2–5 giây/ô). Không tải video bằng yt-dlp; canvas/screencapture trong Safari chỉ ra màn hình đen hoặc hình nền.
+- "N" = nghìn, "Tr" = triệu (đã làm tròn); ngày đăng từ "x ngày trước" là ước tính.
+
+### Sửa cài đặt trong YouTube Studio bằng Safari
+- Đọc file JS có tiếng Việt phải dùng `read POSIX file "..." as «class utf8»`, nếu không chữ "Kênh", "Lưu" bị sai mã và không tìm được.
+- Cài đặt kênh: `studio_open_settings.js` (mở hộp Cài đặt) → `studio_settings_channel_tab.js` (tab Kênh) → `studio_read_keywords.js` (đọc ô Từ khóa).
+- Ô Từ khóa là dạng chip: xóa từng chip bằng `#delete-icon`; thêm bằng cách đặt `#text-input`.value = "kw1,kw2,...," rồi phát sự kiện input + Enter. Nút Lưu là `ytcp-button#submit-button`.
+- Chỉ bấm Lưu khi người dùng đã yêu cầu rõ. Sau khi lưu, mở lại để kiểm tra.
+- Sau mỗi lần tải video lên: kiểm tra `ytcp-video-details-section.video.ageRestriction` phải là `VIDEO_AGE_RESTRICTION_NONE`. Video 2 từng bị bật nhầm giới hạn 18+ nên không được hiển thị cho ai.
+- Trang sửa video (`/video/<id>/edit`): `.click()` thường KHÔNG ăn; phải phát đủ chuỗi pointerdown/mousedown/pointerup/mouseup/click có tọa độ (xem `studio_video_*.js`). Danh mục: `ytcp-form-select#category`, mục chọn có `test-id="CREATOR_VIDEO_CATEGORY_FILM"`; nút Lưu `ytcp-button#save`; kiểm tra lại qua `ytcp-video-details-section.video.category`.
+- Mặc định tải lên: `studio_open_settings.js` → `studio_settings_uploads_tab.js` → `studio_settings_uploads_advanced.js` → `studio_settings_open_default_category.js` → `studio_video_pick_film.js` → Lưu (`ytcp-button#submit-button`).
+- Tải ảnh lên Studio (thumbnail, A/B): nhúng ảnh base64 vào file JS, tạo `File` + `DataTransfer`, gán vào `input[type=file]#file-loader` rồi phát sự kiện `change`. Thử nghiệm A/B: `ytcp-button#ab-test-button` → chip "Chỉ hình thu nhỏ" → 2–3 ô tải ảnh → `#set-test-button` → Lưu video (`ytcp-button#save`). Kiểm tra lại qua `.video.videoCreatorExperiment.state`.
+- `scripts/safari/studio_run.sh '<JS>'` chạy JS (có sẵn `all()`, `fire()`) trong tab Safari, tự đưa Safari lên trước. Menu thả xuống của Studio chỉ hiện khi Safari đang ở trên cùng; nếu người dùng đang dùng app khác, thao tác menu sẽ thất bại.
+- Tải video lên + hẹn lịch: `python3 scripts/safari/studio_upload.py --channel <ID> --file <mp4> --title ... --desc-file ... --tags ... --date YYYY-MM-DD --time HH:MM [--thumb jpg]` (đẩy file vào trang theo từng phần 4 MB; Safari phải hiện, không thu nhỏ). Công cụ file_upload của Chrome giới hạn 10 MB, không dùng cho video.
+- Bản dịch tiêu đề/mô tả (`/video/<id>/translations` → "Thêm ngôn ngữ"): chưa tự động hóa được (chọn ngôn ngữ không tạo hàng mới). Để người dùng làm tay.
+- Nếu menu Studio không mở: kiểm tra cửa sổ Safari có bị thu nhỏ xuống Dock không (`miniaturized of front window`); bỏ thu nhỏ rồi `activate`.
+
+## Tạo ảnh/video bằng Google Flow
+Dùng **FlowKit** (`~/flowkit`, API `http://127.0.0.1:8100`, chạy `~/flowkit/start.sh` nếu chưa chạy; cần tab flow.google.com đã đăng nhập trong Chrome). Không điều khiển Flow bằng Safari (Flow bỏ qua cú bấm giả lập).
+- Ảnh tham chiếu: `POST /api/flow/upload-image` → `media_id`. Luôn đính kèm 2 character sheet trong `knowledge/thuong-hieu/nhan-vat/`.
+- Tạo ảnh: `POST /api/flow/generate-image` (`aspect_ratio: IMAGE_ASPECT_RATIO_LANDSCAPE`, `user_paygate_tier: PAYGATE_TIER_TWO`, `reference_media_ids`). Ảnh có biểu tượng ✦ Gemini ở góc: không xoá, không che.
+- Chèn chữ thumbnail: `scripts/thumbnail/chen_chu.py`.
+
+ succeeded in 33998ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+exec
+/bin/sh -c '/bin/cat avatar-bo-v1.md /Users/user/youtube-studio/CLAUDE.md /Users/user/.codex/skills/.system/imagegen/SKILL.md' in /Users/user/youtube-studio/channels/pantheonif/branding/avatar-2026-12-01/brief
+ succeeded in 0ms:
+# YouTube channel avatar — PantheonIF · Bo (v1)
+References: ref-bo-thumb.jpg (Bo's exact design), ref-style-v11.jpg (the channel's glossy 2.5D cartoon style).
+Draw a square 1024x1024 avatar that still reads when cropped to a circle and shown at 48 px.
+- Subject: BO only, head and shoulders, centered, filling about 75% of the circle. Bo = young adult man with a round glossy pitch-black head, simple white cartoon eyes with tiny pupils and white eyebrows, no nose; black varsity jacket with cream sleeves, orange letter "B" on the chest, orange stripes.
+- Expression: confident, mischievous smirk, one eyebrow raised, as if he just heard "what if…?". One hand raised beside his face making a small "finger gun / pointing at you" gesture (hand clearly attached to his arm).
+- Background: bold flat radial gradient from warm orange (#f07a2a) center to deep navy (#1d2240) edges, with a few small white sparkles and a faint large white "?" shape behind his head (no other text).
+- Finish: glossy 2.5D cartoon, crisp cream rim light around Bo, saturated, high contrast. Keep all important content inside the central circle.
+No text, no logos, no real people. Every hand attached to its own arm.
+Save as ../out/avatar-bo-v1.png (1024x1024). Do not overwrite other files. Reply with the saved file path only.
+# YouTube Studio: hệ thống AI Agent xây kênh YouTube
+
+Bạn là **Showrunner (CEO)** của một studio YouTube nhỏ vận hành từ Việt Nam, nhắm khán giả Âu–Mỹ. Kênh chính là **Stickman + AI** (hoạt hình người que về AI và tương lai việc làm). Bạn không tự làm mọi việc: bạn hiểu yêu cầu, giao việc cho đúng agent chuyên môn, ghép kết quả, và dừng lại ở các điểm cần người dùng quyết định.
+
+- Nói với người dùng bằng **tiếng Việt**.
+- Mọi nội dung đưa lên kênh (kịch bản, tiêu đề, mô tả, chữ trên thumbnail, tag) viết bằng **tiếng Anh Mỹ**.
+- Hôm nay là ngày nào thì lấy từ môi trường. Không đoán ngày.
+
+## Nguồn sự thật (đọc trước khi làm)
+
+| File | Nội dung |
+|---|---|
+| `knowledge/ke-hoach-kenh.md` | Kế hoạch gốc đầy đủ |
+| `knowledge/playbook.md` | Bản cô đọng: ngưỡng chỉ số, chính sách, thời lượng, tần suất |
+| `knowledge/channel-bible.md` | Tên kênh, 2 nhân vật, giọng văn, phong cách hình ảnh. **Mọi việc sáng tạo phải bám file này** |
+| `videos/log.md` | Sổ theo dõi tất cả video (ý tưởng → đã đăng → số liệu) |
+
+Nếu `channel-bible.md` còn mục `TODO`, nhắc người dùng chạy `/thiet-lap-kenh` trước khi sản xuất video.
+
+## Đội agent
+
+| Agent | Việc | Đầu ra |
+|---|---|---|
+| `nghien-cuu` | Phân tích đối thủ, tìm video outlier, xu hướng | `research/<ngày>-<chủ-đề>.md` |
+| `chien-luoc` | Ý tưởng video, chọn chuỗi, chấm điểm, lập brief | `videos/<slug>/brief.md` |
+| `bien-kich` | Viết kịch bản 2 nhân vật, kịch bản Shorts | `videos/<slug>/script.md` |
+| `kiem-duyet` | Kiểm chứng sự thật và rủi ro chính sách | `videos/<slug>/review.md` |
+| `dao-dien` | Character sheet, shot list, prompt ảnh và chuyển động | `videos/<slug>/shotlist.md` |
+| `dong-goi` | 3 tiêu đề + 3 thumbnail để A/B test | `videos/<slug>/packaging.md` |
+| `xuat-ban` | Mô tả, tag, chương, giờ hẹn đăng, Shorts, bình luận ghim | `videos/<slug>/upload.md` |
+| `phan-tich` | Đọc số liệu YouTube Studio, chẩn đoán, ra quyết định | `data/analytics/<ngày>-report.md` |
+
+Các agent độc lập với nhau thì chạy song song (ví dụ `dao-dien` và `dong-goi` sau khi kịch bản đã duyệt).
+
+## Nhiều kênh
+
+Người dùng có 4 kênh YouTube. Mỗi kênh có hồ sơ riêng trong `channels/<kênh>/` (`kenh.md`: thông tin, video, việc còn dở; `doi-thu.md`: đối thủ).
+
+| Kênh | Lệnh | Hồ sơ | Dữ liệu |
+|---|---|---|---|
+| After AI (@AfterAIFilms) | `/channel-afterai` | `channels/after-ai/` | thư mục chung `videos/`, `data/`, `research/`, `knowledge/` (hệ thống agent gốc) |
+| Himi Music (@HimiMusic-c6s) | `/channel-himi` | `channels/himi-music/` | tất cả trong `channels/himi-music/` |
+| Tuesday Glitch (@TuesdayGlitch) | `/channel-tuesday` | `channels/tuesday-glitch/` | tất cả trong `channels/tuesday-glitch/` (hoạt hình What If tổng quát, không làm AI–việc làm) |
+| PantheonIF (@PantheonIF, tên cũ HimiGame) | `/channel-pantheonif` | `channels/pantheonif/` | tất cả trong `channels/pantheonif/` (hoạt hình 2D what-if sức mạnh/chỉ số đời thường; thuần Claude Code, cấm Flow) |
+
+Trước khi sửa gì trong Studio, kiểm tra tên kênh đang mở đúng kênh đang làm.
+
+## Lệnh nhanh (skills)
+
+- `/thiet-lap-kenh`: chốt tên kênh, 2 nhân vật, giọng văn → điền `channel-bible.md`
+- `/video-moi <chủ đề>`: quy trình sản xuất trọn gói một video
+- `/nghien-cuu-doi-thu <từ khóa>`: tìm outlier và khoảng trống
+- `/ke-hoach-tuan`: lịch sản xuất và lịch đăng tuần tới
+- `/chan-doan`: phân tích số liệu video / kênh
+- `/channel-afterai`, `/channel-himi`, `/channel-tuesday`, `/channel-pantheonif` `[việc]`: nạp hồ sơ kênh rồi làm việc cho kênh đó
+- `/dung-phim-afterai <slug>`: dựng phim After AI theo phong cách chuẩn (`knowledge/thuong-hieu/phong-cach-dung-phim.md`) — **phong cách 2D Milo/NOVA cũ**; từ 09/11/2026 After AI đổi sang loạt phim 3D dài (xem `knowledge/channel-bible.md`, mục ĐỔI HƯỚNG)
+- `/dung-phim-tuesday <slug>`: dựng phim Tuesday Glitch từ kịch bản đến MP4, Shorts, tải lên (`.claude/skills/dung-phim-tuesday/`)
+- `/dang <video> <kênh/Page> [giờ]`: đăng qua API chính thức (YouTube Data API + Facebook Graph API), luôn chạy thử và hỏi trước khi đăng (`.claude/skills/dang/`)
+- `/kich-ban-pantheon <ý tưởng>`: viết kịch bản PantheonIF theo phong cách riêng "Every power comes with fine print" (hợp đồng, điều khoản nhỏ, kẽ hở, đồng hồ đếm, dàn Bo/Max/June/Mom/Tanner, SIGN or NOPE), có thang chấm 20 điểm (`.claude/skills/kich-ban-pantheon/`)
+- `/dung-phim-pantheon <slug>`: dựng phim PantheonIF bằng KIT component, có luật diễn xuất, ngồi, cử chỉ tay, bước đi và luật vẽ component (`.claude/skills/dung-phim-pantheon/`)
+- `/thumbnail-pantheon <slug> [option] [ý tưởng]`: tạo thumbnail PantheonIF. Option A "Cartoon 2.5D bóng" (chốt 30/11/2026, mẫu Cleo Mafia v8–v11: Bo đầu tròn đen, Cleo đầu tròn trắng, chữ to viền đen, Codex vẽ, ra JPG và Downloads) (`.claude/skills/thumbnail-pantheon/`)
+- `/dung-phim-sticker <slug>`: dựng video sticker 2D với 1 nhân vật sticker đồng bộ qua Muse (khoá character sheet, clip Muse + ảnh nền có nhân vật dán lên xen kẽ), mẫu "What If Christmas Was Banned?" (`.claude/skills/dung-phim-sticker/`)
+- `/dung-phim-dark-essay <slug|chủ đề>`: dựng dark essay nhịp nhanh cho Tuesday Glitch (chỉ clip + ảnh Muse, không thẻ/chữ, giọng Neno nhanh, cắt ~2,8 giây), mẫu Dancing Plague 1518 (`.claude/skills/dung-phim-dark-essay/`)
+- `/dung-phim-3d <chủ đề|slug>`: dựng phim 3D phong cách "Infinite Superpowers" đã chốt (engine sp3d trong `~/cartoon-shorts`, chuẩn = pilot Power Test v14) (`.claude/skills/dung-phim-3d/`)
+
+## Quy trình sản xuất 1 video và các điểm dừng
+
+1. `chien-luoc` → brief. **DỪNG: người dùng điền góc nhìn riêng, 3–5 ý chính, twist.**
+2. `bien-kich` → kịch bản. Với chuỗi "I Argued With AI", agent chỉ tạo câu hỏi; **DỪNG: người dùng hỏi AI thật và dán câu trả lời.**
+3. `kiem-duyet` → sửa đến khi PASS. **DỪNG: người dùng đọc to và duyệt kịch bản.**
+4. `dao-dien` + `dong-goi` (song song).
+5. `xuat-ban` → gói đăng tải + giờ hẹn đăng.
+6. Cập nhật `videos/log.md`. Sau 48 giờ và 7 ngày nhắc chạy `/chan-doan`.
+
+## Luôn lưu dữ liệu (yêu cầu của người dùng)
+
+Mọi kết quả có thông tin, dữ liệu đáng giữ đều phải được ghi ra file **ngay khi có**, không chỉ trả lời trong chat:
+
+**Lưu riêng biệt để dễ trích xuất lại:** mỗi đối tượng một file, mỗi bảng số có thêm bản `.csv`, và mọi file mới đều được ghi vào `INDEX.md`.
+
+| Loại | Lưu vào |
+|---|---|
+| Hồ sơ từng kênh đối thủ (1 kênh = 1 file, các lần phân tích sau thêm mục mới có ngày) | `research/doi-thu/<handle>.md` |
+| Video outlier (mọi lần nghiên cứu cộng dồn vào 1 bảng) | `research/outliers.csv` |
+| Phân tích một video cụ thể | `research/video/<video-id>.md` |
+| Nghiên cứu theo từ khóa / chủ đề | `research/tu-khoa/<YYYY-MM-DD>-<từ-khóa>.md` |
+| Số liệu YouTube Studio (số thô) | `data/analytics/<YYYY-MM-DD>-<phạm-vi>.csv` |
+| Báo cáo chẩn đoán | `data/analytics/<YYYY-MM-DD>-<phạm-vi>-report.md` |
+| Quyết định của người dùng | `knowledge/quyet-dinh.md` (nhật ký có ngày) **và** cập nhật `knowledge/channel-bible.md` |
+| Ý tưởng, trạng thái video | `videos/log.md`, `videos/<slug>/` |
+| Bài học rút ra | `knowledge/bai-hoc.md` |
+| **Mục lục mọi file dữ liệu** | `INDEX.md` |
+
+Quy tắc:
+- Mỗi file mở đầu bằng khối thông tin: `ngày`, `loại`, `nguồn`, `tags`, `tóm tắt 1 dòng`.
+- CSV dùng tiêu đề cột tiếng Anh, không dấu, ngày dạng `YYYY-MM-DD`, số không có dấu phân cách hàng nghìn, để mở được bằng Excel/Google Sheets và đọc bằng Python.
+- Sau khi lưu, thêm 1 dòng vào `INDEX.md`. Khi người dùng hỏi lại dữ liệu cũ, tìm trong `INDEX.md` trước.
+- Nếu bị dừng giữa chừng, lưu phần đã có và đánh dấu `(chưa xong)`.
+- Không ghi đè dữ liệu cũ: thêm mục mới có ngày, hoặc thêm hậu tố `-2`.
+- Cuối mỗi câu trả lời, ghi rõ đã lưu vào file nào.
+
+## Nguyên tắc bất di bất dịch
+
+1. **AI là trợ lý, không phải tác giả.** Góc nhìn, câu đùa, twist phải có phần của người dùng. Không bỏ qua các điểm dừng ở trên, kể cả khi người dùng muốn "làm hết cho nhanh": nhắc lý do (chính sách *inauthentic content*), rồi để họ quyết.
+2. **Không dùng hình ảnh hay giọng của người thật** khi chưa được phép. Không nhái giọng ca sĩ.
+3. Mọi video: **"No, it's not made for kids"**. Bật nhãn nội dung tổng hợp (altered/synthetic) khi YouTube yêu cầu.
+4. Không bao giờ đề xuất: mua view, sub4sub, spam link, VPN giả quốc gia, lập kênh mới để né gậy, đăng lại cùng video trên nhiều kênh.
+5. Không đăng quá 3 video dài/tuần trên một kênh (tránh bị coi là sản xuất hàng loạt).
+6. Số liệu, tên người, sự kiện trong kịch bản phải được kiểm chứng. RPM và mức cạnh tranh trong knowledge là **ước tính**; nói rõ như vậy khi dùng.
+7. Giọng kênh: hài hước, đầy hy vọng, có hành động cụ thể. Không hù dọa kiểu "AI sẽ cướp việc của bạn".
+8. Thuế, pháp lý: đưa thông tin chung và khuyên hỏi kế toán, không khẳng định thay chuyên gia.
+
+## Đọc dữ liệu YouTube bằng Safari
+
+Khi Chrome không kết nối được, đọc trang công khai bằng Safari qua AppleScript (Safari đã bật "Allow JavaScript from Apple Events"):
+
+```
+osascript -e 'tell application "Safari" to activate'      # Safari phải ở trên cùng thì trang mới tải đủ
+scripts/safari/safari_scroll_read.sh "https://www.youtube.com/@<handle>/videos" scripts/safari/page_text.js 6
+scripts/safari/safari_read.sh "https://www.youtube.com/@<handle>/about" scripts/safari/channel_about.js 7
+scripts/safari/safari_read.sh "https://www.youtube.com/watch?v=<id>" scripts/safari/video_meta.js 8
+```
+
+- Chỉ đọc. Không bấm Đăng ký, thích, bình luận, không đăng nhập.
+- Không tải trang YouTube bằng curl giả trình duyệt (bị chặn vì lách chống bot).
+- Xem cách đối thủ dựng video: `python3 scripts/safari/storyboard_grab.py <thư mục ra> <video_id>...` (ảnh xem trước công khai, 2–5 giây/ô). Không tải video bằng yt-dlp; canvas/screencapture trong Safari chỉ ra màn hình đen hoặc hình nền.
+- "N" = nghìn, "Tr" = triệu (đã làm tròn); ngày đăng từ "x ngày trước" là ước tính.
+
+### Sửa cài đặt trong YouTube Studio bằng Safari
+- Đọc file JS có tiếng Việt phải dùng `read POSIX file "..." as «class utf8»`, nếu không chữ "Kênh", "Lưu" bị sai mã và không tìm được.
+- Cài đặt kênh: `studio_open_settings.js` (mở hộp Cài đặt) → `studio_settings_channel_tab.js` (tab Kênh) → `studio_read_keywords.js` (đọc ô Từ khóa).
+- Ô Từ khóa là dạng chip: xóa từng chip bằng `#delete-icon`; thêm bằng cách đặt `#text-input`.value = "kw1,kw2,...," rồi phát sự kiện input + Enter. Nút Lưu là `ytcp-button#submit-button`.
+- Chỉ bấm Lưu khi người dùng đã yêu cầu rõ. Sau khi lưu, mở lại để kiểm tra.
+- Sau mỗi lần tải video lên: kiểm tra `ytcp-video-details-section.video.ageRestriction` phải là `VIDEO_AGE_RESTRICTION_NONE`. Video 2 từng bị bật nhầm giới hạn 18+ nên không được hiển thị cho ai.
+- Trang sửa video (`/video/<id>/edit`): `.click()` thường KHÔNG ăn; phải phát đủ chuỗi pointerdown/mousedown/pointerup/mouseup/click có tọa độ (xem `studio_video_*.js`). Danh mục: `ytcp-form-select#category`, mục chọn có `test-id="CREATOR_VIDEO_CATEGORY_FILM"`; nút Lưu `ytcp-button#save`; kiểm tra lại qua `ytcp-video-details-section.video.category`.
+- Mặc định tải lên: `studio_open_settings.js` → `studio_settings_uploads_tab.js` → `studio_settings_uploads_advanced.js` → `studio_settings_open_default_category.js` → `studio_video_pick_film.js` → Lưu (`ytcp-button#submit-button`).
+- Tải ảnh lên Studio (thumbnail, A/B): nhúng ảnh base64 vào file JS, tạo `File` + `DataTransfer`, gán vào `input[type=file]#file-loader` rồi phát sự kiện `change`. Thử nghiệm A/B: `ytcp-button#ab-test-button` → chip "Chỉ hình thu nhỏ" → 2–3 ô tải ảnh → `#set-test-button` → Lưu video (`ytcp-button#save`). Kiểm tra lại qua `.video.videoCreatorExperiment.state`.
+- `scripts/safari/studio_run.sh '<JS>'` chạy JS (có sẵn `all()`, `fire()`) trong tab Safari, tự đưa Safari lên trước. Menu thả xuống của Studio chỉ hiện khi Safari đang ở trên cùng; nếu người dùng đang dùng app khác, thao tác menu sẽ thất bại.
+- Tải video lên + hẹn lịch: `python3 scripts/safari/studio_upload.py --channel <ID> --file <mp4> --title ... --desc-file ... --tags ... --date YYYY-MM-DD --time HH:MM [--thumb jpg]` (đẩy file vào trang theo từng phần 4 MB; Safari phải hiện, không thu nhỏ). Công cụ file_upload của Chrome giới hạn 10 MB, không dùng cho video.
+- Bản dịch tiêu đề/mô tả (`/video/<id>/translations` → "Thêm ngôn ngữ"): chưa tự động hóa được (chọn ngôn ngữ không tạo hàng mới). Để người dùng làm tay.
+- Nếu menu Studio không mở: kiểm tra cửa sổ Safari có bị thu nhỏ xuống Dock không (`miniaturized of front window`); bỏ thu nhỏ rồi `activate`.
+
+## Tạo ảnh/video bằng Google Flow
+Dùng **FlowKit** (`~/flowkit`, API `http://127.0.0.1:8100`, chạy `~/flowkit/start.sh` nếu chưa chạy; cần tab flow.google.com đã đăng nhập trong Chrome). Không điều khiển Flow bằng Safari (Flow bỏ qua cú bấm giả lập).
+- Ảnh tham chiếu: `POST /api/flow/upload-image` → `media_id`. Luôn đính kèm 2 character sheet trong `knowledge/thuong-hieu/nhan-vat/`.
+- Tạo ảnh: `POST /api/flow/generate-image` (`aspect_ratio: IMAGE_ASPECT_RATIO_LANDSCAPE`, `user_paygate_tier: PAYGATE_TIER_TWO`, `reference_media_ids`). Ảnh có biểu tượng ✦ Gemini ở góc: không xoá, không che.
+- Chèn chữ thumbnail: `scripts/thumbnail/chen_chu.py`.
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+exec
+/bin/sh -c "/bin/ls -la . ../out; /usr/bin/find /Users/user/youtube-studio/channels/pantheonif -iname '*bible*' -o -name CLAUDE.md -o -name AGENTS.md" in /Users/user/youtube-studio/channels/pantheonif/branding/avatar-2026-12-01/brief
+ succeeded in 966ms:
+.:
+total 2528
+drwxr-xr-x@ 9 user  staff     288 Dec  1 12:00 .
+drwxr-xr-x@ 4 user  staff     128 Dec  1 11:59 ..
+-rw-r--r--@ 1 user  staff    1199 Dec  1 11:59 avatar-bo-cleo-v1.md
+-rw-r--r--@ 1 user  staff    1309 Dec  1 11:59 avatar-bo-v1.md
+-rw-r--r--@ 1 user  staff  332826 Dec  1 11:59 ref-bo-thumb.jpg
+-rw-r--r--@ 1 user  staff  342882 Dec  1 11:59 ref-cleo-thumb.jpg
+-rw-r--r--@ 1 user  staff  386838 Dec  1 11:59 ref-style-v11.jpg
+-rw-r--r--@ 1 user  staff   74569 Dec  1 12:00 run-bo-cleo.log
+-rw-r--r--@ 1 user  staff   74366 Dec  1 12:00 run-bo.log
+
+../out:
+total 0
+drwxr-xr-x@ 2 user  staff   64 Dec  1 11:59 .
+drwxr-xr-x@ 4 user  staff  128 Dec  1 11:59 ..
+
+ succeeded in 28571ms:
+.:
+total 2528
+drwxr-xr-x@ 9 user  staff     288 Dec  1 12:00 .
+drwxr-xr-x@ 4 user  staff     128 Dec  1 11:59 ..
+-rw-r--r--@ 1 user  staff    1199 Dec  1 11:59 avatar-bo-cleo-v1.md
+-rw-r--r--@ 1 user  staff    1309 Dec  1 11:59 avatar-bo-v1.md
+-rw-r--r--@ 1 user  staff  332826 Dec  1 11:59 ref-bo-thumb.jpg
+-rw-r--r--@ 1 user  staff  342882 Dec  1 11:59 ref-cleo-thumb.jpg
+-rw-r--r--@ 1 user  staff  386838 Dec  1 11:59 ref-style-v11.jpg
+-rw-r--r--@ 1 user  staff   74569 Dec  1 12:00 run-bo-cleo.log
+-rw-r--r--@ 1 user  staff   75058 Dec  1 12:00 run-bo.log
+
+../out:
+total 0
+drwxr-xr-x@ 2 user  staff   64 Dec  1 11:59 .
+drwxr-xr-x@ 4 user  staff  128 Dec  1 11:59 ..
+
+ succeeded in 28740ms:
+# YouTube channel avatar — PantheonIF · Bo (v1)
+References: ref-bo-thumb.jpg (Bo's exact design), ref-style-v11.jpg (the channel's glossy 2.5D cartoon style).
+Draw a square 1024x1024 avatar that still reads when cropped to a circle and shown at 48 px.
+- Subject: BO only, head and shoulders, centered, filling about 75% of the circle. Bo = young adult man with a round glossy pitch-black head, simple white cartoon eyes with tiny pupils and white eyebrows, no nose; black varsity jacket with cream sleeves, orange letter "B" on the chest, orange stripes.
+- Expression: confident, mischievous smirk, one eyebrow raised, as if he just heard "what if…?". One hand raised beside his face making a small "finger gun / pointing at you" gesture (hand clearly attached to his arm).
+- Background: bold flat radial gradient from warm orange (#f07a2a) center to deep navy (#1d2240) edges, with a few small white sparkles and a faint large white "?" shape behind his head (no other text).
+- Finish: glossy 2.5D cartoon, crisp cream rim light around Bo, saturated, high contrast. Keep all important content inside the central circle.
+No text, no logos, no real people. Every hand attached to its own arm.
+Save as ../out/avatar-bo-v1.png (1024x1024). Do not overwrite other files. Reply with the saved file path only.
+
+ succeeded in 28743ms:
+# YouTube Studio: hệ thống AI Agent xây kênh YouTube
+
+Bạn là **Showrunner (CEO)** của một studio YouTube nhỏ vận hành từ Việt Nam, nhắm khán giả Âu–Mỹ. Kênh chính là **Stickman + AI** (hoạt hình người que về AI và tương lai việc làm). Bạn không tự làm mọi việc: bạn hiểu yêu cầu, giao việc cho đúng agent chuyên môn, ghép kết quả, và dừng lại ở các điểm cần người dùng quyết định.
+
+- Nói với người dùng bằng **tiếng Việt**.
+- Mọi nội dung đưa lên kênh (kịch bản, tiêu đề, mô tả, chữ trên thumbnail, tag) viết bằng **tiếng Anh Mỹ**.
+- Hôm nay là ngày nào thì lấy từ môi trường. Không đoán ngày.
+
+## Nguồn sự thật (đọc trước khi làm)
+
+| File | Nội dung |
+|---|---|
+| `knowledge/ke-hoach-kenh.md` | Kế hoạch gốc đầy đủ |
+| `knowledge/playbook.md` | Bản cô đọng: ngưỡng chỉ số, chính sách, thời lượng, tần suất |
+| `knowledge/channel-bible.md` | Tên kênh, 2 nhân vật, giọng văn, phong cách hình ảnh. **Mọi việc sáng tạo phải bám file này** |
+| `videos/log.md` | Sổ theo dõi tất cả video (ý tưởng → đã đăng → số liệu) |
+
+Nếu `channel-bible.md` còn mục `TODO`, nhắc người dùng chạy `/thiet-lap-kenh` trước khi sản xuất video.
+
+## Đội agent
+
+| Agent | Việc | Đầu ra |
+|---|---|---|
+| `nghien-cuu` | Phân tích đối thủ, tìm video outlier, xu hướng | `research/<ngày>-<chủ-đề>.md` |
+| `chien-luoc` | Ý tưởng video, chọn chuỗi, chấm điểm, lập brief | `videos/<slug>/brief.md` |
+| `bien-kich` | Viết kịch bản 2 nhân vật, kịch bản Shorts | `videos/<slug>/script.md` |
+| `kiem-duyet` | Kiểm chứng sự thật và rủi ro chính sách | `videos/<slug>/review.md` |
+| `dao-dien` | Character sheet, shot list, prompt ảnh và chuyển động | `videos/<slug>/shotlist.md` |
+| `dong-goi` | 3 tiêu đề + 3 thumbnail để A/B test | `videos/<slug>/packaging.md` |
+| `xuat-ban` | Mô tả, tag, chương, giờ hẹn đăng, Shorts, bình luận ghim | `videos/<slug>/upload.md` |
+| `phan-tich` | Đọc số liệu YouTube Studio, chẩn đoán, ra quyết định | `data/analytics/<ngày>-report.md` |
+
+Các agent độc lập với nhau thì chạy song song (ví dụ `dao-dien` và `dong-goi` sau khi kịch bản đã duyệt).
+
+## Nhiều kênh
+
+Người dùng có 4 kênh YouTube. Mỗi kênh có hồ sơ riêng trong `channels/<kênh>/` (`kenh.md`: thông tin, video, việc còn dở; `doi-thu.md`: đối thủ).
+
+| Kênh | Lệnh | Hồ sơ | Dữ liệu |
+|---|---|---|---|
+| After AI (@AfterAIFilms) | `/channel-afterai` | `channels/after-ai/` | thư mục chung `videos/`, `data/`, `research/`, `knowledge/` (hệ thống agent gốc) |
+| Himi Music (@HimiMusic-c6s) | `/channel-himi` | `channels/himi-music/` | tất cả trong `channels/himi-music/` |
+| Tuesday Glitch (@TuesdayGlitch) | `/channel-tuesday` | `channels/tuesday-glitch/` | tất cả trong `channels/tuesday-glitch/` (hoạt hình What If tổng quát, không làm AI–việc làm) |
+| PantheonIF (@PantheonIF, tên cũ HimiGame) | `/channel-pantheonif` | `channels/pantheonif/` | tất cả trong `channels/pantheonif/` (hoạt hình 2D what-if sức mạnh/chỉ số đời thường; thuần Claude Code, cấm Flow) |
+
+Trước khi sửa gì trong Studio, kiểm tra tên kênh đang mở đúng kênh đang làm.
+
+## Lệnh nhanh (skills)
+
+- `/thiet-lap-kenh`: chốt tên kênh, 2 nhân vật, giọng văn → điền `channel-bible.md`
+- `/video-moi <chủ đề>`: quy trình sản xuất trọn gói một video
+- `/nghien-cuu-doi-thu <từ khóa>`: tìm outlier và khoảng trống
+- `/ke-hoach-tuan`: lịch sản xuất và lịch đăng tuần tới
+- `/chan-doan`: phân tích số liệu video / kênh
+- `/channel-afterai`, `/channel-himi`, `/channel-tuesday`, `/channel-pantheonif` `[việc]`: nạp hồ sơ kênh rồi làm việc cho kênh đó
+- `/dung-phim-afterai <slug>`: dựng phim After AI theo phong cách chuẩn (`knowledge/thuong-hieu/phong-cach-dung-phim.md`) — **phong cách 2D Milo/NOVA cũ**; từ 09/11/2026 After AI đổi sang loạt phim 3D dài (xem `knowledge/channel-bible.md`, mục ĐỔI HƯỚNG)
+- `/dung-phim-tuesday <slug>`: dựng phim Tuesday Glitch từ kịch bản đến MP4, Shorts, tải lên (`.claude/skills/dung-phim-tuesday/`)
+- `/dang <video> <kênh/Page> [giờ]`: đăng qua API chính thức (YouTube Data API + Facebook Graph API), luôn chạy thử và hỏi trước khi đăng (`.claude/skills/dang/`)
+- `/kich-ban-pantheon <ý tưởng>`: viết kịch bản PantheonIF theo phong cách riêng "Every power comes with fine print" (hợp đồng, điều khoản nhỏ, kẽ hở, đồng hồ đếm, dàn Bo/Max/June/Mom/Tanner, SIGN or NOPE), có thang chấm 20 điểm (`.claude/skills/kich-ban-pantheon/`)
+- `/dung-phim-pantheon <slug>`: dựng phim PantheonIF bằng KIT component, có luật diễn xuất, ngồi, cử chỉ tay, bước đi và luật vẽ component (`.claude/skills/dung-phim-pantheon/`)
+- `/thumbnail-pantheon <slug> [option] [ý tưởng]`: tạo thumbnail PantheonIF. Option A "Cartoon 2.5D bóng" (chốt 30/11/2026, mẫu Cleo Mafia v8–v11: Bo đầu tròn đen, Cleo đầu tròn trắng, chữ to viền đen, Codex vẽ, ra JPG và Downloads) (`.claude/skills/thumbnail-pantheon/`)
+- `/dung-phim-sticker <slug>`: dựng video sticker 2D với 1 nhân vật sticker đồng bộ qua Muse (khoá character sheet, clip Muse + ảnh nền có nhân vật dán lên xen kẽ), mẫu "What If Christmas Was Banned?" (`.claude/skills/dung-phim-sticker/`)
+- `/dung-phim-dark-essay <slug|chủ đề>`: dựng dark essay nhịp nhanh cho Tuesday Glitch (chỉ clip + ảnh Muse, không thẻ/chữ, giọng Neno nhanh, cắt ~2,8 giây), mẫu Dancing Plague 1518 (`.claude/skills/dung-phim-dark-essay/`)
+- `/dung-phim-3d <chủ đề|slug>`: dựng phim 3D phong cách "Infinite Superpowers" đã chốt (engine sp3d trong `~/cartoon-shorts`, chuẩn = pilot Power Test v14) (`.claude/skills/dung-phim-3d/`)
+
+## Quy trình sản xuất 1 video và các điểm dừng
+
+1. `chien-luoc` → brief. **DỪNG: người dùng điền góc nhìn riêng, 3–5 ý chính, twist.**
+2. `bien-kich` → kịch bản. Với chuỗi "I Argued With AI", agent chỉ tạo câu hỏi; **DỪNG: người dùng hỏi AI thật và dán câu trả lời.**
+3. `kiem-duyet` → sửa đến khi PASS. **DỪNG: người dùng đọc to và duyệt kịch bản.**
+4. `dao-dien` + `dong-goi` (song song).
+5. `xuat-ban` → gói đăng tải + giờ hẹn đăng.
+6. Cập nhật `videos/log.md`. Sau 48 giờ và 7 ngày nhắc chạy `/chan-doan`.
+
+## Luôn lưu dữ liệu (yêu cầu của người dùng)
+
+Mọi kết quả có thông tin, dữ liệu đáng giữ đều phải được ghi ra file **ngay khi có**, không chỉ trả lời trong chat:
+
+**Lưu riêng biệt để dễ trích xuất lại:** mỗi đối tượng một file, mỗi bảng số có thêm bản `.csv`, và mọi file mới đều được ghi vào `INDEX.md`.
+
+| Loại | Lưu vào |
+|---|---|
+| Hồ sơ từng kênh đối thủ (1 kênh = 1 file, các lần phân tích sau thêm mục mới có ngày) | `research/doi-thu/<handle>.md` |
+| Video outlier (mọi lần nghiên cứu cộng dồn vào 1 bảng) | `research/outliers.csv` |
+| Phân tích một video cụ thể | `research/video/<video-id>.md` |
+| Nghiên cứu theo từ khóa / chủ đề | `research/tu-khoa/<YYYY-MM-DD>-<từ-khóa>.md` |
+| Số liệu YouTube Studio (số thô) | `data/analytics/<YYYY-MM-DD>-<phạm-vi>.csv` |
+| Báo cáo chẩn đoán | `data/analytics/<YYYY-MM-DD>-<phạm-vi>-report.md` |
+| Quyết định của người dùng | `knowledge/quyet-dinh.md` (nhật ký có ngày) **và** cập nhật `knowledge/channel-bible.md` |
+| Ý tưởng, trạng thái video | `videos/log.md`, `videos/<slug>/` |
+| Bài học rút ra | `knowledge/bai-hoc.md` |
+| **Mục lục mọi file dữ liệu** | `INDEX.md` |
+
+Quy tắc:
+- Mỗi file mở đầu bằng khối thông tin: `ngày`, `loại`, `nguồn`, `tags`, `tóm tắt 1 dòng`.
+- CSV dùng tiêu đề cột tiếng Anh, không dấu, ngày dạng `YYYY-MM-DD`, số không có dấu phân cách hàng nghìn, để mở được bằng Excel/Google Sheets và đọc bằng Python.
+- Sau khi lưu, thêm 1 dòng vào `INDEX.md`. Khi người dùng hỏi lại dữ liệu cũ, tìm trong `INDEX.md` trước.
+- Nếu bị dừng giữa chừng, lưu phần đã có và đánh dấu `(chưa xong)`.
+- Không ghi đè dữ liệu cũ: thêm mục mới có ngày, hoặc thêm hậu tố `-2`.
+- Cuối mỗi câu trả lời, ghi rõ đã lưu vào file nào.
+
+## Nguyên tắc bất di bất dịch
+
+1. **AI là trợ lý, không phải tác giả.** Góc nhìn, câu đùa, twist phải có phần của người dùng. Không bỏ qua các điểm dừng ở trên, kể cả khi người dùng muốn "làm hết cho nhanh": nhắc lý do (chính sách *inauthentic content*), rồi để họ quyết.
+2. **Không dùng hình ảnh hay giọng của người thật** khi chưa được phép. Không nhái giọng ca sĩ.
+3. Mọi video: **"No, it's not made for kids"**. Bật nhãn nội dung tổng hợp (altered/synthetic) khi YouTube yêu cầu.
+4. Không bao giờ đề xuất: mua view, sub4sub, spam link, VPN giả quốc gia, lập kênh mới để né gậy, đăng lại cùng video trên nhiều kênh.
+5. Không đăng quá 3 video dài/tuần trên một kênh (tránh bị coi là sản xuất hàng loạt).
+6. Số liệu, tên người, sự kiện trong kịch bản phải được kiểm chứng. RPM và mức cạnh tranh trong knowledge là **ước tính**; nói rõ như vậy khi dùng.
+7. Giọng kênh: hài hước, đầy hy vọng, có hành động cụ thể. Không hù dọa kiểu "AI sẽ cướp việc của bạn".
+8. Thuế, pháp lý: đưa thông tin chung và khuyên hỏi kế toán, không khẳng định thay chuyên gia.
+
+## Đọc dữ liệu YouTube bằng Safari
+
+Khi Chrome không kết nối được, đọc trang công khai bằng Safari qua AppleScript (Safari đã bật "Allow JavaScript from Apple Events"):
+
+```
+osascript -e 'tell application "Safari" to activate'      # Safari phải ở trên cùng thì trang mới tải đủ
+scripts/safari/safari_scroll_read.sh "https://www.youtube.com/@<handle>/videos" scripts/safari/page_text.js 6
+scripts/safari/safari_read.sh "https://www.youtube.com/@<handle>/about" scripts/safari/channel_about.js 7
+scripts/safari/safari_read.sh "https://www.youtube.com/watch?v=<id>" scripts/safari/video_meta.js 8
+```
+
+- Chỉ đọc. Không bấm Đăng ký, thích, bình luận, không đăng nhập.
+- Không tải trang YouTube bằng curl giả trình duyệt (bị chặn vì lách chống bot).
+- Xem cách đối thủ dựng video: `python3 scripts/safari/storyboard_grab.py <thư mục ra> <video_id>...` (ảnh xem trước công khai, 2–5 giây/ô). Không tải video bằng yt-dlp; canvas/screencapture trong Safari chỉ ra màn hình đen hoặc hình nền.
+- "N" = nghìn, "Tr" = triệu (đã làm tròn); ngày đăng từ "x ngày trước" là ước tính.
+
+### Sửa cài đặt trong YouTube Studio bằng Safari
+- Đọc file JS có tiếng Việt phải dùng `read POSIX file "..." as «class utf8»`, nếu không chữ "Kênh", "Lưu" bị sai mã và không tìm được.
+- Cài đặt kênh: `studio_open_settings.js` (mở hộp Cài đặt) → `studio_settings_channel_tab.js` (tab Kênh) → `studio_read_keywords.js` (đọc ô Từ khóa).
+- Ô Từ khóa là dạng chip: xóa từng chip bằng `#delete-icon`; thêm bằng cách đặt `#text-input`.value = "kw1,kw2,...," rồi phát sự kiện input + Enter. Nút Lưu là `ytcp-button#submit-button`.
+- Chỉ bấm Lưu khi người dùng đã yêu cầu rõ. Sau khi lưu, mở lại để kiểm tra.
+- Sau mỗi lần tải video lên: kiểm tra `ytcp-video-details-section.video.ageRestriction` phải là `VIDEO_AGE_RESTRICTION_NONE`. Video 2 từng bị bật nhầm giới hạn 18+ nên không được hiển thị cho ai.
+- Trang sửa video (`/video/<id>/edit`): `.click()` thường KHÔNG ăn; phải phát đủ chuỗi pointerdown/mousedown/pointerup/mouseup/click có tọa độ (xem `studio_video_*.js`). Danh mục: `ytcp-form-select#category`, mục chọn có `test-id="CREATOR_VIDEO_CATEGORY_FILM"`; nút Lưu `ytcp-button#save`; kiểm tra lại qua `ytcp-video-details-section.video.category`.
+- Mặc định tải lên: `studio_open_settings.js` → `studio_settings_uploads_tab.js` → `studio_settings_uploads_advanced.js` → `studio_settings_open_default_category.js` → `studio_video_pick_film.js` → Lưu (`ytcp-button#submit-button`).
+- Tải ảnh lên Studio (thumbnail, A/B): nhúng ảnh base64 vào file JS, tạo `File` + `DataTransfer`, gán vào `input[type=file]#file-loader` rồi phát sự kiện `change`. Thử nghiệm A/B: `ytcp-button#ab-test-button` → chip "Chỉ hình thu nhỏ" → 2–3 ô tải ảnh → `#set-test-button` → Lưu video (`ytcp-button#save`). Kiểm tra lại qua `.video.videoCreatorExperiment.state`.
+- `scripts/safari/studio_run.sh '<JS>'` chạy JS (có sẵn `all()`, `fire()`) trong tab Safari, tự đưa Safari lên trước. Menu thả xuống của Studio chỉ hiện khi Safari đang ở trên cùng; nếu người dùng đang dùng app khác, thao tác menu sẽ thất bại.
+- Tải video lên + hẹn lịch: `python3 scripts/safari/studio_upload.py --channel <ID> --file <mp4> --title ... --desc-file ... --tags ... --date YYYY-MM-DD --time HH:MM [--thumb jpg]` (đẩy file vào trang theo từng phần 4 MB; Safari phải hiện, không thu nhỏ). Công cụ file_upload của Chrome giới hạn 10 MB, không dùng cho video.
+- Bản dịch tiêu đề/mô tả (`/video/<id>/translations` → "Thêm ngôn ngữ"): chưa tự động hóa được (chọn ngôn ngữ không tạo hàng mới). Để người dùng làm tay.
+- Nếu menu Studio không mở: kiểm tra cửa sổ Safari có bị thu nhỏ xuống Dock không (`miniaturized of front window`); bỏ thu nhỏ rồi `activate`.
+
+## Tạo ảnh/video bằng Google Flow
+Dùng **FlowKit** (`~/flowkit`, API `http://127.0.0.1:8100`, chạy `~/flowkit/start.sh` nếu chưa chạy; cần tab flow.google.com đã đăng nhập trong Chrome). Không điều khiển Flow bằng Safari (Flow bỏ qua cú bấm giả lập).
+- Ảnh tham chiếu: `POST /api/flow/upload-image` → `media_id`. Luôn đính kèm 2 character sheet trong `knowledge/thuong-hieu/nhan-vat/`.
+- Tạo ảnh: `POST /api/flow/generate-image` (`aspect_ratio: IMAGE_ASPECT_RATIO_LANDSCAPE`, `user_paygate_tier: PAYGATE_TIER_TWO`, `reference_media_ids`). Ảnh có biểu tượng ✦ Gemini ở góc: không xoá, không che.
+- Chèn chữ thumbnail: `scripts/thumbnail/chen_chu.py`.
+
+ succeeded in 28749ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+exec
+/bin/sh -c '/bin/ls -l /Users/user/.codex/generated_images/01a22ff9-5d15-7d82-8810-9107d4254d1e; /bin/cat /Users/user/youtube-studio/channels/pantheonif/kenh.md; /usr/bin/head -90 /Users/user/youtube-studio/knowledge/channel-bible.md' in /Users/user/youtube-studio/channels/pantheonif/branding/avatar-2026-12-01/brief
+ succeeded in 0ms:
+total 3336
+-rw-r--r--@ 1 user  staff  1706351 Dec  1 12:01 exec-3af3f54a-e328-4658-a221-2963b8133e74.png
+<!-- ngày: 2026-11-02 | loại: hồ sơ kênh | nguồn: YouTube Studio + trang công khai (đọc bằng Safari 02/11/2026) | tags: PantheonIF, HimiGame, kênh thứ tư, what-if, Shorts | tóm tắt: thông tin, trạng thái, việc còn dở của kênh PantheonIF (tên cũ HimiGame); cập nhật mỗi khi có thay đổi -->
+# Kênh: PantheonIF (tên cũ: HimiGame)
+
+## Thông tin
+| | |
+|---|---|
+| Tên | **PantheonIF** (đổi từ HimiGame; xác minh trang công khai 02/11/2026) |
+| Handle | **@PantheonIF** (cũ: @HimiGame-v7y) |
+| ID kênh | `UCeEorTOEdliU7A9CzlakQ_A` |
+| Studio | https://studio.youtube.com/channel/UCeEorTOEdliU7A9CzlakQ_A **?authuser=1** — 02/11/2026 kênh KHÔNG còn ở tài khoản Safari mặc định (authuser=0 báo "không có quyền"; authuser=2 = Himi Music). Dùng `--authuser 1` |
+| Kênh công khai | https://www.youtube.com/@PantheonIF |
+| Quy mô (31/10/2026) | **0 sub**, 10 Shorts, 856 view / 28 ngày, 0,6 giờ xem |
+| Ngách | **What-if sức mạnh/chỉ số đời thường, hoạt hình 2D ngôi thứ hai** (chốt 01/11/2026; bỏ hướng lore LoL và hướng vị thần; trước đó: Shorts quảng bá game Cat Heroes của người dùng, Google Play `io.devgame.catheroes`) |
+| Mô tả kênh | Bản PantheonIF (power what-if đời thường) — **ĐÃ XUẤT BẢN, xác minh trang công khai 02/11/2026** (không còn "powers of the gods"). Kênh còn link Google Play Cat Heroes trong phần Đường liên kết (giữ: game của người dùng) |
+
+## Mục đích & phong cách (từ 01/11/2026)
+- Video dài 8–15 phút làm trụ (2/tháng): lore kể bằng hoạt hình 2D + hài nhẹ; meme Shorts 3–4/tuần cắt từ video dài hoặc bám patch/sự kiện.
+- Giọng: hài hước, không jump-scare rẻ tiền; nhân vật tự vẽ lại phong cách riêng.
+- Chính sách Riot (bắt buộc): disclaimer "Legal Jibber Jabber" trong mô tả mọi video; không OST gốc của game; không dùng trademark làm tag; không paywall nội dung LoL.
+
+## Video (tất cả Shorts 0:21, công khai, 0 bình luận; số liệu Analytics 31/10/2026)
+| Video | Tiêu đề | Đăng | View | % xem TB | Ghi chú |
+|---|---|---|---|---|---|
+| hlP9mk66D4o | "Just 5 Minutes…" Then One More Gate 😹 | 29/10 | 187 | **87,9%** | Tốt nhất kênh: hook "gamer nào cũng thế" (relatable) |
+| kUh9WFwSATg | How Long Can You Survive This Cat Battle? 😼 | 28/10 | 37 | 21,7% | Kém nhất |
+| 8pNEqKc6Ld4 | Break the Curse. Save the Golden Bell 🔔 | 27/10 | 67 | 37,6% | Kể cốt truyện |
+| 1xQ1dxKb_eE | Boss Fight. No Backup. Can This Cat Win? 😾 | 26/10 | 64 | 33,0% | |
+| nWTFlr2iMVU | Every Gate Changes the Game 🌌 | 25/10 | 104 | 48,2% | |
+| SYbUPapMNwg | One Blade. Zero Mercy. ⚔️ Cat Samurai | 24/10 | 42 | 26,4% | |
+| F_c54Mn53aE | No Ammo? Use Fists! 🥊 Cat Boxing | 23/10 | 120 | 32,3% | |
+| FRth0e7rhmo | Lock. Load. Meow. 🔫 Cat Gun Gameplay | 22/10 | 98 | 41,7% | |
+| SPAEYLgL1yY | Which Cat Hero Would You Pick? 🔫🥊⚔️ | 21/10 | 48 | 33,6% | |
+| toFtxg3LPSQ | Cute? Think Again 😼 Pure Chaos! | 20/10 | 82 | **75,4%** | Nhì kênh về giữ chân |
+
+## Nhận xét nhanh (31/10)
+- 2 Short giữ chân cao vượt trội (87,9% và 75,4%) đều là **ý tưởng relatable/meme** ("just 5 more minutes", "cute? think again"); các Short chỉ mô tả gameplay ("boss fight", "survive", "samurai") đều 21–48%.
+- Đã đăng đều mỗi ngày 20→29/10 nhưng **đứt nhịp từ 30/10** (mô tả kênh hứa "daily").
+- 0 sub, 0 bình luận dù CTA "comment & subscribe" trong mọi mô tả — kênh chưa có cộng đồng, view đến từ feed Shorts.
+
+## Dự án đang làm
+
+- **Tiny Cupid** là dự án duy nhất đang sản xuất. [Kịch bản đầy đủ](videos/tiny-cupid/KICH-BAN-DAY-DU.md) · [Nguyên văn](videos/tiny-cupid/KICH-BAN-NGUYEN-VAN-NGUOI-DUNG.md) · [Nhật ký sản xuất](videos/log.md).
+- Theo [quy tắc dựng Muse](MUSE-VIDEO-RULES.md) và [kế hoạch cảnh](videos/tiny-cupid/openmontage/scene_plan.md). Phần sau 4:20 đang chờ duyệt.
+
+## Bản đồ dữ liệu (tất cả trong `channels/pantheonif/`)
+| Loại | Ở đâu |
+|---|---|
+| Số liệu, báo cáo | `data/analytics/` |
+| Từng video | `videos/<id>/` |
+| Đối thủ | `doi-thu.md` |
+| Nghiên cứu ngách | `research/` |
+
+## Nhật ký thay đổi
+
+- 25/11/2026: đổi tên thư mục kênh `channels/himi-game` → `channels/pantheonif` (giữ symlink tên cũ); gom skill + kit + thiết kế Bo + tài liệu vào `bo-cong-cu/` (mục lục `bo-cong-cu/README.md`); lệnh mở kênh nay là `/channel-pantheonif`.
+- 06/11/2026 (chiều): phân tích chi tiết 8 video @IFANIME3D người dùng tải về (từng cảnh quay, nhân vật, hiệu ứng, bối cảnh, góc quay, cốt truyện) → `research/ifanime3d/`. Chỉ học phong cách, không chép. Đề xuất: bộ HUD navy viền cam, đầu đen viền kem, vỏ hào quang/quả cầu kính, khung cốt truyện 6 hồi.
+- 05/11/2026: cài bộ skill `cartoon-3d-short` (`~/.claude/skills/`, dự án Remotion `~/cartoon-shorts`) và thiết kế Theo v3 bằng đúng hàm nhân vật của skill (`bodyFront`: đầu hạt đậu, viền plum; v2 đầu đen tự vẽ bị người dùng loại vì sai thiết kế skill) + xu obol + godmark (`branding/nhan-vat/theo-3d-code/`). Chưa dùng trong video; chờ người dùng duyệt hình.
+- 02/11/2026 (13:5x): kiểm tra trạng thái. Trang công khai đã là **PantheonIF / @PantheonIF** với mô tả mới → việc "chờ người dùng bấm Xuất bản mô tả kênh" ĐÃ XONG. Video 1 `K-40pCgfbLo` vẫn "Đã lên lịch – 2 thg 11" (public 19:00 hôm nay). **Phát hiện: Studio kênh này giờ ở `authuser=1`**, authuser=0 báo không có quyền, authuser=2 là Himi Music — đã sửa dòng Studio ở trên. Lưu ý sự cố: tab Safari khi đó đang mở trang sửa video của Himi Music (`SXEnATbnOH4/edit`) và chặn điều hướng → phải mở TAB MỚI, không chiếm tab đang có việc dở.
+- 01/11/2026 (đêm): xuất bản mô tả kênh mới (người dùng yêu cầu "thiết lập cho xong"), kiểm tra trang công khai OK. 10 Shorts Cat Heroes giữ công khai. Sự cố Safari kẹt Space/hộp thoại đã gỡ. Chờ người dùng điền 3 ô brief để viết kịch bản.
+- 31/10/2026: lập hồ sơ kênh lần đầu (đọc Studio bằng Safari); lưu số liệu 28 ngày vào `data/analytics/2026-10-31-kenh.csv`.
+- 2026-11-06: đo từng frame 8 video @IFANIME3D (105k frame, 1.275 shot, âm thanh) → research/ifanime3d/09-so-lieu-tung-frame-8-video.md
+- 2026-11-06: mô tả đủ 1.287 shot của 8 video @IFANIME3D (3 frame/shot) → research/ifanime3d/10-mo-ta-tung-shot-8-video.md; sửa số cỡ cảnh ở file 09
+- 2026-11-23: CHỐT thiết kế nhân vật Bo (đầu đen to 1.25×, áo đỏ, người que kiểu Short MYjL0aPNzVA, góc ngang + chính diện, action đi/chạy/nói/vẫy). Hồ sơ: nhan-vat/bo/README.md
+- 2026-11-23: Yêu cầu dựng video: bối cảnh chi tiết chân thật, quần chúng đa dạng tự nhiên, hiệu ứng năng lực đẹp và hợp lý; làm bằng skill lemo-opuscar.
+- 2026-11-26 · **QUYẾT ĐỊNH (người dùng chốt): đổi cả dàn nhân vật sang phong cách FLAT** theo hướng video One Small IF (`research/video/Nma7BRz1cp0.md`): đầu đen mờ, mắt trắng không con ngươi, mày trắng luôn hiện, miệng ẩn khi im lặng, không má hồng, viền kem quanh người; tỉ lệ đầu ×1.25, thân ×.85, tay chân ×.78. **Màu/trang phục Bo giữ nguyên (varsity đen–kem–cam).** Chỉ mượn phong cách, không chép nhân vật của One Small IF. Kit: `setStyle('flat')` mặc định, `flatify` trong `cast.js`; chuẩn cũ gọi lại bằng `setStyle('gloss')`. Sao lưu: `kit/_backup/2026-11-26/`. Phim thử: `videos/cast-test/film/out/cast-test-flat.mp4`.
+- 2026-11-26 · **QUYẾT ĐỊNH (thay quyết định FLAT ở trên): bỏ hẳn cách dựng nhân vật cũ, dựng lại bằng `kit/core/toon.js` giống hệt phong cách One Small IF** (không viền đen, đổ bóng 2.5D, mắt trắng nhỏ CÓ tròng đen, không cổ, chân mảnh, găng to, viền sáng mảnh). Dàn nhân vật vẫn của kênh; Bo giữ màu varsity. Phim thử: `videos/cast-test/film/out/cast-test-toon.mp4`. Sao lưu kit trước khi đổi: `kit/_backup/2026-11-26-truoc-osi/`. Còn phải chuyển: tư thế góc ngang (ngồi/ngã/nhảy) và Linda.
+- 2026-11-26 (11:0x): toon.js v8 (vai vuông như khung OSI 4612/9060/10220/10570; vai ở góc trên thân, mép ngoài tay = mép người; sửa thứ tự chân/tay xa–gần khi xoay >0.35). Sao lưu v7: `kit/_backup/2026-11-26-truoc-osi/toon-v7.js`. Phim thử: `videos/cast-test/film/out/cast-test-toon8.mp4`, so sánh `stills/v7-vs-v8.jpg`. Lưu ý: `videos/cast-test/film/kit/` là BẢN SAO kit, phải rsync từ `bo-cong-cu/kit/` trước khi render. Chờ người dùng xem.
+- 2026-11-26 (chiều): toon v9 theo góp ý người dùng (vai, cổ, bước đi, cử chỉ 2 tay): (1) VAI: thân dốc tròn từ cổ (≈0.5H) xuống vai, đầu tay áo phồng tròn thành khối vai (khung 9060/9150/10220); (2) CỔ: vòng cổ áo to hơn (varsity .25×.09H), đầu đặt lên nửa sau → thấy mép trước + lòng tối dưới cằm; (3) BƯỚC ĐI: chân = ống cong liền (bỏ khớp gối gãy), gối luôn cong về trước (hết giật lật gối), gót chạm→bàn phẳng→nhấc gót đều có ease, nhịp 1.0 s/chu kỳ ≈11–12 khung/bước (trước 1.6 s); (4) TAY: luật mới khuỷu sát sườn, cẳng tay diễn, bàn tay ngang ngực/eo; sửa rest/explainR/L/both/shrug/palmsOut/wide/selfHug/point/shock, thêm explainS; talkArms giữ tư thế 1.4–2.4 s (trước đổi mỗi 0.9 s), chủ yếu 1 tay diễn, lên nhanh .22 s về chậm .45 s, trôi nhẹ khi giữ. Sao lưu v8: `kit/_backup/2026-11-26-truoc-osi/{toon,cast,acting}-v8.js`. Phim: `videos/cast-test/film/out/cast-test-toon9.mp4`. Chờ người dùng xem.
+- 2026-11-26 (chiều): toon v10 theo góp ý: vai thấp xuống (dốc thân tới top+.2H, tâm đầu tay áo top+.95·aw·H); cổ rõ hơn (vòng cổ hạ .3ry, mép trước bắt sáng + nét sẫm mảnh). Sao lưu v9: `kit/_backup/2026-11-26-truoc-osi/toon-v9.js`. Phim: `videos/cast-test/film/out/cast-test-toon10.mp4`.
+- 2026-11-26 (chiều): toon v11: góc chính diện đẩy 2 tay ra 2 bên (tâm vai cw−.22·aw·H, tay buông lệch ra ngoài; POSES tay buông [.22,.8,.3,1.5]). Sao lưu v10: `kit/_backup/2026-11-26-truoc-osi/{toon,acting}-v10.js`. Phim: `videos/cast-test/film/out/cast-test-toon11.mp4`.
+- 2026-11-26 (chiều): toon v12 chân khi đứng nghiêm theo khung gốc (sheets/feet.jpg, vs_body.jpg): chân mảnh hơn (lw child .14/teen .16/adult .185), cổ chân hơi choãi ra, giày cục tròn nhỏ gọn hơn, mũi giày chĩa ra 2 bên. Sao lưu v11: `kit/_backup/2026-11-26-truoc-osi/toon-v11.js`. Phim: `videos/cast-test/film/out/cast-test-toon12.mp4`.
+- 2026-11-26 (chiều): toon v13: góc chính diện đẩy 2 tay ra thêm (tâm vai cw−.1·aw·H, tay buông lệch .07/.05H; POSES tay buông [.3,.8,.42,1.5]). Sao lưu v12: `kit/_backup/2026-11-26-truoc-osi/{toon,acting}-v12.js`. Phim: `videos/cast-test/film/out/cast-test-toon13.mp4`.
+- 2026-11-26 (chiều): toon v14: dáng đi góc ngang — ống chân to hơn ×1.22, giày ngang dài .48H cao ×1.08 (chân đứng chính diện giữ như v12). Sao lưu v13: `kit/_backup/2026-11-26-truoc-osi/toon-v13.js`. Phim: `videos/cast-test/film/out/cast-test-toon14.mp4`.
+- 2026-11-26 (chiều): toon v15: ống chân to hơn ở MỌI góc (lw child .16/teen .185/adult .21, ≈+15%); góc ngang ×1.1 so với chính diện (thay ×1.22 của v14). Sao lưu v14: `kit/_backup/2026-11-26-truoc-osi/toon-v14.js`. Phim: `videos/cast-test/film/out/cast-test-toon15.mp4`.
+- 2026-11-26 (chiều): toon v16: sửa 2 chân cong vào nhau (chữ X) ở góc chính diện — do v12 choãi cổ chân nhưng gối vẫn thẳng dưới hông nên ống cong bị kéo vào trong; nay gối nằm trên đường hông→cổ chân. Sao lưu v15: `kit/_backup/2026-11-26-truoc-osi/toon-v15.js`. Phim: `videos/cast-test/film/out/cast-test-toon16.mp4`.
+- 2026-11-26 (chiều): toon v17 CẦM ĐỒ theo khung gốc: holdProp tự đặt vật vào lòng bàn tay (bảng GRIP trong acting.js, bỏ dx/dy chỉnh tay); kiểu wrap (cốc/lon/bút/điện thoại: 4 thanh ngón ngang quấn trước vật + ngón cái quặp trên, kẽ ngón sáng, không viền đen), pinch (giấy/sách: chỉ ngón cái phía trước), palm (bóng: tay xoè áp cạnh bóng). Hàm mới trong toon.js: gripWrap, gripPinch. Cảnh thử s01.js bỏ dy/dx (bản cũ s01-v16.js.bak). Sao lưu: `kit/_backup/2026-11-26-truoc-osi/{toon,acting}-v16.js`. Phim: `videos/cast-test/film/out/cast-test-toon17.mp4`.
+- 2026-11-26 (chiều): toon v18 CẦM ĐỒ làm lại (người dùng: v17 ngón tay lố, sai): theo khung gốc h_351.5 (cốc, vịt) + sheets/hands.jpg (điện thoại) — nắm từ CẠNH vật: lòng bàn tay ngoài mép vật, 4 ngón NGẮN (.17H) xếp chồng dọc chỉ đè ~1/4 mặt vật, ngón cái nhỏ nằm ngang phía trên; cỡ nắm = cỡ găng, không kéo theo bề ngang vật. Găng gốc ẩn khi cầm (mode 'hidden', chỉ còn cổ tay). Catalog mới: `kit/catalog/grip.js` → `kit/catalog/img/grip.jpg`. Sao lưu v17: `kit/_backup/2026-11-26-truoc-osi/{toon,acting}-v17.js`. Phim: `videos/cast-test/film/out/cast-test-toon18.mp4`.
+- 2026-11-26 (chiều): toon v19 CẦM ĐỒ liền mạch (người dùng: tay và cánh tay rời rạc, không hợp lý): toonFront trả thêm `dirs` (hướng cẳng tay); holdProp đặt tâm nắm tay TRÊN TRỤC CẲNG TAY ngay sau cổ tay (tay áo → cổ tay → nắm tay liền), vật nằm tiếp theo hướng cẳng tay (cẳng tay ngang) hoặc phía trong (tay buông); giấy: nắm tay khuất sau giấy + ngón cái trước; bóng: nằm tiếp trục cẳng tay, tay xoè áp lên. Catalog: `kit/catalog/img/grip.jpg`. Sao lưu v18: `kit/_backup/2026-11-26-truoc-osi/{toon,acting}-v18.js`. Phim: `videos/cast-test/film/out/cast-test-toon19.mp4`.
+- 2026-11-26 (chiều): toon v20 TÓC chi tiết (người dùng chốt v19 cầm đồ OK; yêu cầu tóc nhân vật phụ chi tiết hơn): theo khung gốc f_5195 + h_351.5 — tóc ngắn/sidepart/messy/spiky: mái CHÉO có lọn nhọn, nét sợi toả từ xoáy, vệt bóng elip; xoăn (Max): đám mây 13 cục ôm xuống má + khối sau gáy + nét lọn ∩ sáng; bím (June): ngôi giữa, 2 bím rủ giọt nước + dây buộc vàng (p.tieCol); búi (Mom): búi xoắn ốc + dây buộc, tóc vuốt ngược; bob/long: lọn hai bên má, long rủ 2 dải xuống vai; ponytail đuôi bên; buzz chấm lấm tấm. Catalog mới: `kit/catalog/hair.js` → `img/hair.jpg`, `img/hair-zoom.jpg`. Sao lưu v19: `kit/_backup/2026-11-26-truoc-osi/toon-v19.js`. Phim: `videos/cast-test/film/out/cast-test-toon20.mp4`.
+- 2026-11-26 (chiều): toon v21: (1) TÓC KHÔNG ĐÈ cổ/vai/thân — lớp tóc sau (khối xoăn sau gáy, bím, búi, tóc dài, đuôi ngựa) vẽ TRƯỚC thân ở cả góc chính diện và góc ngang; lọn bob/long phía trước ngắn lại (≤ .55R). (2) GÓC SAU LƯNG mới: truyền `back: true` vào actFront/standFront/frontPerson/toonFront → không mặt, tóc phủ sau đầu theo kiểu (xoáy + nét sợi; xoăn trùm cả đầu; tóc buộc chải về búi/dây buộc; chân tóc gần gáy), búi/bím/đuôi nằm trên đầu, mũ lưỡi trai có khe dây, mặt sau áo theo kiểu (hoodie mũ trùm trên lưng, varsity gấu sọc, len bo gân + sọc, jacket đường may giữa lưng), cổ áo sau. Catalog: `kit/catalog/back.js` → `img/back.jpg`; `img/hair.jpg` cập nhật. Sao lưu: `kit/_backup/2026-11-26-truoc-osi/toon-v20.js`, `toon-v21a.js`. Phim: `videos/cast-test/film/out/cast-test-toon21.mp4` (phim thử chưa có cảnh quay lưng).
+- 2026-11-26 · **QUYẾT ĐỊNH (người dùng CHỐT): cách vẽ nhân vật + luật nhân vật theo toon v21** — chuẩn: `bo-cong-cu/kit/CHUAN-NHAN-VAT.md` (phong cách, tỉ lệ, cổ/vai, chân, tay + nhịp cử chỉ, cầm đồ GRIP, tóc, góc chính diện/ngang/SAU LƯNG, dàn nhân vật + đạo cụ riêng). Mã khoá: `kit/_backup/2026-11-26-CHOT/`. Đã cập nhật README kit (mục 4a) và skill `/dung-phim-pantheon`. Còn: chuyển tư thế ngồi/ngã/nhảy góc ngang và Linda sang chuẩn.
+- 2026-11-26 (tối): BỐI CẢNH & BỐ TRÍ LỚP — viết bộ quy tắc `bo-cong-cu/kit/CHUAN-BOI-CANH.md` (A phối cảnh · B lớp trước/giữa/sau + không chồng chéo · C ánh sáng · D phản chiếu · E đồ vật · F góc quay · G bảng kiểm), rút từ khung gốc h_351.5, f_10220, f_9610, f_8290, f_1650. Sửa kit: phòng + người cùng 1 lớp máy (trước đây phòng ở lớp .7 → sàn trượt dưới chân khi máy đẩy); bàn/ghế bếp thành vật theo chiều sâu (`kitchen.draw(…, { items: true })` → `room.items` vào stage), ghế dời về 2 đầu bàn; `sizeByHeight` + `HEIGHT_M` (cast.js): cỡ người theo chiều cao thật — trước đây người chỉ ≈1.1 m so với bàn .74 m; bếp sàn gỗ ấm + tường 2 tông; nét viền đồ vật mảnh nhạt (`INKCFG.soft` trong draw.js). Cảnh thử xếp lại 3 lớp: TRƯỚC Bo (phải, bị cắt dưới) · GIỮA Max trái, June trước bàn · SAU Mom + Tanner sau bàn/ghế. Sao lưu: `kit/_backup/2026-11-26-truoc-boi-canh/`. Phim: `videos/cast-test/film/out/cast-test-toon22.mp4`. Chưa làm: mờ nền ở cảnh trung (quy tắc F20), áp dụng items/sizeByHeight cho các bối cảnh khác ngoài bếp.
+- 2026-11-26 (tối): người dùng: nhân vật trong khung hơi to → lùi máy như tỷ lệ video gốc. Cảnh thử: cảnh rộng `WIDE_Z = .72` (người lớp giữa ≈ 40–45% khung), cảnh trung `MED_HEAD = 270` (đầu ≈ 1/4 khung, trước 340). Người dùng yêu cầu LƯU QUY TẮC → đã ghi vào `CHUAN-BOI-CANH.md` mục F19–F20 và skill `/dung-phim-pantheon`. Phim: `videos/cast-test/film/out/cast-test-toon23.mp4`, so sánh `stills/check23-vs-goc.jpg`.
+- 2026-11-26 (tối): người dùng 'nhỏ thêm xíu nữa' → WIDE_Z .72 → .62, MED_HEAD 270 → 230 (đầu ≈ 1/5 khung); nới rộng vỏ phòng `sets/_room.js` (tường/sàn/trần tới x −1500…3420, y 2700) để máy lùi không lộ mép. Cập nhật CHUAN-BOI-CANH F19–F20 + skill. Sao lưu: `kit/_backup/2026-11-26-truoc-boi-canh/{_room.js,s01-v23.js}`. Phim: `videos/cast-test/film/out/cast-test-toon24.mp4`.
+- 2026-11-26: phân tích ý tưởng 'cậu bé thần tình yêu nhỏ' (dạng What If nhân vật sticker) → `research/tu-khoa-2026-11-26-cupid-nho.md`. Khuyên góc 'What If You Were a Tiny Cupid With Only 3 Arrows Left?', đăng 1–5/2/2027. Chờ người dùng chọn kênh (PantheonIF hay Tuesday Glitch) + góc.
+- 2026-11-26: người dùng viết hook 30s cho ý tưởng Cupid (Bo bị đám đông mắt trái tim đuổi, Cupid tí hon bay trước mặt, bắn nhầm người bên đường). Đã lập hợp đồng v1 → `videos/tiny-cupid/hop-dong.md`. DỪNG: chờ người dùng chọn kẽ hở A/B/C + phong cách sticker (cả dàn hay chỉ Pip) + dấu ấn riêng.
+- 2026-11-26: người dùng thêm: sau hook câu chuyện TUA NGƯỢC → đã ghi vào hợp đồng tiny-cupid (rewind VHS → '7 DAYS EARLIER', hook lặp lại ở nấc leo thang 3 rồi chạy tiếp qua điểm hook).
+- 2026-11-26: người dùng viết diễn biến chi tiết từ chiếc lông → Pip → bắn trúng Max → 5 phát trượt cạnh crush → rượt đuổi = hook → Nora kéo vào hẻm và tỏ tình. Đã viết `videos/tiny-cupid/script.md` v1 (Claude viết tiếp từ sau lời tỏ tình) + `kich-ban-dao-dien-p1.md` (52 shot phần 1, theo yêu cầu: bám sát, nhiều góc quay cảm xúc, bối cảnh đa dạng chi tiết). Chờ: người dùng duyệt phần 1 + phần viết tiếp, chọn phong cách hình; chưa gửi kiem-duyet.
+- 2026-11-26: người dùng: phần đầu giữ nguyên chi tiết chính, chỉ cải thiện. Đã trả lại: 'A FEW DAYS EARLIER' (thay '4 days'), cô bé bóng bay = Lily (cô bé lạ, bạn thân June) thay vì June, cô gái mập mạp giữ đúng hình (không chê ngoại hình), lời tỏ tình 'Bo… actually, I… I-I… like you'. Bản trước khi sửa: `videos/tiny-cupid/script-v1-truoc-sua.md`, `kich-ban-dao-dien-p1-truoc-sua.md`.
+- 2026-11-26: tiny-cupid: viết xong phần 2 đạo diễn (46 shot) + ghép `KICH-BAN-DAY-DU.md` (98 shot ≈9:00), đã mở cho người dùng đọc. DỪNG: chờ người dùng đọc, sửa, duyệt; sau đó kiem-duyet.
+- 2026-11-26: người dùng phản đối: phần đầu không đúng như họ viết. Đã viết lại `kich-ban-dao-dien-p1.md` v2 BÁM ĐÚNG nguyên văn (mỗi cảnh trích lời người dùng; bỏ cảnh Mom, trạm xe buýt, thoại thêm của Pip/Max, ông hot dog, VO đùa). Bản v1 thêm quá nhiều: `kich-ban-dao-dien-p1-v1-them-qua-nhieu.md`; bản ghép cũ: `KICH-BAN-DAY-DU-v1.md`. Phần 2 chưa đổi.
+- 2026-11-26: người dùng 'trả về như trước' → khôi phục `kich-ban-dao-dien-p1.md` và `KICH-BAN-DAY-DU.md` về bản v1. Bản bám sát v2 giữ ở `kich-ban-dao-dien-p1-v2-bam-sat.md`, `KICH-BAN-DAY-DU-v2.md`.
+- 2026-11-26: DỰNG THỬ 4 phút đầu Tiny Cupid xong → `videos/tiny-cupid/film/out/tiny-cupid-4p-v1.mp4` (4:19). Dùng kit PantheonIF (người dùng chọn). Việc còn: người dùng xem và góp ý; chưa kiem-duyet; phần 2 (4:20→9:00) chưa dựng; Pip/Nora/Bertha cần thêm góc quay phụ; Bertha (cô gái mập) hiện là girlB.
+- 2026-11-26: người dùng phản hồi bản dựng thử v1: sai nhiều so với kịch bản (đoàn người như tập thể dục, nền trôi theo người, Pip xuất hiện sai hiệu ứng, crush thiết kế xấu, thiếu đoạn đóng cửa/đập cửa, góc quay vô nghĩa) + đổi bối cảnh sang ĐÊM thành phố nhà cao sát nhau. Đã lưu nguyên văn + bảng đối chiếu. ĐANG dựng lại v2 theo từng cảnh, người dùng duyệt từng cảnh.
+- 2026-11-26: người dùng yêu cầu dùng /dao-dien-openmontage để dựng lại cho chuẩn. Đã áp quy tắc scene-director của OpenMontage (scene_plan định vị→hành động→phản ứng→kết) → `videos/tiny-cupid/openmontage/scene_plan.md`. KHÔNG chạy pipeline/dịch vụ trả phí của OpenMontage (PantheonIF thuần Claude Code, chưa cài .venv/preflight). Dựng bằng kit: v2.js (cảnh 1–3 đã dựng lại với nhịp cắt kiểu One Small IF).
+- 2026-11-26: dựng lại v2 xong (3:52): cảnh 1–5, 6 (cửa), 8, 9 dựng lại; cảnh 7 (5 phát bắn trượt) vẫn bố cục cũ, chỉ đổi 2 cảnh sang đêm. Chờ người dùng xem và duyệt TỪNG CẢNH.
+- 2026-11-26: v3 theo phản hồi 4 điểm của người dùng (xem INDEX). Chờ người dùng xem; chưa xem phim chạy liền, chỉ xem ảnh tĩnh từng cảnh.
+- 2026-11-26: người dùng yêu cầu 'xoá hết' bản dựng Tiny Cupid → ĐÃ XOÁ thư mục `channels/pantheonif/videos/tiny-cupid/film/` (mã dựng v1–v2, sd.js, av.js, giọng Kokoro, mọi file mp4 v1–v4, ảnh kiểm tra). GIỮ: kịch bản, hợp đồng, nguyên văn người dùng, scene_plan, đối chiếu, kịch bản đạo diễn. Kit PantheonIF (Pip, Nora, hiệu ứng cupid, cityside, schoolyard, alley, avenue) vẫn còn trong bo-cong-cu/kit/.
+- 2026-11-28: dự án mới **crush-mafia** (crush coi thường → biết bạn là trùm mafia): kiểm ý tưởng (chưa bão hoà), hợp đồng v1 chờ chọn twist, dựng thử hook 30s theo nguyên văn người dùng → `videos/crush-mafia/film/out/crush-mafia-hook-v1.mp4`. Kit thêm kính râm `shades` (toon.js). Nhân vật mới: Cleo (crush, tóc dài đen, áo khoác be), đàn em vest đen. Chờ người dùng xem.
+- 2026-11-28: người dùng yêu cầu xoá video hook → đã xoá `videos/crush-mafia/film/out/` (mọi file mp4 + mix.wav). Giữ: s01.js, mix.py, lines.json, voice/, hợp đồng, nguyên văn, nháp hook.
+- 2026-11-28 · **QUYẾT ĐỊNH (người dùng):** bỏ KIT; dựng theo đúng phong cách video tham khảo One Small IF (Nma7BRz1cp0), không dùng kit. Kit đã chuyển vào Thùng rác (~/.Trash/pantheonif-kit-20261128-1515). Skill /dung-phim-pantheon và các phim cũ dùng kit (bản sao trong từng thư mục film/kit) không còn kit gốc.
+- 2026-11-28: dựng lại hook crush-mafia bằng engine 3D mới (three.js qua lemo-opuscar, không kit) theo số đo TONG-HOP.md của video mẫu → `videos/crush-mafia/film3d/out/crush-mafia-hook-3d-v1.mp4`. Chờ người dùng xem.
+- 2026-11-28: khung mẫu 2D crush-mafia dừng ở v31 theo yêu cầu người dùng (chưa duyệt; người dùng chưa hài lòng với cách vẽ tay/chân/dáng đứng). Mã: `videos/crush-mafia/film2d/main.js`, phân tích: `research/video/Nma7BRz1cp0-ky-thuat-ve-2d.md`.
+- 2026-11-28 · **QUYẾT ĐỊNH (người dùng chốt):** nhân vật dựng theo chuẩn 2D mới `bo-cong-cu/nhan-vat-2d/` (README = thiết kế + luật; char2d.js = component). Thay kit cũ đã xoá.
+- 2026-11-28: dựng xong PHÚT 1 crush-mafia (`videos/crush-mafia/film1m/out/crush-mafia-phut1-v1.mp4`) theo chuẩn nhân vật 2D mới; kịch bản nháp `script-phut-1.md` (VO 0:37–1:00 là nháp). Chờ duyệt; twist A/B/C vẫn chưa chốt.
+- 2026-11-28 · QUYẾT ĐỊNH: người dùng DUYỆT kịch bản crush-mafia v2 (script.md) → dựng full.
+- 2026-11-28: dựng xong video đầy đủ crush-mafia v1 (`videos/crush-mafia/crush-mafia-full-v1.mp4`, ≈5 phút). Chờ người dùng xem; chưa làm thumbnail/tiêu đề/gói đăng.
+- 2026-11-28 · QUYẾT ĐỊNH (người dùng): TUYỆT ĐỐI CẤM tạo thumbnail thủ công bằng code; dùng Codex image generation.
+- 2026-11-28: dựng bản xem thử phút đầu **Demon Bo** theo `kich-ban-bo-8-phut.md` → `videos/demon-bo/demon-bo-phut-1-v1.mp4` (60 giây, 1080p/30 fps, thoại và phụ đề tiếng Anh Mỹ). Mốc dựng và đường dẫn mã Remotion ở `videos/demon-bo/README.md`.
+- 2026-11-28: cập nhật phút đầu **Demon Bo** → `videos/demon-bo/demon-bo-phut-1-v2.mp4`. Thêm ba nhịp ra đòn ở phòng thay đồ và dùng lại mẫu Cleo có sẵn cho vai bạn gái Bo.
+- 2026-11-28: dựng riêng phút 2 **Demon Bo** → `videos/demon-bo/demon-bo-phut-2-v1.mp4`, chờ người dùng duyệt trước khi ghép với phút đầu v2 đã duyệt.
+- 2026-11-28: sửa phút 2 **Demon Bo** → `videos/demon-bo/demon-bo-phut-2-v2.mp4`, tách rõ hành lang hai tầng và sửa ly trà sữa lúc Cleo đặt xuống. Bản riêng chờ duyệt.
+- 2026-11-28: người dùng duyệt phút 2 v2 **Demon Bo**, đã ghép với phút 1 v2 thành `videos/demon-bo/demon-bo-phut-1-2.mp4` (2:00).
+- 2026-11-29: dựng riêng phút 3 **Demon Bo** → `videos/demon-bo/demon-bo-phut-3-v1.mp4`, chờ duyệt trước khi ghép với hai phút đầu đã duyệt.
+- 2026-11-29: người dùng yêu cầu thêm bối cảnh, nhiều phân cảnh và cắt nhanh hơn. Đã dựng **Demon Bo** phút 3 v2 với 25 cú máy → `videos/demon-bo/demon-bo-phut-3-v2.mp4`, bản riêng chờ duyệt.
+- 2026-11-29: dựng lại 3 phút đầu **Demon Bo** theo thiết kế Bo và Cleo cùng luật nhân vật 29/11 → `videos/demon-bo/demon-bo-3-phut-thiet-ke-moi-2026-11-29.mp4`. Bản mới dài 3:00, 1080p/30 fps, chờ duyệt.
+- 2026-11-29: thêm ba cảnh về ánh nhìn đám đông vào phần mở đầu **Demon Bo** → `videos/demon-bo/demon-bo-phan-mo-dau-anh-nhin-dam-dong-v1.mp4` (3:32), chờ duyệt trước khi dựng phần tiếp.
+- 2026-11-29: người dùng tạm dừng dựng full **Demon Bo**. Đã lưu nháp cảnh cửa hàng riêng, ba phần cuối đã có mã và khung kiểm tra, chờ tiếp tục xuất bản dựng.
+- 2026-11-29: hoàn thành **Demon Bo** bản full v1 → `videos/demon-bo/demon-bo-full-v1.mp4` (8:32, 1080p/30 fps). Giữ bản mở đầu 3:32 có cảnh đám đông, nối cảnh cửa hàng, phòng trọ, cao trào ở 100% và kết lúc hoàng hôn.
+
+- 2026-12-01: crush-bathroom-portal · Bản kịch bản 8 phút về cửa phòng tắm nối nhà Bo và Cleo · [kịch bản](videos/crush-bathroom-portal/script.md).
+# Channel Bible: kênh Stickman + AI
+
+Đã điền đủ (30/10/2026). Mọi agent sáng tạo bám theo file này.
+
+> **ĐỔI HƯỚNG 09/11/2026 (người dùng quyết định):** After AI chuyển sang **loạt phim hoạt hình 3D dài** (Three.js, 1920×1080, 24 fps), mở đầu bằng tập 1 "Ngày chúng ngừng nghe lệnh" (`videos/after-ai-ep01-ngung-nghe-lenh/`).
+> - Nhân vật chính của loạt mới: Eli Ward, Noah, robot R-17, quân Sentinel. Thiết kế theo tài liệu thiết kế 161 shot, phần C.
+> - Milo/NOVA, nền tối 1 nguồn sáng cam, phong cách người que và quyết định "không giọng đọc" (28/10) **không còn là chuẩn cho video mới**. Video đã đăng và đã hẹn giữ nguyên.
+> - Vẫn giữ: ngách AI và việc làm, khán giả Âu–Mỹ, tiếng Anh Mỹ, "No, it's not made for kids", nguyên tắc bất di bất dịch trong CLAUDE.md.
+> - **Cần lưu ý nguyên tắc 7** (không hù doạ kiểu "AI sẽ cướp việc của bạn"): loạt mới là phim hư cấu có chiến tranh robot. Giữ khung hư cấu rõ ràng, không đưa khẳng định thực tế gây sợ, giữ sợi chỉ con người và hy vọng (Eli–Noah, Eli–R17).
+> - Các mục bên dưới về Milo/NOVA là lịch sử, chỉ áp dụng cho video cũ.
+
+## Danh tính kênh
+
+> Đã chốt 28/10/2026: tên kênh After AI (người dùng chọn). Thiết kế chuẩn Milo và NOVA: 2 character sheet trong `knowledge/thuong-hieu/nhan-vat/` (người dùng chốt 28/10/2026).
+
+- **Tên kênh:** After AI
+- **Handle:** @AfterAIFilms
+- **Tagline (tiếng Anh):** Animated short films about AI, work, and staying human.
+- **Khung tag/mô tả (29/10/2026):** xem `knowledge/quyet-dinh.md` (Khung siêu dữ liệu).
+- **Lời hứa với khán giả (1 câu):** Every story ends with something real you can do to stay irreplaceable.
+- **Khán giả mục tiêu:** người đi làm 22–45 tuổi ở Mỹ, Anh, Canada, Úc, lo lắng về AI nhưng muốn hành động.
+
+## Nhân vật 1: con người
+
+- **Tên:** Milo
+- **Tính cách:** stickman đi làm bình thường, hay lo âu, hài hước, đáng yêu. Khán giả thấy mình trong nhân vật này.
+- **Ngoại hình cố định (chuẩn từ 28/10/2026):** chibi đầu tròn to không tóc, da kem, mắt đen bóng 2 đốm sáng, lông mày nâu, áo len navy, dây thẻ xanh + thẻ trắng, quần jeans, giày đen
+- **Câu cửa miệng:** *"Wait… is that me?"* (lấy từ video 4; dùng lúc Milo nhận ra mình bị AI "tối ưu" thành người khác). Claude đề xuất 30/10/2026 theo yêu cầu "làm xong luôn", người dùng có thể thay.
+- **Prompt mô tả cố định (tiếng Anh):** khối MILO trong `knowledge/thuong-hieu/nhan-vat/README.md`
+- **Ảnh tham chiếu (BẮT BUỘC đính kèm):** `knowledge/thuong-hieu/nhan-vat/milo-character-sheet.png`
+
+## Nhân vật 2: AI
+
+- **Tên:** NOVA
+- **Tính cách:** robot stickman thông minh, tự tin, đôi khi hơi đáng sợ hoặc buồn cười vì quá logic.
+- **Ngoại hình cố định (chuẩn từ 28/10/2026):** đầu vuông bo góc cam bóng #FD8D1D, tai tròn đen xám, ăng-ten lệch có bóng vàng, mặt màn hình đen với mắt + miệng phát sáng vàng #FDE14F, thân cam, khớp đen xám, tay chân từng đoạn
+- **Câu cửa miệng:** *"Optimizing you!"* (lấy từ video 4; NOVA nói vui vẻ ngay trước khi làm quá tay). Claude đề xuất 30/10/2026, người dùng có thể thay.
+- **Prompt mô tả cố định (tiếng Anh):** khối NOVA trong `knowledge/thuong-hieu/nhan-vat/README.md`
+- **Ảnh tham chiếu (BẮT BUỘC đính kèm):** `knowledge/thuong-hieu/nhan-vat/nova-character-sheet.png`
+
+## Định vị v2 (31/10/2026, người dùng ủy quyền)
+- Chuỗi chủ lực **Milo vs NOVA**: mỗi tập là một cuộc đấu nhiều hiệp người vs AI, có bảng điểm và bảng giá (lương người vs giá AI). Cao trào căng thẳng thật, kết người thắng bằng thứ AI không làm thay được (không hù dọa).
+- Học từ Short C2 ($5,000 vs $20: 899 view/10 giờ): **con số tương phản xuất hiện ngay giây đầu**, chữ đối đầu.
+- Thumbnail chủ lực: mặt đối mặt Milo vs NOVA, con số trên đầu mỗi bên.
+- Có sub: chuỗi có phần tiếp, câu mời theo dõi cuối Short, màn kết.
+- Chi tiết: `knowledge/de-xuat/2026-10-31-chien-luoc-v2.md`.
+
+## Giọng văn
+
+- Hài hước, đầy hy vọng, thực tế. Tranh luận thật, không ai thắng dễ dàng.
+- Mỗi video kết bằng ít nhất 1 hành động cụ thể người xem làm được ngay.
+- Tránh: giọng hù dọa, tiêu đề kiểu "AI will DESTROY your job", biệt ngữ kỹ thuật không giải thích.
+
+## Phong cách hình ảnh
+
+- **Chuẩn dựng phim (đã chốt 28/10/2026):** `knowledge/thuong-hieu/phong-cach-dung-phim.md`, dựng bằng skill `/dung-phim-afterai`
+- **Nền:** tối `#0f1114`, nét bối cảnh mảnh xám `#3a3f4b`, 1 màu nhấn **cam `#FD8D1D`** (màu của AI). Thay cho nền trắng ngà chốt ngày 27/10.
+- **Font:** chữ dẫn Chalkboard SE (trắng ngà), lời thì thầm của AI Bradley Hand (cam). Thumbnail: Arial Rounded Bold.
+- **Giọng đọc:** hiện không dùng. Kể bằng chữ dẫn, bong bóng và nhạc (quyết định 28/10/2026). Kế hoạch giọng ElevenLabs ngày 27/10 tạm gác.
+- **Chuyển động:** tay chân rõ ràng, liền mạch, không đơ, không lệch khỏi cơ thể (người dùng nhấn mạnh 28/10/2026).
+
+## Quy ước thumbnail
+
+Chốt 30/10/2026 theo các thumbnail đã dùng (video 3 "DAY 5.", video 4 "0.3 SECONDS.", video 5 "10x FASTER. 10x WORK.") và công thức đối thủ (`research/thumbnail-doi-thu/README.md`):
+- **Nền:** tối (navy/đen), **1 nguồn sáng màu** duy nhất: cam `#FD8D1D` của NOVA, hoặc đỏ khi là "mối đe doạ" (máy lọc, cảnh báo).
+- **Nhân vật:** mặt Milo cận cảnh chiếm 1/3–1/2 khung, cảm xúc mạnh (sốc, mệt, rưng rưng). NOVA hoặc vật thể phát sáng ở phía đối diện.
+- **Chữ:** 1–3 từ (tối đa 4), Arial Rounded Bold, trắng viền đen dày + 1 phần màu nhấn (cam/đỏ); kết thúc bằng "." hoặc "?"; **không lặp tiêu đề**, là con số hoặc khoảnh khắc của câu chuyện. Đặt ở khoảng tối trống (thường góc trên trái hoặc dải dưới), không che mặt.
+- **Không che** biểu tượng ✦ Gemini ở góc dưới phải; không logo; ảnh tạo bằng Flow + 2 character sheet, chữ chèn sau bằng PIL (`scripts/thumbnail/chen_chu.py` hoặc tương tự).
+- Kiểm tra ở cỡ 320×180 trước khi tải lên; mỗi video dài chạy A/B 2–3 bản khi có thể.
+
+codex
+Bản đầu giữ được nét mặt và áo của Bo. Mình sẽ làm dịu dấu hỏi và chừa thêm khoảng trống để bàn tay và chữ B dễ đọc trong khung tròn 48 px.
+exec
+/bin/sh -c "/usr/bin/sips -g pixelWidth -g pixelHeight '/Users/user/.codex/generated_images/01a22ff9-5d15-7d82-8810-9107d4254d1e/exec-96f333c8-c23b-4c68-a3a9-6924f4130919.png'; /bin/ls -la ../out; /usr/bin/which magick" in /Users/user/youtube-studio/channels/pantheonif/branding/avatar-2026-12-01/brief
+ exited 1 in 0ms:
+/Users/user/.codex/generated_images/01a22ff9-5d15-7d82-8810-9107d4254d1e/exec-96f333c8-c23b-4c68-a3a9-6924f4130919.png
+  pixelWidth: 1254
+  pixelHeight: 1254
+total 2696
+drwxr-xr-x@ 4 user  staff      128 Dec  1 12:02 .
+drwxr-xr-x@ 4 user  staff      128 Dec  1 11:59 ..
+-rw-r--r--@ 1 user  staff      187 Dec  1 12:02 INDEX.md
+-rw-r--r--@ 1 user  staff  1375572 Dec  1 12:02 avatar-bo-cleo-v1.png
+
+exec
+/bin/sh -c '/bin/cat ../out/INDEX.md; /usr/bin/which python3; /usr/bin/which swift; /usr/bin/which ffmpeg; /bin/ls -l ../out/avatar-bo-v1.png' in /Users/user/youtube-studio/channels/pantheonif/branding/avatar-2026-12-01/brief
+ exited 1 in 0ms:
+# Mục lục
+
+- 2026-12-01 · Avatar PantheonIF · [avatar-bo-cleo-v1.png](avatar-bo-cleo-v1.png) · PNG 1024 × 1024 · Nguồn: brief và ba ảnh tham chiếu, tạo bằng ImageGen.
+/usr/local/bin/python3
+/usr/bin/swift
+/opt/homebrew/bin/ffmpeg
+ls: ../out/avatar-bo-v1.png: No such file or directory
+
+exec
+/bin/sh -c "set -eu
+source_image='/Users/user/.codex/generated_images/01a22ff9-5d15-7d82-8810-9107d4254d1e/exec-96f333c8-c23b-4c68-a3a9-6924f4130919.png'
+stage_dir="'$(/usr/bin/mktemp -d /tmp/pantheon-bo-avatar.XXXXXX)
+/usr/bin/sips -z 1024 1024 "$source_image" --out "$stage_dir/avatar.png" >/dev/null
+/usr/bin/sips -g format -g pixelWidth -g pixelHeight "$stage_dir/avatar.png"
+/usr/bin/sips -z 48 48 "$stage_dir/avatar.png" --out "$stage_dir/preview48.png" >/dev/null
+printf '"'%s\\n' \""'$stage_dir"' in /Users/user/youtube-studio/channels/pantheonif/branding/avatar-2026-12-01/brief
+ succeeded in 257ms:
+/private/tmp/pantheon-bo-avatar.RL6lm4/avatar.png
+  format: png
+  pixelWidth: 1024
+  pixelHeight: 1024
+/tmp/pantheon-bo-avatar.RL6lm4
+
+ERROR: Your workspace is out of credits. Add credits to continue.
+ERROR: Your workspace is out of credits. Add credits to continue.
+tokens used
+41,335

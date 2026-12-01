@@ -43,6 +43,9 @@ Không dựng cảnh phẳng 1–2 lớp. Mỗi khung hình chuẩn chia thành 
 | **Đồ điện tử & Thiết bị** | Điện thoại/tablet có viền bo góc dày + màn hình sáng + header/card UI rõ ràng. Máy quét/in thẻ có thân vát nghiêng, khe ra giấy, màn hình hiển thị chữ (`SCAN`, `PASSES`, mã chấm pixel) + đèn LED nhỏ. |
 | **Biển báo treo trần & Đồng hồ** | Hai thanh treo mảnh nối lên trần, bảng bo góc 2 tông màu, badge trạng thái nổi (`DELAYED` màu cam), đồng hồ số LED đỏ/xanh. |
 | **Trạm sạc, Ổ cắm & Dây cáp** | Ổ cắm có khung bo tròn + 2 khe dọc + lỗ tiếp địa; dây sạc/dây điện vẽ bằng `bezierCurveTo` rủ mềm xuống sàn, đầu phích cắm bo tròn. |
+| **Xe cộ (`car3D`)** | Bóng đổ gầm xe + thân xe gradient 2 tông + đường gân hông + cản trước/sau + kính chắn gió `windowGlass` phản chiếu 45° + đèn pha/hậu + 2 bánh xe có vòm tối, lốp và mâm hợp kim. |
+| **Thiết bị điện tử (`device3D`)** | Cạnh dày 3D tối hơn 35%, viền bezel bo góc, màn hình gradient + phản chiếu kính chéo, nút/camera, đèn LED trạng thái và chân đế (nếu là màn hình). |
+| **Máy móc / Tủ thiết bị (`machine3D`)** | Khối hộp 3 mặt sáng/tối + bóng tiếp xúc sàn + bảng điều khiển tối + màn hình nhỏ + nút nhấn + đèn LED + 4 khe tản nhiệt sọc ngang. |
 
 ---
 

@@ -117,3 +117,5 @@
 - 2026-11-29: thêm ba cảnh về ánh nhìn đám đông vào phần mở đầu **Demon Bo** → `videos/demon-bo/demon-bo-phan-mo-dau-anh-nhin-dam-dong-v1.mp4` (3:32), chờ duyệt trước khi dựng phần tiếp.
 - 2026-11-29: người dùng tạm dừng dựng full **Demon Bo**. Đã lưu nháp cảnh cửa hàng riêng, ba phần cuối đã có mã và khung kiểm tra, chờ tiếp tục xuất bản dựng.
 - 2026-11-29: hoàn thành **Demon Bo** bản full v1 → `videos/demon-bo/demon-bo-full-v1.mp4` (8:32, 1080p/30 fps). Giữ bản mở đầu 3:32 có cảnh đám đông, nối cảnh cửa hàng, phòng trọ, cao trào ở 100% và kết lúc hoàng hôn.
+
+- 2026-12-01: crush-bathroom-portal · Bản kịch bản 8 phút về cửa phòng tắm nối nhà Bo và Cleo · [kịch bản](videos/crush-bathroom-portal/script.md).

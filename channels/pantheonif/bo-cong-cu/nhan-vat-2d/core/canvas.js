@@ -37,7 +37,7 @@ const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
 const ell = (c, x, y, rx, ry, rot = 0) => { c.beginPath(); c.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); };
 const P2 = (x, y) => [x, y];
 function tubeFn(pts, w) { return k => { k.lineCap = 'round'; k.lineJoin = 'round'; k.lineWidth = w; k.strokeStyle = k.fillStyle; k.beginPath(); k.moveTo(...pts[0]); for (const p of pts.slice(1)) k.lineTo(...p); k.stroke(); }; }
-function traceTaper(k, p0, p1, w0, w1, reset = true) {
+function traceTaper(k, p0, p1, w0, w1, reset = true, flatEnd = false) {
   const dx = p1[0] - p0[0], dy = p1[1] - p0[1], L = Math.hypot(dx, dy);
   const r0 = w0 * .5, r1 = w1 * .5;
   if (reset) k.beginPath();
@@ -50,7 +50,12 @@ function traceTaper(k, p0, p1, w0, w1, reset = true) {
   const base = Math.atan2(dy, dx), th = Math.acos((r0 - r1) / L);
   if (!reset) k.moveTo(p0[0] + Math.cos(base + th) * r0, p0[1] + Math.sin(base + th) * r0);
   k.arc(p0[0], p0[1], r0, base + th, base - th);
-  k.arc(p1[0], p1[1], r1, base - th, base + th);
+  if (flatEnd) {
+    k.lineTo(p1[0] + Math.cos(base - th) * r1, p1[1] + Math.sin(base - th) * r1);
+    k.lineTo(p1[0] + Math.cos(base + th) * r1, p1[1] + Math.sin(base + th) * r1);
+  } else {
+    k.arc(p1[0], p1[1], r1, base - th, base + th);
+  }
   k.closePath();
 }
 function taperFn(pts, w0, w1) { return k => { traceTaper(k, pts[0], pts[1], w0, w1); k.fill(); }; }

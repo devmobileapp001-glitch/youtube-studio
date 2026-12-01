@@ -1,0 +1,4 @@
+interface:
+  display_name: "PantheonIF Canvas 2.5D"
+  short_description: "Tái sử dụng bối cảnh và nhân vật Canvas 2.5D"
+  default_prompt: "Dùng $pantheon-component-25d để đưa bối cảnh và dàn nhân vật đã thiết kế vào cảnh PantheonIF mới."

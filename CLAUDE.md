@@ -57,8 +57,11 @@ Trước khi sửa gì trong Studio, kiểm tra tên kênh đang mở đúng kê
 - `/dung-phim-tuesday <slug>`: dựng phim Tuesday Glitch từ kịch bản đến MP4, Shorts, tải lên (`.claude/skills/dung-phim-tuesday/`)
 - `/dang <video> <kênh/Page> [giờ]`: đăng qua API chính thức (YouTube Data API + Facebook Graph API), luôn chạy thử và hỏi trước khi đăng (`.claude/skills/dang/`)
 - `/kich-ban-pantheon <ý tưởng>`: viết kịch bản PantheonIF theo phong cách riêng "Every power comes with fine print" (hợp đồng, điều khoản nhỏ, kẽ hở, đồng hồ đếm, dàn Bo/Max/June/Mom/Tanner, SIGN or NOPE), có thang chấm 20 điểm (`.claude/skills/kich-ban-pantheon/`)
+- `/kich-ban-da-phong-cach <write|update>`: viết kịch bản đa phong cách theo thể loại (5 blueprint: Siêu năng lực, Drama/Trả thù, Crush Sitcom, Sinh tồn, Giải thích khoa học) và tự động tối ưu phong cách khi thêm file `.srt` đối thủ mới (`.claude/skills/kich-ban-da-phong-cach/`)
 - `/dung-phim-pantheon <slug>`: dựng phim PantheonIF bằng KIT component, có luật diễn xuất, ngồi, cử chỉ tay, bước đi và luật vẽ component (`.claude/skills/dung-phim-pantheon/`)
+- `/thumbnail-pantheon <slug> [option] [ý tưởng]`: tạo thumbnail PantheonIF. Option A "Cartoon 2.5D bóng" (chốt 30/11/2026, mẫu Cleo Mafia v8–v11: Bo đầu tròn đen, Cleo đầu tròn trắng, chữ to viền đen, Codex vẽ, ra JPG và Downloads) (`.claude/skills/thumbnail-pantheon/`)
 - `/dung-phim-sticker <slug>`: dựng video sticker 2D với 1 nhân vật sticker đồng bộ qua Muse (khoá character sheet, clip Muse + ảnh nền có nhân vật dán lên xen kẽ), mẫu "What If Christmas Was Banned?" (`.claude/skills/dung-phim-sticker/`)
+- `/dung-phim-dark-essay <slug|chủ đề>`: dựng dark essay nhịp nhanh cho Tuesday Glitch (chỉ clip + ảnh Muse, không thẻ/chữ, giọng Neno nhanh, cắt ~2,8 giây), mẫu Dancing Plague 1518 (`.claude/skills/dung-phim-dark-essay/`)
 - `/dung-phim-3d <chủ đề|slug>`: dựng phim 3D phong cách "Infinite Superpowers" đã chốt (engine sp3d trong `~/cartoon-shorts`, chuẩn = pilot Power Test v14) (`.claude/skills/dung-phim-3d/`)
 
 ## Quy trình sản xuất 1 video và các điểm dừng

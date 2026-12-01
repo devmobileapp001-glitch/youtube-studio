@@ -6,5 +6,5 @@ export { GL, FIST_SILH, FIST_LINES, FIST_INDEX, capsule, glove, fist, holdHand, 
 export { STAND, LEG_FACE, LEG_BACK, KNEE_FACE, KNEE_BACK, KNEE_BEND, KNEE_SHOE, mkKnee, legGeom, drawLeg } from './parts/legs.js';
 export { OUTFIT_DECO, drawSkirt } from './parts/outfits.js';
 export { BO, MAX, TANNER, CLEO, CLEO_OUTFITS, AGENT, PILOT, GROUND_CREW, DAD, GRANDMA, BUSKER, COMMUTER, TRAVELER, VENDOR, KID, DIVERSE_CAST } from './presets/cast.js';
-export { walkPose, walkArms, blendPose, breathe, turnValue, turnState, turnCycle, blinkWave, crowdAct, CROWD_CAM, worldToScreen, crowdLayout } from './motion/acting.js';
-export { cameraDOF, windowGlass, castGroundShadow, crispRim, vignette, box3D, pillar3D, godRays, floorGrid } from './env/scene2d.js';
+export { walkPose, walkArms, blendPose, breathe, turnValue, turnState, turnCycle, blinkWave, crowdAct, CROWD_CAM, worldToScreen, crowdLayout, BODY_POSES, poseByAngle } from './motion/acting.js';
+export { cameraDOF, windowGlass, castGroundShadow, crispRim, vignette, box3D, pillar3D, godRays, floorGrid, car3D, device3D, machine3D, spotlightBeams, bleachers, shelfPerspective, attemptBadge } from './env/scene2d.js';

@@ -184,5 +184,34 @@ function crowdLayout(slots, {
   return placed.sort((a, b) => a.y - b.y);
 }
 
+// ───────── BỘ TƯ THẾ CHUẨN QUA 3 GÓC NHÌN (CHÍNH DIỆN / NGANG / SAU LƯNG — đối chiếu u4.mp4, u5.mp4) ─────────
+const BODY_POSES = {
+  stand: { legPose: STAND, armNear: [.05, -1.52, .12, .05], armFar: [.03, -1.56, .12, .05], nearMode: false, farHandMode: false },
+  sitChair: { legPose: { face: [1.48, 1.48], back: [1.44, 1.44] }, armNear: [.18, -.55, .14, .1], armFar: [.12, -.62, .14, .1], nearMode: false, farHandMode: false },
+  sitFloor: { legPose: { face: [1.38, .32], back: [1.28, .28] }, armNear: [.22, -.45, .18, .12], armFar: [.18, -.52, .18, .12], nearMode: false, farHandMode: false },
+  crawl: { legPose: { face: [1.15, 1.75], back: [.75, 1.65] }, armNear: [.48, -1.48, .12, .04], armFar: [.32, -1.52, .12, .04], nearMode: 'open', farHandMode: 'open' },
+  holdBox: { legPose: STAND, armNear: [.34, -.08, .22, -.05], armFar: [.32, -.08, .22, -.05], nearMode: false, farHandMode: false },
+  talkGesture: { legPose: STAND, armNear: [.18, -.28, .28, .18], armFar: [.04, -1.52, .12, .05], nearMode: 'open', farHandMode: false },
+};
+function poseByAngle(poseName, viewAngle = 'side', t = 0, { dir = 1, breatheAmp = .6 } = {}) {
+  // viewAngle: 'front' (0) | 'threeQuarter' (±0.5) | 'side' (±1) | 'back' (sau lưng)
+  const base = BODY_POSES[poseName] || BODY_POSES.stand;
+  const isBack = viewAngle === 'back';
+  const turn = viewAngle === 'front' ? 0 : viewAngle === 'threeQuarter' ? .5 * dir : isBack ? 0 : dir;
+  const legPose = poseName === 'stand' || poseName === 'talkGesture' || poseName === 'holdBox'
+    ? { face: [base.legPose.face[0] + .012 * Math.sin(t * 1.7) * breatheAmp, base.legPose.face[1] + .016 * Math.sin(t * 1.7) * breatheAmp], back: base.legPose.back }
+    : base.legPose;
+  const wave = poseName === 'talkGesture' ? .14 * Math.sin(t * 3.2) : 0;
+  return {
+    turn,
+    back: isBack,
+    legPose,
+    armNear: [base.armNear[0], base.armNear[1] + wave, base.armNear[2], base.armNear[3]],
+    armFar: [...base.armFar],
+    nearMode: base.nearMode,
+    farHandMode: base.farHandMode,
+  };
+}
+
 // ───────── BỐI CẢNH 2D NHƯ 3D (u3.mp4): DOF blur, kính phản chiếu, bóng tiếp xúc theo hướng sáng ─────────
-export { walkPose, walkArms, blendPose, breathe, turnValue, turnState, turnCycle, blinkWave, crowdAct, CROWD_CAM, worldToScreen, crowdLayout };
+export { walkPose, walkArms, blendPose, breathe, turnValue, turnState, turnCycle, blinkWave, crowdAct, CROWD_CAM, worldToScreen, crowdLayout, BODY_POSES, poseByAngle };

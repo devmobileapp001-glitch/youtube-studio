@@ -206,3 +206,8 @@ Người dùng quyết định đi theo ngách phân tích tình hình kinh tế
 ## 2026-11-29 · PantheonIF chốt thiết kế Bo
 
 Người dùng duyệt preset `BO` với đầu thu còn 85%, cổ ngắn, tay áo không viền cứng, hai bàn tay cùng cỡ và nét ngón tay xa thu nhỏ. Vệt sáng nhẹ trên ống quần đổi hướng theo gối. Bảng đã duyệt nằm tại `channels/pantheonif/bo-cong-cu/nhan-vat-2d/tham-chieu/bo-khoi-theo-goi.jpg`.
+- 2026-11-30: Người dùng chốt phong cách thumbnail PantheonIF Option A "Cartoon 2.5D bóng" (mẫu Cleo Mafia v8–v11), lưu thành skill /thumbnail-pantheon
+
+## 2026-11-30 · Tuesday Glitch: quy trình dựng dark essay mới
+- Hình chỉ gồm clip Muse ngắn + ảnh tĩnh do Muse tạo, minh hoạ/làm dẫn chứng cho từng câu thoại. Bỏ mọi thẻ (tài liệu, chữ lớn, so sánh số, trích dẫn) và chữ hiển thị. Áp dụng từ video Dancing Plague 1518 (dark essay ảnh thật, 8–10 phút).
+- 2026-12-01 · Tuesday Glitch: quy trình dark essay nhịp nhanh (mẫu Dancing Plague) đóng gói thành skill `/dung-phim-dark-essay` theo yêu cầu "để không tốn quá nhiều token".

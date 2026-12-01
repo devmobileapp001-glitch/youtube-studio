@@ -129,8 +129,8 @@ function personBody(c, S, P) {
   const farDarkAmt = hasTurn ? clamp01((absT - .12) / .48) : 1;
   const armPath = (k, a, pad = 0) => {
     k.beginPath();
-    traceTaper(k, a.s, a.e, swS + pad, swE + pad, false);
-    traceTaper(k, a.e, a.h, swE + pad, swH + pad, false);
+    traceTaper(k, a.s, a.e, swS + pad, swE + pad, false, false);
+    traceTaper(k, a.e, a.h, swE + pad, swH + pad, false, true);
     k.fill();
   };
   const drawArm = (a, dark) => { const fn = k => armPath(k, a);
@@ -148,19 +148,8 @@ function personBody(c, S, P) {
       return light;
     };
     const upperFn = taperFn([a.s, a.e], swS, swE);
-    // Cat phang dau co tay tai a.h va to lien mach ca canh tay de khop khuyu khong bi nep tron.
+    // Dùng flatEnd ở cổ tay trong traceTaper để không cần clip nửa mặt phẳng — vai không bao giờ bị cắt khi gập tay lên.
     c.save();
-    {
-      const fdx = a.h[0] - a.e[0], fdy = a.h[1] - a.e[1], fLen = Math.hypot(fdx, fdy) || 1;
-      const ux = fdx / fLen, uy = fdy / fLen, px = -uy, py = ux, pad = 2.5 * H;
-      c.beginPath();
-      c.moveTo(a.h[0] + px * pad, a.h[1] + py * pad);
-      c.lineTo(a.h[0] - px * pad, a.h[1] - py * pad);
-      c.lineTo(a.h[0] - px * pad - ux * pad, a.h[1] - py * pad - uy * pad);
-      c.lineTo(a.h[0] + px * pad - ux * pad, a.h[1] + py * pad - uy * pad);
-      c.closePath();
-      c.clip();
-    }
     if (S.softArm) {
       c.fillStyle = armVolume(S.sleeve, a.s, a.h, (swS + swH) * .5);
       fn(c);
@@ -209,7 +198,7 @@ function personBody(c, S, P) {
     }
     if (S.cuff) {
       c.save();
-      traceTaper(c, a.e, a.h, swE, swH); c.clip();
+      traceTaper(c, a.e, a.h, swE, swH, true, true); c.clip();
       c.strokeStyle = darkAmt > 0 ? shadeHex(S.cuff, -.12 * darkAmt) : S.cuff;
       c.lineWidth = swE * 1.1; c.lineCap = 'butt';
       const d = [a.h[0] - a.e[0], a.h[1] - a.e[1]], L = Math.hypot(...d) || 1;
@@ -323,8 +312,8 @@ function personBody(c, S, P) {
     c.fillStyle = under; c.fillRect(-1, 0, 2, 1.7);
     c.restore();
   }
-  torsoDetails(c, S, cx, top, hip, tw, H);
-  if (pinkOffShoulder) {
+  if (!P.back) torsoDetails(c, S, cx, top, hip, tw, H);
+  if (pinkOffShoulder && !P.back) {
     // Giữ hình thân. Đổi màu toàn bộ phần phía trên mép ngang của áo hồng.
     const left = cx - tw, right = cx + tw;
     const skin = c.createLinearGradient(cx - tw / 2, top, cx + tw / 2, neckline);
@@ -334,7 +323,12 @@ function personBody(c, S, P) {
     c.beginPath(); c.moveTo(left, neckline); c.lineTo(right, neckline); c.stroke();
   }
   c.restore();
-  if (S.deco) S.deco(c, cx, top, hip, tw, H, hasTurn ? turn : f, traceTorso, P._legs);
+  if (P.back) {
+    if (S.torso === '#2a2933' && S.cuff === '#e8702a') {
+      c.fillStyle = '#1f1e27'; c.fillRect(cx - tw / 2, hip - .14 * H, tw, .16 * H);
+      c.fillStyle = '#f07a2a'; c.fillRect(cx - tw / 2, hip - .1 * H, tw, .025 * H); c.fillRect(cx - tw / 2, hip - .05 * H, tw, .025 * H);
+    }
+  } else if (S.deco) S.deco(c, cx, top, hip, tw, H, hasTurn ? turn : f, traceTorso, P._legs);
   // Vòng bo elip chỉ dùng cho trang phục có cổ bo.
   if (S.collarRing !== false) {
     c.fillStyle = S.collar;
@@ -372,8 +366,30 @@ function personBody(c, S, P) {
   headBall(c, hx, hy, R, S.headPalette);
   const headTurn = P.headTurn !== undefined ? Math.max(-1, Math.min(1, P.headTurn)) : turn;
   const faceYaw = hasTurn ? ((P.look ?? .58) * headTurn + (P.gaze ?? 0)) : ((P.look ?? 0) * f);
-  face(c, hx, hy, R, { look: faceYaw, down: P.down || 0, expr: P.expr, blink: P.blink || 0, mouthOpen: P.mouthOpen, lash: S.lash, ink: S.faceInk, lid: S.headPalette?.[1], glasses: S.glasses, glassesCol: S.glassesCol, glassesChain: S.glassesChain, facialHair: S.facialHair, facialHairCol: S.facialHairCol });
+  if (!P.back) face(c, hx, hy, R, { look: faceYaw, down: P.down || 0, expr: P.expr, blink: P.blink || 0, mouthOpen: P.mouthOpen, lash: S.lash, ink: S.faceInk, lid: S.headPalette?.[1], glasses: S.glasses, glassesCol: S.glassesCol, glassesChain: S.glassesChain, facialHair: S.facialHair, facialHairCol: S.facialHairCol });
   const drawFrontHair = c => {
+    if (P.back) {
+      // Góc sau lưng: phủ kín gáy/sau đầu theo đúng kiểu tóc, không vẽ mái/lưỡi trai ngược ra trước.
+      if (S.hair === 'afro') afro(c, hx, hy - .05 * H, R, S.hairCol, false);
+      else if (S.hair === 'beanie') beanieHat(c, hx, hy, R, S.hairCol, S.hairUnder, hairDir, false);
+      else if (S.hair === 'puffs') puffsHair(c, hx, hy, R, S.hairCol, false);
+      else if (S.hair === 'cap') {
+        c.fillStyle = S.hairCol; c.beginPath(); c.arc(hx, hy, R * 1.03, 0, Math.PI * 2); c.fill();
+        c.fillStyle = 'rgba(0,0,0,.22)'; rr(c, hx - R * .32, hy + R * .22, R * .64, R * .22, R * .08); c.fill();
+      } else if (S.hair === 'bun') {
+        c.fillStyle = S.hairCol; c.beginPath(); c.arc(hx, hy, R * 1.02, 0, Math.PI * 2); c.fill();
+        bunHair(c, hx, hy, R, S.hairCol, hairDir);
+      } else if (S.hair === 'short' || S.hair === 'parted') {
+        c.fillStyle = S.hairCol; c.beginPath(); c.arc(hx, hy, R * 1.02, Math.PI * .88, Math.PI * 2.12);
+        c.quadraticCurveTo(hx, hy + R * .55, hx - R * .98, hy + R * .28); c.closePath(); c.fill();
+        c.fillStyle = 'rgba(255,255,255,.15)'; ell(c, hx, hy - R * .55, R * .35, R * .1, 0); c.fill();
+      } else if (S.hair === 'bob' || S.hair === 'long') {
+        c.fillStyle = S.hairCol; c.beginPath(); c.arc(hx, hy, R * 1.02, 0, Math.PI * 2); c.fill();
+        if (S.clipCol) { c.fillStyle = S.clipCol; ell(c, hx + R * .35, hy - R * .15, R * .12, R * .08, -.2); c.fill(); }
+      }
+      if (S.headAcc) headPhones(c, hx, hy, R, S.headAcc, headTurn, S.headAccCol);
+      return;
+    }
     if (S.hair === 'afro') afro(c, hx, hy - .05 * H, R, S.hairCol, false);
     if (S.hair === 'cap') { c.fillStyle = S.hairCol; c.beginPath(); c.arc(hx, hy - .04 * H, R * 1.04, Math.PI * 1.05, Math.PI * 1.95); c.closePath(); c.fill();
       crescent(c, k => { k.beginPath(); k.arc(hx, hy - .04 * H, R * 1.04, Math.PI * 1.05, Math.PI * 1.95); k.closePath(); k.fill(); }, shadeHex(S.hairCol, -.2), .1 * H, 5);

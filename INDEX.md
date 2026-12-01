@@ -943,3 +943,73 @@ Mỗi file dữ liệu mới được thêm 1 dòng ở đây. Tìm ở đây tr
 - 2026-11-30 · PantheonIF · Thumbnail Cleo Mafia v10 (chia đôi): Bo sợ | Cleo đeo kính chỉ tay ra lệnh đàn em cầm súng hoạt hình trên phố đêm, chữ SHE'S THE BOSS?! · `channels/pantheonif/videos/crush-mafia/thumb/out/thumbnail-cleo-tron-v10.jpg`; brief `thumb/brief/cleo-tron-v10.md`
 - 2026-11-30 · PantheonIF · Thumbnail Cleo Mafia v11 (sửa v10): chia đôi 50/50, Bo và Cleo to hơn · `channels/pantheonif/videos/crush-mafia/thumb/out/thumbnail-cleo-tron-v11.jpg`; brief `thumb/brief/cleo-tron-v11.md`
 - 2026-11-30 · PantheonIF · Video ngắn 2D về nhân vật Bo & Cleo (22 giây, 1080p/30fps, nhạc nền + SFX đồng bộ, dựng bằng `char2d.js`) · `channels/pantheonif/videos/bo-character-short/out/bo-character-short-final.mp4`
+
+- 2026-11-30 · PantheonIF · `channels/pantheonif/videos/demon-bo/demon-bo-full-v6-hd-1.25x.mp4` · Demon Bo dựng lại toàn phim theo bộ 2D cập nhật, thêm chi tiết bối cảnh và xuất từ nguồn 1080p/48 fps, tốc độ 1,25×, dài 6:49,6.
+
+- 2026-11-30 · PantheonIF · `channels/pantheonif/videos/demon-bo/demon-bo-full-v7-cleo-1.25x.mp4` · Demon Bo v7 chỉnh độ rộng chân và dáng đứng của Cleo, xuất 1080p/48 fps ở tốc độ 1,25×.
+
+- 2026-11-30 · PantheonIF · `channels/pantheonif/videos/demon-bo/demon-bo-full-v8-vay-cleo-1.25x.mp4` · Demon Bo v8 nới nhẹ hông và váy Cleo, cho gấu váy và nếp ly bám tư thế hai đùi khi bước hoặc ngồi, xuất 1080p/48 fps ở tốc độ 1,25×.
+- 2026-11-30 · Studio · Skill mới /thumbnail-pantheon, Option A Cartoon 2.5D bóng (mẫu Cleo Mafia v8–v11) · `.claude/skills/thumbnail-pantheon/SKILL.md`
+
+- 2026-11-30 · PantheonIF · Hai thumbnail Demon Bo Option A, 1920×1080. V1 chia đôi Bo 25% và 100%, V2 tập trung vào phản ứng của Cleo · `channels/pantheonif/videos/demon-bo/thumb/out/thumbnail-demon-bo-option-a-v1.jpg`, `channels/pantheonif/videos/demon-bo/thumb/out/thumbnail-demon-bo-option-a-v2.jpg`.
+
+- 2026-11-30 · PantheonIF · Gói YouTube Demon Bo gồm hai title ghép thumbnail Option A, mô tả, chapter theo bản final v8 và tag tiếng Anh · `channels/pantheonif/videos/demon-bo/upload.md`.
+| 2026-11-30 | research/tu-khoa/2026-11-30-what-if-ngach-vidiq.md | nghiên cứu từ khoá | vidIQ: 6 nhánh What If, What If History cạnh tranh 29, outlier + 5 ý tưởng |
+| 2026-11-30 | research/tu-khoa/2026-11-30-what-if-ngach-vidiq.csv | số liệu | 20 từ khoá: lượt tìm, cạnh tranh, điểm |
+| 2026-11-30 | channels/pantheonif/research/2026-11-30-phan-tich-kich-ban-ban-gai-drama.md | phân tích kịch bản | Kịch bản drama "bạn gái Cleo diễn viên 18+": rủi ro chính sách, thiếu lời, lỗ logic, 9/20 |
+| 2026-11-30 | channels/pantheonif/videos/ban-gai-drama/script-v3-an-toan.md | kịch bản | Bo & Cleo "Campus Couple" v3 an toàn chính sách: bí mật = mối tình bị quay làm show, bỏ cú đấm, Kai bị vạch mặt (chờ duyệt) |
+| 2026-11-30 | channels/pantheonif/videos/ban-gai-drama/script-v3-an-toan.md | kịch bản (cập nhật) | v3 thêm cảnh cầu thang: người ôm eo Cleo dựa tường hoá ra là Bo (twist 1 ở studio) |
+| 2026-11-30 | channels/pantheonif/research/tu-khoa/2026-11-30-girlfriend-secretly-filmed.md | nghiên cứu từ khoá | Tra YouTube "girlfriend secretly filmed": ý đã có ở Reddit storytime, chưa có twist "người bí ẩn là bạn trai" |
+| 2026-11-30 | channels/pantheonif/videos/ban-gai-drama/script-v4.md | kịch bản | Bo & Cleo "Campus Couple" v4: bối cảnh đại học Mỹ, lời dẫn tự giễu, sân thượng 40 giây (chờ duyệt) |
+| 2026-11-30 | channels/pantheonif/videos/ban-gai-drama/film1/out/phut1-v1.mp4 | video xem duyệt | Campus Couple phút 1 v1: 46 shot/60 s, 11 bối cảnh, thoại Kokoro + nhạc/SFX tự tổng hợp (chờ duyệt, Kai là thiết kế mới) |
+| 2026-11-30 | channels/pantheonif/videos/ban-gai-drama/film1/README.md | kế hoạch dựng | Bảng cảnh phút 1, lệnh render/mix, việc chờ duyệt |
+| 2026-11-30 | channels/pantheonif/videos/ban-gai-drama/film1/out/phut1-v2.mp4 | video xem duyệt | Campus Couple phút 1 v2: sửa sàn thư viện, cầu thang chi tiết, cảnh ôm lồng lớp đúng (chỉ render lại 3 đoạn) |
+| 2026-11-30 | channels/pantheonif/videos/ban-gai-drama/film1/out/phut1-v3.mp4 | video xem duyệt | Campus Couple phút 1 v3: thư viện + cầu thang dựng bằng phép chiếu 3D (bàn/ghế/thảm/kệ/bậc thang có khối) |
+| 2026-11-30 | channels/pantheonif/videos/ban-gai-drama/film1/out/phut1-v4.mp4 | video xem duyệt | Campus Couple phút 1 v4: chậm lại 0,92× (65,2 s), thoại giữ cao độ |
+| 2026-11-30 | channels/pantheonif/videos/ban-gai-drama/film1/out/phut1-v5.mp4 | video xem duyệt | Campus Couple phút 1 v5: chậm 0,85× (70,6 s) |
+| 2026-11-30 | channels/tuesday-glitch/videos/what-if-dancing-plague/nghien-cuu.md | nghiên cứu video | dancing plague 1518 + Tanganyika 1962, Bồ Đào Nha 2006, Le Roy 2011, tic TikTok + giới hạn |
+| 2026-11-30 | channels/tuesday-glitch/videos/what-if-dancing-plague/script.md | kịch bản | 60 câu, 1.066 từ, v2 sau kiểm duyệt |
+| 2026-11-30 | channels/tuesday-glitch/videos/what-if-dancing-plague/review.md | kiểm duyệt | FIX → đã sửa → PASS |
+| 2026-12-01 | channels/tuesday-glitch/videos/what-if-dancing-plague/upload.md | gói đăng | tiêu đề, desc, tag, thumbnail A/B |
+| 2026-12-01 | channels/tuesday-glitch/videos/what-if-dancing-plague/film/src/build_fast.py | công cụ | dựng nhịp nhanh: chia câu thành đoạn ~2,8 giây, cắt thẳng |
+| 2026-12-01 | channels/tuesday-glitch/videos/what-if-dancing-plague/film/renders/what-if-dancing-plague-upload.mp4 | video | bản đăng 6:32, nhịp nhanh, −15.1 LUFS |
+| 2026-12-01 | channels/pantheonif/videos/ban-gai-drama/film1/out/phut1-v6.mp4 | video xem duyệt | Campus Couple phút 1 v6: chậm 0,78× (~76,9 s) |
+| 2026-12-01 | .claude/skills/dung-phim-dark-essay/SKILL.md | skill | quy trình dark essay nhịp nhanh: init, make_media (gửi Muse), clip/img_watch, tts_recv + tts_page.js, tighten_vo, build_fast, finish.sh, chen_chu_trai |
+| 2026-12-01 | channels/pantheonif/videos/ban-gai-drama/film1/out/campus-couple-full-v1.mp4 | video đầy đủ | Campus Couple bản đầy đủ v1: 5:56, 6 phần, bối cảnh 3D mới, chờ người dùng duyệt |
+| 2026-12-01 | channels/pantheonif/videos/ban-gai-drama/film1/out/campus-couple-full-v2.mp4 | video đầy đủ | Campus Couple v2: sửa tay xe đạp, cột nhà ăn, chồng hình Bo/Kai ở phòng thu (chỉ render lại đoạn lỗi) |
+| 2026-12-01 | channels/pantheonif/videos/ban-gai-drama/film1/out/campus-couple-full-v3-0.72.mp4 | video đầy đủ | Campus Couple v3: chậm 0,72× (~6:26) |
+| 2026-12-01 | channels/pantheonif/videos/ban-gai-drama/thumb/out/who-is-he-v2.jpg | thumbnail | Campus Couple "WHO IS HE?!": Bo sốc xem clip hoodie guy ôm eo Cleo (PG, đã xoá logo giày) |
+| 2026-12-01 | channels/pantheonif/videos/ban-gai-drama/thumb/out/she-filmed-us-v1.jpg | thumbnail | Campus Couple "SHE FILMED US?!": Cleo nháy mắt quay REC, Bo ngây thơ ở thư viện |
+| 2026-12-01 | channels/pantheonif/videos/ban-gai-drama/thumb/out/who-is-he-v3.jpg | thumbnail | Campus Couple "WHO IS HE?!" v3: hoodie guy cù eo, Cleo cười phấn khích, Bo sốc hơn (PG) |
+
+- 2026-12-01 · PantheonIF · Crush Bathroom Portal, kịch bản hoạt hình 8 phút · `channels/pantheonif/videos/crush-bathroom-portal/script.md`, `hop-dong.md`, `analysis.md`.
+
+- 2026-12-01 · PantheonIF · Crush Bathroom Portal, bảy bảng mẫu mỹ thuật 2.5D, mặt bằng hai nhà và hội trường, 70 hồ sơ quần chúng và chỉ dẫn 33 phân cảnh · `channels/pantheonif/videos/crush-bathroom-portal/thiet-ke/README.md`.
+| 2026-12-01 | channels/pantheonif/videos/ban-gai-drama/film1/README.md | dọn file | Chuyển 54 video cũ/lỗi vào Thùng rác; giữ bản full v3 0,72× + hình gốc 6 phần |
+
+- 2026-12-01 · PantheonIF · Crush Bathroom Portal, bộ dựng Canvas 2.5D có 12 góc máy, dàn phụ và bản xem thử tương tác · `channels/pantheonif/videos/crush-bathroom-portal/thiet-ke/code/xem-thu.html`.
+| 2026-12-01 | channels/pantheonif/videos/ban-gai-drama/packaging.md | đóng gói | 3 tiêu đề A/B/C cho Campus Couple, ghép thumbnail |
+
+- 2026-12-01 · PantheonIF · Crush Bathroom Portal, bổ sung vật liệu tường và trần, khung cửa, bếp và sảnh nhà mới trong bộ dựng Canvas · `channels/pantheonif/videos/crush-bathroom-portal/thiet-ke/code/noi-that.mjs`.
+| 2026-12-01 | channels/pantheonif/videos/ban-gai-drama/packaging.md | đóng gói (cập nhật) | Thêm 3 tiêu đề dạng "What If" cho Campus Couple |
+| 2026-12-01 | channels/pantheonif/research/tu-khoa/2026-12-01-what-if-title-campus-couple.md | nghiên cứu từ khoá | Tra 3 tiêu đề What If: A riêng, B trung bình, C trùng → thay |
+| 2026-12-01 | channels/pantheonif/videos/ban-gai-drama/upload.md | gói đăng tải | Mô tả + 9 chương (bản 0,72×) + tag + checklist cho Campus Couple |
+
+- 2026-12-01 · PantheonIF · Skill tái sử dụng bối cảnh, vật liệu, camera và dàn nhân vật Canvas 2.5D · `.claude/skills/pantheon-component-25d/SKILL.md` · tài sản `channels/pantheonif/bo-cong-cu/component-25d/`.
+
+- 2026-12-01 · PantheonIF · Crush Bathroom Portal, bản xem riêng 0:00–1:00, 1080p/30 fps, Canvas 2.5D, thoại và phụ đề tiếng Anh · `channels/pantheonif/videos/crush-bathroom-portal/crush-bathroom-portal-phut-1-v1.mp4`.
+
+- 2026-12-01 · PantheonIF · Crush Bathroom Portal, phút mở đầu v2 với camera ngang, nhân vật nhỏ hơn, tay góc sau lưng và nhịp nhanh hơn, dài 53,33 giây · `channels/pantheonif/videos/crush-bathroom-portal/crush-bathroom-portal-phut-1-v2-2d.mp4`.
+| 2026-12-01 | channels/pantheonif/branding/mo-ta-kenh-2026-12-01.md | branding | PantheonIF: mô tả kênh mới theo nội dung Bo & Cleo + 2 avatar Codex (avatar-2026-12-01/out) |
+| 2026-12-01 | channels/pantheonif/branding/banner-2026-12-01/pantheonif-banner-2560x1440.jpg | branding | Banner PantheonIF 2560×1440 với Bo & Cleo, chữ trong vùng an toàn |
+
+- 2026-12-01 · PantheonIF · Crush Bathroom Portal bản đầy đủ v1 (5:42, 1080p, 33 phân cảnh; Claude dựng tiếp phần Codex bỏ dở) · `channels/pantheonif/videos/crush-bathroom-portal/crush-bathroom-portal-full-v1.mp4`
+- 2026-12-01 · PantheonIF · Crush Bathroom Portal: code + âm thanh + mốc bản đầy đủ (full.mjs, audio-full.py, beats-full.json, timeline.json, README) · `channels/pantheonif/videos/crush-bathroom-portal/film/`
+
+- 2026-12-01 · PantheonIF · Crush Bathroom Portal bản đầy đủ v2 (Cleo cầm ném đồ đuổi Bo, khán giả ngồi đúng ghế, khách mặc đồ riêng) · `channels/pantheonif/videos/crush-bathroom-portal/crush-bathroom-portal-full-v2.mp4`
+
+- 2026-12-01 · PantheonIF · Crush Bathroom Portal: 7 cảnh bổ sung để lên 8 phút (nháp, chờ duyệt + chọn twist Tanner) · `channels/pantheonif/videos/crush-bathroom-portal/script-v3-them-canh.md`
+| 2026-12-01 | channels/pantheonif/research/kich-ban-doi-thu/2026-12-01-phan-tich-5-phong-cach-cho-pantheonif.md | nghiên cứu kịch bản | Phân tích 5 phong cách viết kịch bản từ 6 video đối thủ (gồm mẫu mới My Ex Married My Bully) và 3 trụ cột áp dụng cho PantheonIF |
+| 2026-12-01 | .claude/skills/kich-ban-da-phong-cach/SKILL.md | skill, kịch bản | Bộ skill /kich-ban-da-phong-cach: viết kịch bản theo 5 phong cách × thể loại + script analyze_srt.py tự động tối ưu khi có file đối thủ mới |
+| 2026-12-01 | .claude/skills/dung-phim-pantheon/references/phan-tich-u5-toi-uu-2d.md | đồ họa 2.5D, u5.mp4 | Phân tích đồ họa nhân vật & bối cảnh từ u5.mp4; bổ sung spotlightBeams, bleachers, shelfPerspective, attemptBadge vào scene2d.js & char2d.js |
+| 2026-12-01 | channels/pantheonif/bo-cong-cu/nhan-vat-2d/motion/acting.js | chuyển động, 3 góc nhìn | Vá tóc góc sau lưng trong person.js; thêm BODY_POSES & poseByAngle (front/threeQuarter/side/back) vào acting.js & char2d.js |

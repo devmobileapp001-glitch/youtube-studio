@@ -1,4 +1,4 @@
-import { ell, rr, crescent, shadeHex, clamp01, mix } from '../core/canvas.js';
+import { ell, rr, crescent, shadeHex, clamp01, mix, mulb } from '../core/canvas.js';
 const DARK_HEAD = ['#3e3d4d', '#2a283d', '#1b1a2c'];
 const CLEO_HEAD = ['#fffdf9', '#f3eff0', '#d8d3df'];
 function headBall(c, x, y, R, palette = DARK_HEAD) {

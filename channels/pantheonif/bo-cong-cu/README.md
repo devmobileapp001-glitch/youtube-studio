@@ -7,6 +7,7 @@ Mọi thứ cần để làm một video PantheonIF đều nằm trong thư mụ
 | Thư mục | Nội dung | Dùng khi |
 |---|---|---|
 | `skill/kich-ban-pantheon/` | Skill viết kịch bản phong cách riêng "Every power comes with fine print": `SKILL.md`, `references/phong-cach.md` (giọng kể, 6 dấu hiệu, dàn nhân vật, câu cửa miệng), `dan-bai.md` (9 nhịp), `checklist.md` (thang 20 điểm), `vi-du.md` | gõ `/kich-ban-pantheon <ý tưởng>` |
+| [Component Canvas 2.5D](component-25d/index.mjs) · [Skill](skill/pantheon-component-25d/SKILL.md) | 12 góc bối cảnh, vật liệu nội thất, dàn phụ và dữ liệu mẫu. | Dùng `$pantheon-component-25d` để lắp tài sản vào cảnh mới. |
 | `skill/channel-pantheonif/` | Skill mở hồ sơ kênh và Studio | gõ `/channel-pantheonif [việc]` |
 | `kit/` | Bộ dựng phim vẽ sẵn: nhân vật (Bo + dàn Max/June/Mom/Tanner + quần chúng), 63 đồ vật, 9 bối cảnh, hiệu ứng, máy quay. Quy tắc ở `kit/README.md`, ảnh xem nhanh ở `kit/catalog/img/` | dựng phim: `sh kit/new-film.sh <thư mục phim>` |
 | `nhan-vat/bo/` | Thiết kế Bo đã chốt (áo varsity, 25/11): `README.md`, `stick.js`, bảng thiết kế, video chuẩn, các bản cũ | khi cần xem hoặc so chuẩn Bo |
