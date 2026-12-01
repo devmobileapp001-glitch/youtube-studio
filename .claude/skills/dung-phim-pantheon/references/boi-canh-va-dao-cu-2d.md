@@ -1,6 +1,10 @@
-# Bối cảnh 2D trông như 3D, Vật dụng & Đạo cụ (Chuẩn `u4.mp4`)
+# Bối cảnh 2D trông như 3D, Vật dụng & Đạo cụ (Chuẩn `mãu 1`, `u3`, `u4`, `u5`)
 
-Tài liệu kỹ thuật rút trực tiếp từ phân tích các khung hình `u4.mp4` (`1920x1080`, 30fps). Mọi bối cảnh và đạo cụ cho `PantheonIF` (cả Remotion và `lemo-opuscar`) phải tuân theo các nguyên tắc tạo khối, chiều sâu và ánh sáng dưới đây.
+Tài liệu kỹ thuật rút trực tiếp từ phân tích 4 video mẫu (`1920x1080`, 30fps; xem thêm [phan-tich-boi-canh-video-mau.md](phan-tich-boi-canh-video-mau.md)). Mọi bối cảnh và đạo cụ cho `PantheonIF` (cả Remotion và `lemo-opuscar`) phải tuân theo các nguyên tắc tạo khối, chiều sâu và ánh sáng dưới đây.
+
+**Bổ sung chuẩn 4 video mẫu (`scene2d.js` / `char2d.js`):**
+- **Lineless & 2 hệ phối cảnh:** Không viền đen cho kiến trúc/đồ vật; chọn *Front-Ortho 2.5D* (tường sau phẳng + sàn/thảm/cửa hội tụ) hoặc *1-Point/2-Point Perspective* (siêu thị, nhà thi đấu, sân bay).
+- **Helper mới có sẵn trong `scene2d.js`:** `wallBanded` (tường 2–3 dải + chair rail + baseboard), `doorwayLight` (cửa mở hé + vệt sáng sàn + hạt bụi), `floorReflection` (phản chiếu dọc mềm trên sàn bóng), `rugPerspective` (thảm hình thang có tua rua), `plantPot` (chậu cây lá oval), `wallArt` (tranh bo matting dày), `buntingFlags` (dây cờ tam giác), `shakerCabinet` (tủ bếp/y tế panel lõm + mặt đá), `chainLinkFence` (hàng rào lưới 45°), `cableCord` (dây sạc rủ võng), `crowdDots` (đám đông khán đài lớn), cùng `spotlightBeams`, `bleachers`, `shelfPerspective`, `attemptBadge`.
 
 ---
 
@@ -49,15 +53,22 @@ Không dựng cảnh phẳng 1–2 lớp. Mỗi khung hình chuẩn chia thành 
 
 ---
 
-## 3. Ánh sáng & Viền nhân vật đồng bộ với Bối cảnh
+## 3. Ánh sáng & Viền nhân vật đồng bộ với Bối cảnh (Hợp lý, không quá lố)
 
-1. **Một nguồn sáng chính cho cả cảnh:**
-   - Nếu cửa sổ / đèn trần nằm bên **phải**: `crispRim` (viền sáng sắc nét không nhòe) nằm bên **phải** nhân vật (`ox: +4..+5`), và bóng đổ sàn (`castGroundShadow`) ngả nhẹ sang **trái**.
-   - Nếu đèn nằm bên **trái**: `crispRim` nằm bên **trái** (`ox: -4..-5`), bóng đổ ngả sang **phải**.
-2. **Nhiệt độ màu đồng bộ:**
+1. **Độ dày & cường độ viền sáng phản chiếu (chuẩn 4 video mẫu):**
+   - **Cấm viền dày kiểu sticker (`5–7px`) hoặc halo neon phát sáng quanh toàn thân (`12px`).**
+   - Viền sáng chính (`crispRim`) chỉ dày **`1.8–2.5px`** (`ox: -2.2, oy: -1`, `alpha: 0.78`), tập trung ở **cạnh đón sáng**.
+   - Viền phụ ngược sáng (`backCol`) giữ cực mảnh (`backOx: 1.2, backOy: 0.5`, `alpha: 0.15–0.22`) hoặc tắt hẳn (`backCol: null`) ở cảnh ban ngày trong nhà.
+   - `doubleRim` dùng thông số dịu (`w: 2.2, off: 1.5, alpha: 0.72, coolAlpha: 0.22, glowAlpha: 0.16`).
+2. **Một nguồn sáng chính cho cả cảnh:**
+   - Nếu cửa sổ / đèn trần nằm bên **phải**: `crispRim` nằm bên **phải** nhân vật (`ox: +2.2`), và bóng đổ sàn (`castGroundShadow`) ngả nhẹ sang **trái**.
+   - Nếu đèn nằm bên **trái**: `crispRim` nằm bên **trái** (`ox: -2.2`), bóng đổ ngả sang **phải**.
+3. **Tạo khối 3D cho nhân vật:**
+   - **Đầu cầu (`headBall`):** Gradient cầu lệch tâm hướng sáng (`-0.22R, -0.26R`) + cung phản chiếu mảnh bên trong rìa đón sáng (`alpha 0.16`).
+   - **Thân, tay & chân:** `crescent` tối ngược sáng, nếp khuỷu tay khi gập, vệt sáng mảnh dọc mép trước đùi gãy góc tại gối xuống vòm giày chữ D.
+4. **Nhiệt độ màu đồng bộ:**
    - Nội thất ấm (đèn chùm, hoàng hôn): `crispRim` màu kem vàng ấm `#ffecd0` / `#ffd996`, kết hợp `godRays` vàng dịu.
-   - Không gian đêm / sân bay lạnh: `crispRim` màu trắng kem `#fff0dc` ở hướng đèn và viền phụ xanh lạnh `rgba(165,200,255,0.3)` ở phía ngược sáng.
-3. **Không dùng halo mờ nhòe khi muốn chất lượng sắc nét kiểu `u4.mp4`:** Ưu tiên `crispRim` cho dàn chính/phụ sắc nét, chỉ dùng `cameraDOF` làm mờ có chủ đích ở hậu cảnh hoặc tiền cảnh.
+   - Không gian đêm / sân bay lạnh: `crispRim` màu trắng kem `#fff0dc` ở hướng đèn và viền phụ xanh lạnh `rgba(175,205,255,0.18)` ở phía ngược sáng; sân khấu tím dùng `#d8b8ff`.
 
 ---
 

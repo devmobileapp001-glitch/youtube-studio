@@ -173,6 +173,46 @@ const KID = {
   headScale: 1.04, tw: .72, torH: .86, legL: 1.04, sleeveW: .18, softArm: true,
   deco: OUTFIT_DECO.puffer({ collarCol: '#b0323a' })
 };
-const DIVERSE_CAST = { AGENT, PILOT, GROUND_CREW, DAD, GRANDMA, BUSKER, COMMUTER, TRAVELER, VENDOR, KID };
 
-export { BO, MAX, TANNER, CLEO, CLEO_EVENING, CLEO_OUTFITS, AGENT, PILOT, GROUND_CREW, DAD, GRANDMA, BUSKER, COMMUTER, TRAVELER, VENDOR, KID, DIVERSE_CAST };
+// Helper & Preset nhân vật áo ngắn tay (chuẩn mẫu 1 & u5)
+const withShortSleeve = (base, { sleeveRatio = .48, armSkin, ...rest } = {}) => ({
+  ...base, shortSleeve: true, cuff: null, sleeveRatio, ...(armSkin ? { armSkin } : {}), ...rest,
+});
+const TEE_ORANGE = {
+  torso: '#e26c47', torsoDark: '#b84c2c', sleeve: '#e26c47', shortSleeve: true, sleeveRatio: .46,
+  pants: '#252d44', pantsDark: '#181e30', pantsLight: '#4d5b80', shoe: '#f0ece4', soleCol: '#c7c2b9', shoeStyle: 'side',
+  collar: '#c95634', hair: 'puffs', hairCol: '#2e2226', lash: true,
+  headScale: .88, tw: .68, torH: .98, legL: 1.36, sleeveW: .19, softArm: true,
+};
+const TEE_TEAL = {
+  torso: '#3a8c84', torsoDark: '#286660', sleeve: '#3a8c84', shortSleeve: true, sleeveRatio: .48,
+  pants: '#343b4a', pantsDark: '#232833', pantsLight: '#606b82', shoe: '#ece8e0', soleCol: '#c4c0b8', shoeStyle: 'side',
+  collar: '#2d7069', hair: 'short', hairCol: '#382a24',
+  headScale: .88, tw: .74, torH: 1.02, legL: 1.34, sleeveW: .2, softArm: true,
+};
+const TEE_PURPLE_GYM = {
+  torso: '#5c3c8a', torsoDark: '#412866', sleeve: '#5c3c8a', shortSleeve: true, sleeveRatio: .46,
+  pants: '#222430', pantsDark: '#161822', pantsLight: '#494e66', shoe: '#eef2f6', soleCol: '#c2c8d1', shoeStyle: 'side',
+  collar: '#eceef2', hair: 'bun', hairCol: '#5a3a26',
+  headScale: .88, tw: .74, torH: 1.0, legL: 1.34, sleeveW: .195, softArm: true,
+  deco: (c, cx, top, hip, tw, H) => {
+    c.fillStyle = '#eceef2';
+    c.fillRect(cx - tw * .34, top + .38 * H, tw * .68, .065 * H);
+  },
+};
+const TEE_GREY_GYM = {
+  ...TEE_PURPLE_GYM,
+  torso: '#9aa0ab', torsoDark: '#737985', sleeve: '#9aa0ab', collar: '#2b2f3a',
+  hair: 'parted', hairCol: '#3b2b24',
+};
+const MOM_APRON = {
+  torso: '#6c3952', torsoDark: '#4f273b', sleeve: '#6c3952', shortSleeve: true, sleeveRatio: .48,
+  pants: '#362d42', pantsDark: '#241d2e', pantsLight: '#5c4f70', shoe: '#734a54', soleCol: '#4d2f36', shoeStyle: 'side',
+  collar: '#572b40', hair: 'bun', hairCol: '#24202b', lash: true,
+  headScale: .88, tw: .68, torH: 1.02, legL: 1.36, sleeveW: .185, softArm: true,
+  deco: OUTFIT_DECO.apron({ apronCol: '#ee7b68', zipCol: '#f5b1a5' }),
+};
+
+const DIVERSE_CAST = { AGENT, PILOT, GROUND_CREW, DAD, GRANDMA, BUSKER, COMMUTER, TRAVELER, VENDOR, KID, TEE_ORANGE, TEE_TEAL, TEE_PURPLE_GYM, TEE_GREY_GYM, MOM_APRON };
+
+export { BO, MAX, TANNER, CLEO, CLEO_EVENING, CLEO_OUTFITS, AGENT, PILOT, GROUND_CREW, DAD, GRANDMA, BUSKER, COMMUTER, TRAVELER, VENDOR, KID, TEE_ORANGE, TEE_TEAL, TEE_PURPLE_GYM, TEE_GREY_GYM, MOM_APRON, withShortSleeve, DIVERSE_CAST };

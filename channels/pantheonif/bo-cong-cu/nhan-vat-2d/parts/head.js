@@ -2,9 +2,19 @@ import { ell, rr, crescent, shadeHex, clamp01, mix, mulb } from '../core/canvas.
 const DARK_HEAD = ['#3e3d4d', '#2a283d', '#1b1a2c'];
 const CLEO_HEAD = ['#fffdf9', '#f3eff0', '#d8d3df'];
 function headBall(c, x, y, R, palette = DARK_HEAD) {
-  const g = c.createRadialGradient(x - R * .15, y - R * .2, R * .1, x, y, R);
-  g.addColorStop(0, palette[0]); g.addColorStop(.6, palette[1]); g.addColorStop(1, palette[2]);
+  const g = c.createRadialGradient(x - R * .22, y - R * .26, R * .08, x, y, R);
+  g.addColorStop(0, palette[0]); g.addColorStop(.58, palette[1]); g.addColorStop(1, palette[2]);
   c.fillStyle = g; ell(c, x, y, R, R); c.fill();
+  // Vệt phản chiếu cung tròn mảnh bên trong rìa đón sáng giúp đầu cầu có khối 3D tự nhiên
+  c.save();
+  ell(c, x, y, R, R); c.clip();
+  c.strokeStyle = 'rgba(255,248,235,.16)';
+  c.lineWidth = Math.max(1.2, R * .035);
+  c.lineCap = 'round';
+  c.beginPath();
+  c.arc(x, y, R * .95, Math.PI * 1.05, Math.PI * 1.48);
+  c.stroke();
+  c.restore();
 }
 function face(c, x, y, R, o) {   // mặt trắng trượt trên cầu: o.look (-1..1), o.down, o.expr, o.blink (0..1)
   const ink = o.ink ?? '#f6f1e6', eyeFill = o.ink ? '#fffdfb' : ink;

@@ -5,6 +5,6 @@ export { DARK_HEAD, CLEO_HEAD, headBall, face, sweat, afro, bobHair, bunHair, pa
 export { GL, FIST_SILH, FIST_LINES, FIST_INDEX, capsule, glove, fist, holdHand, relaxHand, openHand } from './parts/hands.js';
 export { STAND, LEG_FACE, LEG_BACK, KNEE_FACE, KNEE_BACK, KNEE_BEND, KNEE_SHOE, mkKnee, legGeom, drawLeg } from './parts/legs.js';
 export { OUTFIT_DECO, drawSkirt } from './parts/outfits.js';
-export { BO, MAX, TANNER, CLEO, CLEO_OUTFITS, AGENT, PILOT, GROUND_CREW, DAD, GRANDMA, BUSKER, COMMUTER, TRAVELER, VENDOR, KID, DIVERSE_CAST } from './presets/cast.js';
+export { BO, MAX, TANNER, CLEO, CLEO_EVENING, CLEO_OUTFITS, AGENT, PILOT, GROUND_CREW, DAD, GRANDMA, BUSKER, COMMUTER, TRAVELER, VENDOR, KID, TEE_ORANGE, TEE_TEAL, TEE_PURPLE_GYM, TEE_GREY_GYM, MOM_APRON, withShortSleeve, DIVERSE_CAST } from './presets/cast.js';
 export { walkPose, walkArms, blendPose, breathe, turnValue, turnState, turnCycle, blinkWave, crowdAct, CROWD_CAM, worldToScreen, crowdLayout, BODY_POSES, poseByAngle } from './motion/acting.js';
-export { cameraDOF, windowGlass, castGroundShadow, crispRim, vignette, box3D, pillar3D, godRays, floorGrid, car3D, device3D, machine3D, spotlightBeams, bleachers, shelfPerspective, attemptBadge } from './env/scene2d.js';
+export { cameraDOF, windowGlass, castGroundShadow, crispRim, vignette, box3D, pillar3D, godRays, floorGrid, car3D, device3D, machine3D, spotlightBeams, bleachers, shelfPerspective, attemptBadge, wallBanded, doorwayLight, floorReflection, rugPerspective, plantPot, wallArt, buntingFlags, shakerCabinet, chainLinkFence, cableCord, crowdDots } from './env/scene2d.js';

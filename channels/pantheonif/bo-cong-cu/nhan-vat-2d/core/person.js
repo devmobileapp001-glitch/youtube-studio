@@ -150,7 +150,29 @@ function personBody(c, S, P) {
     const upperFn = taperFn([a.s, a.e], swS, swE);
     // Dùng flatEnd ở cổ tay trong traceTaper để không cần clip nửa mặt phẳng — vai không bao giờ bị cắt khi gập tay lên.
     c.save();
-    if (S.softArm) {
+    if (S.shortSleeve) {
+      // Áo ngắn tay: vẽ cánh tay trần (từ vai tới cổ tay) trước, rồi phủ ống tay áo ngắn lên nửa trên bắp tay
+      const skinCol = S.armSkin ?? (S.headPalette?.[2] === '#d8d3df' ? '#f4ecea' : '#1d1c2b');
+      const bareS = swS * .76, bareE = swE * .68, bareH = swH * .64;
+      const bareArm = k => {
+        traceTaper(k, a.s, a.e, bareS, bareE); k.fill();
+        traceTaper(k, a.e, a.h, bareE, bareH, true, true); k.fill();
+      };
+      c.fillStyle = armVolume(skinCol, a.s, a.h, (bareS + bareH) * .5);
+      bareArm(c);
+      const r = S.sleeveRatio ?? .48;
+      const cut = [mix(a.s[0], a.e[0], r), mix(a.s[1], a.e[1], r)];
+      const capFn = taperFn([a.s, cut], swS, swS * .9);
+      c.fillStyle = armVolume(S.sleeve, a.s, cut, swS);
+      capFn(c);
+      // Viền bóng tối mảnh ở gấu tay áo ngắn để tách tay trần khỏi ống tay
+      const uDx = cut[0] - a.s[0], uDy = cut[1] - a.s[1], uL = Math.hypot(uDx, uDy) || 1;
+      const px = -uDy / uL * swS * .44, py = uDx / uL * swS * .44;
+      c.strokeStyle = shadeHex(S.sleeve, -.26);
+      c.lineWidth = Math.max(1.5, .022 * H);
+      c.lineCap = 'round';
+      c.beginPath(); c.moveTo(cut[0] - px, cut[1] - py); c.lineTo(cut[0] + px, cut[1] + py); c.stroke();
+    } else if (S.softArm) {
       c.fillStyle = armVolume(S.sleeve, a.s, a.h, (swS + swH) * .5);
       fn(c);
     } else {
@@ -196,7 +218,7 @@ function personBody(c, S, P) {
         c.restore();
       }
     }
-    if (S.cuff) {
+    if (S.cuff && !S.shortSleeve) {
       c.save();
       traceTaper(c, a.e, a.h, swE, swH, true, true); c.clip();
       c.strokeStyle = darkAmt > 0 ? shadeHex(S.cuff, -.12 * darkAmt) : S.cuff;

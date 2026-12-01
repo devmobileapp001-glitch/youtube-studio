@@ -28,8 +28,9 @@ function castGroundShadow(c, x, y, rx, ry, lightAngle = .2, alpha = .22) {
   c.fill();
   c.restore();
 }
-function crispRim(ctx, layer, { ox = -5, oy = -2, col = '#ffecd0', backOx = 3, backOy = 1, backCol = 'rgba(175,205,255,.35)' } = {}) {
-  const tint = (dx, dy, fill) => {
+function crispRim(ctx, layer, { ox = -2.2, oy = -1, col = '#ffecd0', alpha = .78, backOx = 1.2, backOy = .5, backCol = 'rgba(175,205,255,.18)' } = {}) {
+  // Viền sáng phản chiếu mảnh, hợp lý theo hướng đèn (chuẩn 4 video mẫu: 1.8–2.5px, không quá lố)
+  const tint = (dx, dy, fill, a = 1) => {
     const tmp = document.createElement('canvas');
     tmp.width = layer.width; tmp.height = layer.height;
     const tc = tmp.getContext('2d');
@@ -37,10 +38,13 @@ function crispRim(ctx, layer, { ox = -5, oy = -2, col = '#ffecd0', backOx = 3, b
     tc.globalCompositeOperation = 'source-in';
     tc.fillStyle = fill;
     tc.fillRect(0, 0, tmp.width, tmp.height);
+    ctx.save();
+    ctx.globalAlpha = a;
     ctx.drawImage(tmp, dx, dy);
+    ctx.restore();
   };
-  if (backCol) tint(backOx, backOy, backCol);
-  tint(ox, oy, col);
+  if (backCol) tint(backOx, backOy, backCol, 1);
+  tint(ox, oy, col, alpha);
 }
 function vignette(c, W, H, strength = .36) {
   const g = c.createRadialGradient(W * .5, H * .5, Math.min(W, H) * .35, W * .5, H * .5, Math.hypot(W, H) * .56);
@@ -284,4 +288,357 @@ function attemptBadge(c, x, y, num, { label = 'ATTEMPT', bg = '#222630', fg = '#
   c.restore();
 }
 
-export { cameraDOF, windowGlass, castGroundShadow, crispRim, vignette, box3D, pillar3D, godRays, floorGrid, car3D, device3D, machine3D, spotlightBeams, bleachers, shelfPerspective, attemptBadge };
+function wallBanded(c, x, y, w, h, {
+  topCol = '#d8d2cb',
+  botCol = '#9b836b',
+  split = .64,
+  railCol = '#ede6dc',
+  baseCol = '#7a6350',
+  baseH = .055,
+  stripes = 0,
+} = {}) {
+  // Tường 2–3 dải ngang (chuẩn mẫu 1, u5): tường trên gradient + wainscoting dưới + chair rail + baseboard
+  c.save();
+  const splitY = y + h * split;
+  const gTop = c.createLinearGradient(0, y, 0, splitY);
+  gTop.addColorStop(0, shadeHex(topCol, -.06));
+  gTop.addColorStop(1, topCol);
+  c.fillStyle = gTop;
+  c.fillRect(x, y, w, h * split);
+  if (stripes > 0) {
+    c.fillStyle = 'rgba(255,255,255,.045)';
+    const sw = w / stripes;
+    for (let i = 0; i < stripes; i += 2) c.fillRect(x + i * sw, y, sw, h * split);
+  }
+  c.fillStyle = botCol;
+  c.fillRect(x, splitY, w, h * (1 - split));
+  // Nẹp ngang chair rail + bóng đổ mảnh bên dưới
+  const railH = Math.max(6, h * .022);
+  c.fillStyle = 'rgba(0,0,0,.12)';
+  c.fillRect(x, splitY + railH * .5, w, railH * .7);
+  c.fillStyle = railCol;
+  c.fillRect(x, splitY - railH * .5, w, railH);
+  // Chân tường baseboard + gờ sáng trên
+  const bh = Math.max(12, h * baseH);
+  c.fillStyle = baseCol;
+  c.fillRect(x, y + h - bh, w, bh);
+  c.fillStyle = shadeHex(baseCol, .16);
+  c.fillRect(x, y + h - bh, w, Math.max(3, bh * .16));
+  c.restore();
+}
+
+function doorwayLight(c, x, y, w, h, {
+  hallCol = '#f7e6bf',
+  doorCol = '#7a5a43',
+  openRatio = .52,
+  beamSpread = .85,
+  beamLen = 190,
+  dustCount = 12,
+  seed = 1,
+} = {}) {
+  // Cửa mở hé lộ hành lang sáng + cạnh dày cánh cửa + vệt sáng hắt chéo trên sàn + hạt bụi (chuẩn mẫu 1)
+  c.save();
+  const frameW = Math.max(6, w * .045);
+  c.fillStyle = shadeHex(doorCol, -.28);
+  c.fillRect(x - frameW, y - frameW, w + frameW * 2, h + frameW);
+  c.fillStyle = hallCol;
+  c.fillRect(x, y, w, h);
+  // Vệt sáng hình thang hắt xuống sàn
+  const bg = c.createLinearGradient(x, y + h, x + w * beamSpread, y + h + beamLen);
+  bg.addColorStop(0, 'rgba(255,244,210,.34)');
+  bg.addColorStop(1, 'rgba(255,244,210,0)');
+  c.fillStyle = bg;
+  c.beginPath();
+  c.moveTo(x + w * (1 - openRatio) * .25, y + h);
+  c.lineTo(x + w, y + h);
+  c.lineTo(x + w * (1 + beamSpread), y + h + beamLen);
+  c.lineTo(x - w * beamSpread * .25, y + h + beamLen);
+  c.closePath();
+  c.fill();
+  // Cánh cửa mở nghiêng có cạnh dày sáng
+  const dw = w * openRatio;
+  c.fillStyle = doorCol;
+  c.beginPath();
+  c.moveTo(x, y); c.lineTo(x + dw, y + h * .03);
+  c.lineTo(x + dw, y + h * .97); c.lineTo(x, y + h);
+  c.closePath(); c.fill();
+  c.fillStyle = shadeHex(doorCol, .22);
+  c.fillRect(x + dw - 4, y + h * .03, 5, h * .94);
+  // Hạt bụi lơ lửng trong luồng sáng
+  c.fillStyle = 'rgba(255,250,230,.45)';
+  for (let i = 0; i < dustCount; i++) {
+    const px = x + ((i * 37 + seed * 13) % 97) / 97 * w;
+    const py = y + h * .18 + ((i * 53 + seed * 7) % 83) / 83 * h * .75;
+    ell(c, px, py, 1.5 + (i % 3) * .8, 1.5 + (i % 3) * .8);
+    c.fill();
+  }
+  c.restore();
+}
+
+function floorReflection(c, floorY, H, drawReflectedFn, { alpha = .12, scaleY = .55 } = {}) {
+  // Phản chiếu dọc mềm trên sàn bóng hành lang/sân bay/phòng khách (chuẩn mẫu 1, u4, u5)
+  c.save();
+  c.beginPath();
+  c.rect(0, floorY, 4000, Math.max(0, H - floorY));
+  c.clip();
+  c.translate(0, floorY * (1 + scaleY));
+  c.scale(1, -scaleY);
+  c.globalAlpha = alpha;
+  drawReflectedFn(c);
+  c.restore();
+}
+
+function rugPerspective(c, cx, y, topW, botW, h, {
+  col = '#d8cbb8',
+  borderCol = '#355c4a',
+  diamondCol = '#b57b4c',
+  fringe = true,
+} = {}) {
+  // Thảm hình thang theo phối cảnh 1 điểm tụ + họa tiết thoi + tua rua 2 bên (chuẩn mẫu 1, u5)
+  c.save();
+  const quad = (inset, fill) => {
+    const tw = topW * (1 - inset), bw = botW * (1 - inset);
+    const iy = y + h * inset * .45, ih = h * (1 - inset * .9);
+    c.fillStyle = fill;
+    c.beginPath();
+    c.moveTo(cx - tw * .5, iy); c.lineTo(cx + tw * .5, iy);
+    c.lineTo(cx + bw * .5, iy + ih); c.lineTo(cx - bw * .5, iy + ih);
+    c.closePath(); c.fill();
+  };
+  quad(0, borderCol);
+  quad(.07, col);
+  // Họa tiết thoi thu nhỏ theo chiều sâu
+  c.fillStyle = diamondCol;
+  const rows = 4, cols = 6;
+  for (let r = 0; r < rows; r++) {
+    const v = (r + .5) / rows;
+    const ry = y + h * (.14 + v * .72);
+    const rw = mix(topW, botW, v) * .72;
+    const sz = mix(8, 16, v);
+    for (let k = 0; k < cols; k++) {
+      const u = (k + .5) / cols - .5;
+      const rx = cx + u * rw;
+      c.beginPath();
+      c.moveTo(rx, ry - sz * .55); c.lineTo(rx + sz, ry);
+      c.lineTo(rx, ry + sz * .55); c.lineTo(rx - sz, ry);
+      c.closePath(); c.fill();
+    }
+  }
+  if (fringe) {
+    c.strokeStyle = 'rgba(245,240,230,.75)';
+    c.lineWidth = 2;
+    for (let i = 1; i <= 8; i++) {
+      const t = i / 9;
+      const fy = y + h * t;
+      const hw = mix(topW, botW, t) * .5;
+      c.beginPath();
+      c.moveTo(cx - hw, fy); c.lineTo(cx - hw - 10, fy);
+      c.moveTo(cx + hw, fy); c.lineTo(cx + hw + 10, fy);
+      c.stroke();
+    }
+  }
+  c.restore();
+}
+
+function plantPot(c, x, y, scale = 1, { potCol = '#d9d3cb', bandCol = '#5fa382', leafCol = '#66a856' } = {}) {
+  // Chậu cây nội thất chuẩn: chậu hình thang có đai + lá oval nhiều sắc độ + cuống cong (chuẩn mẫu 1, u5)
+  c.save();
+  c.translate(x, y);
+  c.scale(scale, scale);
+  castGroundShadow(c, 0, 2, 34, 8, 0, .2);
+  // Cuống & lá (vẽ lá sau tối hơn trước)
+  const leaves = [
+    [-26, -120, 14, 22, -.4, -.16], [24, -126, 14, 22, .35, -.14],
+    [-16, -158, 15, 24, -.2, 0], [16, -162, 15, 24, .22, .05],
+    [0, -182, 16, 25, 0, .12], [-34, -88, 13, 20, -.6, .08], [32, -92, 13, 20, .55, .10],
+  ];
+  c.strokeStyle = shadeHex(leafCol, -.25); c.lineWidth = 3;
+  for (const [lx, ly] of leaves) {
+    c.beginPath(); c.moveTo(0, -52); c.quadraticCurveTo(lx * .4, ly * .55, lx, ly); c.stroke();
+  }
+  for (const [lx, ly, rx, ry, rot, shade] of leaves) {
+    c.save(); c.translate(lx, ly); c.rotate(rot);
+    c.fillStyle = shadeHex(leafCol, shade);
+    ell(c, 0, 0, rx, ry); c.fill();
+    c.restore();
+  }
+  // Chậu hình thang + đai trang trí
+  c.fillStyle = potCol;
+  c.beginPath(); c.moveTo(-26, -54); c.lineTo(26, -54); c.lineTo(19, 0); c.lineTo(-19, 0); c.closePath(); c.fill();
+  c.fillStyle = bandCol;
+  c.beginPath(); c.moveTo(-23, -34); c.lineTo(23, -34); c.lineTo(21, -20); c.lineTo(-21, -20); c.closePath(); c.fill();
+  c.fillStyle = shadeHex(potCol, .08);
+  rr(c, -29, -60, 58, 9, 3); c.fill();
+  c.restore();
+}
+
+function wallArt(c, x, y, w, h, { frameCol = '#3b3742', matCol = '#f4f0e8', kind = 'landscape', bgCol = '#2b4a5e', accentCol = '#e6a345' } = {}) {
+  // Khung tranh có bo matting dày + tranh tối giản + bóng đổ mảnh (chuẩn mẫu 1, u5)
+  c.save();
+  c.fillStyle = 'rgba(0,0,0,.14)';
+  c.fillRect(x + 3, y + 5, w, h);
+  c.fillStyle = frameCol;
+  c.fillRect(x, y, w, h);
+  const pad = Math.max(5, Math.min(w, h) * .08);
+  c.fillStyle = matCol;
+  c.fillRect(x + pad, y + pad, w - pad * 2, h - pad * 2);
+  const mp = pad * 2.2;
+  const ix = x + mp, iy = y + mp, iw = w - mp * 2, ih = h - mp * 2;
+  c.save();
+  c.beginPath(); c.rect(ix, iy, iw, ih); c.clip();
+  if (kind === 'abstract') {
+    c.fillStyle = '#faf7f2'; c.fillRect(ix, iy, iw, ih);
+    c.fillStyle = accentCol; ell(c, ix + iw * .38, iy + ih * .52, iw * .2, iw * .2); c.fill();
+    c.fillStyle = '#c43e63'; ell(c, ix + iw * .62, iy + ih * .56, iw * .22, iw * .22); c.fill();
+  } else {
+    c.fillStyle = bgCol; c.fillRect(ix, iy, iw, ih);
+    c.fillStyle = accentCol; ell(c, ix + iw * .62, iy + ih * .34, iw * .15, iw * .15); c.fill();
+    c.fillStyle = shadeHex(bgCol, .25);
+    c.beginPath(); c.moveTo(ix, iy + ih); c.lineTo(ix + iw * .38, iy + ih * .52); c.lineTo(ix + iw * .72, iy + ih); c.closePath(); c.fill();
+    c.fillStyle = shadeHex(bgCol, -.15);
+    c.beginPath(); c.moveTo(ix + iw * .35, iy + ih); c.lineTo(ix + iw * .76, iy + ih * .46); c.lineTo(ix + iw, iy + ih); c.closePath(); c.fill();
+  }
+  c.restore();
+  c.restore();
+}
+
+function buntingFlags(c, x1, y1, x2, y2, { count = 14, sag = 24, cols = ['#d95f59', '#67a89a', '#f0c45d'], cordCol = '#5c524a' } = {}) {
+  // Dây cờ tam giác treo võng nhẹ cho cửa hàng, nhà trẻ, hội trường (chuẩn mẫu 1, u4, u5)
+  c.save();
+  const mx = (x1 + x2) * .5, my = (y1 + y2) * .5 + sag;
+  const pt = t => ({
+    x: (1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * mx + t * t * x2,
+    y: (1 - t) * (1 - t) * y1 + 2 * (1 - t) * t * my + t * t * y2,
+  });
+  c.strokeStyle = cordCol; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo(mx, my, x2, y2); c.stroke();
+  for (let i = 0; i < count; i++) {
+    const a = pt(i / count), b = pt((i + .78) / count);
+    const cx = (a.x + b.x) * .5, cy = (a.y + b.y) * .5 + Math.hypot(b.x - a.x, b.y - a.y) * 1.15;
+    c.fillStyle = cols[i % cols.length];
+    c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(cx, cy); c.closePath(); c.fill();
+  }
+  c.restore();
+}
+
+function shakerCabinet(c, x, y, w, h, {
+  col = '#2d5c46',
+  counterCol = '#ebe3d5',
+  handleCol = '#d8dee6',
+  doors = 2,
+  hasCounter = true,
+  isUpper = false,
+} = {}) {
+  // Tủ bếp / tủ y tế kiểu Shaker (chuẩn u5, mẫu 1): mặt đá nhô + bóng đổ ngang + cánh panel lõm + tay nắm
+  c.save();
+  c.fillStyle = col;
+  c.fillRect(x, y, w, h);
+  const topPad = hasCounter && !isUpper ? Math.max(12, h * .09) : 0;
+  const dw = w / doors;
+  const gap = Math.max(4, dw * .045);
+  for (let i = 0; i < doors; i++) {
+    const dx = x + i * dw + gap, dy = y + topPad + gap;
+    const pw = dw - gap * 2, ph = h - topPad - gap * 2;
+    c.fillStyle = shadeHex(col, .08);
+    c.fillRect(dx, dy, pw, ph);
+    const inset = Math.max(6, Math.min(pw, ph) * .12);
+    c.fillStyle = shadeHex(col, -.08);
+    c.fillRect(dx + inset, dy + inset, pw - inset * 2, ph - inset * 2);
+    // Tay nắm
+    c.fillStyle = handleCol;
+    if (isUpper) {
+      rr(c, dx + pw - inset * .85, dy + ph - inset * 2.2, 4, inset * 1.4, 2);
+    } else {
+      rr(c, dx + pw * .36, dy + inset * .45, pw * .28, 4, 2);
+    }
+    c.fill();
+  }
+  if (hasCounter && !isUpper) {
+    const ch = Math.max(10, h * .065);
+    c.fillStyle = 'rgba(0,0,0,.18)';
+    c.fillRect(x - 4, y + ch, w + 8, 5);
+    c.fillStyle = counterCol;
+    c.fillRect(x - 6, y, w + 12, ch);
+  }
+  c.restore();
+}
+
+function chainLinkFence(c, x, y, w, h, {
+  wireCol = 'rgba(255,255,255,.24)',
+  postCol = '#7a8291',
+  wallCol = '#5c6678',
+  step = 18,
+  posts = 4,
+} = {}) {
+  // Hàng rào lưới thép ô trám 45° + cột trụ + tường chân (chuẩn mẫu 1 sân bóng / trường học)
+  c.save();
+  const wallH = Math.max(14, h * .14);
+  const netH = h - wallH;
+  c.save();
+  c.beginPath(); c.rect(x, y, w, netH); c.clip();
+  c.strokeStyle = wireCol; c.lineWidth = 1.4;
+  c.beginPath();
+  for (let d = -netH; d < w + netH; d += step) {
+    c.moveTo(x + d, y); c.lineTo(x + d + netH, y + netH);
+    c.moveTo(x + d + netH, y); c.lineTo(x + d, y + netH);
+  }
+  c.stroke();
+  c.restore();
+  // Thanh ngang trên + tường bê tông chân rào
+  c.fillStyle = shadeHex(postCol, .12);
+  c.fillRect(x, y, w, 5);
+  c.fillStyle = wallCol;
+  c.fillRect(x, y + netH, w, wallH);
+  c.fillStyle = shadeHex(wallCol, .16);
+  c.fillRect(x, y + netH, w, 4);
+  for (let i = 0; i <= posts; i++) {
+    const px = x + (i / posts) * w - 4;
+    c.fillStyle = postCol;
+    c.fillRect(px, y - 4, 8, h + 4);
+  }
+  c.restore();
+}
+
+function cableCord(c, x1, y1, x2, y2, { sagY = 90, col = '#2a2e38', plugCol = '#e6ebf2', width = 3.5 } = {}) {
+  // Dây sạc / dây điện rủ võng tự nhiên + đầu phích cắm bo tròn (chuẩn u4 sân bay)
+  c.save();
+  const floorY = Math.max(y1, y2) + sagY;
+  c.strokeStyle = col; c.lineWidth = width; c.lineCap = 'round';
+  c.beginPath();
+  c.moveTo(x1, y1);
+  c.bezierCurveTo(x1 + (x2 - x1) * .22, floorY, x1 + (x2 - x1) * .78, floorY, x2, y2);
+  c.stroke();
+  c.fillStyle = plugCol;
+  rr(c, x1 - 5, y1 - 6, 10, 12, 3); c.fill();
+  rr(c, x2 - 5, y2 - 6, 10, 12, 3); c.fill();
+  c.restore();
+}
+
+function crowdDots(c, x, y, w, h, {
+  rows = 7,
+  cols = 42,
+  palette = ['#d95f59', '#f0b840', '#4a90d9', '#67a89a', '#8e6bbf', '#e08b4f'],
+  headCol = '#1c1f2b',
+  seed = 1,
+} = {}) {
+  // Đám đông khán đài quy mô lớn: chấm đầu + vai bo tròn thu nhỏ dần theo tầng (chuẩn mẫu 1 sân vận động)
+  c.save();
+  for (let r = 0; r < rows; r++) {
+    const t = r / Math.max(1, rows - 1);
+    const ry = y + t * h;
+    const sz = mix(4.5, 9.5, t);
+    const step = w / cols;
+    for (let k = 0; k < cols; k++) {
+      const jitter = ((r * 31 + k * 17 + seed * 11) % 9 - 4) * .8;
+      const cx = x + (k + .5) * step + jitter;
+      const cy = ry + ((r * 13 + k * 7) % 5 - 2);
+      c.fillStyle = palette[(r * 7 + k * 3 + seed) % palette.length];
+      rr(c, cx - sz * .62, cy, sz * 1.24, sz * 1.05, sz * .38); c.fill();
+      c.fillStyle = headCol;
+      ell(c, cx, cy - sz * .26, sz * .36, sz * .36); c.fill();
+    }
+  }
+  c.restore();
+}
+
+export { cameraDOF, windowGlass, castGroundShadow, crispRim, vignette, box3D, pillar3D, godRays, floorGrid, car3D, device3D, machine3D, spotlightBeams, bleachers, shelfPerspective, attemptBadge, wallBanded, doorwayLight, floorReflection, rugPerspective, plantPot, wallArt, buntingFlags, shakerCabinet, chainLinkFence, cableCord, crowdDots };
