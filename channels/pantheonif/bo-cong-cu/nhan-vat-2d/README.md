@@ -119,6 +119,19 @@ Các luật tay, đạo cụ, chuyển động và chi tiết thân áo dùng ch
   - Dùng `crispRim` mảnh thay vì viền hào quang dày khi nhiều nhân vật chồng lớp sát nhau.
 - **Cá tính riêng của quần chúng (`crowdAct`):** ở trạng thái bình thường, mỗi nhân vật quần chúng phải có hành động, tư thế, nhịp chớp mắt và biểu cảm/cá tính riêng biệt đúng với vai và bối cảnh (không đồng loạt một kiểu). **Chỉ khi cảnh cần hiệu ứng đám đông** (biến cố, thông báo, cao trào thu hút chung) mới đồng bộ hướng nhìn/hành động hoặc tạo phản ứng lệch pha theo khoảng cách (`eventTime`, `dist`).
 
+## 5d. GÓC NHÌN TỪ PHÍA SAU (`back: true`) & QUY TẮC NGỒI KHÔNG CHỒNG CHÉO / CẮT VẬT THỂ
+- **Góc nhìn từ phía sau (`back: true` hoặc `facing: 'back'`):**
+  - `person(c, S, { ...pose, back: true, turn })` hỗ trợ cả nhìn thẳng sau lưng (`turn: 0`) lẫn nhìn 3/4 sau vai (`turn: -0.7..0.7`), tự ẩn nét mặt (`headBack` mặc định theo `back`), chuyển đường viền ngực sang phom lưng phẳng, thay chi tiết trước ngực (khóa kéo, cúc, cà vạt, chữ B, túi trước) bằng chi tiết mặt sau đúng từng preset (mũ hoodie rủ lưng cho `MAX`, quai nón snapback sau đầu cho `TANNER`/`VENDOR`, cầu vai 4 vạch cho `PILOT`, dây nơ tạp dề cho `VENDOR`, dây đeo chéo cho `TRAVELER`, khăn choàng sau gáy cho `BUSKER`, sọc phản quang cho `GROUND_CREW`, bo sọc cam cho `BO`).
+  - **Thứ tự lớp ở mặt sau:** Chân vẽ trước thân (để gấu áo khoác/váy che đúng phần hông); tay đưa ra trước ngực bị thân che, còn tay buông cạnh hông/đưa ra sau hiện rõ; tóc & phụ kiện đầu (`drawBackViewHair`) vẽ SAU thân & `headBall` để tóc dài gợn sóng (`CLEO`) + kẹp hoa hồng, tóc `bob`, `afro`, `beanie`, `bun`, `puffs` che kín đỉnh đầu, gáy và rủ tự nhiên trên lưng. Giày chuyển sang dáng vòm gót & đế sau (`heelBlend`) thay vì nhô mũi sang ngang. Xem [cast-back-view.png](tham-chieu/cast-back-view.png).
+- **Quy tắc ngồi lên ghế, bàn không chồng chéo / không cắt vật thể (`sitPose`, `chair3D`, `table3D`, `sitFit`, `drawSeated`):**
+  1. **Neo đáy hông vào mặt đệm (`seatY`):** Khi truyền `seatY` (hoặc dùng `sitPose(S, { seatHeight, groundY })`), `legGeom` khóa đáy đùi khít mặt trên đệm ghế (không để nhân vật tự tụt xuyên đệm hoặc lơ lửng). Góc gối & cổ chân tự giải theo chiều cao ghế để đế giày chạm đúng `groundY` (ghế thấp tự nâng nhẹ gối; ghế cao buông thẳng không xuyên sàn).
+  2. **Kiểm tra khoảng hở bàn (`sitFit`):** Mặt dưới yếm/cạnh bàn bắt buộc cao hơn đỉnh đùi/váy khi ngồi ít nhất `0.04H` (`minTableUnderY`; nhân vật mặc váy cộng `0.05H` để phần váy phồng không đâm vào mặt bàn). Với bàn hở gầm (`!closedFront`), đầu gối và cẳng chân lọt gọn vào khoảng giữa 2 chân bàn; với bục/quầy kín (`closedFront: true`), tự đẩy ghế ra ngoài đủ tầm duỗi gối (`kneeReach + .18H`).
+  3. **Bắt buộc tách lớp 3D khi vẽ người + ghế + bàn (không vẽ gộp 1 lượt):** Dùng `drawSeated(ctx, S, pose, { chair, table, relation, side, handsOnTable, rim })` hoặc tự tách lớp đúng góc nhìn:
+     - *Nhìn trước / 3-4 / ngang không có bàn:* `chair3D('back')` → `person` → `chair3D('front')` (tay vịn).
+     - *Ngồi nhìn từ phía sau (`back: true`):* `table3D('all')` (nếu ngồi trước bàn) → `chair3D('back')` (chân & đệm ghế) → `person` → `chair3D('front')` (tựa lưng ghế vẽ **ĐÈ** lên lưng dưới/hông để người ngồi lọt trong lòng ghế, không bị đùi/mông đè lên tựa ghế).
+     - *Ngồi sau hoặc cạnh bàn có đặt tay lên bàn (`handsOnTable: true`):* `chair3D('back')` → `table3D('under')` (chân bàn xa) → `person` → `chair3D('front')` → `table3D('top')` (mặt bàn che đùi & chân) → `drawArmsOver(..., { forearmOnly: true })` (vẽ riêng cẳng tay + bàn tay đặt trên mặt bàn) → `table3D('props')` (đồ vật trên mặt bàn như màn hình laptop).
+  4. **Váy khi ngồi chính diện & sau lưng (`drawSkirt`):** Khi `absT < .28`, váy tự chuyển sang dáng phồng đối xứng che kín 2 đầu gối và hông thay vì vồng lệch sang 1 bên. Xem [sit-no-clip-check.png](tham-chieu/sit-no-clip-check.png).
+
 ## 6. Dàn nhân vật (màu, đồ)
 | Nhân vật | Đồ | Tóc / đầu | Ghi chú |
 |---|---|---|---|

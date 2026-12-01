@@ -1,5 +1,7 @@
-import { ell, rr, mix, shadeHex } from '../core/canvas.js';
+import { ell, rr, mix, shadeHex, clamp01, mkC, doubleRim } from '../core/canvas.js';
 import { drawVehicle } from './vehicles.js';
+import { person } from '../core/person.js';
+import { sitPose } from '../parts/legs.js';
 function cameraDOF(c, blurPx, drawFn) {
   c.save();
   if (blurPx > 0) c.filter = `blur(${blurPx}px)`;
@@ -792,4 +794,302 @@ function ambientOcclusion(c, x, y, w, h, { dir = 'down', alpha = .18 } = {}) {
   c.restore();
 }
 
-export { cameraDOF, windowGlass, castGroundShadow, crispRim, vignette, box3D, pillar3D, godRays, floorGrid, car3D, device3D, machine3D, spotlightBeams, bleachers, shelfPerspective, attemptBadge, wallBanded, doorwayLight, floorReflection, rugPerspective, plantPot, wallArt, buntingFlags, shakerCabinet, chainLinkFence, cableCord, crowdDots, teleportRings, dustPuffs, statusPill, backsplashTiles, wallShelfProps, curtainWindow, wallClock, wallSwitch, ambientOcclusion };
+// ───────── GHẾ & BÀN 3D + HỆ THỐNG NGỒI KHÔNG CHỒNG CHÉO / KHÔNG CẮT VẬT THỂ ─────────
+function chair3D(c, x, groundY, H, {
+  seatH = .72 * H, seatW = .92 * H, backH = .96 * H,
+  dir = 1, back = false, turn = dir,
+  col = '#525d78', frameCol = '#2a2f3d',
+  armrest = false, layer = 'all',
+} = {}) {
+  const seatY = groundY - seatH;
+  const seatT = .10 * H, legW = .065 * H, absT = Math.abs(turn);
+  const f = turn === 0 ? (dir || 1) : Math.sign(turn);
+  const halfW = mix(seatW * .56, seatW * .48, absT);
+  const sL = x - halfW, sR = x + halfW;
+  // Khi quay lưng (back) giữ tựa lưng bản rộng sau lưng đến 3/4 sâu (absT < .68) để che đúng hông/eo.
+  const backSide = absT < (back ? .68 : .42) ? 0 : -f;
+  const backShift = backSide === 0 ? (-turn * halfW * .25) : 0;
+  const backX = backSide === 0 ? x + backShift : (backSide < 0 ? sL + legW * .4 : sR - legW * .4);
+  const backTopY = seatY - backH;
+  const isoY = .07 * H;
+
+  const drawLegs = (which) => {
+    c.save();
+    for (const [lx, isBackLeg, drop] of [
+      [sL + legW * .8, true, -isoY * .4],
+      [sR - legW * .8, false, 0],
+    ]) {
+      if (which === 'backOnly' && !isBackLeg) continue;
+      if (which === 'frontOnly' && isBackLeg) continue;
+      c.fillStyle = shadeHex(frameCol, isBackLeg ? -.14 : .04);
+      rr(c, lx - legW * .5, seatY + seatT * .5, legW, groundY - seatY - seatT * .5 + drop, legW * .35);
+      c.fill();
+    }
+    c.restore();
+  };
+
+  const drawSeat = () => {
+    c.save();
+    // Đệm mặt trên sáng hơn
+    c.fillStyle = shadeHex(col, .12);
+    rr(c, sL, seatY - isoY * .45, sR - sL, seatT * .65 + isoY * .45, .04 * H);
+    c.fill();
+    // Mặt đứng trước tối hơn tạo khối 3D
+    c.fillStyle = shadeHex(col, -.18);
+    rr(c, sL, seatY + seatT * .35, sR - sL, seatT * .72, .035 * H);
+    c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.16)'; c.lineWidth = Math.max(1, .012 * H);
+    c.beginPath(); c.moveTo(sL + .05 * H, seatY - isoY * .32); c.lineTo(sR - .05 * H, seatY - isoY * .32); c.stroke();
+    c.restore();
+  };
+
+  const drawBackrest = () => {
+    c.save();
+    if (backSide === 0) {
+      // Nhìn thẳng chính diện hoặc 3/4 sau lưng: tựa ghế bản rộng theo lưng nhân vật
+      const bw = seatW * mix(.84, .68, absT), bx0 = backX - bw * .5;
+      c.fillStyle = shadeHex(frameCol, -.06);
+      for (const sx of [bx0 + bw * .18, bx0 + bw * .82]) {
+        rr(c, sx - legW * .45, backTopY + .24 * H, legW * .9, seatY - backTopY - .2 * H, legW * .3); c.fill();
+      }
+      const g = c.createLinearGradient(bx0, backTopY, bx0 + bw, seatY);
+      g.addColorStop(0, shadeHex(col, back ? .08 : .02));
+      g.addColorStop(1, shadeHex(col, -.22));
+      c.fillStyle = g;
+      rr(c, bx0, backTopY, bw, backH * .68, .08 * H); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.20)'; c.lineWidth = Math.max(1, .014 * H);
+      c.beginPath(); c.moveTo(bx0 + .08 * H, backTopY + .03 * H); c.lineTo(bx0 + bw - .08 * H, backTopY + .03 * H); c.stroke();
+    } else {
+      // Nghiêng / ngang: cột tựa đứng sát sau lưng nhân vật
+      const postW = .12 * H, px = backX - postW * .5;
+      c.fillStyle = shadeHex(frameCol, -.08);
+      rr(c, px + backSide * .02 * H, seatY - .3 * H, postW * .7, .35 * H, .03 * H); c.fill();
+      const bg = c.createLinearGradient(px - postW, backTopY, px + postW, seatY);
+      bg.addColorStop(0, shadeHex(col, .14)); bg.addColorStop(1, shadeHex(col, -.22));
+      c.fillStyle = bg;
+      rr(c, px - postW * .25, backTopY, postW * 1.4, backH * .76, .06 * H); c.fill();
+    }
+    c.restore();
+  };
+
+  const drawArmrest = () => {
+    if (!armrest) return;
+    c.save();
+    const armY = seatY - .28 * H;
+    c.fillStyle = shadeHex(frameCol, .08);
+    rr(c, x - seatW * .38, armY, seatW * .76, .075 * H, .035 * H); c.fill();
+    rr(c, x + f * seatW * .16, armY, .07 * H, seatY - armY + .04 * H, .03 * H); c.fill();
+    c.restore();
+  };
+
+  if (layer === 'all' || layer === 'back') {
+    castGroundShadow(c, x, groundY + .02 * H, halfW * 1.15, .07 * H, .15, .24);
+    if (!back) {
+      drawLegs('all');
+      drawBackrest();
+      drawSeat();
+    } else {
+      // Nhìn từ sau lưng: chân trước & đệm ghế nằm dưới/sau nhân vật; tựa ghế nằm ở lớp front
+      drawLegs('all');
+      drawSeat();
+    }
+  }
+  if (layer === 'all' || layer === 'front') {
+    if (back) drawBackrest();
+    else drawArmrest();
+  }
+  return { seatY, groundY, seatH, seatW, leftX: sL, rightX: sR, backX };
+}
+
+function tableMetrics(x, groundY, H, {
+  w = 1.9 * H, height = 1.10 * H, topThick = .085 * H, apronH = .07 * H,
+  depth = .18 * H, dy = -.11 * H, closedFront = false,
+} = {}) {
+  const surfaceY = groundY - height;
+  const topY = surfaceY + dy;
+  const underY = surfaceY + topThick + apronH;
+  const legW = .075 * H;
+  return {
+    x, groundY, w, height, topThick, apronH, depth, dy, closedFront,
+    surfaceY, topY, underY,
+    leftX: x - w * .5, rightX: x + w * .5,
+    innerLeftX: x - w * .5 + legW * 1.25, innerRightX: x + w * .5 - legW * 1.25,
+    legW,
+  };
+}
+
+function table3D(c, x, groundY, H, opts = {}) {
+  const {
+    col = '#9a7859', apronCol, legCol,
+    layer = 'all', topProps = null, drawProps = true,
+  } = opts;
+  const m = tableMetrics(x, groundY, H, opts);
+  const lCol = legCol ?? shadeHex(col, -.26);
+  const aCol = apronCol ?? shadeHex(col, -.18);
+
+  if (layer === 'all' || layer === 'under') {
+    c.save();
+    castGroundShadow(c, x + m.depth * .35, groundY + .02 * H, m.w * .54, .08 * H, .1, .22);
+    // Hai chân bàn phía xa (vẽ trước chân người để đầu gối chui xuống gầm không bị cắt)
+    c.fillStyle = shadeHex(lCol, -.16);
+    for (const lx of [m.leftX + m.legW * .4 + m.depth, m.rightX - m.legW * 1.4 + m.depth]) {
+      rr(c, lx, m.topY + m.topThick, m.legW, m.groundY - m.topY - m.topThick + m.dy * .35, m.legW * .25);
+      c.fill();
+    }
+    if (m.closedFront) {
+      c.fillStyle = shadeHex(col, -.28);
+      c.fillRect(m.leftX + m.depth * .5, m.surfaceY + m.topThick, m.w, m.groundY - m.surfaceY - m.topThick);
+    }
+    c.restore();
+  }
+
+  if (layer === 'all' || layer === 'top') {
+    c.save();
+    // Hai chân bàn phía gần
+    c.fillStyle = lCol;
+    for (const lx of [m.leftX + m.legW * .35, m.rightX - m.legW * 1.35]) {
+      rr(c, lx, m.surfaceY + m.topThick * .6, m.legW, m.groundY - m.surfaceY - m.topThick * .6, m.legW * .25);
+      c.fill();
+    }
+    // Thanh yếm bàn
+    c.fillStyle = aCol;
+    c.fillRect(m.leftX + m.legW * .3, m.surfaceY + m.topThick, m.w - m.legW * .6, m.apronH);
+    // Cạnh phải chiều sâu
+    c.fillStyle = shadeHex(col, -.20);
+    c.beginPath();
+    c.moveTo(m.rightX, m.surfaceY); c.lineTo(m.rightX + m.depth, m.topY);
+    c.lineTo(m.rightX + m.depth, m.topY + m.topThick); c.lineTo(m.rightX, m.surfaceY + m.topThick);
+    c.closePath(); c.fill();
+    // Mặt trên bàn (sáng nhất)
+    c.fillStyle = shadeHex(col, .14);
+    c.beginPath();
+    c.moveTo(m.leftX, m.surfaceY); c.lineTo(m.leftX + m.depth, m.topY);
+    c.lineTo(m.rightX + m.depth, m.topY); c.lineTo(m.rightX, m.surfaceY);
+    c.closePath(); c.fill();
+    // Cạnh đứng phía trước
+    c.fillStyle = col;
+    rr(c, m.leftX, m.surfaceY, m.w, m.topThick, .016 * H); c.fill();
+    c.strokeStyle = 'rgba(255,250,238,.25)'; c.lineWidth = Math.max(1, .012 * H);
+    c.beginPath(); c.moveTo(m.leftX + .03 * H, m.surfaceY + .008 * H); c.lineTo(m.rightX - .03 * H, m.surfaceY + .008 * H); c.stroke();
+    if (topProps && drawProps) topProps(c, m);
+    c.restore();
+  }
+  if (layer === 'props' && topProps) {
+    c.save(); topProps(c, m); c.restore();
+  }
+  return m;
+}
+
+// Kiểm tra và tự hiệu chỉnh tọa độ ngồi/ghế/bàn để đùi không cắt mặt bàn, chân không đâm chân bàn/sàn.
+function sitFit(S, {
+  x, groundY, seatH, turn, f = 1, back = false,
+  chair = {}, table = null, side = null, relation = null,
+} = {}) {
+  const effH = S.H * (S.sizeScale ?? 1);
+  const sit = sitPose(S, { seatHeight: seatH, groundY });
+  const tDir = turn !== undefined ? turn : f;
+  const rel = relation ?? (side ? `side-${side}` : (table ? (back ? 'front' : 'behind') : 'solo'));
+  let charX = x, adjustedTable = table ? { ...table } : null;
+  let clampedTable = false, clampedGap = false;
+
+  if (adjustedTable) {
+    // 1. Bảo đảm gầm bàn luôn cao hơn mặt trên đùi/váy ít nhất 0.04H
+    const topThick = adjustedTable.topThick ?? .085 * effH;
+    const apronH = adjustedTable.apronH ?? .07 * effH;
+    const curHeight = adjustedTable.height ?? 1.10 * effH;
+    const curUnderY = groundY - curHeight + topThick + apronH;
+    if (curUnderY > sit.minTableUnderY) {
+      adjustedTable.height = groundY - (sit.minTableUnderY - topThick - apronH);
+      clampedTable = true;
+    }
+    const tm = tableMetrics(adjustedTable.x, groundY, effH, adjustedTable);
+    if (rel === 'side-left' || rel === 'side-right') {
+      const sDir = rel === 'side-left' ? 1 : -1;
+      const bodyHalf = ((S.tw ?? .68) * .5 + .06) * effH;
+      const maxOverlapUnder = tm.closedFront
+        ? -(sit.kneeReach + .18 * effH)
+        : Math.min(.22 * effH, tm.w * .28);
+      if (sDir > 0) {
+        const safeX = tm.leftX - bodyHalf + (tm.closedFront ? -(sit.kneeReach - bodyHalf + .18 * effH) : maxOverlapUnder * .25);
+        if (charX > safeX) { charX = safeX; clampedGap = true; }
+      } else {
+        const safeX = tm.rightX + bodyHalf - (tm.closedFront ? -(sit.kneeReach - bodyHalf + .18 * effH) : maxOverlapUnder * .25);
+        if (charX < safeX) { charX = safeX; clampedGap = true; }
+      }
+    }
+    return {
+      x: charX, chairX: charX, groundY, sit, relation: rel,
+      table: adjustedTable, tableMetrics: tableMetrics(adjustedTable.x, groundY, effH, adjustedTable),
+      clampedTable, clampedGap, tDir,
+    };
+  }
+  return { x: charX, chairX: charX, groundY, sit, relation: rel, table: null, tableMetrics: null, clampedTable: false, clampedGap: false, tDir };
+}
+
+// Vẽ trọn vẹn người ngồi + ghế + bàn (tùy chọn) theo đúng thứ tự lớp 3D, hỗ trợ tay đặt lên mặt bàn & viền rim.
+function drawSeated(ctx, S, pose, {
+  chair = {}, table = null, relation = null, side = null,
+  handsOnTable = false, rim = 'crisp', rimOpts = {},
+} = {}) {
+  const effH = S.H * (S.sizeScale ?? 1);
+  const back = Boolean(pose.back || pose.facing === 'back' || pose.view === 'back');
+  const fit = sitFit(S, {
+    x: pose.x, groundY: pose.groundY ?? pose.y, seatH: chair.seatH,
+    turn: pose.turn, f: pose.f ?? 1, back, chair, table, side, relation,
+  });
+  const charPose = {
+    ...pose, x: fit.x, y: fit.groundY,
+    seatY: pose.seatY ?? fit.sit.seatY,
+    legPose: pose.legPose ?? fit.sit.legPose,
+  };
+  const tm = fit.tableMetrics;
+  const chairOpts = {
+    seatH: fit.sit.seatHeight,
+    dir: pose.f ?? 1, turn: pose.turn ?? (pose.f ?? 1), back,
+    ...chair,
+  };
+
+  const renderPersonLayer = (withHandsOnTop = false) => {
+    const L = mkC(), k = L.getContext('2d');
+    const r = person(k, S, charPose);
+    if (rim === 'double') doubleRim(ctx, L, rimOpts);
+    else if (rim === 'crisp') crispRim(ctx, L, rimOpts);
+    ctx.drawImage(L, 0, 0);
+    return r;
+  };
+
+  if (!tm) {
+    chair3D(ctx, fit.chairX, fit.groundY, effH, { ...chairOpts, layer: 'back' });
+    const r = renderPersonLayer();
+    chair3D(ctx, fit.chairX, fit.groundY, effH, { ...chairOpts, layer: 'front' });
+    return { ...r, fit };
+  }
+
+  if (back && fit.relation === 'front') {
+    // Ngồi phía trước bàn, quay lưng về camera: bàn xa -> ghế -> người quay lưng -> tựa lưng ghế
+    table3D(ctx, fit.table.x, fit.groundY, effH, { ...fit.table, layer: 'all' });
+    chair3D(ctx, fit.chairX, fit.groundY, effH, { ...chairOpts, layer: 'back' });
+    const r = renderPersonLayer();
+    chair3D(ctx, fit.chairX, fit.groundY, effH, { ...chairOpts, layer: 'front' });
+    return { ...r, fit };
+  }
+
+  // Ngồi sau bàn hoặc ngồi cạnh bàn nhìn 3/4 / ngang:
+  chair3D(ctx, fit.chairX, fit.groundY, effH, { ...chairOpts, layer: 'back' });
+  table3D(ctx, fit.table.x, fit.groundY, effH, { ...fit.table, layer: 'under' });
+  const r = renderPersonLayer();
+  chair3D(ctx, fit.chairX, fit.groundY, effH, { ...chairOpts, layer: 'front' });
+  table3D(ctx, fit.table.x, fit.groundY, effH, { ...fit.table, layer: 'top', drawProps: !handsOnTable || Boolean(fit.table.propsUnderHands) });
+  if (handsOnTable && r.drawArmsOver) {
+    const Hc = mkC(), hc = Hc.getContext('2d');
+    r.drawArmsOver(hc, tm.topY - .6 * effH, tm.surfaceY + .02 * effH, { forearmOnly: true });
+    if (rim === 'crisp') crispRim(ctx, Hc, { ox: -2, oy: -1, backCol: null, ...rimOpts });
+    ctx.drawImage(Hc, 0, 0);
+  }
+  if (handsOnTable && !fit.table.propsUnderHands) {
+    table3D(ctx, fit.table.x, fit.groundY, effH, { ...fit.table, layer: 'props' });
+  }
+  return { ...r, fit };
+}
+
+export { cameraDOF, windowGlass, castGroundShadow, crispRim, vignette, box3D, pillar3D, godRays, floorGrid, car3D, device3D, machine3D, spotlightBeams, bleachers, shelfPerspective, attemptBadge, wallBanded, doorwayLight, floorReflection, rugPerspective, plantPot, wallArt, buntingFlags, shakerCabinet, chainLinkFence, cableCord, crowdDots, teleportRings, dustPuffs, statusPill, backsplashTiles, wallShelfProps, curtainWindow, wallClock, wallSwitch, ambientOcclusion, chair3D, tableMetrics, table3D, sitFit, drawSeated };

@@ -1,19 +1,29 @@
 import { ell, rr, crescent, shadeHex, clamp01, mix, mulb } from '../core/canvas.js';
-const DARK_HEAD = ['#3e3d4d', '#2a283d', '#1b1a2c'];
-const CLEO_HEAD = ['#fffdf9', '#f3eff0', '#d8d3df'];
+const DARK_HEAD = ['#45465b', '#222335', '#12131f'];
+const CLEO_HEAD = ['#fffef9', '#f2ecf0', '#cec6d8'];
 function headBall(c, x, y, R, palette = DARK_HEAD) {
-  const g = c.createRadialGradient(x - R * .22, y - R * .26, R * .08, x, y, R);
-  g.addColorStop(0, palette[0]); g.addColorStop(.58, palette[1]); g.addColorStop(1, palette[2]);
-  c.fillStyle = g; ell(c, x, y, R, R); c.fill();
-  // Vệt phản chiếu cung tròn mảnh bên trong rìa đón sáng giúp đầu cầu có khối 3D tự nhiên
   c.save();
+  const isLight = palette === CLEO_HEAD || palette[1]?.startsWith('#f');
+  const g = c.createRadialGradient(x - R * .28, y - R * .28, R * .06, x + R * .08, y + R * .08, R * 1.05);
+  g.addColorStop(0, palette[0]);
+  g.addColorStop(.52, palette[1]);
+  g.addColorStop(1, palette[2]);
+  c.fillStyle = g; ell(c, x, y, R, R); c.fill();
+  // Viền sáng 3D sắc nét mặt đón sáng + ánh hắt nhẹ góc tối giúp đầu cầu tách khối rõ
   ell(c, x, y, R, R); c.clip();
-  c.strokeStyle = 'rgba(255,248,235,.16)';
-  c.lineWidth = Math.max(1.2, R * .035);
-  c.lineCap = 'round';
-  c.beginPath();
-  c.arc(x, y, R * .95, Math.PI * 1.05, Math.PI * 1.48);
-  c.stroke();
+  const lw = Math.max(1.1, R * .038);
+  c.lineWidth = lw; c.lineCap = 'round';
+  const rimG = c.createLinearGradient(x - R, y - R, x + R * .3, y + R * .3);
+  rimG.addColorStop(0, isLight ? 'rgba(255,255,255,.72)' : 'rgba(255,246,228,.34)');
+  rimG.addColorStop(.7, isLight ? 'rgba(255,255,255,.15)' : 'rgba(255,246,228,.08)');
+  rimG.addColorStop(1, 'rgba(255,255,255,0)');
+  c.strokeStyle = rimG;
+  c.beginPath(); c.arc(x, y, R - lw * .45, Math.PI * .86, Math.PI * 1.72); c.stroke();
+  if (!isLight) {
+    c.strokeStyle = 'rgba(150,180,245,.15)';
+    c.lineWidth = Math.max(1, R * .026);
+    c.beginPath(); c.arc(x, y, R - lw * .4, Math.PI * .06, Math.PI * .46); c.stroke();
+  }
   c.restore();
 }
 function face(c, x, y, R, o) {   // mặt trắng trượt trên cầu: o.look (-1..1), o.down, o.expr, o.blink (0..1)
@@ -35,11 +45,11 @@ function face(c, x, y, R, o) {   // mặt trắng trượt trên cầu: o.look (
       const eyeRy = R * .19 * mix(1, .22, blink);
       c.fillStyle = eyeFill; ell(c, ex, ey, R * .14 * sq, eyeRy); c.fill();
       if (o.ink) { c.strokeStyle = ink; c.lineWidth = R * .029; c.stroke(); }
-      if (o.expr === 'smirk' || o.expr === 'bored') { c.save(); ell(c, ex, ey, R * .14 * sq, eyeRy); c.clip(); c.fillStyle = '#1e1c2c'; ell(c, ex + yaw * R * .05 * sq, ey + R * .03, R * .085 * sq, R * .12); c.fill(); c.fillStyle = o.lid ?? '#2a283d'; c.fillRect(ex - R * .2, ey - R * .25, R * .4, R * .2); c.restore(); }
+      if (o.expr === 'smirk' || o.expr === 'bored') { c.save(); ell(c, ex, ey, R * .14 * sq, eyeRy); c.clip(); c.fillStyle = '#151422'; ell(c, ex + yaw * R * .05 * sq, ey + R * .03, R * .085 * sq, R * .12); c.fill(); c.fillStyle = o.lid ?? '#222335'; c.fillRect(ex - R * .2, ey - R * .25, R * .4, R * .2); c.restore(); }
       else {
         c.save(); ell(c, ex, ey, R * .14 * sq, eyeRy); c.clip();
-        c.fillStyle = '#1e1c2c'; ell(c, ex + yaw * R * .05 * sq, ey + (o.down || 0) * R * .06, R * .085 * sq, R * .12); c.fill();
-        c.fillStyle = 'rgba(255,255,255,.9)'; ell(c, ex + yaw * R * .03 - R * .03, ey - R * .05, R * .025, R * .03); c.fill();
+        c.fillStyle = '#151422'; ell(c, ex + yaw * R * .05 * sq, ey + (o.down || 0) * R * .06, R * .085 * sq, R * .12); c.fill();
+        c.fillStyle = 'rgba(255,255,255,.95)'; ell(c, ex + yaw * R * .03 - R * .03, ey - R * .05, R * .028, R * .034); c.fill();
         c.restore();
       }
     }
@@ -88,7 +98,16 @@ function face(c, x, y, R, o) {   // mặt trắng trượt trên cầu: o.look (
   }
   c.strokeStyle = ink; c.lineWidth = R * .05; c.lineCap = 'round'; c.beginPath();
   if (o.expr === 'worried') { c.moveTo(mx - R * .12, my + R * .02); c.quadraticCurveTo(mx - R * .06, my - R * .04, mx, my + R * .01); c.quadraticCurveTo(mx + R * .06, my + R * .05, mx + R * .12, my - R * .01); c.stroke(); }
-  else if (o.expr === 'smile' || o.expr === 'happy') {
+  else if (o.expr === 'happy' || o.expr === 'grin') {
+    c.fillStyle = ink;
+    c.beginPath();
+    c.moveTo(mx - R * .15, my - R * .03);
+    c.lineTo(mx + R * .15, my - R * .03);
+    c.quadraticCurveTo(mx + R * .14, my + R * .15, mx, my + R * .15);
+    c.quadraticCurveTo(mx - R * .14, my + R * .15, mx - R * .15, my - R * .03);
+    c.closePath(); c.fill();
+  }
+  else if (o.expr === 'smile') {
     c.moveTo(mx - R * .14, my - R * .03);
     c.quadraticCurveTo(mx, my + R * .12, mx + R * .14, my - R * .03);
     c.stroke();
@@ -288,10 +307,21 @@ function beanieHat(c, x, y, R, col, hairUnder, f, back) {
   dome.moveTo(x - R * 1.03, y - R * .28);
   dome.bezierCurveTo(x - R * 1.04, y - R * 1.28, x + R * 1.04, y - R * 1.28, x + R * 1.03, y - R * .28);
   dome.closePath();
-  c.fillStyle = col; c.fill(dome);
-  crescent(c, k => k.fill(dome), shadeHex(col, -.24), R * .18, 6);
-  // Vành mũ đan gân
-  c.fillStyle = shadeHex(col, .08);
+  const domeGrad = c.createLinearGradient(x - R, y - R * 1.1, x + R, y - R * .2);
+  domeGrad.addColorStop(0, shadeHex(col, .16));
+  domeGrad.addColorStop(.55, col);
+  domeGrad.addColorStop(1, shadeHex(col, -.28));
+  c.fillStyle = domeGrad; c.fill(dome);
+  c.save(); c.clip(dome);
+  c.strokeStyle = 'rgba(255,248,232,.26)'; c.lineWidth = Math.max(1.1, R * .035); c.lineCap = 'round';
+  c.beginPath(); c.moveTo(x - R * .92, y - R * .48); c.quadraticCurveTo(x - R * .55, y - R * 1.12, x + R * .18, y - R * 1.05); c.stroke();
+  c.restore();
+  // Vành mũ đan gân 3D
+  const brimG = c.createLinearGradient(x - R, 0, x + R, 0);
+  brimG.addColorStop(0, shadeHex(col, .20));
+  brimG.addColorStop(.5, shadeHex(col, .08));
+  brimG.addColorStop(1, shadeHex(col, -.22));
+  c.fillStyle = brimG;
   rr(c, x - R * 1.06, y - R * .48, R * 2.12, R * .30, R * .12); c.fill();
   c.strokeStyle = shadeHex(col, -.32); c.lineWidth = Math.max(1.2, R * .03); c.lineCap = 'round';
   for (let i = -5; i <= 5; i++) {
@@ -367,9 +397,14 @@ function partedHair(c, x, y, R, col, f, streak) {
   p.quadraticCurveTo(x + f * R * .55, y - R * .38, x + f * R * .05, y - R * .46);
   p.quadraticCurveTo(x - f * R * .45, y - R * .36, x - R * 1.02, y - R * .05);
   p.closePath();
-  c.fillStyle = col; c.fill(p);
-  crescent(c, k => k.fill(p), shadeHex(col, -.24), R * .16, 5);
-  c.strokeStyle = streak ? 'rgba(255,255,255,.65)' : 'rgba(255,255,255,.24)';
+  const hg = c.createLinearGradient(x - R, y - R * 1.1, x + R, y - R * .2);
+  hg.addColorStop(0, shadeHex(col, .16)); hg.addColorStop(.55, col); hg.addColorStop(1, shadeHex(col, -.28));
+  c.fillStyle = hg; c.fill(p);
+  c.save(); c.clip(p);
+  c.strokeStyle = 'rgba(255,248,232,.25)'; c.lineWidth = Math.max(1.1, R * .035); c.lineCap = 'round';
+  c.beginPath(); c.moveTo(x - R * .92, y - R * .35); c.quadraticCurveTo(x - R * .45, y - R * 1.08, x + R * .25, y - R * .98); c.stroke();
+  c.restore();
+  c.strokeStyle = streak ? 'rgba(255,255,255,.72)' : 'rgba(255,255,255,.28)';
   c.lineWidth = streak ? R * .09 : R * .05; c.lineCap = 'round';
   c.beginPath(); c.moveTo(x + f * R * .18, y - R * .88); c.quadraticCurveTo(x + f * R * .08, y - R * .66, x - f * R * .04, y - R * .50); c.stroke();
   c.restore();
@@ -411,20 +446,202 @@ function headPhones(c, x, y, R, kind, turn, col = '#232634') {
   const cupR = kind === 'earmuffs' ? R * .28 : R * .25;
   for (const s of [-1, 1]) {
     const cx0 = x + s * R * .98, cy0 = y + R * .02;
-    c.fillStyle = col; ell(c, cx0, cy0, cupR * .75, cupR * 1.12); c.fill();
+    const cg = c.createRadialGradient(cx0 - cupR * .2, cy0 - cupR * .3, cupR * .1, cx0, cy0, cupR * 1.2);
+    cg.addColorStop(0, shadeHex(col, .22)); cg.addColorStop(1, shadeHex(col, -.22));
+    c.fillStyle = cg; ell(c, cx0, cy0, cupR * .75, cupR * 1.12); c.fill();
     c.fillStyle = kind === 'earmuffs' ? '#586073' : '#4a9eff';
     ell(c, cx0, cy0, cupR * .38, cupR * .65); c.fill();
   }
   c.restore();
 }
-function neckPhones(c, cx, y, H, col = '#e6eaf2') {
+function neckPhones(c, cx, y, H, col = '#e6eaf2', back = false) {
   c.save();
   c.strokeStyle = shadeHex(col, -.22); c.lineWidth = .045 * H; c.lineCap = 'round';
-  c.beginPath(); c.arc(cx, y - .01 * H, .21 * H, Math.PI * .15, Math.PI * .85); c.stroke();
+  c.beginPath(); c.arc(cx, y - .01 * H, .21 * H, back ? Math.PI * .08 : Math.PI * .15, back ? Math.PI * .92 : Math.PI * .85); c.stroke();
   for (const s of [-1, 1]) {
     c.fillStyle = col; ell(c, cx + s * .22 * H, y + .03 * H, .062 * H, .078 * H, s * .25); c.fill();
     c.fillStyle = '#33394a'; ell(c, cx + s * .22 * H, y + .03 * H, .03 * H, .04 * H, s * .25); c.fill();
   }
   c.restore();
 }
-export { DARK_HEAD, CLEO_HEAD, headBall, face, sweat, longHairBack, wavyHairBack, wavyHairFront, longHairFront, afro, bobHair, bunHair, partedHair, puffsHair, beanieHat, headPhones, neckPhones };
+// Vẽ toàn bộ tóc / mũ / phụ kiện nhìn từ phía sau đầu & gáy (che kín phần mặt, tóc dài rủ qua lưng).
+function drawBackViewHair(c, S, hx, hy, R, H, f, headTurn) {
+  const hair = S.hair, col = S.hairCol;
+  const crownGrad = (x0, y0, r) => {
+    const g = c.createLinearGradient(x0 - r, y0 - r, x0 + r, y0 + r * .6);
+    g.addColorStop(0, shadeHex(col, .16)); g.addColorStop(.52, col); g.addColorStop(1, shadeHex(col, -.28));
+    return g;
+  };
+  const drawNapeCap = (botY = hy + R * .72, padTop = 1.03) => {
+    const p = new Path2D();
+    p.moveTo(hx - R * padTop, hy + R * .06);
+    p.arc(hx, hy, R * padTop, Math.PI * 1.0, Math.PI * 2.0);
+    p.bezierCurveTo(hx + R * 1.04, hy + R * .48, hx + R * .78, botY, hx + R * .54, botY);
+    p.quadraticCurveTo(hx, botY + R * .06, hx - R * .54, botY);
+    p.bezierCurveTo(hx - R * .78, botY, hx - R * 1.04, hy + R * .48, hx - R * padTop, hy + R * .06);
+    p.closePath();
+    c.fillStyle = crownGrad(hx, hy, R); c.fill(p);
+    c.save(); c.clip(p);
+    c.strokeStyle = 'rgba(255,248,232,.24)'; c.lineWidth = Math.max(1.1, R * .036); c.lineCap = 'round';
+    c.beginPath(); c.arc(hx, hy, R * .92, Math.PI * 1.12, Math.PI * 1.64); c.stroke();
+    c.restore();
+  };
+  if (hair === 'afro') {
+    c.save();
+    c.fillStyle = crownGrad(hx, hy - R * .15, R * 1.2);
+    for (let i = 0; i < 16; i++) {
+      const a = i / 16 * Math.PI * 2;
+      ell(c, hx + Math.cos(a) * R * 1.04, hy - R * .22 + Math.sin(a) * R * .88, R * .42, R * .42); c.fill();
+    }
+    ell(c, hx, hy - R * .20, R * 1.15, R * 1.02); c.fill();
+    const R2 = mulb(11);
+    c.lineWidth = Math.max(1, R * .042); c.lineCap = 'round';
+    for (let i = 0; i < 18; i++) {
+      const a = R2() * Math.PI * 2, d = R * (.18 + R2() * .82);
+      const px = hx + Math.cos(a) * d, py = hy - R * .22 + Math.sin(a) * d * .85;
+      c.strokeStyle = i % 3 ? shadeHex(col, .32) : shadeHex(col, -.26);
+      c.save(); c.globalAlpha = .5; c.beginPath(); c.arc(px, py, R * .14, Math.PI * .9, Math.PI * 2.1); c.stroke(); c.restore();
+    }
+    c.restore();
+  } else if (hair === 'cap') {
+    c.save();
+    const tAbs = Math.abs(headTurn);
+    if (tAbs > .26) {
+      c.fillStyle = shadeHex(col, -.24);
+      ell(c, hx + headTurn * R * .95, hy - mix(.14, .09, tAbs) * H, mix(.72, .62, tAbs) * R, R * .12, headTurn * .06); c.fill();
+    }
+    const dome = new Path2D();
+    dome.moveTo(hx - R * 1.03, hy + R * .22);
+    dome.arc(hx, hy - R * .02, R * 1.04, Math.PI * .94, Math.PI * 2.06);
+    dome.quadraticCurveTo(hx + R * .75, hy + R * .28, hx + R * .42, hy + R * .26);
+    dome.arc(hx, hy + R * .26, R * .42, 0, Math.PI, true); // Khoét bán nguyệt sau mũ snapback
+    dome.quadraticCurveTo(hx - R * .75, hy + R * .28, hx - R * 1.03, hy + R * .22);
+    dome.closePath();
+    c.fillStyle = crownGrad(hx, hy, R); c.fill(dome);
+    c.fillStyle = shadeHex(col, -.34);
+    rr(c, hx - R * .44, hy + R * .18, R * .88, R * .12, R * .06); c.fill();
+    c.strokeStyle = 'rgba(255,248,232,.28)'; c.lineWidth = Math.max(1, R * .035); c.lineCap = 'round';
+    c.beginPath(); c.arc(hx, hy - R * .02, R * .95, Math.PI * 1.12, Math.PI * 1.65); c.stroke();
+    c.restore();
+  } else if (hair === 'short') {
+    drawNapeCap(hy + R * .74, 1.03);
+  } else if (hair === 'parted') {
+    drawNapeCap(hy + R * .76, 1.03);
+    if (S.hairStreak) {
+      c.save(); c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = R * .08; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(hx + f * R * .12, hy - R * .86);
+      c.quadraticCurveTo(hx + f * R * .28, hy - R * .42, hx + f * R * .22, hy + R * .12); c.stroke();
+      c.restore();
+    }
+  } else if (hair === 'beanie') {
+    if (S.hairUnder) {
+      c.save(); c.fillStyle = S.hairUnder;
+      ell(c, hx, hy + R * .52, R * .86, R * .48); c.fill();
+      c.restore();
+    }
+    c.save();
+    const dome = new Path2D();
+    dome.moveTo(hx - R * 1.04, hy - R * .16);
+    dome.bezierCurveTo(hx - R * 1.05, hy - R * 1.28, hx + R * 1.05, hy - R * 1.28, hx + R * 1.04, hy - R * .16);
+    dome.quadraticCurveTo(hx, hy + R * .22, hx - R * 1.04, hy - R * .16);
+    dome.closePath();
+    c.fillStyle = crownGrad(hx, hy - R * .3, R); c.fill(dome);
+    const brimG = c.createLinearGradient(hx - R, 0, hx + R, 0);
+    brimG.addColorStop(0, shadeHex(col, .18)); brimG.addColorStop(.5, shadeHex(col, .05)); brimG.addColorStop(1, shadeHex(col, -.24));
+    c.fillStyle = brimG;
+    rr(c, hx - R * 1.06, hy - R * .22, R * 2.12, R * .36, R * .14); c.fill();
+    c.strokeStyle = shadeHex(col, -.34); c.lineWidth = Math.max(1.2, R * .03); c.lineCap = 'round';
+    for (let i = -5; i <= 5; i++) {
+      const rx = hx + i * R * .18;
+      c.beginPath(); c.moveTo(rx, hy - R * .17); c.lineTo(rx, hy + R * .09); c.stroke();
+    }
+    c.restore();
+  } else if (hair === 'bun') {
+    drawNapeCap(hy + R * .78, 1.03);
+    const bx = hx - headTurn * R * .16, by = hy - R * 1.12;
+    c.save();
+    c.fillStyle = shadeHex(col, -.14); ell(c, bx, by, R * .44, R * .38); c.fill();
+    c.fillStyle = col; ell(c, bx - R * .04, by - R * .03, R * .36, R * .30); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.24)'; c.lineWidth = R * .045; c.lineCap = 'round';
+    c.beginPath(); c.arc(bx, by, R * .22, Math.PI * 1.12, Math.PI * 1.74); c.stroke();
+    c.restore();
+  } else if (hair === 'bob') {
+    c.save();
+    const bob = new Path2D();
+    bob.moveTo(hx - R * 1.05, hy + R * .04);
+    bob.arc(hx, hy - R * .02, R * 1.06, Math.PI * 1.0, Math.PI * 2.0);
+    bob.bezierCurveTo(hx + R * 1.14, hy + R * .52, hx + R * 1.06, hy + R * .88, hx + R * .86, hy + R * .98);
+    bob.quadraticCurveTo(hx, hy + R * 1.08, hx - R * .86, hy + R * .98);
+    bob.bezierCurveTo(hx - R * 1.06, hy + R * .88, hx - R * 1.14, hy + R * .52, hx - R * 1.05, hy + R * .04);
+    bob.closePath();
+    c.fillStyle = crownGrad(hx, hy + R * .2, R * 1.1); c.fill(bob);
+    c.save(); c.clip(bob);
+    c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = R * .04; c.lineCap = 'round';
+    for (const s of [-.48, -.16, .16, .48]) {
+      c.beginPath(); c.moveTo(hx + s * R, hy - R * .85); c.quadraticCurveTo(hx + s * R * 1.12, hy + R * .2, hx + s * R * .9, hy + R * 1.06); c.stroke();
+    }
+    c.restore();
+    if (S.clipCol) {
+      c.strokeStyle = S.clipCol; c.lineWidth = R * .085; c.lineCap = 'round';
+      const cx0 = hx - f * R * .60, cy0 = hy - R * .48;
+      c.beginPath(); c.moveTo(cx0 - f * R * .14, cy0 - R * .06); c.lineTo(cx0 + f * R * .14, cy0 + R * .06); c.stroke();
+    }
+    c.restore();
+  } else if (hair === 'puffs') {
+    drawNapeCap(hy + R * .74, 1.03);
+    c.save();
+    for (const s of [-1, 1]) {
+      const px = hx + s * R * .85, py = hy - R * .82;
+      c.fillStyle = crownGrad(px, py, R * .45); ell(c, px, py, R * .44, R * .44); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = R * .045; c.lineCap = 'round';
+      c.beginPath(); c.arc(px, py, R * .25, Math.PI * 1.1, Math.PI * 1.7); c.stroke();
+    }
+    c.restore();
+  } else if (hair === 'long') {
+    if (S.wavyHair) {
+      wavyHairBack(c, hx, hy, R, col, f);
+      // Chỏm tóc gợn sóng che đỉnh đầu phía sau + kẹp hoa hồng quay cùng hướng
+      c.save();
+      const dome = new Path2D();
+      dome.moveTo(hx - R * 1.05, hy + R * .18);
+      dome.bezierCurveTo(hx - R * 1.14, hy - R * .95, hx - R * .3, hy - R * 1.38, hx + R * .18, hy - R * 1.24);
+      dome.bezierCurveTo(hx + R * .85, hy - R * 1.18, hx + R * 1.14, hy - R * .5, hx + R * 1.05, hy + R * .18);
+      dome.quadraticCurveTo(hx, hy + R * .52, hx - R * 1.05, hy + R * .18);
+      dome.closePath();
+      const dg = c.createLinearGradient(hx - R, hy - R * 1.2, hx + R, hy + R * .2);
+      dg.addColorStop(0, shadeHex(col, .16)); dg.addColorStop(.5, col); dg.addColorStop(1, shadeHex(col, -.26));
+      c.fillStyle = dg; c.fill(dome);
+      c.save(); c.clip(dome);
+      c.strokeStyle = 'rgba(255,190,152,.28)'; c.lineWidth = R * .038; c.lineCap = 'round';
+      for (let r0 = 0; r0 < 5; r0++) {
+        const yOff = r0 * R * .24 - R * .72;
+        c.beginPath(); c.moveTo(hx - R * .85, yOff);
+        c.bezierCurveTo(hx - R * .25, yOff - R * .28, hx + R * .25, yOff + R * .24, hx + R * .88, yOff - R * .06);
+        c.stroke();
+      }
+      c.restore();
+      if (S.clipCol) {
+        const ccx = hx + f * R * .66, ccy = hy - R * .72;
+        for (let pt = 0; pt < 5; pt++) {
+          const a = pt / 5 * Math.PI * 2 - Math.PI / 2;
+          c.fillStyle = S.clipCol; ell(c, ccx + Math.cos(a) * R * .095, ccy + Math.sin(a) * R * .095, R * .078, R * .09, a + Math.PI / 2); c.fill();
+        }
+        c.fillStyle = '#ffe28a'; ell(c, ccx, ccy, R * .055, R * .055); c.fill();
+      }
+      c.restore();
+    } else {
+      drawNapeCap(hy + R * .4, 1.04);
+      longHairBack(c, hx, hy, R, col, f);
+    }
+  }
+  if (S.headAcc === 'earbud') {
+    if (Math.abs(headTurn) > .28) {
+      const sd = Math.sign(headTurn), ex = hx + sd * R * .94, ey = hy + R * .12;
+      c.save(); c.fillStyle = S.headAccCol ?? '#f6f7fb';
+      ell(c, ex, ey, R * .08, R * .09); c.fill();
+      rr(c, ex - R * .03, ey + R * .03, R * .06, R * .22, R * .03); c.fill();
+      c.restore();
+    }
+  } else if (S.headAcc) headPhones(c, hx, hy, R, S.headAcc, headTurn, S.headAccCol);
+}
+export { DARK_HEAD, CLEO_HEAD, headBall, face, sweat, longHairBack, wavyHairBack, wavyHairFront, longHairFront, afro, bobHair, bunHair, partedHair, puffsHair, beanieHat, headPhones, neckPhones, drawBackViewHair };

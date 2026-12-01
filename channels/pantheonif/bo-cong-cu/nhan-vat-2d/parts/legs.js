@@ -18,21 +18,66 @@ const resolveTurn = P => {
   const hasTurn = P.turn !== undefined;
   const turn = hasTurn ? Math.max(-1, Math.min(1, P.turn)) : ((P.f ?? 1) >= 0 ? 1 : -1);
   const f = turn === 0 ? ((P.f ?? 1) >= 0 ? 1 : -1) : Math.sign(turn);
-  return { hasTurn, turn, absT: Math.abs(turn), f };
+  const backAmt = typeof P.back === 'number'
+    ? clamp01(P.back)
+    : ((P.back || P.facing === 'back' || P.view === 'back') ? 1 : 0);
+  const back = backAmt >= .5;
+  return { hasTurn, turn, absT: Math.abs(turn), f, back, backAmt };
 };
 function legGeom(S, P) {
-  const { hasTurn, turn, absT, f } = resolveTurn(P);
-  const H = S.H, legL = (S.legL ?? 1.42) * H, y = P.y, hip = y - legL - .08 * H, legTop = hip - .05 * H, legBot = y - .1 * H, L = (legBot - legTop) * .5;
+  const { hasTurn, turn, absT, f, back } = resolveTurn(P);
+  const H = S.H * (S.sizeScale ?? 1), legL = (S.legL ?? 1.42) * H, y = P.y, hip = y - legL - .08 * H, legTop = hip - .05 * H, legBot = y - .1 * H, L = (legBot - legTop) * .5;
   const pose = P.legPose || STAND, out = {}, baseGap = S.hipGap ?? .165, hipGap = hasTurn ? mix(baseGap + .013, baseGap * .35, Math.min(1, absT * absT + .25 * absT)) : baseGap * .35;
+  const hw = S.thighW ?? .155;
   for (const sd of [-1, 1]) { const key = sd === f ? 'face' : 'back', [th, kn] = pose[key], hx = P.x + sd * hipGap * H;
     const k = [hx + Math.sin(th) * L * turn, legTop + Math.cos(th) * L], a2 = th - kn, an = [k[0] + Math.sin(a2) * L * turn, k[1] + Math.cos(a2) * L]; out[sd] = { hip: [hx, legTop], knee: k, ankle: an, sd }; }
-  const shift = legBot - Math.max(out[-1].ankle[1], out[1].ankle[1]);
-  return { out, shift, legBot };
+  // Khi ngồi (seatY), neo đáy hông vào mặt ghế thay vì kéo cả người xuống theo cổ chân.
+  const shift = P.seatY !== undefined
+    ? (P.seatY - hw * H - legTop)
+    : (legBot - Math.max(out[-1].ankle[1], out[1].ankle[1]));
+  return { out, shift, legBot, legTop, hip, hw, L, back };
+}
+// Giải góc đùi & cẳng chân khi ngồi để mông chạm mặt ghế (seatY) và giày chạm sàn (groundY), không xuyên sàn hay lơ lửng.
+function sitPose(S, {
+  seatHeight, seatY, groundY, thighSlope = .075, kneeSpread = .05, shinBack = .03, footFwd = 0
+} = {}) {
+  const H = S.H * (S.sizeScale ?? 1), legL = (S.legL ?? 1.42) * H, hw = S.thighW ?? .155;
+  const L = (legL + .03 * H) * .5;
+  const sH = seatHeight ?? (seatY !== undefined && groundY !== undefined ? groundY - seatY : L);
+  const gY = groundY ?? (seatY !== undefined ? seatY + sH : 0);
+  const sY = seatY ?? (gY - sH);
+  const legTopY = sY - hw * H;
+  const availDrop = Math.max(.25 * L, (gY - .10 * H) - legTopY);
+  const idealCos = clamp01(((hw - .10) * H) / L + thighSlope);
+  let th = Math.acos(idealCos);
+  let shinDrop = availDrop - L * Math.cos(th);
+  if (shinDrop < L * .62) {
+    const lift = clamp01((L * .62 - shinDrop) / (.45 * L));
+    th = Math.min(1.82, th + lift * .32);
+    shinDrop = availDrop - L * Math.cos(th);
+  }
+  const cosA2 = Math.min(1, Math.max(.35, shinDrop / L));
+  const a2 = shinDrop <= L + 1e-4 ? -Math.acos(cosA2) - footFwd : (.03 - footFwd);
+  const kn = th - a2;
+  const thBack = th - kneeSpread;
+  const knBack = Math.max(.2, kn + shinBack);
+  const kneeCenterY = legTopY + L * Math.cos(th);
+  const kneeTopY = kneeCenterY - .10 * H;
+  const thighTopY = Math.min(sY - hw * 2 * H, kneeTopY);
+  const kneeReach = L * Math.sin(th) + .10 * H;
+  const shoeBottomY = kneeCenterY + L * Math.cos(th - kn) + .10 * H;
+  const extraSkirtClear = S.deco && (S.hipGap ?? .165) <= .13 ? .05 * H : .04 * H;
+  return {
+    legPose: { face: [th, kn], back: [thBack, knBack] },
+    seatY: sY, groundY: gY, seatHeight: sH, L,
+    kneeTopY, thighTopY, kneeReach, shoeBottomY,
+    minTableUnderY: thighTopY - extraSkirtClear,
+  };
 }
 function drawLeg(c, S, P, L, dark) {
-  const { hasTurn, turn, absT, f } = resolveTurn(P);
+  const { hasTurn, turn, absT, f, back } = resolveTurn(P);
   const darkAmt = typeof dark === 'number' ? clamp01(dark) : (dark ? 1 : 0);
-  const H = S.H, col = darkAmt > 0 ? mixHex(S.pants, S.pantsDark, darkAmt) : S.pants;
+  const H = S.H * (S.sizeScale ?? 1), col = darkAmt > 0 ? mixHex(S.pants, S.pantsDark, darkAmt) : S.pants;
   const outline = new Path2D();
   const normal = (a, b) => {
     const dx = b[0] - a[0], dy = b[1] - a[1], length = Math.hypot(dx, dy);
@@ -62,8 +107,14 @@ function drawLeg(c, S, P, L, dark) {
   outline.closePath();
 
   const nearPal = S.legShade?.near, farPal = S.legShade?.far;
-  const palette = nearPal && farPal ? (darkAmt <= 0 ? nearPal : darkAmt >= 1 ? farPal : nearPal.map((v, i) => mixHex(v, farPal[i], darkAmt))) : (darkAmt >= .5 ? farPal : nearPal);
-  c.fillStyle = col;
+  const autoPal = [
+    shadeHex(col, mix(.14, -.04, darkAmt)),
+    shadeHex(S.pantsLight ? mixHex(S.pantsLight, col, darkAmt * .55) : shadeHex(col, .24), -darkAmt * .14),
+    shadeHex(col, -.24),
+  ];
+  const palette = nearPal && farPal
+    ? (darkAmt <= 0 ? nearPal : darkAmt >= 1 ? farPal : nearPal.map((v, i) => mixHex(v, farPal[i], darkAmt)))
+    : (darkAmt >= .5 ? farPal : nearPal) ?? autoPal;
   if (S.legShade?.followKnee) {
     c.fillStyle = palette[2]; c.fill(outline);
     c.save(); c.clip(outline);
@@ -73,18 +124,28 @@ function drawLeg(c, S, P, L, dark) {
     c.lineTo(...edge(L.knee, kneeNormal, -.035));
     c.lineTo(...edge(L.ankle, shin, -.025));
     c.strokeStyle = palette[1];
-    c.lineJoin = 'round'; c.lineCap = 'round'; c.lineWidth = .085 * H;
-    c.filter = `blur(${.031 * H}px)`;
+    c.lineJoin = 'round'; c.lineCap = 'round'; c.lineWidth = .072 * H;
+    c.filter = `blur(${.016 * H}px)`;
     c.stroke(); c.restore();
   } else {
-    if (palette) {
-      const light = c.createLinearGradient(...edge(L.knee, shin, -.12), ...edge(L.knee, shin, .12));
-      light.addColorStop(0, palette[0]);
-      light.addColorStop(.35, palette[1]);
-      light.addColorStop(1, palette[2]);
-      c.fillStyle = light;
-    }
+    const light = c.createLinearGradient(...edge(L.knee, shin, -.12), ...edge(L.knee, shin, .12));
+    light.addColorStop(0, palette[0]);
+    light.addColorStop(.34, palette[1]);
+    light.addColorStop(1, palette[2]);
+    c.fillStyle = light;
     c.fill(outline);
+    // Vệt sáng mảnh gãy nhẹ theo gối trên chân gần tạo độ sắc khối 3D (ẩn khi nhìn thẳng từ phía sau)
+    if (darkAmt < .65 && !nearPal && !(back && absT < .42)) {
+      c.save(); c.clip(outline);
+      const kneeNormal = [(thigh[0] + shin[0]) / 2, (thigh[1] + shin[1]) / 2];
+      c.strokeStyle = `rgba(255,250,238,${(.22 * (1 - darkAmt)).toFixed(2)})`;
+      c.lineWidth = Math.max(1, .022 * H); c.lineCap = 'round'; c.lineJoin = 'round';
+      c.beginPath();
+      c.moveTo(...edge(L.hip, thigh, -.085));
+      c.lineTo(...edge(L.knee, kneeNormal, -.068));
+      c.lineTo(...edge(L.ankle, shin, -.058));
+      c.stroke(); c.restore();
+    }
   }
   const sd = L.sd ?? (L.hip[0] < P.x ? -1 : 1);
   const ex = L.ankle[0] + (hasTurn ? (turn * .05 + sd * .025 * (1 - absT)) : f * .05) * H, ey = L.ankle[1] + .055 * H;
@@ -98,15 +159,16 @@ function drawLeg(c, S, P, L, dark) {
   } else {
     const sx = L.ankle[0], sy = L.ankle[1] + .10 * H;
     const tDir = hasTurn ? turn : f, absTurn = Math.abs(tDir);
-    const centerOff = (tDir * .055 + sd * .02 * (1 - absTurn)) * H;
-    const halfW = mix(.135, .185, absTurn) * H;
+    const heelBlend = back ? clamp01(1 - absTurn / .55) : 0;
+    const centerOff = (tDir * .055 * (1 - heelBlend) + sd * .02 * Math.max(1 - absTurn, heelBlend)) * H;
+    const halfW = mix(.135, .185, absTurn * (1 - heelBlend * .75)) * H;
     const leftX = sx + centerOff - halfW, rightX = sx + centerOff + halfW;
-    const peakX = sx + (tDir * .03 + sd * .018 * (1 - absTurn)) * H;
-    const sh = (S.shoeH ?? .20) * H, soleH = sh * .35;
-    const leftDrop = ((tDir < 0 ? -tDir : 0) * .014 - (tDir > 0 ? tDir : 0) * .010) * H;
-    const rightDrop = ((tDir > 0 ? tDir : 0) * .014 - (tDir < 0 ? -tDir : 0) * .010) * H;
+    const peakX = sx + (tDir * .03 * (1 - heelBlend) + sd * .012 * Math.max(1 - absTurn, heelBlend)) * H;
+    const sh = (S.shoeH ?? .20) * H * (1 - heelBlend * .12), soleH = sh * mix(.35, .44, heelBlend);
+    const leftDrop = ((tDir < 0 ? -tDir : 0) * .014 - (tDir > 0 ? tDir : 0) * .010) * (1 - heelBlend) * H;
+    const rightDrop = ((tDir > 0 ? tDir : 0) * .014 - (tDir < 0 ? -tDir : 0) * .010) * (1 - heelBlend) * H;
     const leftY = sy + leftDrop, rightY = sy + rightDrop, baseY = (leftY + rightY) * .5;
-    const toeCtrl = mix(.52, .62, absTurn), heelCtrl = mix(.52, .38, absTurn);
+    const toeCtrl = mix(.52, .62, absTurn * (1 - heelBlend)), heelCtrl = mix(.52, .38, absTurn * (1 - heelBlend));
     const leftCtrl = tDir < 0 ? toeCtrl : tDir > 0 ? heelCtrl : .52;
     const rightCtrl = tDir > 0 ? toeCtrl : tDir < 0 ? heelCtrl : .52;
     const cR = .038 * H;
@@ -119,15 +181,25 @@ function drawLeg(c, S, P, L, dark) {
     dome.quadraticCurveTo(leftX - .004 * H, leftY - cR * .18, leftX + cR, leftY);
     dome.closePath();
 
-    const domeGrad = c.createLinearGradient(peakX, baseY - sh, peakX, baseY + .01 * H);
-    domeGrad.addColorStop(0, shadeHex(S.shoe, .18 - .11 * darkAmt));
-    domeGrad.addColorStop(.55, shadeHex(S.shoe, -.10 * darkAmt));
-    domeGrad.addColorStop(1, shadeHex(S.shoe, -.06 - .11 * darkAmt));
+    const domeGrad = c.createLinearGradient(peakX - halfW * .25, baseY - sh, peakX + halfW * .2, baseY + .01 * H);
+    domeGrad.addColorStop(0, shadeHex(S.shoe, .24 - .12 * darkAmt));
+    domeGrad.addColorStop(.52, shadeHex(S.shoe, -.04 - .10 * darkAmt));
+    domeGrad.addColorStop(1, shadeHex(S.shoe, -.18 - .10 * darkAmt));
     c.fillStyle = domeGrad;
     c.fill(dome);
 
     c.save();
     c.clip(dome);
+    // Viền sáng sắc nét chạy dọc vòm mũi giày tạo khối 3D rõ ràng
+    if (darkAmt < .75) {
+      c.strokeStyle = `rgba(255,250,238,${(.36 * (1 - darkAmt * .7)).toFixed(2)})`;
+      c.lineWidth = Math.max(1, .016 * H); c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(leftX + cR * .9, baseY - sh * .34);
+      c.bezierCurveTo(leftX + .02 * H, baseY - sh * .76, peakX - halfW * leftCtrl, baseY - sh * .95, peakX, baseY - sh * .95);
+      c.bezierCurveTo(peakX + halfW * rightCtrl * .7, baseY - sh * .95, rightX - .03 * H, baseY - sh * .72, rightX - cR, baseY - sh * .42);
+      c.stroke();
+    }
     // Đế giày dày vát nhẹ theo góc 3/4, để lộ mép gót sáng phía sau như mẫu 3D.
     const soleInsetL = tDir > 0 ? .045 * absTurn * H : 0;
     const soleInsetR = tDir < 0 ? .045 * absTurn * H : 0;
@@ -146,7 +218,7 @@ function drawLeg(c, S, P, L, dark) {
     sole.closePath();
     c.fillStyle = soleGrad;
     c.fill(sole);
-    c.strokeStyle = 'rgba(255,255,255,.26)';
+    c.strokeStyle = 'rgba(255,255,255,.38)';
     c.lineWidth = Math.max(1, .009 * H);
     c.beginPath();
     c.moveTo(sL + .015 * H, leftY - soleH + .004 * H);
@@ -155,4 +227,4 @@ function drawLeg(c, S, P, L, dark) {
     c.restore();
   }
 }
-export { LEG_FACE, LEG_BACK, KNEE_BEND, mkKnee, KNEE_FACE, KNEE_BACK, KNEE_SHOE, STAND, resolveTurn, legGeom, drawLeg };
+export { LEG_FACE, LEG_BACK, KNEE_BEND, mkKnee, KNEE_FACE, KNEE_BACK, KNEE_SHOE, STAND, resolveTurn, legGeom, sitPose, drawLeg };

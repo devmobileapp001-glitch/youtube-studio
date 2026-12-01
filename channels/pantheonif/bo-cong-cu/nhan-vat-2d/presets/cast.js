@@ -9,7 +9,13 @@ const BO = { torso: '#2a2933', torsoDark: '#1b1a23', sleeve: '#efe4cf', cuff: '#
     near: ['#292b3b', '#383b4e', '#242637'],
     far: ['#1e2030', '#2b2e41', '#1b1d2c'],
   },
-  deco: (c, cx, top, hip, tw, H, f, traceTorso) => {
+  deco: (c, cx, top, hip, tw, H, f, traceTorso, _legs, opts) => {
+    if (opts?.back) {
+      c.fillStyle = '#1f1e27'; c.fillRect(cx - tw / 2, hip - .14 * H, tw, .16 * H);
+      c.fillStyle = '#f07a2a'; c.fillRect(cx - tw / 2, hip - .1 * H, tw, .025 * H); c.fillRect(cx - tw / 2, hip - .05 * H, tw, .025 * H);
+      c.fillStyle = '#181720'; c.fillRect(cx - .009 * H, top + .14 * H, .018 * H, hip - top - .28 * H);
+      return;
+    }
     const absT = Math.abs(f), dir = Math.sign(f) || 1;
     const frontShift = f * tw * mix(.18, .45, absT);
     const zipX = cx + frontShift, btnX = cx + f * tw * mix(.20, .44, absT);
@@ -56,13 +62,15 @@ const CLEO = { torso: CLEO_CARDIGAN, torsoDark: '#c27d93', sleeve: CLEO_CARDIGAN
   // Chuẩn Cleo (H là đường kính đầu): hai đùi gọn trong thân (.115H), váy xếp ly dùng drawSkirt co giãn theo 2 đùi.
   // Áo đen, xám và các màu thay thế rộng ít nhất .68H ở gấu. Cardigan hồng giữ eo chiết.
   torsoWidth: ({ torso, tw = .55 }) => torso === CLEO_CARDIGAN ? tw : Math.max(tw, .68),
-  deco: (c, cx, top, hip, tw, H, f, _traceTorso, legs) => {   // Hàng cúc dưới cổ ngang, eo chiết và váy xếp ly xanh than co giãn theo chân.
-    c.fillStyle = '#fff4e6'; for (let k = 1; k < 4; k++) { ell(c, cx + f * .03 * H, top + .18 * H + k * .16 * H, .022 * H, .022 * H); c.fill(); }
+  deco: (c, cx, top, hip, tw, H, f, _traceTorso, legs, opts) => {   // Hàng cúc dưới cổ ngang (ẩn ở mặt sau), eo chiết và váy xếp ly xanh than co giãn theo chân.
+    if (!opts?.back) {
+      c.fillStyle = '#fff4e6'; for (let k = 1; k < 4; k++) { ell(c, cx + f * .03 * H, top + .18 * H + k * .16 * H, .022 * H, .022 * H); c.fill(); }
+    }
     c.fillStyle = '#b86a82'; c.fillRect(cx - tw / 2, hip - .2 * H, tw, .05 * H);
-    drawSkirt(c, cx, hip, tw, H, f, legs); },
-  backDeco: (c, cx, _top, hip, tw, H, f, _traceTorso, legs) => {
+    drawSkirt(c, cx, hip, tw, H, f, legs, opts); },
+  backDeco: (c, cx, _top, hip, tw, H, f, _traceTorso, legs, opts) => {
     c.fillStyle = '#b86a82'; c.fillRect(cx - tw / 2, hip - .2 * H, tw, .05 * H);
-    drawSkirt(c, cx, hip, tw, H, f, legs);
+    drawSkirt(c, cx, hip, tw, H, f, legs, opts);
   } };
 
 // Áo vai trần dành cho phiên bản Cleo trưởng thành.
@@ -71,14 +79,14 @@ const CLEO_EVENING = {
   collar: '#eae4e8', shoe: '#34263c'
 };
 function cleoNeckline(shape, color, shade, accent) {
-  return (c, x, top, hip, w, h, f, traceTorso, legs) => {
+  return (c, x, top, hip, w, h, f, traceTorso, legs, opts) => {
     const half = w * .468, shoulder = top + h * .19, edge = top + h * .265;
     c.save(); traceTorso(c); c.clip();
     c.beginPath(); c.moveTo(x - w, top - h * .03);
     c.lineTo(x - w, shoulder); c.lineTo(x - half, shoulder);
     if (shape === 'v') {
-      c.lineTo(x, top + h * .41); c.lineTo(x + half, shoulder);
-    } else c.quadraticCurveTo(x, edge + h * .045, x + half, shoulder);
+      c.lineTo(x, top + h * (opts?.back ? .30 : .41)); c.lineTo(x + half, shoulder);
+    } else c.quadraticCurveTo(x, edge + h * (opts?.back ? .015 : .045), x + half, shoulder);
     c.lineTo(x + w, shoulder); c.lineTo(x + w, top - h * .03); c.closePath();
     const neck = c.createLinearGradient(x - w / 2, top, x + w / 2, edge);
     neck.addColorStop(0, '#faf4f2'); neck.addColorStop(1, '#d9d3df');
@@ -90,6 +98,7 @@ function cleoNeckline(shape, color, shade, accent) {
     }
     c.restore();
     drawSkirt(c, x, hip, w, h, f, legs, {
+      ...(opts || {}),
       waistY: hip - h * .095,
       waistHalf: .47,
       standLen: h * .615,
