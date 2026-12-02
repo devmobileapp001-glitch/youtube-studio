@@ -1,0 +1,5 @@
+video,duration_sec,frames_analyzed,total_cuts,cuts_per_min,avg_shot_sec,p25_shot_sec,median_shot_sec,p75_shot_sec,shots_lt_1_2s,shots_1_2_to_3s,shots_gt_3s,pct_motion_static,pct_motion_subtle,pct_motion_active,pct_motion_hardcut,mean_motion_diff,mean_luma,mean_warmth_rb,pct_night_dark,pct_day_bright,mean_edge_density,est_pct_wide,est_pct_medium,est_pct_closeup
+m1,333.5,534,33,5.9,9.64,3.17,8.5,14.4,1,7,24,1.7,21.0,38.6,38.6,24.15,95.6,-7.0,45.5,12.7,10.13,31.9,40.0,28.1
+u4,629.5,535,285,27.2,2.18,1.37,2.1,2.7,58,177,49,0.4,7.7,21.5,70.4,37.58,116.9,-4.9,15.9,25.8,9.86,43.7,43.2,13.1
+u3,508.1,533,133,15.7,3.7,1.87,3.13,4.97,14,49,69,1.7,21.4,34.2,42.7,28.33,133.0,2.6,8.4,49.2,8.53,44.0,34.7,21.3
+u5,594.7,535,208,21.0,2.85,1.53,2.53,3.57,26,104,77,0.0,7.1,27.5,65.4,37.35,128.3,10.0,20.6,44.5,11.22,24.3,54.1,21.5

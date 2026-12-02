@@ -23,17 +23,17 @@ function castOn(ctx, drawB, drawA, color, off, blur) {
   const A = mkC(), a = A.getContext('2d'); a.filter = `blur(${blur}px)`; a.translate(-LIGHT[0] * off, -LIGHT[1] * off); a.fillStyle = color; drawA(a);
   a.setTransform(1, 0, 0, 1, 0, 0); a.filter = 'none'; a.globalCompositeOperation = 'destination-in'; a.fillStyle = '#000'; drawB(a); ctx.drawImage(A, 0, 0);
 }
-// viền sáng phản chiếu mảnh + glow dịu (đặt SAU nhân vật, không quá lố)
+// viền sáng border rõ nét + glow dịu (đặt SAU nhân vật)
 function doubleRim(ctx, layer, o = {}) {
-  const w = o.w ?? 2.2, off = o.off ?? 1.5;
+  const w = o.w ?? 4.4, off = o.off ?? 2.8;
   const cols = [
-    [o.cool ?? '#92adf3', -LIGHT[0] * off, -LIGHT[1] * off, o.coolAlpha ?? .22],
-    [o.warm ?? '#f7ccb0', LIGHT[0] * off, LIGHT[1] * off, o.alpha ?? .72],
+    [o.cool ?? '#92adf3', -LIGHT[0] * off, -LIGHT[1] * off, o.coolAlpha ?? .34],
+    [o.warm ?? '#f7ccb0', LIGHT[0] * off, LIGHT[1] * off, o.alpha ?? .90],
   ];
   for (const [col, dx, dy, a] of cols) {
     const T = mkC(), t = T.getContext('2d'); t.drawImage(layer, 0, 0); t.globalCompositeOperation = 'source-in'; t.fillStyle = col; t.fillRect(0, 0, W, H);
     const D = mkC(), d = D.getContext('2d'); for (let k = 0; k < 12; k++) { const ang = k / 12 * Math.PI * 2; d.drawImage(T, dx + Math.cos(ang) * w, dy + Math.sin(ang) * w); }
-    ctx.save(); ctx.filter = `blur(${o.blur ?? 3}px)`; ctx.globalAlpha = (o.glowAlpha ?? .16) * a; ctx.drawImage(D, 0, 0); ctx.restore();
+    ctx.save(); ctx.filter = `blur(${o.blur ?? 4}px)`; ctx.globalAlpha = (o.glowAlpha ?? .24) * a; ctx.drawImage(D, 0, 0); ctx.restore();
     ctx.save(); ctx.filter = 'blur(.5px)'; ctx.globalAlpha = a; ctx.drawImage(D, 0, 0); ctx.restore();
   }
 }

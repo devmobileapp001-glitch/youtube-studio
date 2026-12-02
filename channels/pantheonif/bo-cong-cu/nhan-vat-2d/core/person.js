@@ -78,7 +78,7 @@ function personBody(c, S, P) {
     k.closePath();
   };
   const torso = k => { traceTorso(k); k.fill(); };
-  const handSize = S.handStyle?.size ?? .22;
+  const handSize = S.handStyle?.size ?? (S.shortSleeve ? .185 : .22);
   const wristInset = .035 * H;
   const sw = (S.sleeveW ?? .2) * H;
   const swS = sw * (S.sleeveTop ?? 1.24), swE = sw * (S.sleeveElbow ?? .95), swH = sw * (S.sleeveWrist ?? .74);
@@ -151,27 +151,26 @@ function personBody(c, S, P) {
     // Dùng flatEnd ở cổ tay trong traceTaper để không cần clip nửa mặt phẳng — vai không bao giờ bị cắt khi gập tay lên.
     c.save();
     if (S.shortSleeve) {
-      // Áo ngắn tay: vẽ cánh tay trần (từ vai tới cổ tay) trước, rồi phủ ống tay áo ngắn lên nửa trên bắp tay
+      // Áo ngắn tay: bắp tay trần → ống tay áo ngắn hơi rộng hơn → cẳng tay trần thuôn liền mạch vào cổ tay (không bị hụt cỡ so với bàn tay)
       const skinCol = S.armSkin ?? (S.headPalette?.[2] === '#d8d3df' ? '#f4ecea' : '#1d1c2b');
-      const bareS = swS * .76, bareE = swE * .68, bareH = swH * .64;
-      const bareArm = k => {
-        traceTaper(k, a.s, a.e, bareS, bareE); k.fill();
-        traceTaper(k, a.e, a.h, bareE, bareH, true, true); k.fill();
-      };
-      c.fillStyle = armVolume(skinCol, a.s, a.h, (bareS + bareH) * .5);
-      bareArm(c);
+      const bareS = swS * .82, bareE = swE * .84, bareH = swH * .92;
+      c.fillStyle = armVolume(skinCol, a.s, a.e, (bareS + bareE) * .5);
+      traceTaper(c, a.s, a.e, bareS, bareE); c.fill();
       const r = S.sleeveRatio ?? .48;
       const cut = [mix(a.s[0], a.e[0], r), mix(a.s[1], a.e[1], r)];
-      const capFn = taperFn([a.s, cut], swS, swS * .9);
-      c.fillStyle = armVolume(S.sleeve, a.s, cut, swS);
+      const capFn = taperFn([a.s, cut], swS * 1.08, swS * .98);
+      c.fillStyle = armVolume(S.sleeve, a.s, cut, swS * 1.04);
       capFn(c);
-      // Viền bóng tối mảnh ở gấu tay áo ngắn để tách tay trần khỏi ống tay
+      // Viền bóng tối mảnh ở gấu tay áo ngắn để tách tay trần khỏi ống tay vải
       const uDx = cut[0] - a.s[0], uDy = cut[1] - a.s[1], uL = Math.hypot(uDx, uDy) || 1;
-      const px = -uDy / uL * swS * .44, py = uDx / uL * swS * .44;
+      const px = -uDy / uL * swS * .48, py = uDx / uL * swS * .48;
       c.strokeStyle = shadeHex(S.sleeve, -.26);
       c.lineWidth = Math.max(1.5, .022 * H);
       c.lineCap = 'round';
       c.beginPath(); c.moveTo(cut[0] - px, cut[1] - py); c.lineTo(cut[0] + px, cut[1] + py); c.stroke();
+      // Cẳng tay trần vẽ sau cùng, bo tròn đầu cổ tay (flatEnd=false) để nối liền mạch tuyệt đối vào bàn tay
+      c.fillStyle = armVolume(skinCol, a.e, a.h, (bareE + bareH) * .5);
+      traceTaper(c, a.e, a.h, bareE, bareH, true, false); c.fill();
     } else if (S.softArm) {
       c.fillStyle = armVolume(S.sleeve, a.s, a.h, (swS + swH) * .5);
       fn(c);
@@ -266,7 +265,8 @@ function personBody(c, S, P) {
     const handAxis = frontArmZone ? -a.sd : f;
     const thumbFlip = isOpen && (dx * handAxis > 0.2 * length) ? -1 : 1;
     c.scale(scale * handAxis * thumbFlip, scale);
-    const nearHandCol = S.handStyle?.near ?? '#121016', farHandCol = S.handStyle?.far ?? '#241b2c';
+    const defaultSkin = S.shortSleeve ? (S.armSkin ?? (S.headPalette?.[2] === '#d8d3df' ? '#f4ecea' : '#1d1c2b')) : '#121016';
+    const nearHandCol = S.handStyle?.near ?? defaultSkin, farHandCol = S.handStyle?.far ?? (S.shortSleeve ? shadeHex(defaultSkin, -.08) : '#241b2c');
     const fillCol = farSide && darkAmt > 0 ? mixHex(nearHandCol, farHandCol, darkAmt) : nearHandCol;
     c.fillStyle = fillCol;
     if (isOpen) {
@@ -350,6 +350,7 @@ function personBody(c, S, P) {
       c.fillStyle = '#1f1e27'; c.fillRect(cx - tw / 2, hip - .14 * H, tw, .16 * H);
       c.fillStyle = '#f07a2a'; c.fillRect(cx - tw / 2, hip - .1 * H, tw, .025 * H); c.fillRect(cx - tw / 2, hip - .05 * H, tw, .025 * H);
     }
+    if (S.backDeco) S.backDeco(c, cx, top, hip, tw, H, hasTurn ? turn : f, traceTorso, P._legs);
   } else if (S.deco) S.deco(c, cx, top, hip, tw, H, hasTurn ? turn : f, traceTorso, P._legs);
   // Vòng bo elip chỉ dùng cho trang phục có cổ bo.
   if (S.collarRing !== false) {
@@ -405,9 +406,14 @@ function personBody(c, S, P) {
         c.fillStyle = S.hairCol; c.beginPath(); c.arc(hx, hy, R * 1.02, Math.PI * .88, Math.PI * 2.12);
         c.quadraticCurveTo(hx, hy + R * .55, hx - R * .98, hy + R * .28); c.closePath(); c.fill();
         c.fillStyle = 'rgba(255,255,255,.15)'; ell(c, hx, hy - R * .55, R * .35, R * .1, 0); c.fill();
-      } else if (S.hair === 'bob' || S.hair === 'long') {
+      } else if (S.hair === 'long') {
+        // Góc sau lưng: tóc dài/sóng có chỏm đầu vòm tròn phủ kín đầu và buông xuống lưng
+        const drawBack = S.wavyHair ? wavyHairBack : longHairBack;
+        drawBack(c, hx, hy, R, S.hairCol, hairDir);
+        c.fillStyle = 'rgba(255,248,235,.12)'; ell(c, hx, hy - R * .65, R * .44, R * .12, 0); c.fill();
+      } else if (S.hair === 'bob') {
+        bobHair(c, hx, hy, R, S.hairCol, hairDir, null, true);
         c.fillStyle = S.hairCol; c.beginPath(); c.arc(hx, hy, R * 1.02, 0, Math.PI * 2); c.fill();
-        if (S.clipCol) { c.fillStyle = S.clipCol; ell(c, hx + R * .35, hy - R * .15, R * .12, R * .08, -.2); c.fill(); }
       }
       if (S.headAcc) headPhones(c, hx, hy, R, S.headAcc, headTurn, S.headAccCol);
       return;

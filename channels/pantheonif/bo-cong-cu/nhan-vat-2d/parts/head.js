@@ -24,12 +24,12 @@ function face(c, x, y, R, o) {   // mặt trắng trượt trên cầu: o.look (
     const farAmt = clamp01(-sd * yaw / .35);
     const sq = mix(1, .7, farAmt), sp = mix(1, .8, farAmt);
     const ex = fx + sd * R * .3 * sp, ey = fy - R * .02;
-    if (blink > .68) {
-      c.save(); c.strokeStyle = ink; c.lineWidth = R * .055; c.lineCap = 'round';
-      const happyArc = o.expr === 'smile' || o.expr === 'happy';
+    if (blink > .68 || o.expr === 'laugh') {
+      c.save(); c.strokeStyle = ink; c.lineWidth = R * (o.expr === 'laugh' ? .075 : .055); c.lineCap = 'round';
+      const happyArc = o.expr === 'smile' || o.expr === 'happy' || o.expr === 'laugh';
       c.beginPath();
       c.moveTo(ex - R * .13 * sq, ey + (happyArc ? R * .03 : -R * .01));
-      c.quadraticCurveTo(ex, ey + (happyArc ? -R * .10 : R * .09), ex + R * .13 * sq, ey + (happyArc ? R * .03 : -R * .01));
+      c.quadraticCurveTo(ex, ey + (happyArc ? -R * .11 : R * .09), ex + R * .13 * sq, ey + (happyArc ? R * .03 : -R * .01));
       c.stroke(); c.restore();
     } else {
       const eyeRy = R * .19 * mix(1, .22, blink);
@@ -48,7 +48,7 @@ function face(c, x, y, R, o) {   // mặt trắng trượt trên cầu: o.look (
       c.fillStyle = 'rgba(255,140,170,.28)'; ell(c, ex + sd * R * .04, ey + R * .25, R * .11 * sq, R * .055); c.fill(); }
     // mày lo: đầu trong nhướn lên
     c.strokeStyle = ink; c.lineWidth = R * .07; c.lineCap = 'round'; c.beginPath();
-    const by = ey - R * (.3 - .05 * blink), inner = o.expr === 'worried' ? -R * .07 : o.expr === 'smirk' || o.expr === 'angry' ? R * .06 : 0;
+    const by = ey - R * (.3 - .05 * blink), inner = o.expr === 'worried' ? -R * .07 : o.expr === 'smirk' || o.expr === 'angry' || o.expr === 'grit' ? R * .07 : 0;
     if (sd < 0) { c.moveTo(ex - R * .13 * sq, by + R * .02); c.lineTo(ex + R * .12 * sq, by + inner); } else { c.moveTo(ex - R * .12 * sq, by + inner); c.lineTo(ex + R * .13 * sq, by + R * .02); } c.stroke();
   }
   if (o.glasses) {
@@ -99,6 +99,34 @@ function face(c, x, y, R, o) {   // mặt trắng trượt trên cầu: o.look (
     c.quadraticCurveTo(mx + R * .02 * sm, my + R * .065, mx + R * (.11 + .03 * pos - .01 * neg), my + R * (.02 * neg - .05 * pos));
     c.stroke();
   }
+  else if (o.expr === 'laugh') {
+    // Miệng cười chữ D lớn trắng sáng (chuẩn videomau1 12_hug_sunset, 01_hallway)
+    c.save(); c.fillStyle = ink;
+    c.beginPath();
+    c.moveTo(mx - R * .17, my - R * .03);
+    c.lineTo(mx + R * .17, my - R * .03);
+    c.quadraticCurveTo(mx, my + R * .22, mx - R * .17, my - R * .03);
+    c.closePath(); c.fill(); c.restore();
+  }
+  else if (o.expr === 'grit') {
+    // Miệng cắn răng trắng có vạch dọc chia kẽ răng (chuẩn videomau1 04_run_hay, 09_skid_land, 11_prone_reach)
+    c.save();
+    const gw = R * .24, gh = R * .11;
+    c.fillStyle = ink;
+    rr(c, mx - gw * .5, my - gh * .5, gw, gh, gh * .45); c.fill();
+    c.strokeStyle = o.lid ?? '#1b1a2c'; c.lineWidth = Math.max(1, R * .018);
+    for (let k = 1; k <= 4; k++) {
+      const tx = mx - gw * .5 + (k / 5) * gw;
+      c.beginPath(); c.moveTo(tx, my - gh * .44); c.lineTo(tx, my + gh * .44); c.stroke();
+    }
+    c.restore();
+  }
+  else if (o.expr === 'shock' || o.expr === 'gasp') {
+    // Miệng chữ O tròn trắng mở lớn (chuẩn videomau1 01_hallway)
+    c.save(); c.fillStyle = ink;
+    ell(c, mx, my + R * .02, R * .085, R * .105); c.fill();
+    c.restore();
+  }
   else if (o.expr === 'talk') {
     const open = clamp01(o.mouthOpen ?? 1);
     c.fillStyle = ink; ell(c, mx, my, mix(.07, .1, open) * R, mix(.025, .07, open) * R); c.fill();
@@ -136,7 +164,8 @@ function wavyHairBack(c, x, y, R, col, f) {
     C 1.17,3.75 1.50,3.68 1.53,3.48 C 1.93,3.58 2.14,3.22 1.86,2.87
     C 1.67,2.62 1.72,2.48 1.95,2.26 C 2.23,1.95 2.05,1.61 1.73,1.36
     C 1.42,1.06 1.74,.92 1.67,.56 C 1.62,.34 1.40,.18 1.46,-.08
-    C 1.56,-.47 1.21,-.89 .90,-1.07 Z`);
+    C 1.56,-.47 1.21,-.89 .90,-1.07
+    C .38,-1.46 -.42,-1.46 -1.02,-1.02 Z`);
   const base = c.createLinearGradient(-1.9, -.4, 1.9, .9);
   base.addColorStop(0, shadeHex(col, .06)); base.addColorStop(.47, shadeHex(col, -.40));
   base.addColorStop(.74, shadeHex(col, -.26)); base.addColorStop(1, shadeHex(col, .05));

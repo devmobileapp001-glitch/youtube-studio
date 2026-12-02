@@ -184,7 +184,7 @@ function crowdLayout(slots, {
   return placed.sort((a, b) => a.y - b.y);
 }
 
-// ───────── BỘ TƯ THẾ CHUẨN QUA 3 GÓC NHÌN (CHÍNH DIỆN / NGANG / SAU LƯNG — đối chiếu u4.mp4, u5.mp4) ─────────
+// ───────── BỘ TƯ THẾ CHUẨN QUA 3 GÓC NHÌN (CHÍNH DIỆN / NGANG / SAU LƯNG — đối chiếu u4, u5, videomau1) ─────────
 const BODY_POSES = {
   stand: { legPose: STAND, armNear: [.05, -1.52, .12, .05], armFar: [.03, -1.56, .12, .05], nearMode: false, farHandMode: false },
   sitChair: { legPose: { face: [1.48, 1.48], back: [1.44, 1.44] }, armNear: [.18, -.55, .14, .1], armFar: [.12, -.62, .14, .1], nearMode: false, farHandMode: false },
@@ -192,22 +192,35 @@ const BODY_POSES = {
   crawl: { legPose: { face: [1.15, 1.75], back: [.75, 1.65] }, armNear: [.48, -1.48, .12, .04], armFar: [.32, -1.52, .12, .04], nearMode: 'open', farHandMode: 'open' },
   holdBox: { legPose: STAND, armNear: [.34, -.08, .22, -.05], armFar: [.32, -.08, .22, -.05], nearMode: false, farHandMode: false },
   talkGesture: { legPose: STAND, armNear: [.18, -.28, .28, .18], armFar: [.04, -1.52, .12, .05], nearMode: 'open', farHandMode: false },
+  // 8 hành động đặc trưng từ videomau1 ("What If You Could Teleport")
+  run: { legPose: { face: [.68, 1.32], back: [-.52, 1.15] }, armNear: [-.52, .65, .16, .08], armFar: [.62, .35, .16, .08], nearMode: false, farHandMode: 'open' },
+  holdHands: { legPose: STAND, armNear: [.24, -.42, .34, .06], armFar: [.04, -1.52, .12, .05], nearMode: false, farHandMode: false },
+  sitLean: { legPose: { face: [1.36, 1.52], back: [1.26, 1.44] }, armNear: [.42, -.12, .22, .14], armFar: [.18, -1.15, .12, .06], nearMode: 'open', farHandMode: false },
+  falling: { legPose: { face: [.42, .95], back: [-.35, .62] }, armNear: [1.12, 1.38, .32, .24], armFar: [-.88, 1.15, .36, .28], nearMode: 'open', farHandMode: 'open' },
+  skidLand: { legPose: { face: [.72, .28], back: [.48, .64] }, armNear: [-.75, -.15, .38, .22], armFar: [.58, -.18, .34, .18], nearMode: 'open', farHandMode: 'open' },
+  proneReach: { legPose: { face: [.18, .48], back: [.05, .32] }, armNear: [1.32, .05, .14, .04], armFar: [.45, -1.35, .18, .08], nearMode: false, farHandMode: 'open' },
+  wave: { legPose: STAND, armNear: [.15, 1.48, .76, .44], armFar: [.04, -1.52, .12, .05], nearMode: 'open', farHandMode: false },
+  headLean: { legPose: STAND, armNear: [.12, -1.25, .18, .06], armFar: [.08, -1.35, .14, .05], nearMode: false, farHandMode: false },
 };
 function poseByAngle(poseName, viewAngle = 'side', t = 0, { dir = 1, breatheAmp = .6 } = {}) {
   // viewAngle: 'front' (0) | 'threeQuarter' (±0.5) | 'side' (±1) | 'back' (sau lưng)
   const base = BODY_POSES[poseName] || BODY_POSES.stand;
   const isBack = viewAngle === 'back';
   const turn = viewAngle === 'front' ? 0 : viewAngle === 'threeQuarter' ? .5 * dir : isBack ? 0 : dir;
-  const legPose = poseName === 'stand' || poseName === 'talkGesture' || poseName === 'holdBox'
+  let legPose = poseName === 'stand' || poseName === 'talkGesture' || poseName === 'holdBox' || poseName === 'wave' || poseName === 'holdHands' || poseName === 'headLean'
     ? { face: [base.legPose.face[0] + .012 * Math.sin(t * 1.7) * breatheAmp, base.legPose.face[1] + .016 * Math.sin(t * 1.7) * breatheAmp], back: base.legPose.back }
     : base.legPose;
-  const wave = poseName === 'talkGesture' ? .14 * Math.sin(t * 3.2) : 0;
+  if (poseName === 'run') legPose = walkPose(t * 9.5);
+  const talkWave = poseName === 'talkGesture' ? .14 * Math.sin(t * 3.2) : poseName === 'falling' ? .22 * Math.sin(t * 9) : 0;
+  // Vẫy tay chuẩn videomau1: khuỷu mở ~42° ổn định, cẳng tay xoay trái–phải quanh khuỷu (sideF) giữ nguyên độ dài
+  const wavePivot = poseName === 'wave' ? .24 * Math.sin(t * 4.2) : 0;
+  const waveFollow = poseName === 'wave' ? .04 * Math.sin(t * 4.2 - .5) : 0;
   return {
     turn,
     back: isBack,
     legPose,
-    armNear: [base.armNear[0], base.armNear[1] + wave, base.armNear[2], base.armNear[3]],
-    armFar: [...base.armFar],
+    armNear: [base.armNear[0], base.armNear[1] + talkWave, base.armNear[2] + waveFollow, base.armNear[3] + wavePivot],
+    armFar: [base.armFar[0], base.armFar[1] - (poseName === 'falling' ? talkWave : 0), base.armFar[2], base.armFar[3]],
     nearMode: base.nearMode,
     farHandMode: base.farHandMode,
   };

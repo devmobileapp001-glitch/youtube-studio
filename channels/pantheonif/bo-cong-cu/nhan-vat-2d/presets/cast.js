@@ -46,7 +46,11 @@ const CLEO = { torso: CLEO_CARDIGAN, torsoDark: '#c27d93', sleeve: CLEO_CARDIGAN
   deco: (c, cx, top, hip, tw, H, f, _traceTorso, legs) => {   // Hàng cúc dưới cổ ngang, eo chiết và váy xếp ly xanh than co giãn theo chân.
     c.fillStyle = '#fff4e6'; for (let k = 1; k < 4; k++) { ell(c, cx + f * .03 * H, top + .18 * H + k * .16 * H, .022 * H, .022 * H); c.fill(); }
     c.fillStyle = '#b86a82'; c.fillRect(cx - tw / 2, hip - .2 * H, tw, .05 * H);
-    drawSkirt(c, cx, hip, tw, H, f, legs); } };
+    drawSkirt(c, cx, hip, tw, H, f, legs); },
+  backDeco: (c, cx, _top, hip, tw, H, f, _traceTorso, legs) => {
+    c.fillStyle = '#b86a82'; c.fillRect(cx - tw / 2, hip - .2 * H, tw, .05 * H);
+    drawSkirt(c, cx, hip, tw, H, f, legs);
+  } };
 
 // Áo vai trần dành cho phiên bản Cleo trưởng thành.
 const CLEO_EVENING = {

@@ -24,7 +24,14 @@ Hệ thống bối cảnh của PantheonIF gồm **2 bộ công cụ bổ trợ 
    - *Lớp 3 (Sàn & Phản chiếu):* `floorGrid` / ván gỗ / gạch caro + `rugPerspective` + phản chiếu dọc mềm `floorReflection` (`alpha 0.08–0.16`) trên sàn bóng.
    - *Lớp 4 (Đồ vật 2.5D & Nhân vật):* mọi vật đứng trên sàn có `castGroundShadow` ngược hướng đèn; kệ hàng xếp theo nhịp lặp 4–6 món + tag giá vàng; chậu cây `plantPot`, tranh bo viền dày `wallArt`.
    - *Lớp 5 (Ánh sáng, Tiền cảnh & Không khí):* `doorwayLight` (vệt sáng cửa + hạt bụi), `godRays`, `spotlightBeams`, tiền cảnh tạo khung (bàn/xe đẩy/tay POV) và `vignette`.
-4. **Đồng bộ ánh sáng:** `crispRim` trên nhân vật và `castGroundShadow` trên sàn phải khớp cùng một hướng đèn/cửa sổ chính.
+4. **Đồng bộ ánh sáng:** `crispRim` trên nhân vật (`3.4px`, `alpha 0.88`) và `castGroundShadow` trên sàn phải khớp cùng một hướng đèn/cửa sổ chính.
+5. **Ngưỡng Hoàn Thiện Bối Cảnh ("Luật 15+ Chi tiết" & Kỷ luật Bão hòa `23% vs 52%` — đo trên 2.137 frame):**
+   - **Màu nền dịu (`saturation ~23%`), nhân vật & đạo cụ chính bật (`~52%`):** Bối cảnh nhiều chi tiết nhưng dùng tông trầm/pastel sạch để không bao giờ tranh ánh nhìn với nhân vật.
+   - **Phân bổ chi tiết 3 vùng (`Mid > Top ≥ Floor`):** Không để khoảng tường trống bệch. Mỗi cảnh nội thất phải có tối thiểu **12–18 chi tiết vi mô** (tủ trên/dưới, `backsplashTiles`, `wallShelfProps`, `curtainWindow`, `wallClock`, `wallSwitch`, `wallArt`, `plantPot`, `rugPerspective`, `ambientOcclusion` ở chân tường & gầm tủ).
+   - **Công thức trang trí nhanh theo loại phòng:**
+     - *Bếp:* `wallBanded` + `backsplashTiles` + `shakerCabinet` trên/dưới + máy hút mùi + bếp có nồi/ấm + lò vi sóng LED + `wallShelfProps` (4 cốc màu) + `curtainWindow` + `wallSwitch` + `ambientOcclusion` gầm tủ.
+     - *Phòng khách / Ngủ:* `wallBanded` (sọc mờ) + `doorwayLight` + `curtainWindow` + `wallArt` (2–3 khung bo dày) + `wallClock` + `plantPot` + `rugPerspective` có tua rua + bàn ghế/sofa + giỏ đồ tiền cảnh.
+     - *Trường / Siêu thị / Sân bay:* `floorGrid` + `floorReflection` + biển treo trần/dây cờ `buntingFlags` + kệ hàng `shelfPerspective`/tủ locker/cột `pillar3D` + ổ cắm/`cableCord` + **8–18+ quần chúng 3 tầng**.
 
 ---
 
@@ -34,20 +41,23 @@ Import trực tiếp từ `channels/pantheonif/bo-cong-cu/nhan-vat-2d/char2d.js`
 
 | Nhóm | Helper | Công dụng chính |
 |---|---|---|
-| **Tường & Trang trí** | `wallBanded(c, x, y, w, h, opts)` | Tường 2–3 dải: gradient trên, sọc mờ tùy chọn, `chair rail` có bóng dưới, `wainscoting`, `baseboard` có gờ sáng trên. |
-| | `wallArt(c, x, y, w, h, opts)` | Khung tranh tối + bo `matting` dày + tranh tối giản (`landscape` / `abstract`) + bóng đổ dưới khung. |
-| | `buntingFlags(c, x1, y1, x2, y2, opts)` | Dây cờ tam giác treo võng nhẹ cho cửa hàng, nhà trẻ, hội trường. |
-| **Ánh sáng & Kính** | `doorwayLight(c, x, y, w, h, opts)` | Cửa mở hé lộ hành lang sáng + cạnh dày cánh cửa + vệt sáng hình thang trên sàn + hạt bụi. |
-| | `windowGlass(c, x, y, w, h, opts)` | Vách kính / cửa sổ có 3 dải phản chiếu chéo ~45°. |
-| | `godRays(c, rays, col)` / `spotlightBeams(c, beams, opts)` | Tia nắng xiên từ cửa sổ hoặc chùm đèn sân khấu hình nón. |
-| | `crispRim(ctx, layer, opts)` / `vignette(c, W, H, strength)` | Viền sáng nhân vật sắc nét đồng bộ hướng đèn + tối nhẹ 4 góc. |
-| **Sàn & Phối cảnh** | `floorGrid(c, W, H, floorY, opts)` | Sàn gạch / vạch phối cảnh 1 điểm tụ. |
-| | `floorReflection(c, floorY, H, drawFn, opts)` | Phản chiếu dọc lật ngược mềm trên sàn bóng hành lang/sân bay/phòng khách. |
-| | `rugPerspective(c, cx, y, topW, botW, h, opts)` | Thảm hình thang 1 điểm tụ, họa tiết thoi thu nhỏ + tua rua 2 bên. |
-| | `cameraDOF(c, blurPx, drawFn)` / `castGroundShadow(...)` | Làm mờ hậu/tiền cảnh và bóng tiếp xúc trên sàn. |
-| **Nội thất & Đạo cụ** | `box3D`, `pillar3D`, `car3D`, `device3D`, `machine3D` | Khối 2.5D lộ 2–3 mặt sáng/tối, cột trụ tròn, xe cộ, màn hình/điện thoại, tủ máy. |
+| **Tường & Trang trí** | `wallBanded(c, x, y, w, h, opts)` | Tường 2–3 dải: gradient trên, sọc mờ, `chair rail` có bóng dưới, `wainscoting`, `baseboard` có gờ sáng trên. |
+| | `backsplashTiles`, `wallShelfProps`, `wallClock`, `wallSwitch` | Gạch ốp bếp/tắm có viên thoi nhấn, kệ nổi treo tường có cốc/lọ màu, đồng hồ 12 chấm, công tắc đèn tường. |
+| | `wallArt`, `buntingFlags`, `ambientOcclusion` | Khung tranh bo `matting` dày, dây cờ tam giác treo võng, dải bóng tiếp xúc `AO` gầm tủ/chân tường. |
+| **Ánh sáng & Kính** | `curtainWindow(c, x, y, w, h, opts)` | Cửa sổ hoàn chỉnh: ngoại cảnh mờ `DOF`, khung chữ thập, kính 45°, rèm xếp nếp buộc đai 2 bên, bậu cửa sổ. |
+| | `doorwayLight`, `windowGlass`, `godRays`, `spotlightBeams` | Cửa mở hé + vệt sáng sàn + hạt bụi, phản chiếu kính 45°, tia nắng xiên, đèn sân khấu hình nón. |
+| | `crispRim(ctx, layer, opts)` / `vignette(c, W, H, strength)` | Viền sáng nhân vật `3.4px` sắc nét đồng bộ hướng đèn + tối nhẹ 4 góc. |
+| **Sàn & Phối cảnh** | `floorGrid`, `floorReflection`, `rugPerspective` | Sàn phối cảnh 1 điểm tụ, phản chiếu dọc mềm trên sàn bóng, thảm hình thang họa tiết thoi + tua rua. |
+| | `cameraDOF`, `castGroundShadow` | Làm mờ hậu/tiền cảnh và bóng tiếp xúc trên sàn. |
+| **Nội thất, Đạo cụ & FX** | `box3D`, `pillar3D`, `car3D`, `device3D`, `machine3D` | Khối 2.5D lộ 2–3 mặt sáng/tối, cột trụ tròn, xe cộ, màn hình/điện thoại, tủ máy. |
 | | `shakerCabinet`, `chainLinkFence`, `cableCord`, `crowdDots` | Tủ bếp/y tế panel lõm + mặt đá, hàng rào lưới 45°, dây sạc võng, đám đông khán đài lớn. |
 | | `bleachers`, `shelfPerspective`, `plantPot`, `attemptBadge` | Khán đài bậc thang, kệ siêu thị 1 điểm tụ, chậu cây lá oval, HUD đếm Attempt. |
+| | `teleportRings`, `dustPuffs`, `statusPill` | Vòng năng lượng dịch chuyển, bụi trượt phanh dưới giày, thẻ trạng thái tốc độ/thông số. |
+| **Phòng nội thất (`env/rooms.js`)** | `drawKitchenRoom`, `drawLivingRoom`, `drawBedroom`, `drawBathroom`, `drawHouseCutaway` | 5 bối cảnh gia đình hoàn thiện 18–22 chi tiết (bếp, phòng khách, phòng ngủ ngày/đêm, phòng tắm ngày/đêm, mặt cắt nhà 2 tầng chuẩn `u3`). |
+| **Công cộng & Trường (`env/publicSets.js`)** | `drawSchoolHallway`, `drawClassroom`, `drawGymCourt`, `drawHospitalRoom`, `drawDoctorOffice`, `drawSupermarketAisle`, `drawConvenienceStore`, `drawAirportTerminal` | 8 bối cảnh công cộng (hành lang locker, lớp học, nhà thi đấu/dạ hội tím, bệnh viện ECG, phòng khám, siêu thị 1 điểm tụ, tiệm tạp hóa, nhà ga sân bay `C40`). |
+| **Bầu trời, Ngoại cảnh & Xe (`env/exteriors.js`)** | `drawSkyClouds`, `drawDesertHighway`, `drawSuburbanStreet`, `drawParkingStorefront`, `drawSoccerFieldNight`, `drawStadiumNight`, `drawOceanPierSunset`, `drawCarCabinPOV` | 8 bối cảnh bầu trời (`day`/`sunset`/`night`/`aboveClouds`), cao tốc sa mạc, phố ngoại ô, bãi đỗ xe cửa hàng thu, sân bóng đêm, sân vận động, cầu cảng hoàng hôn, cabin xe hơi POV. |
+| **Bối cảnh mở rộng (`env/extraSets.js`)** | `drawDaycareRoom`, `drawBoardroom`, `drawDinerExterior`, `drawTalkShowStage`, `drawSchoolExterior`, `drawFootballFieldTopDown`, `drawLakeDock`, `drawMountainPeak` | 8 bối cảnh bổ sung (nhà trẻ, phòng họp `Q3 GROWTH`, quán ăn sa mạc neon `PIE`, trường quay Talk Show, mặt tiền trường gạch đỏ, sân bóng bầu dục top-down, cầu gỗ hồ nước, đỉnh núi tuyết trên biển mây). |
+| **Đô thị, Sông, Biển & Thư viện (`env/worldSets.js`)** | `drawLibrary`, `drawCityDowntown`, `drawCrosswalkStreet`, `drawRiverBridge`, `drawTropicalBeach`, `drawSupermarketCheckout` | 6 bối cảnh thế giới mở (thư viện kệ sách 5 tầng, thành phố cao ốc ngày/đêm, ngã tư vạch ngựa vằn & xe cộ, sông & cầu vòm, bãi biển nhiệt đới ban ngày, quầy thu ngân siêu thị `LANE 4`). |
 
 ---
 

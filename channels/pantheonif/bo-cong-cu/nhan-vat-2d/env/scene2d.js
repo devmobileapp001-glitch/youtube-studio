@@ -28,8 +28,8 @@ function castGroundShadow(c, x, y, rx, ry, lightAngle = .2, alpha = .22) {
   c.fill();
   c.restore();
 }
-function crispRim(ctx, layer, { ox = -2.2, oy = -1, col = '#ffecd0', alpha = .78, backOx = 1.2, backOy = .5, backCol = 'rgba(175,205,255,.18)' } = {}) {
-  // Viền sáng phản chiếu mảnh, hợp lý theo hướng đèn (chuẩn 4 video mẫu: 1.8–2.5px, không quá lố)
+function crispRim(ctx, layer, { ox = -4.8, oy = -2.2, col = '#ffecd0', alpha = .94, backOx = 2.6, backOy = 1.1, backCol = 'rgba(180,210,255,.32)' } = {}) {
+  // Viền sáng border quanh nhân vật dày rõ nét (~4.8px hướng đèn + 2.6px cạnh ngược sáng, phủ kín góc nhọn)
   const tint = (dx, dy, fill, a = 1) => {
     const tmp = document.createElement('canvas');
     tmp.width = layer.width; tmp.height = layer.height;
@@ -44,6 +44,7 @@ function crispRim(ctx, layer, { ox = -2.2, oy = -1, col = '#ffecd0', alpha = .78
     ctx.restore();
   };
   if (backCol) tint(backOx, backOy, backCol, 1);
+  tint(ox * .5, oy * .5, col, alpha);
   tint(ox, oy, col, alpha);
 }
 function vignette(c, W, H, strength = .36) {
@@ -641,4 +642,199 @@ function crowdDots(c, x, y, w, h, {
   c.restore();
 }
 
-export { cameraDOF, windowGlass, castGroundShadow, crispRim, vignette, box3D, pillar3D, godRays, floorGrid, car3D, device3D, machine3D, spotlightBeams, bleachers, shelfPerspective, attemptBadge, wallBanded, doorwayLight, floorReflection, rugPerspective, plantPot, wallArt, buntingFlags, shakerCabinet, chainLinkFence, cableCord, crowdDots };
+function teleportRings(c, x, y, rx = 110, ry = 32, t = 0, { col = '140,240,64', rings = 3 } = {}) {
+  // Vòng năng lượng dịch chuyển đồng tâm (chuẩn videomau1 01_hallway, 11_prone_reach)
+  c.save();
+  for (let i = 0; i < rings; i++) {
+    const p = ((t * 1.2 + i / rings) % 1);
+    const scale = .45 + p * .85;
+    c.strokeStyle = `rgba(${col},${(1 - p) * .72})`;
+    c.lineWidth = Math.max(1.5, (1 - p) * 5);
+    ell(c, x, y, rx * scale, ry * scale);
+    c.stroke();
+  }
+  c.restore();
+}
+
+function dustPuffs(c, x, y, count = 6, { spread = 85, col = 'rgba(238,236,232,.48)', seed = 1 } = {}) {
+  // Đám bụi trắng xốp khi hạ cánh trượt phanh / chạy gấp (chuẩn videomau1 09_skid_land, 11_prone_reach)
+  c.save();
+  c.fillStyle = col;
+  for (let i = 0; i < count; i++) {
+    const u = i / Math.max(1, count - 1);
+    const px = x - u * spread + ((i * 23 + seed * 7) % 13 - 6);
+    const py = y - u * 22 + ((i * 17 + seed * 5) % 9 - 4);
+    const r = mix(10, 34, u) * (.85 + ((i * 11) % 5) * .08);
+    ell(c, px, py, r * 1.2, r * .88);
+    c.fill();
+  }
+  c.restore();
+}
+
+function statusPill(c, x, y, text, { sub = '', bg = 'rgba(26,28,36,.84)', border = '#e8b954', fg = '#f8fafc', accent = '#f2c94c' } = {}) {
+  // Thẻ trạng thái / tốc độ đặt cạnh nhân vật (chuẩn videomau1: LANDED 27 MPH, FALLING 28 MPH, O2 -40%)
+  c.save();
+  c.font = '800 28px Fredoka, sans-serif';
+  const tw = c.measureText(text).width;
+  const w = Math.max(150, tw + 44), h = sub ? 66 : 48;
+  c.fillStyle = bg;
+  rr(c, x, y, w, h, 12); c.fill();
+  c.strokeStyle = border; c.lineWidth = 2.5;
+  rr(c, x, y, w, h, 12); c.stroke();
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  if (sub) {
+    c.font = '700 14px sans-serif'; c.fillStyle = fg;
+    c.fillText(sub, x + w * .5, y + 18);
+    c.font = '800 28px Fredoka, sans-serif'; c.fillStyle = accent;
+    c.fillText(text, x + w * .5, y + 44);
+  } else {
+    c.fillStyle = accent;
+    c.fillText(text, x + w * .5, y + h * .52);
+  }
+  c.restore();
+}
+
+function backsplashTiles(c, x, y, w, h, { tile = 36, lineCol = 'rgba(80,68,56,.12)', accentCol = '#d48b5c', seed = 1 } = {}) {
+  // Gạch ốp tường bếp/phòng tắm lưới vuông mờ + vài viên gạch xoay thoi nhấn điểm (chuẩn u5_kitchen)
+  c.save();
+  c.beginPath(); c.rect(x, y, w, h); c.clip();
+  c.strokeStyle = lineCol; c.lineWidth = 1.4;
+  c.beginPath();
+  for (let gx = x; gx <= x + w; gx += tile) { c.moveTo(gx, y); c.lineTo(gx, y + h); }
+  for (let gy = y; gy <= y + h; gy += tile) { c.moveTo(x, gy); c.lineTo(x + w, gy); }
+  c.stroke();
+  c.strokeStyle = accentCol; c.lineWidth = 2.5;
+  const cols = Math.floor(w / tile), rows = Math.floor(h / tile);
+  for (let i = 0; i < Math.min(5, Math.max(2, Math.floor(cols / 3))); i++) {
+    const cx = x + (((i * 7 + seed * 3) % Math.max(1, cols - 1)) + .5) * tile;
+    const cy = y + (((i * 5 + seed) % Math.max(1, rows - 1)) + .5) * tile;
+    const r = tile * .24;
+    c.beginPath(); c.moveTo(cx, cy - r); c.lineTo(cx + r, cy); c.lineTo(cx, cy + r); c.lineTo(cx - r, cy); c.closePath(); c.stroke();
+  }
+  c.restore();
+}
+
+function wallShelfProps(c, x, y, w, { shelfCol = '#b88d65', itemCols = ['#e6b64c', '#5b8ec9', '#f2efe9', '#d95f59'], seed = 1 } = {}) {
+  // Kệ gỗ nổi treo tường + 2 giá đỡ + bóng dưới kệ + 4–5 cốc/lọ nhiều màu (chuẩn u5_kitchen, m1_bedroom)
+  c.save();
+  c.fillStyle = 'rgba(0,0,0,.12)'; c.fillRect(x + 2, y + 12, w, 6);
+  // Giá đỡ
+  c.fillStyle = shadeHex(shelfCol, -.18);
+  c.fillRect(x + w * .14, y + 10, 8, 22);
+  c.fillRect(x + w * .82, y + 10, 8, 22);
+  // Mặt kệ
+  c.fillStyle = shelfCol; rr(c, x, y, w, 12, 3); c.fill();
+  c.fillStyle = shadeHex(shelfCol, .14); c.fillRect(x, y, w, 3);
+  // Các cốc/lọ trên kệ
+  const n = Math.max(3, Math.min(5, Math.floor(w / 52)));
+  const step = (w - 24) / n;
+  for (let i = 0; i < n; i++) {
+    const ix = x + 14 + i * step + ((i * 7 + seed) % 7);
+    const iw = 24 + (i % 2) * 6, ih = 28 + ((i + seed) % 3) * 7;
+    const col = itemCols[(i + seed) % itemCols.length];
+    c.fillStyle = col; rr(c, ix, y - ih, iw, ih, 4); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.18)'; c.fillRect(ix + 3, y - ih + 3, 5, ih - 6);
+    if (i % 2 === 0) {
+      c.strokeStyle = col; c.lineWidth = 3.5;
+      c.beginPath(); c.arc(ix + iw, y - ih * .52, 7, -Math.PI * .5, Math.PI * .5); c.stroke();
+    }
+  }
+  c.restore();
+}
+
+function curtainWindow(c, x, y, w, h, {
+  skyCol = '#9ecae8',
+  treeCol = '#d48a42',
+  frameCol = '#f2ede6',
+  curtainCol = '#c99342',
+  night = false,
+} = {}) {
+  // Cửa sổ hoàn chỉnh: ngoại cảnh mờ DOF + khung chia ô chữ thập + phản chiếu 45° + rèm xếp nếp buộc đai 2 bên (chuẩn u5, m1)
+  c.save();
+  c.save();
+  rr(c, x, y, w, h, 4); c.clip();
+  // Ngoại cảnh mờ DOF
+  cameraDOF(c, 3, gc => {
+    const sg = gc.createLinearGradient(0, y, 0, y + h);
+    sg.addColorStop(0, night ? '#24234a' : skyCol);
+    sg.addColorStop(1, night ? '#3f3668' : '#e4f1fa');
+    gc.fillStyle = sg; gc.fillRect(x, y, w, h);
+    gc.fillStyle = night ? '#1b1c36' : treeCol;
+    ell(gc, x + w * .25, y + h * .45, w * .24, h * .28); gc.fill();
+    ell(gc, x + w * .72, y + h * .38, w * .22, h * .25); gc.fill();
+    gc.fillStyle = night ? '#151629' : '#7ba668';
+    gc.fillRect(x, y + h * .76, w, h * .25);
+  });
+  windowGlass(c, x, y, w, h, { tint: 'rgba(255,255,255,.06)', streak: 'rgba(255,255,255,.18)' });
+  // Đố cửa chữ thập
+  c.fillStyle = frameCol;
+  c.fillRect(x + w * .5 - 5, y, 10, h);
+  c.fillRect(x, y + h * .5 - 5, w, 10);
+  c.restore();
+  // Khung ngoài + bậu cửa sổ
+  c.strokeStyle = frameCol; c.lineWidth = 10;
+  c.strokeRect(x, y, w, h);
+  c.fillStyle = shadeHex(frameCol, -.08);
+  rr(c, x - 14, y + h - 4, w + 28, 14, 4); c.fill();
+  // Rèm xếp nếp dọc 2 bên
+  const cw = w * .22;
+  for (const side of [0, 1]) {
+    const rx = side === 0 ? x - cw * .45 : x + w - cw * .55;
+    c.fillStyle = curtainCol;
+    c.fillRect(rx, y - 10, cw, h + 26);
+    c.fillStyle = shadeHex(curtainCol, -.16);
+    for (let s = 1; s < 4; s += 2) c.fillRect(rx + s * (cw / 4), y - 10, cw / 5, h + 26);
+    // Đai buộc rèm
+    c.fillStyle = shadeHex(curtainCol, -.24);
+    c.fillRect(rx - 2, y + h * .56, cw + 4, 10);
+  }
+  c.restore();
+}
+
+function wallClock(c, x, y, r = 42, { frameCol = '#8a684d', faceCol = '#f7f5f0', hour = 10, min = 10 } = {}) {
+  // Đồng hồ treo tường tròn 12 chấm giờ + 2 kim + bóng đổ mảnh (chuẩn u5_daycare, m1_livingroom)
+  c.save();
+  c.fillStyle = 'rgba(0,0,0,.14)'; ell(c, x + 3, y + 5, r, r); c.fill();
+  c.fillStyle = frameCol; ell(c, x, y, r, r); c.fill();
+  c.fillStyle = faceCol; ell(c, x, y, r * .86, r * .86); c.fill();
+  c.fillStyle = '#3b3742';
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI / 6;
+    ell(c, x + Math.cos(a) * r * .72, y + Math.sin(a) * r * .72, i % 3 === 0 ? 2.6 : 1.6, i % 3 === 0 ? 2.6 : 1.6);
+    c.fill();
+  }
+  const drawHand = (ang, len, lw) => {
+    c.strokeStyle = '#2d2a36'; c.lineWidth = lw; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len); c.stroke();
+  };
+  drawHand(((hour % 12) / 12 - .25) * Math.PI * 2, r * .46, 3.6);
+  drawHand((min / 60 - .25) * Math.PI * 2, r * .64, 2.4);
+  c.fillStyle = '#2d2a36'; ell(c, x, y, 3.5, 3.5); c.fill();
+  c.restore();
+}
+
+function wallSwitch(c, x, y, { col = '#f0ece4', scale = 1 } = {}) {
+  // Công tắc đèn / ổ cắm tường nhỏ tăng độ đời thật cho tường nội thất (chuẩn u5_kitchen, m1_hospital)
+  c.save();
+  c.translate(x, y); c.scale(scale, scale);
+  c.fillStyle = 'rgba(0,0,0,.12)'; rr(c, 2, 2, 22, 34, 3); c.fill();
+  c.fillStyle = col; rr(c, 0, 0, 22, 34, 3); c.fill();
+  c.fillStyle = shadeHex(col, -.18); rr(c, 7, 10, 8, 14, 2); c.fill();
+  c.restore();
+}
+
+function ambientOcclusion(c, x, y, w, h, { dir = 'down', alpha = .18 } = {}) {
+  // Dải bóng tiếp xúc mềm AO ở chân tường, gầm tủ, mép trần giúp kiến trúc có khối 3D
+  c.save();
+  const g = dir === 'down'
+    ? c.createLinearGradient(0, y, 0, y + h)
+    : dir === 'up' ? c.createLinearGradient(0, y + h, 0, y)
+    : c.createLinearGradient(x, 0, x + w, 0);
+  g.addColorStop(0, `rgba(12,10,20,${alpha})`);
+  g.addColorStop(1, 'rgba(12,10,20,0)');
+  c.fillStyle = g;
+  c.fillRect(x, y, w, h);
+  c.restore();
+}
+
+export { cameraDOF, windowGlass, castGroundShadow, crispRim, vignette, box3D, pillar3D, godRays, floorGrid, car3D, device3D, machine3D, spotlightBeams, bleachers, shelfPerspective, attemptBadge, wallBanded, doorwayLight, floorReflection, rugPerspective, plantPot, wallArt, buntingFlags, shakerCabinet, chainLinkFence, cableCord, crowdDots, teleportRings, dustPuffs, statusPill, backsplashTiles, wallShelfProps, curtainWindow, wallClock, wallSwitch, ambientOcclusion };

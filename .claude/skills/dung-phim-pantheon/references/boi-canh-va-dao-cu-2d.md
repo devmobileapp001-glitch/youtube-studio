@@ -57,9 +57,9 @@ Không dựng cảnh phẳng 1–2 lớp. Mỗi khung hình chuẩn chia thành 
 
 1. **Độ dày & cường độ viền sáng phản chiếu (chuẩn 4 video mẫu):**
    - **Cấm viền dày kiểu sticker (`5–7px`) hoặc halo neon phát sáng quanh toàn thân (`12px`).**
-   - Viền sáng chính (`crispRim`) chỉ dày **`1.8–2.5px`** (`ox: -2.2, oy: -1`, `alpha: 0.78`), tập trung ở **cạnh đón sáng**.
-   - Viền phụ ngược sáng (`backCol`) giữ cực mảnh (`backOx: 1.2, backOy: 0.5`, `alpha: 0.15–0.22`) hoặc tắt hẳn (`backCol: null`) ở cảnh ban ngày trong nhà.
-   - `doubleRim` dùng thông số dịu (`w: 2.2, off: 1.5, alpha: 0.72, coolAlpha: 0.22, glowAlpha: 0.16`).
+   - Viền sáng chính (`crispRim`) dày **`4.6–5.0px`** (`ox: -4.8, oy: -2.2`, `alpha: 0.94`, vẽ 2 bước để kín góc nhọn), tập trung ở **cạnh đón sáng**.
+   - Viền phụ ngược sáng (`backCol`) giữ mảnh (`backOx: 2.6, backOy: 1.1`, `alpha: 0.28–0.32`).
+   - `doubleRim` dùng thông số rõ nét (`w: 4.4, off: 2.8, alpha: 0.90, coolAlpha: 0.34, glowAlpha: 0.24`).
 2. **Một nguồn sáng chính cho cả cảnh:**
    - Nếu cửa sổ / đèn trần nằm bên **phải**: `crispRim` nằm bên **phải** nhân vật (`ox: +2.2`), và bóng đổ sàn (`castGroundShadow`) ngả nhẹ sang **trái**.
    - Nếu đèn nằm bên **trái**: `crispRim` nằm bên **trái** (`ox: -2.2`), bóng đổ ngả sang **phải**.
