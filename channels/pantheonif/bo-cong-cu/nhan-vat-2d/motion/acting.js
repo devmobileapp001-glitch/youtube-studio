@@ -226,5 +226,16 @@ function poseByAngle(poseName, viewAngle = 'side', t = 0, { dir = 1, breatheAmp 
   };
 }
 
+// ───────── BẢNG 7 GÓC XOAY 360° CHUẨN (đã duyệt 03/12: chính diện/sau thẳng tay, góc nghiêng cong nhẹ) ─────────
+const TURNAROUND_POSES = {
+  left34:    { turn: -.55, headTurn: -.68, look: .68, legPose: STAND, armNear: [.07, -1.38], armFar: [-.04, -1.46] },
+  front:     { turn: 0,    look: 0,        legPose: STAND, armL: [.03, -1.56, .03, .02], armR: [.03, -1.56, -.03, -.02] },
+  right34:   { turn: .55,  headTurn: .68,  look: .68, legPose: STAND, armNear: [.07, -1.38], armFar: [-.04, -1.46] },
+  side:      { turn: 1,    look: .88,      legPose: STAND, armNear: [.07, -1.38], armFar: [-.04, -1.46] },
+  backRight: { turn: .42,  back: true,     legPose: STAND, armNear: [.07, -1.38], armFar: [-.04, -1.46] },
+  back:      { turn: 0,    back: true,     legPose: STAND, armL: [.03, -1.56, .03, .02], armR: [.03, -1.56, -.03, -.02] },
+  backLeft:  { turn: -.42, back: true,     legPose: STAND, armNear: [.07, -1.38], armFar: [-.04, -1.46] },
+};
+
 // ───────── BỐI CẢNH 2D NHƯ 3D (u3.mp4): DOF blur, kính phản chiếu, bóng tiếp xúc theo hướng sáng ─────────
-export { walkPose, walkArms, blendPose, breathe, turnValue, turnState, turnCycle, blinkWave, crowdAct, CROWD_CAM, worldToScreen, crowdLayout, BODY_POSES, poseByAngle };
+export { walkPose, walkArms, blendPose, breathe, turnValue, turnState, turnCycle, blinkWave, crowdAct, CROWD_CAM, worldToScreen, crowdLayout, BODY_POSES, TURNAROUND_POSES, poseByAngle };

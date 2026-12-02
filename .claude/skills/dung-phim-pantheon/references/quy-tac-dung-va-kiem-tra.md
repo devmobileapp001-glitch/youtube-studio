@@ -55,3 +55,18 @@ Bản giao chạy **1,25× so với timeline gốc**. Cleo giảm khoảng **5% 
   - Khi đứng/bước đi: gấu váy tỏa rộng (`flare: .82`) và tự giãn nhẹ theo độ vung của chân (`legs[-1]`, `legs[1]`).
   - Khi ngồi xuống (`minKneeDy < .65 * H`): kích hoạt sớm độ ôm váy ngay từ lúc bắt đầu gập gối, mép trên váy uốn vồng nhẹ (`bezierCurveTo`) phủ qua trọn mặt trên đùi và bán kính khớp gối (`+ .145*H`), gấu dưới cong nhẹ lên trên, và góc sau bo tròn liên tục vào đường hông (không để góc nhọn thừa và không để lộ đùi dưới váy ở bất kỳ khung hình nào).
 - **Ảnh tham chiếu chuẩn**: [cleo-ngoi-vay-co-gian.png](tham-chieu/cleo-ngoi-vay-co-gian.png).
+
+## 6. Chuẩn thiết kế 7 góc xoay 360° & góc nhìn ngang 2D (đã duyệt 03/12)
+
+- **Sử dụng preset `TURNAROUND_POSES`** (xuất từ `char2d.js` / `motion/acting.js`) gồm 7 góc chuẩn: `left34`, `front`, `right34`, `side`, `backRight`, `back`, `backLeft`.
+- **Góc nhìn ngang (`turn = ±1`)**: Thân thu hẹp `~0.78×`, vai gần nằm ở trục giữa thân (`~0.02H`), vai xa ở mép trước ngực (`tw * .28`), khoảng cách 2 chân thu về `hipGap * .35`.
+- **Thứ tự lớp cổ & tay**: Khối cổ (`lift > 0`) luôn vẽ **trước** lớp tay gần (`drawNear`) để vai/tay ở góc ngang không bị cổ cắt ngang.
+- **Độ cong tay theo góc**:
+  - Góc **Chính diện (`front`)** và **Từ phía sau (`back`)**: 2 tay buông thẳng tự nhiên (`sideU: ±0.03, sideF: ±0.02`), không cong khuỷu ra ngoài.
+  - Các góc **nghiêng trái / nghiêng phải / sau nghiêng** (`left34`, `right34`, `backRight`, `backLeft`): 2 tay cong nhẹ tự nhiên (`armNear: [0.07, -1.38], armFar: [-0.04, -1.46]`).
+- **Góc từ phía sau (`P.back: true`)**: Ẩn mặt và các chi tiết mặt trước áo; **Bo** giữ đai gấu varsity sọc cam, **Cleo** có tóc sóng rủ ngang eo để lộ rõ phần eo áo hồng và váy xếp ly xanh than qua `backDeco`.
+- **Quy tắc chọn tư thế theo hướng di chuyển (bắt buộc):**
+  - **Đi ngang (trục X trái ↔ phải):** Dùng tư thế góc nhìn ngang chuẩn (`TURNAROUND_POSES.side`, `turn = ±1`, thân thu hẹp `~0.78×`, vai gần ở trục giữa) kết hợp `walkPose(phi)` + `walkArms(phi)`.
+  - **Đi tiến lại gần camera (trục Z giảm):** Dùng tư thế **chính diện hơi nghiêng** (`turn ≈ ±0.35..±0.55`, ví dụ `TURNAROUND_POSES.left34` / `right34` hoặc hơi nghiêng nhẹ `±0.35`) kết hợp `walkZ(...)` + `walkPose(phi)` + `walkArms(phi)`.
+  - **Đi lùi sâu vào bối cảnh (trục Z tăng):** Dùng tư thế **quay lưng hơi nghiêng** (`back: true, turn ≈ ±0.35..±0.45`, ví dụ `TURNAROUND_POSES.backLeft` / `backRight`) kết hợp `walkZ(...)` + `walkPose(phi)` + `walkArms(phi)`.
+- **Ảnh tham chiếu chuẩn**: [cast-turnaround-7-goc.png](../../../../channels/pantheonif/bo-cong-cu/nhan-vat-2d/tham-chieu/cast-turnaround-7-goc.png), [cast-side-2d-chuan.png](../../../../channels/pantheonif/bo-cong-cu/nhan-vat-2d/tham-chieu/cast-side-2d-chuan.png).

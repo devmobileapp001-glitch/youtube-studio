@@ -9,10 +9,17 @@ const BO = { torso: '#2a2933', torsoDark: '#1b1a23', sleeve: '#efe4cf', cuff: '#
     near: ['#292b3b', '#383b4e', '#242637'],
     far: ['#1e2030', '#2b2e41', '#1b1d2c'],
   },
-  deco: (c, cx, top, hip, tw, H, f) => {
-    const absT = Math.abs(f), zipX = cx + f * .05 * H, btnX = cx + f * .08 * H;
-    c.fillStyle = '#16151c'; c.fillRect(zipX - .0175 * H * (1 - absT), top + .05 * H, .035 * H, hip - top);
-    c.fillStyle = '#efe4cf'; for (let k = 1; k < 4; k++) { ell(c, btnX, top + k * .26 * H, .025 * H, .025 * H); c.fill(); }
+  deco: (c, cx, top, hip, tw, H, f, traceTorso) => {
+    const absT = Math.abs(f), dir = Math.sign(f) || 1;
+    const frontShift = f * tw * mix(.18, .45, absT);
+    const zipX = cx + frontShift, btnX = cx + f * tw * mix(.20, .44, absT);
+    c.save();
+    if (traceTorso) { traceTorso(c); c.clip(); }
+    const zipW = mix(.035, .026, absT) * H;
+    c.fillStyle = '#16151c'; c.fillRect(zipX - zipW / 2, top + .05 * H, zipW, hip - top);
+    c.fillStyle = '#efe4cf';
+    const btnRx = mix(.025, .014, absT) * H, btnRy = .024 * H;
+    for (let k = 1; k < 4; k++) { ell(c, btnX, top + k * .26 * H, btnRx, btnRy); c.fill(); }
     c.fillStyle = '#1f1e27'; c.fillRect(cx - tw / 2, hip - .14 * H, tw, .16 * H); c.fillStyle = '#f07a2a'; c.fillRect(cx - tw / 2, hip - .1 * H, tw, .025 * H); c.fillRect(cx - tw / 2, hip - .05 * H, tw, .025 * H);
     const drawB = (bx, scX, alpha) => {
       if (alpha <= .02 || scX <= .05) return;
@@ -21,13 +28,19 @@ const BO = { torso: '#2a2933', torsoDark: '#1b1a23', sleeve: '#efe4cf', cuff: '#
       c.lineWidth = .045 * H; c.strokeStyle = '#efe4cf'; c.strokeText('B', 0, 0);
       c.fillStyle = '#f07a2a'; c.fillText('B', 0, 0); c.restore();
     };
-    if (absT > .98) drawB(cx - Math.sign(f) * .17 * H, 1, 1);
-    else {
-      // Giữ chữ B rõ trên phần ngực rộng cạnh khóa kéo ở cả 2 bên (-0.5, 0, +0.5).
-      const uR = clamp01((f + .28) / .28), uL = clamp01((-.22 - f) / .22);
-      if (f >= -.28) drawB(cx - mix(.21, .17, absT) * H, mix(.75, 1, uR), uR);
-      if (f < -.22) drawB(cx + mix(.21, .17, clamp01(-f)) * H, mix(.75, 1, uL), uL);
+    if (absT > .65) {
+      // Góc nhìn ngang: chữ B nằm gọn ở mặt trước ngực (trước tay gần, cạnh hàng khóa/cúc), không trôi ra sau lưng.
+      drawB(cx + dir * tw * .31, mix(.74, .58, clamp01((absT - .65) / .35)), 1);
+    } else if (f <= .20) {
+      // Chính diện & nghiêng trái: chữ B ở ngực trái người xem (mặt trước bên trái khóa kéo).
+      const bx = f < 0 ? cx - mix(.21 * H, tw * .34, absT / .65) : cx - mix(.21 * H, .18 * H, absT / .20);
+      drawB(bx, mix(1, .76, absT / .65), 1);
+    } else {
+      // Nghiêng phải (0.20..0.65): đưa chữ B sang mặt ngực trước bên phải để không bị tay gần che khuất.
+      const u = clamp01((f - .20) / .45);
+      drawB(cx + mix(tw * .26, tw * .31, u), mix(.82, .74, u), clamp01(u * 1.4));
     }
+    c.restore();
   } };
 const MAX = { torso: '#5fa35a', torsoDark: '#3f7d42', sleeve: '#5fa35a', cuff: '#4d8c4c', ribbedCuff: true, pants: '#3d4a6b', pantsDark: '#2e3852', pantsLight: '#7f8db5', shoe: '#f3ecdf', soleCol: '#cbc6bf', shoeStyle: 'side', collar: '#4d8c4c', hair: 'afro', hairCol: '#5a3a26', tw: .78, torH: 1.0, legL: 1.28,
   deco: OUTFIT_DECO.hoodie({ cordCol: '#f3ecdf', pocketCol: 'rgba(0,0,0,.14)', hoodCol: '#3f7d42' }) };
