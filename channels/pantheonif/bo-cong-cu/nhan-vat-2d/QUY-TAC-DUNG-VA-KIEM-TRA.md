@@ -73,7 +73,7 @@ Bản giao chạy **1,25× so với timeline gốc**. Cleo giảm khoảng **5% 
 
 ## 7. Cổng kiểm duyệt bắt buộc từng phân cảnh (cập nhật 03/12 — Gatekeeper)
 
-Trước khi chốt một phân cảnh hay chuyển sang cảnh kế tiếp, **bắt buộc xuất khung ảnh kiểm tra** và đối chiếu toàn bộ 5 nhóm yêu cầu sau (không đạt một mục nào = dừng lại sửa ngay phân cảnh đó):
+Trước khi chốt một phân cảnh hay chuyển sang cảnh kế tiếp, **bắt buộc xuất khung ảnh kiểm tra** và đối chiếu toàn bộ 7 nhóm yêu cầu sau (không đạt một mục nào = dừng lại sửa ngay phân cảnh đó):
 
 1. **Bối cảnh giàu chi tiết, hơi 3D & hợp lý:**
    - Phải dựng bằng component chuẩn trong `env/*.js` (`rooms.js`, `publicSets.js`, `exteriors.js`, `extraSets.js`, `worldSets.js`, `vehicles.js`, `props.js`, `scene2d.js`, `component-25d`), đủ 2–3 mặt sáng/tối (`box3D`, `table3D`, `chair3D`), bóng tiếp xúc (`castGroundShadow`, `ambientOcclusion`) và `cameraDOF`.
@@ -92,11 +92,15 @@ Trước khi chốt một phân cảnh hay chuyển sang cảnh kế tiếp, **b
 6. **Vẽ mọi hiệu ứng & hiện tượng (Lửa, Ánh sáng, Gió, Phép thuật, Siêu năng lực, Sấm sét…) bằng code động — CẤM dùng ảnh tĩnh:**
    - **Cấm tuyệt đối** dùng ảnh tĩnh cho ngọn lửa, ánh sáng, gió, phép thuật, siêu năng lực, sấm sét, khói, tia lửa hay bất kỳ hiện tượng nào.
    - Phải vẽ bằng vector/Canvas chuyển động theo `t` với đa lớp: lõi sáng cường độ cao + lớp màu chủ đạo + quầng sáng bloom (`screen`/`lighter`), hình thái sắc nét hợp vật lý (lưỡi lửa uốn cong + tàn lửa bay, tia sét phân nhánh nhấp nháy, luồng gió vệt cong mờ, vòng phép thuật xoay đa tầng `teleportRings`/`godRays`) và **hắt ánh sáng đổi màu lên viền `crispRim`/nền sàn xung quanh** để đạt độ chuẩn xác và bắt mắt tối đa.
+7. **Nhân vật luôn chuyển động linh hoạt, tự nhiên — HẠN CHẾ TỐI ĐA đứng yên không nói gì chờ thoại dẫn chuyện:**
+   - Trong mọi frame/shot (kể cả khi đang chạy lời dẫn chuyện voice-over), nhân vật phải luôn có chuyển động chủ động, linh hoạt và tự nhiên: đổi tư thế tay/cử chỉ, bước dịch vị trí, xoay đầu/liếc mắt quan sát xung quanh, tương tác với đạo cụ hoặc bối cảnh, đổi biểu cảm theo diễn biến (kết hợp `breathe`, `blinkWave`).
+   - **Hạn chế tối đa** cảnh nhân vật đứng đơ một chỗ không nói gì, không hành động gì chỉ để chờ thoại dẫn chuyện chạy hết; nếu đoạn dẫn dài phải chia chuỗi hành động/cử chỉ hoặc cắt đổi góc máy khớp nội dung đang kể.
 
 ### Checklist chốt phân cảnh (bắt buộc PASS 100%)
 - [ ] Bối cảnh đủ chi tiết 2.5D/3D (không khối vuông thô, không khoảng trống rỗng, đồ vật đặt đúng công năng).
 - [ ] Quần chúng đông và đa dạng (đủ đứng + ngồi tự nhiên, có người cầm điện thoại/sách/vở/ly nước), phản ứng đúng hướng & biểu cảm khi có biến cố.
 - [ ] Nhân vật di chuyển/diễn xuất đúng luật `walkPose`/`walkArms`/`TURNAROUND_POSES`, không trượt chân, không đơ.
+- [ ] **Nhân vật luôn chuyển động linh hoạt, tự nhiên (hạn chế tối đa đứng yên không nói gì chờ thoại dẫn chuyện):** Kể cả khi chạy lời dẫn chuyện, nhân vật vẫn có hành động, cử chỉ, bước dịch, đổi ánh nhìn/biểu cảm hoặc tương tác đạo cụ tự nhiên theo mạch kể.
 - [ ] **BẮT BUỘC KIỂM DUYỆT FRAME TRƯỚC KHI RENDER — Tuân thủ chuẩn thiết kế chuyển động & góc quay nhân vật trong bối cảnh:** Đối chiếu từng khung ảnh tĩnh với thiết kế chuyển động đã duyệt (`TURNAROUND_8`, `ACTIONS_8`, `anim8`, `pickDir8`, `ACTION_DIR_RULES` và Mục 8): hướng thân phải khớp vector di chuyển `(Δx, Δz)` trong bối cảnh, góc quay phù hợp hoạt động (`kick`/`jump`/`lie` ưu tiên ngang, đối thoại ưu tiên 3/4 trước, góc `Sau`/`Sau-Phải`/`Sau-Trái` đúng chiều sâu tay–lưng), không tự chế pose lệch chuẩn hoặc sai góc quay.
 - [ ] Góc quay & hướng nhìn hợp lý qua từng cú cắt, tuyệt đối không ngược hướng nhìn giữa các nhân vật.
 - [ ] Không cắt/xuyên vật thể (bàn, ghế, giường, tường, xe…); mọi tư thế ngồi đạt chuẩn `sitPose`/`sitFit`/`drawSeated` (cả góc trước, ngang và góc sau `back: true`).

@@ -23,7 +23,7 @@ description: Dựng phim hoạt hình 2D trông như 3D cho kênh PantheonIF b�
 
 ## CỔNG KIỂM DUYỆT BẮT BUỘC TỪNG PHÂN CẢNH (Gatekeeper — Không đạt = Cấm qua cảnh mới)
 
-Sau khi dựng **mỗi phân cảnh** (từng scene/shot), **BẮT BUỘC** xuất ảnh kiểm tra và tự kiểm duyệt trực quan đủ **5 tiêu chí bắt buộc** dưới đây. Nếu có bất kỳ vi phạm nào, **phải sửa triệt để ngay tại phân cảnh đó** rồi kiểm lại bằng hình ảnh trước khi làm cảnh tiếp theo hoặc render cuối:
+Sau khi dựng **mỗi phân cảnh** (từng scene/shot), **BẮT BUỘC** xuất ảnh kiểm tra và tự kiểm duyệt trực quan đủ **7 tiêu chí bắt buộc** dưới đây. Nếu có bất kỳ vi phạm nào, **phải sửa triệt để ngay tại phân cảnh đó** rồi kiểm lại bằng hình ảnh trước khi làm cảnh tiếp theo hoặc render cuối:
 
 1. **Bối cảnh 2.5D/3D giàu chi tiết — CẤM sơ sài, khoảng trống rỗng hay khối vuông thô:**
    - Mọi không gian (nhà cửa, phòng ốc, bàn ghế, xe cộ, đường phố, cửa hàng…) bắt buộc dùng thư viện bối cảnh/đạo cụ đã dựng (`rooms.js`, `publicSets.js`, `exteriors.js`, `extraSets.js`, `worldSets.js`, `vehicles.js`, `props.js`, `component-25d/*`, `chair3D`, `table3D`, `box3D`, `pillar3D`), có tối thiểu 2–3 mặt sáng/tối tạo chiều sâu hơi 3D, đổ bóng tiếp xúc (`castGroundShadow`/`ambientOcclusion`) và lớp mờ hậu cảnh (`cameraDOF`).
@@ -42,6 +42,9 @@ Sau khi dựng **mỗi phân cảnh** (từng scene/shot), **BẮT BUỘC** xu�
 6. **Hiệu ứng & Hiện tượng (Lửa, Ánh sáng, Gió, Phép thuật, Siêu năng lực, Sấm sét…) — Vẽ code sống động, CẤM ảnh tĩnh:**
    - **Cấm tuyệt đối** chèn ảnh tĩnh (PNG/JPEG sticker hoặc hình đóng băng) cho ngọn lửa, tia sáng, luồng gió, vòng phép thuật, luồng siêu năng lực, tia sấm sét, khói, tia lửa, hào quang hay bất kỳ hiện tượng tự nhiên/hiệu ứng nào.
    - Bắt buộc vẽ hoàn toàn bằng code Canvas vector động theo thời gian `t`: nhiều lớp lõi sáng trắng–vàng + quầng glow/bloom (`screen`/`lighter`), lưỡi lửa/luồng gió/tia sét gấp khúc ngẫu nhiên có chuyển động liên tục, hạt tàn lửa (`particles`/`dustPuffs`), tia quét (`godRays`, `spotlightBeams`, `teleportRings`) và hắt ánh sáng màu hiệu ứng lên viền `crispRim` của nhân vật/vật thể xung quanh sao cho chuẩn sát và bắt mắt nhất.
+7. **Nhân vật luôn chuyển động linh hoạt, tự nhiên — HẠN CHẾ TỐI ĐA đứng yên không nói gì chờ thoại dẫn chuyện:**
+   - Trong mọi frame/shot (đặc biệt là các đoạn đang chạy lời dẫn chuyện voice-over), nhân vật phải luôn có chuyển động chủ động, linh hoạt và tự nhiên: đổi tư thế tay/cử chỉ, bước dịch vị trí, xoay đầu/liếc mắt quan sát xung quanh, tương tác với đạo cụ hoặc bối cảnh, đổi biểu cảm theo diễn biến (kết hợp `breathe`, `blinkWave`).
+   - **Hạn chế tối đa** tình trạng nhân vật đứng yên bất động, không nói gì, không làm gì chỉ để chờ thoại dẫn chuyện chạy qua; nếu đoạn dẫn dài thì phải chia chuỗi hành động/cử chỉ hoặc cắt góc máy bám sát nội dung đang kể.
 
 ## Thiết kế và quy tắc nhân vật 2D
 
@@ -204,7 +207,8 @@ Các lệnh dưới đây áp dụng cho renderer lemo-opuscar. Với phim Remot
 - [ ] Đồ vật hay bối cảnh mới đã nằm trong kit chưa?
 - [ ] Bối cảnh & đạo cụ đã đạt chuẩn `u4.mp4` ([boi-canh-va-dao-cu-2d.md](references/boi-canh-va-dao-cu-2d.md)): đủ 5 lớp chiều sâu, vách kính phản chiếu 45°, sàn phối cảnh, đồ vật 2.5D có 2–3 mặt sáng/tối + bóng tiếp xúc, và `crispRim` khớp hướng đèn/cửa sổ?
 - [ ] **Show, Don't Tell & Tương tác ([dao-dien-tuong-tac-va-nhip-cat.md](references/dao-dien-tuong-tac-va-nhip-cat.md)):** Mọi sự cố/hành động quan trọng đều có chuỗi 4–5 shot hành động + điểm chạm + bối cảnh đổi trạng thái (không chỉ kể bằng lời)? Quần chúng đủ mật độ 3 tầng (8–18+ ở nơi công cộng, 5–10 ngoài phố)? Nhịp cắt trung bình đạt `1.8–2.8s/shot` và đổi Scale (`Wide`/`Medium`/`Close-up`) liên tục?
-- [ ] **Cổng Kiểm duyệt Phân cảnh (Gatekeeper 6/6):** Bối cảnh giàu chi tiết 2.5D/3D không trống/không khối vuông thô; quần chúng đông (có đứng + ngồi + cầm điện thoại/sách/vở/ly nước) nhìn chuẩn tâm điểm khi có biến cố; không ngược hướng nhìn; **không cắt xuyên bàn/ghế/giường/tường**; tư thế ngồi dùng chuẩn `sitPose`/`sitFit`/`drawSeated`; mọi hiệu ứng/hiện tượng (lửa, sáng, gió, phép thuật, siêu năng lực, sấm sét…) vẽ vector động sắc nét bắt mắt (**không dùng ảnh tĩnh**); bám sát 100% skill & component?
+- [ ] **Nhân vật luôn chuyển động linh hoạt, tự nhiên (hạn chế tối đa đứng yên chờ thoại dẫn chuyện):** Trong các đoạn dẫn chuyện/không thoại, nhân vật vẫn có hành động, cử chỉ, bước dịch, đổi ánh nhìn/biểu cảm hoặc tương tác đạo cụ tự nhiên theo mạch kể — không đứng đơ chờ lời dẫn chạy hết.
+- [ ] **Cổng Kiểm duyệt Phân cảnh (Gatekeeper 7/7):** Bối cảnh giàu chi tiết 2.5D/3D không trống/không khối vuông thô; quần chúng đông (có đứng + ngồi + cầm điện thoại/sách/vở/ly nước) nhìn chuẩn tâm điểm khi có biến cố; không ngược hướng nhìn; **không cắt xuyên bàn/ghế/giường/tường**; tư thế ngồi dùng chuẩn `sitPose`/`sitFit`/`drawSeated`; mọi hiệu ứng/hiện tượng (lửa, sáng, gió, phép thuật, siêu năng lực, sấm sét…) vẽ vector động sắc nét bắt mắt (**không dùng ảnh tĩnh**); nhân vật luôn chuyển động linh hoạt tự nhiên không đứng yên chờ thoại dẫn chuyện; bám sát 100% skill & component?
 
 ## SỬA PHIM ĐÃ DỰNG: CHỈ RENDER LẠI ĐOẠN BỊ LỖI (bắt buộc — người dùng nhắc 25/11)
 Không bao giờ render lại cả phim khi chỉ sửa một đoạn (tốn thời gian và token).
