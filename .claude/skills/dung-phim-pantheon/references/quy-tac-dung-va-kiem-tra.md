@@ -70,3 +70,30 @@ Bản giao chạy **1,25× so với timeline gốc**. Cleo giảm khoảng **5% 
   - **Đi tiến lại gần camera (trục Z giảm):** Dùng tư thế **chính diện hơi nghiêng** (`turn ≈ ±0.35..±0.55`, ví dụ `TURNAROUND_POSES.left34` / `right34` hoặc hơi nghiêng nhẹ `±0.35`) kết hợp `walkZ(...)` + `walkPose(phi)` + `walkArms(phi)`.
   - **Đi lùi sâu vào bối cảnh (trục Z tăng):** Dùng tư thế **quay lưng hơi nghiêng** (`back: true, turn ≈ ±0.35..±0.45`, ví dụ `TURNAROUND_POSES.backLeft` / `backRight`) kết hợp `walkZ(...)` + `walkPose(phi)` + `walkArms(phi)`.
 - **Ảnh tham chiếu chuẩn**: [cast-turnaround-7-goc.png](../../../../channels/pantheonif/bo-cong-cu/nhan-vat-2d/tham-chieu/cast-turnaround-7-goc.png), [cast-side-2d-chuan.png](../../../../channels/pantheonif/bo-cong-cu/nhan-vat-2d/tham-chieu/cast-side-2d-chuan.png).
+
+## 7. Cổng kiểm duyệt bắt buộc từng phân cảnh (cập nhật 03/12 — Gatekeeper)
+
+Trước khi chốt một phân cảnh hay chuyển sang cảnh kế tiếp, **bắt buộc xuất khung ảnh kiểm tra** và đối chiếu toàn bộ 5 nhóm yêu cầu sau (không đạt một mục nào = dừng lại sửa ngay phân cảnh đó):
+
+1. **Bối cảnh giàu chi tiết, hơi 3D & hợp lý:**
+   - Phải dựng bằng component chuẩn trong `env/*.js` (`rooms.js`, `publicSets.js`, `exteriors.js`, `extraSets.js`, `worldSets.js`, `vehicles.js`, `props.js`, `scene2d.js`, `component-25d`), đủ 2–3 mặt sáng/tối (`box3D`, `table3D`, `chair3D`), bóng tiếp xúc (`castGroundShadow`, `ambientOcclusion`) và `cameraDOF`.
+   - **Cấm** vẽ kiến trúc/nội thất bằng khối vuông phẳng đơn điệu, **cấm** để nhiều khoảng trống vô lý hoặc đặt đồ sai phối cảnh/công năng.
+2. **Quần chúng đông, đa dạng vị trí (đứng/ngồi), đạo cụ & phản ứng sự kiện:**
+   - Bảo đảm mật độ chuẩn theo loại không gian, phối trộn ngẫu nhiên người đứng và người ngồi rải đều các tầng chiều sâu; gán hành vi & đạo cụ cầm tay đa dạng (điện thoại, sách/vở, ly nước, túi xách…).
+   - Khi có biến cố gây chú ý, mọi nhân vật bị thu hút phải quay đầu/mắt chính xác về tâm điểm sự kiện và đổi biểu cảm phù hợp (`shock`, `worried`, `laugh`, `grit`…).
+3. **Chuyển động nhân vật đúng luật thiết kế:**
+   - Chọn đúng góc thân theo hướng di chuyển (đi ngang X dùng `side`; tiến/lùi Z dùng 3/4 trước/sau + `worldToScreen`), khớp `walkPose` + `walkArms` theo quãng đường (không trượt chân), có nhịp thở/chớp mắt (`breathe`, `blinkWave`).
+4. **Góc quay, hướng nhìn chuẩn xác — KHÔNG cắt xuyên vật thể — Ngồi chuẩn:**
+   - Kiểm tra hướng nhìn (`turn`, `headTurn`, `look`) qua mọi cú cắt: hai người nói chuyện/tương tác **không được nhìn ngược chiều nhau**, quần chúng không nhìn lệch tâm điểm.
+   - Kiểm tra ranh giới chiếm chỗ: không nhân vật nào được cắt xuyên qua bàn, ghế, giường, tường, tủ kệ hay xe cộ.
+   - Khi ngồi lên ghế/bàn/giường: bắt buộc dùng `sitPose` + `sitFit` + `drawSeated` (đáy hông khít `seatY`, đế giày chạm `groundY`, gầm bàn cao hơn đùi/váy, tách đúng thứ tự lớp `back`/`front`/`under`/`top`/`props` ở cả góc trước, ngang lẫn góc sau lưng `back: true`).
+5. **Tuân thủ tuyệt đối Skill & Component đã thiết kế:**
+   - Bám sát chuẩn nhân vật (Bo, Cleo `-5%`, `DIVERSE_CAST`, `TURNAROUND_POSES`), chuẩn hành động–tương tác 4–5 nhịp (`Show, Don't Tell`) và component sẵn có trong `char2d.js` / `env/` / `component-25d/`.
+
+### Checklist chốt phân cảnh (bắt buộc PASS 100%)
+- [ ] Bối cảnh đủ chi tiết 2.5D/3D (không khối vuông thô, không khoảng trống rỗng, đồ vật đặt đúng công năng).
+- [ ] Quần chúng đông và đa dạng (đủ đứng + ngồi tự nhiên, có người cầm điện thoại/sách/vở/ly nước), phản ứng đúng hướng & biểu cảm khi có biến cố.
+- [ ] Nhân vật di chuyển/diễn xuất đúng luật `walkPose`/`walkArms`/`TURNAROUND_POSES`, không trượt chân, không đơ.
+- [ ] Góc quay & hướng nhìn hợp lý qua từng cú cắt, tuyệt đối không ngược hướng nhìn giữa các nhân vật.
+- [ ] Không cắt/xuyên vật thể (bàn, ghế, giường, tường, xe…); mọi tư thế ngồi đạt chuẩn `sitPose`/`sitFit`/`drawSeated` (cả góc trước, ngang và góc sau `back: true`).
+- [ ] Toàn bộ nhân vật, bối cảnh, tương tác đúng 100% skill và component đã duyệt.

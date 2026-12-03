@@ -21,6 +21,25 @@ description: Dựng phim hoạt hình 2D trông như 3D cho kênh PantheonIF b�
 - Giữ vị trí và trạng thái bối cảnh qua cú cắt. Giữ điểm chạm trong khung trước khi cắt sang hệ quả. Căn hướng nhìn và phân biệt phản ứng đám đông khi kịch bản có hai trạng thái đối lập.
 - Kiểm nhịp hình, thoại, hiệu ứng và phụ đề ở tốc độ giao thực tế. Với dự án Remotion đang chạy, dùng composition và tài sản của dự án cho đoạn cần render.
 
+## CỔNG KIỂM DUYỆT BẮT BUỘC TỪNG PHÂN CẢNH (Gatekeeper — Không đạt = Cấm qua cảnh mới)
+
+Sau khi dựng **mỗi phân cảnh** (từng scene/shot), **BẮT BUỘC** xuất ảnh kiểm tra và tự kiểm duyệt trực quan đủ **5 tiêu chí bắt buộc** dưới đây. Nếu có bất kỳ vi phạm nào, **phải sửa triệt để ngay tại phân cảnh đó** rồi kiểm lại bằng hình ảnh trước khi làm cảnh tiếp theo hoặc render cuối:
+
+1. **Bối cảnh 2.5D/3D giàu chi tiết — CẤM sơ sài, khoảng trống rỗng hay khối vuông thô:**
+   - Mọi không gian (nhà cửa, phòng ốc, bàn ghế, xe cộ, đường phố, cửa hàng…) bắt buộc dùng thư viện bối cảnh/đạo cụ đã dựng (`rooms.js`, `publicSets.js`, `exteriors.js`, `extraSets.js`, `worldSets.js`, `vehicles.js`, `props.js`, `component-25d/*`, `chair3D`, `table3D`, `box3D`, `pillar3D`), có tối thiểu 2–3 mặt sáng/tối tạo chiều sâu hơi 3D, đổ bóng tiếp xúc (`castGroundShadow`/`ambientOcclusion`) và lớp mờ hậu cảnh (`cameraDOF`).
+   - Không vẽ đồ vật/kiến trúc bằng các hình chữ nhật/khối vuông phẳng một màu, không để mảng tường/sàn/khung hình bị trống trải hoặc bố trí vật thể sai công năng/lệch phối cảnh chân trời.
+2. **Quần chúng đông, đa dạng & tự nhiên (Đứng + Ngồi + Đạo cụ + Tâm điểm đám đông):**
+   - Quần chúng phải đủ mật độ (công cộng `8–18+`, phố/quán `5–10`, lớp/phòng `4–8`), phối đa dạng trang phục/dáng người (`DIVERSE_CAST`, `TEE_*`, `MOM_APRON`), bố trí **ngẫu nhiên hợp lý cả người đứng lẫn người ngồi** trên ghế/bàn đúng công năng.
+   - Mỗi người có tư thế, cử chỉ và **đạo cụ cầm tay tự nhiên** (`prop`/`farProp`: điện thoại, sách/vở, ly nước, túi xách, tai nghe…). Khi có **sự việc gây chú ý (`eventTime`)**, hướng mặt (`turn`, `headTurn`), ánh mắt (`look`) và biểu cảm (`worried`, `shock`, `laugh`, `grit`…) của cả đám đông phải quay **chuẩn xác về đúng tâm điểm sự việc** với độ trễ pha tự nhiên (`crowdAct`).
+3. **Hành động & Chuyển động nhân vật đúng chuẩn thiết kế:**
+   - Di chuyển theo trục X dùng dáng ngang `TURNAROUND_POSES.side` (`turn = ±1`); tiến/lùi trục Z dùng dáng nghiêng 3/4 trước/sau (`±0.35..0.55`, `back: true` khi đi sâu vào trong) cùng tỉ lệ `worldToScreen`. Bước chân tính theo quãng đường (`walkPose`, `walkArms`), tuyệt đối không trượt chân, không đứng đơ (`breathe`, `blinkWave`).
+4. **Góc quay, Hướng nhìn chuẩn xác & CẤM CẮT XUYÊN VẬT THỂ (Bàn, Ghế, Giường, Tường…):**
+   - **Hướng nhìn & Trục góc quay (180° rule):** Khi đối thoại, tương tác hoặc nhìn sự việc, hướng thân (`turn`/`f`), `headTurn` và mắt (`look`) giữa các nhân vật và qua các cú cắt phải khớp trục logic **(`Math.sign(targetX - selfX)`)** — **tuyệt đối không** nhìn ngược hướng nhau hay sai góc quay.
+   - **Không cắt/xuyên vật thể:** Nhân vật không bao giờ đứng, đi hay chồng nét cắt vào bàn, ghế, giường, tủ, kệ, xe hơi, trụ cột hay tường.
+   - **Tư thế ngồi chuẩn xác 100%:** Mọi cảnh ngồi ghế/bàn phải dùng `sitPose` + `sitFit` + `drawSeated` (khóa đáy hông khít `seatY`, chân chạm sàn `groundY`, yếm bàn cao hơn đỉnh đùi/váy `≥ 0.04H–0.05H`, tách lớp `back`/`front`/`under`/`top`/`props` để ghế không đè đùi ở góc trước, tựa ghế che hông ở `back: true`, mặt bàn che đùi & giữ tay đặt đúng trên mặt bàn khi `handsOnTable: true`).
+5. **Bám sát 100% Skill & Component có sẵn:**
+   - Mọi nhân vật, biểu cảm, động tác và bối cảnh phải gọi trực tiếp component chuẩn trong `char2d.js` / `bo-cong-cu/` và tuân thủ mọi luật trong `references/` (Bo/Cleo đã duyệt, `-5%` Cleo, váy co giãn `drawSkirt`, `Show, Don't Tell` 4–5 nhịp, âm thanh `-14 LUFS`, 0s khoảng lặng). Cấm tự vẽ chắp vá bên ngoài làm lệch chuẩn.
+
 ## Thiết kế và quy tắc nhân vật 2D
 
 Dùng [bộ chuẩn 2D và hướng dẫn tư thế](references/nhan-vat-2d.md), [tài liệu tối ưu 2D từ u3.mp4](references/phan-tich-u3-toi-uu-2d.md), [nâng cấp đồ họa từ u5.mp4](references/phan-tich-u5-toi-uu-2d.md), [phân tích bối cảnh 4 video mẫu](references/phan-tich-boi-canh-video-mau.md), [phân tích nhân vật, hành động & âm thanh videomau1](references/phan-tich-videomau1-nhan-vat-hanh-dong-am-thanh.md) cùng [component char2d.js](../../../channels/pantheonif/bo-cong-cu/nhan-vat-2d/char2d.js) cho dàn chính, vai phụ, quần chúng và nhân vật mới (kể cả áo ngắn tay `shortSleeve` / `withShortSleeve` / `TEE_*`). Các thông số riêng nằm trong preset tương ứng. H là đường kính đầu chuẩn dùng làm đơn vị tỉ lệ.
@@ -180,6 +199,7 @@ Các lệnh dưới đây áp dụng cho renderer lemo-opuscar. Với phim Remot
 - [ ] Đồ vật hay bối cảnh mới đã nằm trong kit chưa?
 - [ ] Bối cảnh & đạo cụ đã đạt chuẩn `u4.mp4` ([boi-canh-va-dao-cu-2d.md](references/boi-canh-va-dao-cu-2d.md)): đủ 5 lớp chiều sâu, vách kính phản chiếu 45°, sàn phối cảnh, đồ vật 2.5D có 2–3 mặt sáng/tối + bóng tiếp xúc, và `crispRim` khớp hướng đèn/cửa sổ?
 - [ ] **Show, Don't Tell & Tương tác ([dao-dien-tuong-tac-va-nhip-cat.md](references/dao-dien-tuong-tac-va-nhip-cat.md)):** Mọi sự cố/hành động quan trọng đều có chuỗi 4–5 shot hành động + điểm chạm + bối cảnh đổi trạng thái (không chỉ kể bằng lời)? Quần chúng đủ mật độ 3 tầng (8–18+ ở nơi công cộng, 5–10 ngoài phố)? Nhịp cắt trung bình đạt `1.8–2.8s/shot` và đổi Scale (`Wide`/`Medium`/`Close-up`) liên tục?
+- [ ] **Cổng Kiểm duyệt Phân cảnh (Gatekeeper 5/5):** Bối cảnh giàu chi tiết 2.5D/3D không trống/không khối vuông thô; quần chúng đông (có đứng + ngồi + cầm điện thoại/sách/vở/ly nước) nhìn chuẩn tâm điểm khi có biến cố; không ngược hướng nhìn; **không cắt xuyên bàn/ghế/giường/tường**; tư thế ngồi dùng chuẩn `sitPose`/`sitFit`/`drawSeated`; bám sát 100% skill & component?
 
 ## SỬA PHIM ĐÃ DỰNG: CHỈ RENDER LẠI ĐOẠN BỊ LỖI (bắt buộc — người dùng nhắc 25/11)
 Không bao giờ render lại cả phim khi chỉ sửa một đoạn (tốn thời gian và token).
