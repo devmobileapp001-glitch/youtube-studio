@@ -32,6 +32,10 @@ Hệ thống bối cảnh của PantheonIF gồm **2 bộ công cụ bổ trợ 
      - *Bếp:* `wallBanded` + `backsplashTiles` + `shakerCabinet` trên/dưới + máy hút mùi + bếp có nồi/ấm + lò vi sóng LED + `wallShelfProps` (4 cốc màu) + `curtainWindow` + `wallSwitch` + `ambientOcclusion` gầm tủ.
      - *Phòng khách / Ngủ:* `wallBanded` (sọc mờ) + `doorwayLight` + `curtainWindow` + `wallArt` (2–3 khung bo dày) + `wallClock` + `plantPot` + `rugPerspective` có tua rua + bàn ghế/sofa + giỏ đồ tiền cảnh.
      - *Trường / Siêu thị / Sân bay:* `floorGrid` + `floorReflection` + biển treo trần/dây cờ `buntingFlags` + kệ hàng `shelfPerspective`/tủ locker/cột `pillar3D` + ổ cắm/`cableCord` + **8–18+ quần chúng 3 tầng**.
+6. **Checklist chống lỗi vẽ sai phối cảnh & hình thái đạo cụ (Bắt buộc kiểm tra):**
+   - **Hướng xe khớp làn đường:** Trên đường ngang (`drawCityDowntown`, `drawRiverBridge`, `drawSuburbanStreet`) dùng `view: 'side'` với `dir: 1` / `-1`. Trên đường tụ 1 điểm (`drawCrosswalkStreet`, `drawDesertHighway`) **cấm đặt xe nằm ngang chắn đường** — bắt buộc dùng `view: 'front'` (làn chạy tới) và `view: 'rear'` (làn chạy đi).
+   - **Đúng giải phẫu phương tiện (`env/vehicles.js`):** Xe phải có hốc bánh khoét vào thân, mâm 5 chấu + đĩa phanh, khe cửa & tay nắm, gương chiếu hậu, kính phản chiếu 45° + nội thất mờ, đèn pha có chóa; không vẽ tạm 1 hình thang + 2 vòng tròn.
+   - **Đúng logic & kết cấu công trình (`env/props.js`):** Đèn giao thông (`trafficLight`) chỉ sáng **đúng 1 bóng** (`red` | `yellow` | `green`); cầu vòm (`archBridge`) phải có trụ cắm xuống nước + vòm trên cầu nối cáp treo thẳng đứng xuống dầm; cây dừa (`palmTree`) phải có đốt thân + tàu lá Bezier có lá chét rủ (cấm vẽ elip cánh quạt); cao ốc (`building25D`) phải có mặt bên 3D + tầng trệt cửa kính.
 
 ---
 
@@ -49,7 +53,9 @@ Import trực tiếp từ `channels/pantheonif/bo-cong-cu/nhan-vat-2d/char2d.js`
 | | `crispRim(ctx, layer, opts)` / `vignette(c, W, H, strength)` | Viền sáng nhân vật `3.4px` sắc nét đồng bộ hướng đèn + tối nhẹ 4 góc. |
 | **Sàn & Phối cảnh** | `floorGrid`, `floorReflection`, `rugPerspective` | Sàn phối cảnh 1 điểm tụ, phản chiếu dọc mềm trên sàn bóng, thảm hình thang họa tiết thoi + tua rua. |
 | | `cameraDOF`, `castGroundShadow` | Làm mờ hậu/tiền cảnh và bóng tiếp xúc trên sàn. |
-| **Nội thất, Đạo cụ & FX** | `box3D`, `pillar3D`, `car3D`, `device3D`, `machine3D` | Khối 2.5D lộ 2–3 mặt sáng/tối, cột trụ tròn, xe cộ, màn hình/điện thoại, tủ máy. |
+| **Nội thất, Đạo cụ & FX** | `box3D`, `pillar3D`, `car3D`, `device3D`, `machine3D` | Khối 2.5D lộ 2–3 mặt sáng/tối, cột trụ tròn, xe cộ (ủy quyền sang `vehicles.js`), màn hình/điện thoại, tủ máy. |
+| **Phương tiện (`env/vehicles.js`)** | `drawVehicle`, `sedan25D`, `suv25D`, `taxi25D`, `bus25D`, `truck25D`, `bike25D`, `wheel25D` | 6 loại xe chi tiết (hốc bánh, mâm 5 chấu, khe cửa, kính 45°, đèn chóa) hỗ trợ đủ **3 góc nhìn** `side`, `front`, `rear`. |
+| **Đạo cụ & Kiến trúc (`env/props.js`)** | `palmTree`, `cityTree`, `trafficLight`, `beachUmbrella`, `building25D`, `archBridge`, `checkoutCounter` | Cây dừa lá chét rủ, cây đô thị 3 tầng tán, đèn giao thông đúng 1 bóng sáng, ô 6 múi + ghế, cao ốc 2.5D, cầu vòm cáp treo, quầy thu ngân POS + băng chuyền. |
 | | `shakerCabinet`, `chainLinkFence`, `cableCord`, `crowdDots` | Tủ bếp/y tế panel lõm + mặt đá, hàng rào lưới 45°, dây sạc võng, đám đông khán đài lớn. |
 | | `bleachers`, `shelfPerspective`, `plantPot`, `attemptBadge` | Khán đài bậc thang, kệ siêu thị 1 điểm tụ, chậu cây lá oval, HUD đếm Attempt. |
 | | `teleportRings`, `dustPuffs`, `statusPill` | Vòng năng lượng dịch chuyển, bụi trượt phanh dưới giày, thẻ trạng thái tốc độ/thông số. |

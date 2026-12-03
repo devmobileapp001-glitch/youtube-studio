@@ -1,4 +1,5 @@
 import { ell, rr, mix, shadeHex } from '../core/canvas.js';
+import { drawVehicle } from './vehicles.js';
 function cameraDOF(c, blurPx, drawFn) {
   c.save();
   if (blurPx > 0) c.filter = `blur(${blurPx}px)`;
@@ -120,55 +121,9 @@ function floorGrid(c, W, H, floorY, { vpX = W * .5, cols = 10, rows = 6, col = '
   c.restore();
 }
 
-function car3D(c, x, y, w, h, { col = '#355c7d', dir = 1, glass = '#9dc2df', rimCol = '#d8dee8' } = {}) {
-  c.save();
-  c.translate(x, y);
-  c.scale(dir, 1);
-  // Bóng đổ gầm xe
-  castGroundShadow(c, 0, h * .04, w * .52, h * .11, 0, .28);
-  // Thân dưới xe có khối sáng-tối
-  const body = new Path2D();
-  body.moveTo(-w * .48, -h * .12);
-  body.lineTo(-w * .48, -h * .44);
-  body.quadraticCurveTo(-w * .45, -h * .56, -w * .26, -h * .58);
-  body.lineTo(-w * .14, -h * .88);
-  body.quadraticCurveTo(w * .05, -h * .94, w * .20, -h * .88);
-  body.lineTo(w * .34, -h * .58);
-  body.quadraticCurveTo(w * .49, -h * .52, w * .49, -h * .32);
-  body.lineTo(w * .49, -h * .12);
-  body.closePath();
-  const bg = c.createLinearGradient(0, -h * .92, 0, -h * .10);
-  bg.addColorStop(0, shadeHex(col, .18));
-  bg.addColorStop(.48, col);
-  bg.addColorStop(1, shadeHex(col, -.26));
-  c.fillStyle = bg; c.fill(body);
-  // Đường gân hông xe + cản dưới
-  c.strokeStyle = shadeHex(col, -.32); c.lineWidth = Math.max(2, h * .025);
-  c.beginPath(); c.moveTo(-w * .44, -h * .40); c.lineTo(w * .46, -h * .40); c.stroke();
-  c.fillStyle = '#232833'; rr(c, -w * .50, -h * .18, w, h * .09, 4); c.fill();
-  // Kính cửa sổ + phản chiếu chéo 45°
-  const cabin = new Path2D();
-  cabin.moveTo(-w * .22, -h * .58); cabin.lineTo(-w * .11, -h * .82);
-  cabin.lineTo(w * .17, -h * .82); cabin.lineTo(w * .29, -h * .58); cabin.closePath();
-  c.fillStyle = glass; c.fill(cabin);
-  c.save(); c.clip(cabin);
-  c.fillStyle = 'rgba(255,255,255,.26)';
-  c.beginPath(); c.moveTo(-w * .08, -h * .84); c.lineTo(0, -h * .84); c.lineTo(-w * .10, -h * .56); c.lineTo(-w * .18, -h * .56); c.closePath(); c.fill();
-  c.fillStyle = '#222938'; c.fillRect(w * .01, -h * .84, w * .035, h * .28);
-  c.restore();
-  // Đèn pha & đèn hậu + gương chiếu hậu
-  c.fillStyle = '#fff1b8'; rr(c, w * .43, -h * .38, w * .065, h * .11, 3); c.fill();
-  c.fillStyle = '#e0483e'; rr(c, -w * .49, -h * .39, w * .045, h * .11, 3); c.fill();
-  c.fillStyle = shadeHex(col, -.15); rr(c, w * .18, -h * .60, w * .055, h * .07, 3); c.fill();
-  // Hai bánh xe có vòm tối, lốp và mâm hợp kim
-  const wr = h * .20;
-  for (const wx of [-w * .28, w * .29]) {
-    c.fillStyle = '#14171f'; ell(c, wx, -wr * .72, wr * 1.16, wr * 1.12); c.fill();
-    c.fillStyle = '#222630'; ell(c, wx, -wr * .65, wr, wr); c.fill();
-    c.fillStyle = rimCol; ell(c, wx, -wr * .65, wr * .56, wr * .56); c.fill();
-    c.fillStyle = '#4c5466'; ell(c, wx, -wr * .65, wr * .18, wr * .18); c.fill();
-  }
-  c.restore();
+function car3D(c, x, y, w, h, opts = {}) {
+  // Ủy quyền sang bộ vehicles.js (hỗ trợ đa loại sedan/suv/taxi/bus/truck/bike và đa góc side/front/rear)
+  drawVehicle(c, x, y, w, h, opts);
 }
 function device3D(c, x, y, w, h, { kind = 'phone', bodyCol = '#1e222b', screenCol = '#dce8f5', depth = 8, ledCol = '#48d678', drawScreen = null } = {}) {
   c.save();

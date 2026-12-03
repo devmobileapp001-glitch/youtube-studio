@@ -4,6 +4,7 @@ import {
   floorGrid, windowGlass, car3D, chainLinkFence, crowdDots, spotlightBeams,
   cameraDOF, castGroundShadow, vignette,
 } from './scene2d.js';
+import { cityTree } from './props.js';
 
 function drawCloudBank(c, cx, cy, scale = 1, { col = '#f7f9fc', shadeCol = '#cfd9e6' } = {}) {
   c.save(); c.translate(cx, cy); c.scale(scale, scale);
@@ -133,17 +134,16 @@ function drawParkingStorefront(c, W = 1920, H = 1080, { sign = 'BAKERY · DELI' 
   c.fillStyle = '#386b58'; c.fillRect(960, 260, 960, 38);
   c.fillStyle = '#2d5c4e'; c.font = '900 44px Fredoka, sans-serif'; c.textAlign = 'center'; c.fillText(sign, 1440, 355);
   windowGlass(c, 1050, 415, 760, 215, { tint: 'rgba(130,175,205,.38)' });
-  // Cây mùa thu tán vàng/đỏ
-  for (const [tx, ty, col] of [[240, 340, '#e09b38'], [460, 370, '#d96241'], [760, 390, '#e8b948']]) {
-    c.fillStyle = '#6b4e38'; c.fillRect(tx - 14, ty, 28, hz - ty);
-    c.fillStyle = col; ell(c, tx, ty - 20, 110, 90); c.fill();
+  // Cây mùa thu tán vàng/đỏ nhiều lớp (cityTree)
+  for (const [tx, th, col] of [[240, 320, '#e09b38'], [460, 290, '#d96241'], [760, 270, '#e8b948']]) {
+    cityTree(c, tx, hz + 8, th, { leafCol: col, trunkCol: '#6b4e38' });
   }
-  // Bãi đỗ xe nhựa + vạch kẻ + 2 xe hơi
+  // Bãi đỗ xe nhựa + vạch kẻ + 2 xe hơi đa loại (SUV + Sedan)
   c.fillStyle = '#5c6068'; c.fillRect(0, hz, W, H - hz);
   c.strokeStyle = '#e8c44c'; c.lineWidth = 8;
   for (let x = 220; x < W; x += 380) { c.beginPath(); c.moveTo(x, hz + 35); c.lineTo(x + 190, H); c.stroke(); }
-  car3D(c, 360, hz + 125, 340, 150, { col: '#cfd4dc', dir: 1 });
-  car3D(c, 1180, hz + 95, 300, 138, { col: '#4a5a70', dir: -1 });
+  car3D(c, 360, hz + 125, 350, 158, { type: 'suv', col: '#cfd4dc', dir: 1 });
+  car3D(c, 1180, hz + 95, 310, 138, { type: 'sedan', col: '#4a5a70', dir: -1 });
   vignette(c, W, H, .18);
 }
 
