@@ -88,10 +88,10 @@ Các luật tay, đạo cụ, chuyển động và chi tiết thân áo dùng ch
 7. **Chi tiết trên thân áo.** Sau lớp tô khối, thêm một đến hai nhóm chi tiết bám theo kiểu áo, như miệng túi, đường chiết eo, đường may gấu hoặc nếp vải nhỏ. Giữ nét nằm trong hình thân áo. Vẽ sau lớp màu và trước logo, cúc hoặc đạo cụ để các điểm nhận diện vẫn đọc được trong cảnh rộng.
 
 ## 5b. LUẬT BỐ TRÍ, CHIỀU SÂU, TAY ĐỨNG YÊN (người dùng 28/11)
-- **Cỡ nhân vật:** ở cảnh toàn và cảnh trung, người cao tối đa **≈1/3 khung** (khoảng 360 px; người dùng tăng dần 1/5 → 1/4 → 2/7 → 1/3 ngày 28/11). Cảnh cận và cảnh lấy nét vào một người thì vẽ riêng với nhân vật lớn trên nền phóng to làm mờ, không phóng ảnh nhỏ lên.
+- **Cỡ nhân vật:** ở cảnh toàn và cảnh trung, người cao tối đa **≈30% khung** (khoảng 324 px trên 1080p — đã giảm 10% từ mức cũ 1/3 khung / 360 px). **Ngoại lệ:** các góc quay cận / zoom / scale focus (`Close-up`, lấy nét vào nhân vật với nền làm mờ `DOF`) giữ nguyên kích cỡ lớn, không bị giới hạn trần này.
 - **Bố trí theo toạ độ:**
   - Mỗi cảnh có đường chân trời `hz`. Nhân vật đặt tại (x, y), trong đó y là điểm chân chạm đất.
-  - Cỡ đầu tính bằng `H = HMAX × depth(hz)(y)`, với `HMAX` = 100 và `depth` = (y − hz) / (1005 − hz). Càng gần chân trời thì càng nhỏ.
+  - Cỡ đầu tính bằng `H = HMAX × depth(hz)(y)`, với `HMAX` = 90 (đã giảm 10% từ 100; ngoại trừ góc zoom/scale focus) và `depth` = (y − hz) / (1005 − hz). Càng gần chân trời thì càng nhỏ.
   - Người phía sau có y nhỏ hơn và được vẽ trước.
   - Tính độ dài bước theo cỡ người (`step ≈ .5H`) và giữ điểm đặt chân trụ trong tọa độ bối cảnh.
 - **Xe cộ, nhà cửa:** vẽ thành khối 3D.
@@ -131,6 +131,14 @@ Các luật tay, đạo cụ, chuyển động và chi tiết thân áo dùng ch
      - *Ngồi nhìn từ phía sau (`back: true`):* `table3D('all')` (nếu ngồi trước bàn) → `chair3D('back')` (chân & đệm ghế) → `person` → `chair3D('front')` (tựa lưng ghế vẽ **ĐÈ** lên lưng dưới/hông để người ngồi lọt trong lòng ghế, không bị đùi/mông đè lên tựa ghế).
      - *Ngồi sau hoặc cạnh bàn có đặt tay lên bàn (`handsOnTable: true`):* `chair3D('back')` → `table3D('under')` (chân bàn xa) → `person` → `chair3D('front')` → `table3D('top')` (mặt bàn che đùi & chân) → `drawArmsOver(..., { forearmOnly: true })` (vẽ riêng cẳng tay + bàn tay đặt trên mặt bàn) → `table3D('props')` (đồ vật trên mặt bàn như màn hình laptop).
   4. **Váy khi ngồi chính diện & sau lưng (`drawSkirt`):** Khi `absT < .28`, váy tự chuyển sang dáng phồng đối xứng che kín 2 đầu gối và hông thay vì vồng lệch sang 1 bên. Xem [sit-no-clip-check.png](tham-chieu/sit-no-clip-check.png).
+
+## 5e. HỆ 8 HƯỚNG (`DIR8`) × 8 HÀNH ĐỘNG (`ACTIONS_8`) & CHỌN GÓC TỰ ĐỘNG (`pickDir8`)
+- **8 hướng chuẩn (`DIR8` / `TURNAROUND_8`):** `front`, `frontRight`, `right`, `backRight`, `back`, `backLeft`, `left`, `frontLeft`.
+- **8 hành động chuẩn (`ACTIONS_8` / `anim8(action, dir, t, opts)`):** `idle`, `walk`, `run`, `jump`, `lie`, `sit`, `kick`, `wave`.
+- **Chiều sâu tay góc sau (`person.js`):**
+  - Góc 3/4 sau (`backRight` / `backLeft`, `absT >= .22`): đảo chiều sâu vai gần/xa (`farSd = -f`, `nearSd = f`) và giữ 2 vai sát mép ngoài lưng để tay xa bị thân che, tay gần vung đúng nhịp đối nghịch với chân.
+  - Góc sau lưng thẳng (`back`, `absT < .22`): cả hai tay vung ra trước ngực đều nằm sau thân (`farInChest` / `nearInChest`); khi chạy (`run`), tay vung sau gập khuỷu gọn hướng về camera (vẽ `bàn tay → cẳng tay → bắp tay/khuỷu`), tay vung trước khép vào ngực bị lưng che tự nhiên.
+- **Helper chọn góc tự động (`pickDir8`, `ACTION_DIR_RULES`):** Gọi `C2.pickDir8(dx, dz, { action })` để ánh xạ vector di chuyển `(Δx, Δz)` sang đúng hướng trong `DIR8`, hoặc tra cứu góc ưu tiên/tránh theo từng hành động trong `C2.ACTION_DIR_RULES` (xem chi tiết tại Mục 8 [QUY-TAC-DUNG-VA-KIEM-TRA.md](QUY-TAC-DUNG-VA-KIEM-TRA.md)).
 
 ## 6. Dàn nhân vật (màu, đồ)
 | Nhân vật | Đồ | Tóc / đầu | Ghi chú |

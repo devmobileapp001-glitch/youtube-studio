@@ -1,5 +1,5 @@
 import { clamp01, ease, mix, mixA, mulb } from '../core/canvas.js';
-import { STAND } from '../parts/legs.js';
+import { STAND, sitPose } from '../parts/legs.js';
 function walkPose(phi, amp = 1) {   // phi = pha bước (π mỗi bước): đùi đưa ±.36, gối gập khi chân đang vung lên, duỗi khi đặt xuống
   const sF = Math.sin(phi), sB = Math.sin(phi + Math.PI);
   return { face: [.32 * sF * amp + .03, (.1 + .42 * Math.max(0, Math.cos(phi - .2))) * amp + .05], back: [.32 * sB * amp + .03, (.1 + .42 * Math.max(0, Math.cos(phi + Math.PI - .2))) * amp + .05] };   // gối gập nhiều nhất khi chân vung qua dưới thân
@@ -12,8 +12,8 @@ function walkArms(phi, amplitude = 1) {
   const amount = clamp01(amplitude), wave = Math.sin(phi);
   const swing = direction => {
     const beat = direction * wave;
-    const upper = mix(.03, .24 * beat, amount);
-    const flex = mix(.015, .20 + .18 * Math.max(0, -beat), amount);
+    const upper = mix(.03, .30 * beat, amount);
+    const flex = mix(.015, .14 + .24 * Math.max(0, beat), amount);
     return [upper, upper - Math.PI / 2 + flex];
   };
   return { arm: swing(1), far: swing(-1) };
@@ -117,7 +117,7 @@ function crowdAct(role, t, seed = 1, o = {}) {
 // ───────── CHUẨN CAMERA 3D (x, y, z) & TỈ LỆ ĐÁM ĐÔNG THEO videomau2.mp4 ─────────
 // Tọa độ thế giới tính bằng mét: x (trái/phải từ tâm), y (độ cao trên mặt sàn, mặc định 0), z (chiều sâu tính từ máy quay).
 // Chân trời quang học horizonY ~ 475 (ngang ngực/vai ở 1080p) giúp người cùng mặt phẳng z có cùng tỉ lệ thật 1:1 với nhân vật chính.
-const CROWD_CAM = { cx: 960, horizonY: 435, camY: 1.84, focal: 1020, zFocus: 3.9, hPerMeter: .486 };
+const CROWD_CAM = { cx: 960, horizonY: 435, camY: 1.84, focal: 1020, zFocus: 3.9, hPerMeter: .437 };
 function worldToScreen({ x = 0, y = 0, z = 4.2, heightScale = 1 } = {}, cam = CROWD_CAM) {
   const c = { ...CROWD_CAM, ...cam };
   const zc = Math.max(1.2, z);
@@ -128,7 +128,7 @@ function worldToScreen({ x = 0, y = 0, z = 4.2, heightScale = 1 } = {}, cam = CR
   return { x: sx, y: sy, H, scale: c.zFocus / zc, z: zc, blur: +(far * 1.4).toFixed(2), dim: +(far * .24).toFixed(2) };
 }
 function crowdLayout(slots, {
-  cam = CROWD_CAM, horizonY = CROWD_CAM.horizonY, yRef = 916, hRef = 127,
+  cam = CROWD_CAM, horizonY = CROWD_CAM.horizonY, yRef = 916, hRef = 114,
   heroZones = [], cluster = false, minGapH = cluster ? .72 : .98, staggerHead = .94
 } = {}) {
   // Hỗ trợ đồng thời tọa độ 3D (x, y, z mét) và 2D (x, y px); giữ tỉ lệ đồng nhất theo chiều sâu, tránh che khuất mặt & tóc xòe.
@@ -226,16 +226,336 @@ function poseByAngle(poseName, viewAngle = 'side', t = 0, { dir = 1, breatheAmp 
   };
 }
 
-// ───────── BẢNG 7 GÓC XOAY 360° CHUẨN (đã duyệt 03/12: chính diện/sau thẳng tay, góc nghiêng cong nhẹ) ─────────
+// ───────── BẢNG 8 GÓC XOAY 360° 2D CHUẨN (trước, trước-phải, phải, sau-phải, sau, sau-trái, trái, trước-trái) ─────────
+const DIR8 = ['front', 'frontRight', 'right', 'backRight', 'back', 'backLeft', 'left', 'frontLeft'];
+const TURNAROUND_8 = {
+  front:      { turn: 0,    headTurn: 0,    look: 0,   back: false, f: 1,  legPose: STAND, armL: [.03, -1.56, .055, .02], armR: [.03, -1.56, .055, .02] },
+  frontRight: { turn: .55,  headTurn: .68,  look: .68, back: false, f: 1,  legPose: STAND, armNear: [.07, -1.38], armFar: [-.04, -1.46] },
+  right:      { turn: 1,    headTurn: 1,    look: .88, back: false, f: 1,  legPose: STAND, armNear: [.07, -1.38], armFar: [-.04, -1.46] },
+  backRight:  { turn: .45,  headTurn: .55,  look: .55, back: true,  f: 1,  legPose: STAND, armNear: [.07, -1.38], armFar: [-.04, -1.46] },
+  back:       { turn: 0,    headTurn: 0,    look: 0,   back: true,  f: 1,  legPose: STAND, armL: [.03, -1.56, .055, .02], armR: [.03, -1.56, .055, .02] },
+  backLeft:   { turn: -.45, headTurn: -.55, look: .55, back: true,  f: -1, legPose: STAND, armNear: [.07, -1.38], armFar: [-.04, -1.46] },
+  left:       { turn: -1,   headTurn: -1,   look: .88, back: false, f: -1, legPose: STAND, armNear: [.07, -1.38], armFar: [-.04, -1.46] },
+  frontLeft:  { turn: -.55, headTurn: -.68, look: .68, back: false, f: -1, legPose: STAND, armNear: [.07, -1.38], armFar: [-.04, -1.46] },
+};
+// Tương thích ngược với bảng 7 góc cũ
 const TURNAROUND_POSES = {
-  left34:    { turn: -.55, headTurn: -.68, look: .68, legPose: STAND, armNear: [.07, -1.38], armFar: [-.04, -1.46] },
-  front:     { turn: 0,    look: 0,        legPose: STAND, armL: [.03, -1.56, .03, .02], armR: [.03, -1.56, -.03, -.02] },
-  right34:   { turn: .55,  headTurn: .68,  look: .68, legPose: STAND, armNear: [.07, -1.38], armFar: [-.04, -1.46] },
-  side:      { turn: 1,    look: .88,      legPose: STAND, armNear: [.07, -1.38], armFar: [-.04, -1.46] },
-  backRight: { turn: .42,  back: true,     legPose: STAND, armNear: [.07, -1.38], armFar: [-.04, -1.46] },
-  back:      { turn: 0,    back: true,     legPose: STAND, armL: [.03, -1.56, .03, .02], armR: [.03, -1.56, -.03, -.02] },
-  backLeft:  { turn: -.42, back: true,     legPose: STAND, armNear: [.07, -1.38], armFar: [-.04, -1.46] },
+  ...TURNAROUND_8,
+  left34: TURNAROUND_8.frontLeft,
+  right34: TURNAROUND_8.frontRight,
+  side: TURNAROUND_8.right,
 };
 
+// ───────── HỆ THỐNG ANIMATION ĐẦY ĐỦ 8 HÀNH ĐỘNG × 8 HƯỚNG (idle, walk, run, jump, lie, sit, kick, wave) ─────────
+const ACTIONS_8 = ['idle', 'walk', 'run', 'jump', 'lie', 'sit', 'kick', 'wave'];
+function anim8(action = 'idle', dir = 'front', t = 0, opts = {}) {
+  const base = TURNAROUND_8[dir] || TURNAROUND_8.front;
+  const { turn, headTurn, look, back, f } = base;
+  const absT = Math.abs(turn);
+  const straight = absT < .12;
+  const seed = opts.seed ?? 1;
+  const blink = blinkWave(t, seed);
+  const H = (opts.S?.H ?? opts.H ?? 100) * (opts.S?.sizeScale ?? 1);
+
+  if (action === 'idle') {
+    const legPose = breathe(t, opts.amp ?? .85);
+    if (straight) {
+      const sway = .012 * Math.sin(t * 1.7);
+      return {
+        turn, headTurn, look, back, f, blink, expr: opts.expr ?? 'calm', legPose,
+        armL: [.03 + sway, -1.56, .055, .02],
+        armR: [.03 + sway, -1.56, .055, .02],
+      };
+    }
+    const sway = .02 * Math.sin(t * 1.7);
+    return {
+      turn, headTurn, look, back, f, blink, expr: opts.expr ?? 'calm', legPose,
+      armNear: [.07 + sway, -1.38 + sway],
+      armFar: [-.04 - sway, -1.46],
+    };
+  }
+
+  if (action === 'walk') {
+    const phi = t * (opts.speed ?? 5.6);
+    const amp = opts.amp ?? .95;
+    const legPose = walkPose(phi, amp);
+    const wa = walkArms(phi, amp);
+    const yOff = -Math.abs(Math.sin(phi)) * .034 * H * amp;
+    if (straight) {
+      const sway = Math.sin(phi) * amp;
+      return {
+        turn, headTurn, look, back, f, blink, expr: opts.expr ?? 'calm', legPose,
+        yOff, torsoRot: .032 * sway, hipX: .022 * H * sway,
+        armL: [wa.arm[0], wa.arm[1], .075, .035],
+        armR: [wa.far[0], wa.far[1], .075, .035],
+      };
+    }
+    const torsoRot = turn * (.052 + .022 * Math.sin(2 * phi)) * amp;
+    return {
+      turn, headTurn, look, back, f, blink, expr: opts.expr ?? 'calm', legPose,
+      yOff, torsoRot, hipX: turn * .014 * H * Math.sin(2 * phi) * amp,
+      armNear: wa.arm, armFar: wa.far,
+    };
+  }
+
+  if (action === 'run') {
+    const phi = t * (opts.speed ?? 10.6);
+    const sF = Math.sin(phi), sB = Math.sin(phi + Math.PI);
+    const legPose = {
+      face: [.64 * sF + .08, (.22 + .88 * Math.max(0, Math.cos(phi - .2))) + .12],
+      back: [.64 * sB + .08, (.22 + .88 * Math.max(0, Math.cos(phi + Math.PI - .2))) + .12],
+    };
+    const armSwing = d => {
+      const b = d * sF;
+      const up = .58 * b;
+      return [up, up - .38 + .25 * Math.max(0, b)];
+    };
+    const yOff = -Math.abs(Math.sin(phi)) * .088 * H;
+    if (straight) {
+      if (back) {
+        // Góc sau lưng khi chạy: tay vung ra sau gập khuỷu gọn hướng về camera (khuỷu nổi rõ, cẳng tay thu ngắn về hông);
+        // tay vung ra trước khép nhẹ vào phía trước ngực nên bị thân che tự nhiên, không lộ nắm tay đè lên lưng.
+        const backRunArm = d => {
+          const b = d * sF;
+          const up = .78 * b;
+          const fore = b >= 0 ? mix(-.28, .42, b) : mix(-.28, -.16, -b);
+          const sideU = .10 - .08 * b;
+          const sideF = b >= 0 ? mix(-.04, -.36, b) : mix(-.02, -.06, -b);
+          return [up, fore, sideU, sideF];
+        };
+        return {
+          turn, headTurn, look, back, f, blink, expr: opts.expr ?? 'grit', legPose, yOff,
+          torsoRot: .048 * sF, hipX: .032 * H * sF,
+          armL: backRunArm(1),
+          armR: backRunArm(-1),
+        };
+      }
+      const aL = armSwing(1), aR = armSwing(-1);
+      return {
+        turn, headTurn, look, back, f, blink, expr: opts.expr ?? 'grit', legPose, yOff,
+        torsoRot: .048 * sF, hipX: .032 * H * sF,
+        armL: [aL[0], aL[1], .14, .06],
+        armR: [aR[0], aR[1], .14, .06],
+      };
+    }
+    const torsoRot = turn * (.148 + .034 * Math.sin(2 * phi));
+    return {
+      turn, headTurn, look, back, f, blink, expr: opts.expr ?? 'grit', legPose, yOff,
+      torsoRot, hipX: turn * .022 * H,
+      armNear: armSwing(1), armFar: armSwing(-1),
+    };
+  }
+
+  if (action === 'jump') {
+    const period = opts.period ?? 1.35;
+    const p = ((t % period) + period) % period / period;
+    const jumpH = (opts.jumpH ?? .68) * H;
+    let legPose = STAND, yOff = 0, torsoRot = 0, aNear = [.07, -1.38], aFar = [-.04, -1.46], nearMode = false;
+    if (p < .22) {
+      // Nhún lấy đà: thân gập nhẹ về trước theo gối
+      const u = ease(p / .22);
+      legPose = blendPose(STAND, { face: [.48, .92], back: [.44, .88] }, u);
+      torsoRot = turn * .115 * u;
+      aNear = mixA([.07, -1.38], [-.36, -1.15], u);
+      aFar = mixA([-.04, -1.46], [-.32, -1.20], u);
+    } else if (p < .72) {
+      // Bật lên không trung: thân duỗi thẳng/hơi ngả mở ngực ở đỉnh
+      const u = (p - .22) / .50;
+      yOff = -Math.sin(u * Math.PI) * jumpH;
+      const apex = Math.sin(u * Math.PI);
+      legPose = blendPose({ face: [.18, .35], back: [-.08, .22] }, { face: [.58, 1.15], back: [-.16, .78] }, apex);
+      torsoRot = turn * mix(.06, -.045, apex);
+      aNear = [mix(-.2, .45, apex), mix(-.4, 1.18, apex)];
+      aFar = [mix(-.2, .38, apex), mix(-.5, 1.05, apex)];
+      nearMode = apex > .35 ? 'open' : false;
+    } else {
+      // Tiếp đất co gối rồi hồi phục: thân nhún hấp thụ lực
+      const u = (p - .72) / .28;
+      const land = Math.sin(u * Math.PI);
+      legPose = blendPose(STAND, { face: [.42, .82], back: [.38, .78] }, land * .75);
+      torsoRot = turn * .105 * land;
+      aNear = mixA([.07, -1.38], [.22, -.85], land);
+      aFar = mixA([-.04, -1.46], [.15, -.95], land);
+    }
+    if (straight) {
+      const air = clamp01(-yOff / Math.max(1, jumpH));
+      const sU = mix(.12, .36, air), sF = mix(.06, .24, air);
+      return {
+        turn, headTurn, look, back, f, blink, expr: yOff < -.15 * H ? 'happy' : (opts.expr ?? 'calm'),
+        legPose, yOff, torsoRot, nearMode, farHandMode: nearMode,
+        armL: [aNear[0], aNear[1], sU, sF],
+        armR: [aNear[0], aNear[1], sU, sF],
+      };
+    }
+    return {
+      turn, headTurn, look, back, f, blink, expr: yOff < -.15 * H ? 'happy' : (opts.expr ?? 'calm'),
+      legPose, yOff, torsoRot, armNear: aNear, armFar: aFar, nearMode, farHandMode: nearMode,
+    };
+  }
+
+  if (action === 'lie') {
+    // Nằm áp sát sàn thật (không bay lơ lửng): xoay thân -86° theo hướng mặt & bù yOff vừa khớp lưng chạm sàn.
+    const lieDir = straight ? (back ? -1 : 1) : Math.sign(turn);
+    const bodyRot = -Math.PI * .48 * lieDir;
+    const yOff = -.25 * H;
+    const breath = .02 * Math.sin(t * 1.8);
+    const legPose = { face: [.32 + breath, .48 + breath], back: [.06, .12] };
+    return {
+      turn: straight ? (back ? -.32 : .32) : turn,
+      headTurn: straight ? (back ? -.28 : .28) : headTurn,
+      look: .25, back, f: lieDir, blink, expr: opts.expr ?? 'calm',
+      legPose, bodyRot, yOff,
+      armNear: [.32, .82],
+      armFar: [.12, -1.18],
+      nearMode: 'open',
+    };
+  }
+
+  if (action === 'sit') {
+    const sit = opts.S
+      ? sitPose(opts.S, { seatHeight: opts.seatHeight, seatY: opts.seatY, groundY: opts.groundY })
+      : { legPose: { face: [1.46, 1.46], back: [1.40, 1.48] }, seatY: opts.seatY };
+    const breath = .012 * Math.sin(t * 1.7);
+    const legPose = {
+      face: [sit.legPose.face[0] + breath, sit.legPose.face[1] + breath],
+      back: sit.legPose.back,
+    };
+    if (straight) {
+      return {
+        turn, headTurn, look, back, f, blink, expr: opts.expr ?? 'calm',
+        legPose, ...(sit.seatY !== undefined ? { seatY: sit.seatY } : {}),
+        armL: [.22, -.62, .14, -.04],
+        armR: [.22, -.62, .14, -.04],
+      };
+    }
+    return {
+      turn, headTurn, look, back, f, blink, expr: opts.expr ?? 'calm',
+      legPose, ...(sit.seatY !== undefined ? { seatY: sit.seatY } : {}),
+      armNear: [.24, -.58],
+      armFar: [.18, -.68],
+    };
+  }
+
+  if (action === 'kick') {
+    const period = opts.period ?? 1.25;
+    const p = ((t % period) + period) % period / period;
+    const kickDir = straight ? (back ? -1 : 1) : Math.sign(turn);
+    let legPose = STAND, aNear = [.07, -1.38], aFar = [-.04, -1.46];
+    let torsoRot = 0, hipX = 0, yOff = 0, kickTurn = 0, expr = opts.expr ?? 'calm', nearMode = false;
+    const CHAMBER = { face: [1.16, 1.54], back: [.14, .28] };
+    const SNAP    = { face: [1.56, .06],  back: [.05, .14] };
+    const RECOIL  = { face: [1.04, 1.44], back: [.12, .24] };
+    const GUARD_N = [.32, -.05], GUARD_F = [.24, -.28];
+    const SNAP_N  = [-.44, -.16], SNAP_F  = [.48, .22];
+    if (p < .22) {
+      // Pha 1: Co gối cao lấy đà, chân trụ hơi chùng, tay thu thế thủ
+      const u = ease(p / .22);
+      legPose = blendPose(STAND, CHAMBER, u);
+      torsoRot = -kickDir * .075 * u;
+      hipX = -kickDir * .020 * H * u;
+      yOff = .024 * H * u;
+      kickTurn = u * .16;
+      aNear = mixA([.07, -1.38], GUARD_N, u);
+      aFar = mixA([-.04, -1.46], GUARD_F, u);
+    } else if (p < .44) {
+      // Pha 2: Bật mũi chân đá thẳng gọn — thân trên ngả đối trọng rõ rệt, tay vung cân bằng
+      const u = ease((p - .22) / .22);
+      legPose = blendPose(CHAMBER, SNAP, u);
+      torsoRot = -kickDir * mix(.075, .21, u);
+      hipX = -kickDir * mix(.020, .042, u) * H;
+      yOff = mix(.024, -.018, u) * H;
+      kickTurn = mix(.16, .24, u);
+      aNear = mixA(GUARD_N, SNAP_N, u);
+      aFar = mixA(GUARD_F, SNAP_F, u);
+      expr = 'grit';
+      nearMode = 'open';
+    } else if (p < .66) {
+      // Pha 3: Thu gối hồi chiêu (recoil chamber) mềm mại thay vì thả thẳng chân cứng
+      const u = ease((p - .44) / .22);
+      legPose = blendPose(SNAP, RECOIL, u);
+      torsoRot = -kickDir * mix(.21, .085, u);
+      hipX = -kickDir * mix(.042, .022, u) * H;
+      yOff = mix(-.018, .016, u) * H;
+      kickTurn = mix(.24, .14, u);
+      aNear = mixA(SNAP_N, GUARD_N, u);
+      aFar = mixA(SNAP_F, GUARD_F, u);
+      expr = u < .4 ? 'grit' : (opts.expr ?? 'calm');
+    } else {
+      // Pha 4: Đặt chân xuống sàn về tư thế đứng vững
+      const u = ease((p - .66) / .34);
+      legPose = blendPose(RECOIL, STAND, u);
+      torsoRot = -kickDir * .085 * (1 - u);
+      hipX = -kickDir * .022 * H * (1 - u);
+      yOff = .016 * H * (1 - u);
+      kickTurn = .14 * (1 - u);
+      aNear = mixA(GUARD_N, [.07, -1.38], u);
+      aFar = mixA(GUARD_F, [-.04, -1.46], u);
+    }
+    if (straight) {
+      // Chính diện/sau lưng: xoay hông nhẹ theo pha đá, 2 tay giữ thăng bằng đối xứng tự nhiên
+      const effTurn = kickDir * kickTurn;
+      return {
+        turn: effTurn, headTurn: effTurn * .6, look, back, f: kickDir,
+        blink, expr, legPose, torsoRot: torsoRot * .72, hipX, yOff,
+        armL: [aNear[0], aNear[1], .18, .12],
+        armR: [aFar[0], aFar[1], .22, .14],
+        nearMode,
+      };
+    }
+    return {
+      turn, headTurn, look, back, f,
+      blink, expr, legPose, torsoRot, hipX, yOff,
+      armNear: aNear, armFar: aFar, nearMode,
+    };
+  }
+
+  if (action === 'wave') {
+    const legPose = breathe(t, .75);
+    const wv = Math.sin(t * 7.2);
+    const wv2 = Math.sin(t * 7.2 - .4);
+    if (straight) {
+      // armR ở vai phải (sd=+1): sideU/sideF dương để mở tay RA NGOÀI vẫy tự nhiên ở cả góc trước và góc sau.
+      return {
+        turn, headTurn, look, back, f, blink, expr: opts.expr ?? 'smile', legPose,
+        armL: [.03, -1.56, .04, .02],
+        armR: [.12 + .04 * wv2, 1.45, .74, .44 + .28 * wv],
+        armRMode: 'open',
+        nearMode: false,
+      };
+    }
+    // Góc nghiêng/ngang: mở khuỷu ra phía ngoài & hướng mặt để tay vẫy thoáng, không đè vào mặt hay tóc.
+    const outSide = mix(.56, .18, absT);
+    return {
+      turn, headTurn, look, back, f, blink, expr: opts.expr ?? 'smile', legPose,
+      armNear: [.46 + .05 * wv2, 1.36 + .24 * wv, outSide, outSide * .7 + .20 * wv],
+      armFar: [-.04, -1.46],
+      nearMode: 'open',
+    };
+  }
+
+  return { turn, headTurn, look, back, f, blink, expr: opts.expr ?? 'calm', legPose: STAND };
+}
+
 // ───────── BỐI CẢNH 2D NHƯ 3D (u3.mp4): DOF blur, kính phản chiếu, bóng tiếp xúc theo hướng sáng ─────────
-export { walkPose, walkArms, blendPose, breathe, turnValue, turnState, turnCycle, blinkWave, crowdAct, CROWD_CAM, worldToScreen, crowdLayout, BODY_POSES, TURNAROUND_POSES, poseByAngle };
+// ───────── QUY TẮC CHỌN GÓC QUAY 8 HƯỚNG (DIR8) THEO DI CHUYỂN & HOẠT ĐỘNG ─────────
+const ACTION_DIR_RULES = {
+  idle: { primary: ['frontRight', 'frontLeft'], secondary: ['front', 'backRight', 'backLeft', 'back'], avoid: [] },
+  walk: { primary: ['right', 'left', 'frontRight', 'frontLeft', 'backRight', 'backLeft'], secondary: ['front', 'back'], avoid: [] },
+  run:  { primary: ['right', 'left', 'frontRight', 'frontLeft'], secondary: ['backRight', 'backLeft', 'back', 'front'], avoid: [] },
+  kick: { primary: ['right', 'left'], secondary: ['frontRight', 'frontLeft'], avoid: ['front', 'back'] },
+  jump: { primary: ['right', 'left', 'frontRight', 'frontLeft'], secondary: ['backRight', 'backLeft', 'back'], avoid: [] },
+  sit:  { primary: ['frontRight', 'frontLeft', 'right', 'left'], secondary: ['back', 'backRight', 'backLeft'], avoid: [] },
+  wave: { primary: ['front', 'frontRight', 'frontLeft'], secondary: ['backRight', 'backLeft', 'back'], avoid: [] },
+  lie:  { primary: ['right', 'left'], secondary: ['frontRight', 'frontLeft'], avoid: ['front', 'back'] },
+};
+function pickDir8(dx = 0, dz = 0, { action = 'idle', fallback = 'frontRight' } = {}) {
+  const ax = Math.abs(dx), az = Math.abs(dz);
+  if (ax < 1e-4 && az < 1e-4) {
+    const rule = ACTION_DIR_RULES[action];
+    return rule ? rule.primary[0] : fallback;
+  }
+  if (ax >= 2 * az) return dx >= 0 ? 'right' : 'left';
+  if (dz < 0) return ax < .35 * az ? 'front' : (dx >= 0 ? 'frontRight' : 'frontLeft');
+  return ax < .35 * az ? 'back' : (dx >= 0 ? 'backRight' : 'backLeft');
+}
+export { walkPose, walkArms, blendPose, breathe, turnValue, turnState, turnCycle, blinkWave, crowdAct, CROWD_CAM, worldToScreen, crowdLayout, BODY_POSES, DIR8, TURNAROUND_8, TURNAROUND_POSES, ACTIONS_8, ACTION_DIR_RULES, pickDir8, anim8, poseByAngle };

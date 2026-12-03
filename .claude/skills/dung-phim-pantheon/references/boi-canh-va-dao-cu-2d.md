@@ -90,7 +90,7 @@ Không dựng cảnh phẳng 1–2 lớp. Mỗi khung hình chuẩn chia thành 
 
 | Kiểu góc quay | Tỉ lệ khung & bố cục | Khi nào dùng |
 |---|---|---|
-| **1. Toàn cảnh kiến trúc (Wide Establishing)** | Nhân vật cao ~25–35% khung; thấy rõ trần, cột trụ, biển báo, quầy và sàn phối cảnh. | Mở đầu phân đoạn mới hoặc khi nhân vật chạy/di chuyển qua không gian rộng. |
+| **1. Toàn cảnh kiến trúc (Wide Establishing)** | Nhân vật cao ~22–30% khung (tối đa ~30% / 324px, ngoại trừ góc zoom/scale focus); thấy rõ trần, cột trụ, biển báo, quầy và sàn phối cảnh. | Mở đầu phân đoạn mới hoặc khi nhân vật chạy/di chuyển qua không gian rộng. |
 | **2. Trung cảnh nhóm / Hàng ghế (Medium Group)** | 2–4 người ngồi/đứng cùng mặt phẳng Z, có tương tác đạo cụ (hộp, vé, điện thoại). | Đối thoại chính, cảnh đám đông phản ứng, cảnh chờ đợi. |
 | **3. Over-the-Shoulder / Lưng tiền cảnh** | 1 người quay lưng hoặc đứng bán nghiêng sát mép trái/phải, hướng nhìn vào nhân vật đối diện. | Tạo chiều sâu hội thoại 2–3 người, tránh cảnh xếp hàng ngang. |
 | **4. Cận mặt lệch 1/3 + DOF (`cameraDOF`)** | Nhân vật chính sắc nét ở 1/3 khung, đám đông/hậu cảnh phía sau làm mờ `3–6px`. | Nhấn mạnh cảm xúc gương mặt hoặc lời thoại quan trọng giữa chốn đông người. |

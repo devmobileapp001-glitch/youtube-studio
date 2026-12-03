@@ -88,10 +88,10 @@ Các luật tay, đạo cụ, chuyển động và chi tiết thân áo dùng ch
 7. **Chi tiết trên thân áo.** Sau lớp tô khối, thêm một đến hai nhóm chi tiết bám theo kiểu áo, như miệng túi, đường chiết eo, đường may gấu hoặc nếp vải nhỏ. Giữ nét nằm trong hình thân áo. Vẽ sau lớp màu và trước logo, cúc hoặc đạo cụ để các điểm nhận diện vẫn đọc được trong cảnh rộng.
 
 ## 5b. LUẬT BỐ TRÍ, CHIỀU SÂU, TAY ĐỨNG YÊN (người dùng 28/11)
-- **Cỡ nhân vật:** ở cảnh toàn và cảnh trung, người cao tối đa **≈1/3 khung** (khoảng 360 px; người dùng tăng dần 1/5 → 1/4 → 2/7 → 1/3 ngày 28/11). Cảnh cận và cảnh lấy nét vào một người thì vẽ riêng với nhân vật lớn trên nền phóng to làm mờ, không phóng ảnh nhỏ lên.
+- **Cỡ nhân vật:** ở cảnh toàn và cảnh trung, người cao tối đa **≈30% khung** (khoảng 324 px trên 1080p — đã giảm 10% từ mức cũ 1/3 khung / 360 px). **Ngoại lệ:** các góc quay cận / zoom / scale focus (`Close-up`, lấy nét vào nhân vật với nền làm mờ `DOF`) giữ nguyên kích cỡ lớn, không bị giới hạn trần này.
 - **Bố trí theo toạ độ:**
   - Mỗi cảnh có đường chân trời `hz`. Nhân vật đặt tại (x, y), trong đó y là điểm chân chạm đất.
-  - Cỡ đầu tính bằng `H = HMAX × depth(hz)(y)`, với `HMAX` = 100 và `depth` = (y − hz) / (1005 − hz). Càng gần chân trời thì càng nhỏ.
+  - Cỡ đầu tính bằng `H = HMAX × depth(hz)(y)`, với `HMAX` = 90 (đã giảm 10% từ 100; ngoại trừ góc zoom/scale focus) và `depth` = (y − hz) / (1005 − hz). Càng gần chân trời thì càng nhỏ.
   - Người phía sau có y nhỏ hơn và được vẽ trước.
   - Tính độ dài bước theo cỡ người (`step ≈ .5H`) và giữ điểm đặt chân trụ trong tọa độ bối cảnh.
 - **Xe cộ, nhà cửa:** vẽ thành khối 3D.

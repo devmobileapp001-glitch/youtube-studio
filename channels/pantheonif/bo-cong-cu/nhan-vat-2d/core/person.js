@@ -4,7 +4,18 @@ import { resolveTurn, legGeom, drawLeg } from '../parts/legs.js';
 import { DARK_HEAD, headBall, face, sweat, longHairBack, wavyHairBack, wavyHairFront, longHairFront, afro, bobHair, bunHair, partedHair, puffsHair, beanieHat, headPhones, neckPhones, drawBackViewHair } from '../parts/head.js';
 import { torsoDetails, CLEO_CARDIGAN } from '../parts/outfits.js';
 function person(c, S, P) {
-  const G = legGeom(S, P); c.save(); c.translate(0, G.shift); const r = personBody(c, S, { ...P, _legs: G.out, _shift: G.shift }); c.restore(); return { ...r, shift: G.shift, legOut: G.out };
+  const G = legGeom(S, P);
+  c.save();
+  if (P.yOff) c.translate(0, P.yOff);
+  if (P.bodyRot) {
+    c.translate(P.x, P.y);
+    c.rotate(P.bodyRot);
+    c.translate(-P.x, -P.y);
+  }
+  c.translate(0, G.shift);
+  const r = personBody(c, S, { ...P, _legs: G.out, _shift: G.shift });
+  c.restore();
+  return { ...r, shift: G.shift, legOut: G.out };
 }
 // Mọi preset dùng chung quy tắc cỡ, nét và lớp tay; đạo cụ theo tay cầm; chi tiết thân áo theo trang phục.
 function personBody(c, S, P) {
@@ -16,9 +27,11 @@ function personBody(c, S, P) {
   const pinkOffShoulder = S.torso === CLEO_CARDIGAN && S.collarRing === false;
   const chestLift = ((S.chestLift ?? 0) + (pinkOffShoulder ? .045 : 0)) * H;
   const neckline = top + .235 * H;
-  const R = H * .5 * (S.headScale ?? 1);
+  const R = H * .425 * (S.headScale ?? 1);
   const lift = (S.headLift ?? 0) * H;
-  const hx = cx + turn * .04 * H, hy = top + .08 * H - R - lift;
+  // Trục cổ–cổ áo thống nhất cho cả 8 góc quay: đầu, cổ và vòng cổ áo luôn đồng tâm, không bị lệch.
+  const neckX = cx + (back ? 0 : turn * .018 * H);
+  const hx = neckX, hy = top + .08 * H - R - lift;
   const hairDir = hasTurn && absT < .01 ? 1 : f;
   const drawBackHair = () => {
     if (S.hair === 'afro') afro(c, hx, hy - .05 * H, R, S.hairCol, true);
@@ -30,8 +43,19 @@ function personBody(c, S, P) {
       draw(c, hx, hy, R, S.hairCol, hairDir);
     }
   };
+  // Chuyển động thân trên linh hoạt theo hông (nghiêng/lắc theo bước chân, ngả đối trọng khi đá) mà 2 chân vẫn bám sàn.
+  const torsoRot = P.torsoRot || 0, hipX = P.hipX || 0;
+  const hasTorsoXform = Math.abs(torsoRot) > 1e-4 || Math.abs(hipX) > 1e-4;
+  const pushTorso = () => {
+    if (!hasTorsoXform) return;
+    c.save();
+    c.translate(cx + hipX, hip);
+    if (torsoRot) c.rotate(torsoRot);
+    c.translate(-cx, -hip);
+  };
+  const popTorso = () => { if (hasTorsoXform) c.restore(); };
   const farHolding = !P.farHidden && P.farProp;
-  if (!back) drawBackHair();
+  if (!back) { pushTorso(); drawBackHair(); popTorso(); }
   // ── thân ──
   const traceTorso = k => {
     const upper = top + .25 * H, curve = S.chestFit ?? 0, bot = hip + (S.coatLen ?? .02) * H;
@@ -84,10 +108,16 @@ function personBody(c, S, P) {
   const sw = (S.sleeveW ?? .2) * H;
   const swS = sw * (S.sleeveTop ?? 1.24), swE = sw * (S.sleeveElbow ?? .95), swH = sw * (S.sleeveWrist ?? .74);
   // tay xa (sau thân), đồng thời hỗ trợ armL / armR và góc xoay liên tục turn (-1..0..1); vai trên rộng và thuôn dần về cổ tay
+  // Góc 3/4 nhìn từ sau (Sau-Phải / Sau-Trái): vai phía mặt hướng tới (+f) xoay gần camera hơn, vai phía đối diện (-f) xa camera hơn.
+  const back34 = back && hasTurn && absT >= .22;
+  const farSd = back34 ? -f : f;
+  const nearSd = back34 ? f : -f;
   const arm = (sd, A) => {
-    const isFar = sd === f;
+    const isFar = sd === farSd;
     const sxOff = hasTurn
-      ? mix(tw / 2 + .014 * H, isFar ? tw * .28 : .02 * H, ease(absT))
+      ? (back
+          ? mix(tw / 2 + .014 * H, isFar ? tw * .40 : tw * .34, ease(absT))
+          : mix(tw / 2 + .014 * H, isFar ? tw * .28 : .02 * H, ease(absT)))
       : (isFar ? tw * .28 : .02 * H);
     const sx = cx + sd * sxOff, sy = top + (swS + (S.softArm ? 0 : .024 * H)) * .49, L1 = .5 * H, L2 = .46 * H;   // góc ngang: vai gần ở trục giữa thân, vai xa ở mép trước
     const upper = A[0], forearm = A[1], sideU = A[2], sideF = A[3];
@@ -128,14 +158,20 @@ function personBody(c, S, P) {
     return { s: [sx, sy], e, h, grip, sd };
   };
   const hasLR = P.armL !== undefined || P.armR !== undefined;
-  const poseFar = hasLR ? (f > 0 ? (P.armR ?? P.armFar) : (P.armL ?? P.armFar)) : P.armFar;
-  const poseNear = hasLR ? (f > 0 ? (P.armL ?? P.armNear) : (P.armR ?? P.armNear)) : P.armNear;
-  const far = arm(f, poseFar), near = arm(-f, poseNear);
-  const frontArmZone = !back && hasTurn && absT < .22 && !P.farBehind;
+  const poseFar = hasLR
+    ? (back34 ? (farSd < 0 ? (P.armL ?? P.armFar) : (P.armR ?? P.armFar)) : (f > 0 ? (P.armR ?? P.armFar) : (P.armL ?? P.armFar)))
+    : P.armFar;
+  const poseNear = hasLR
+    ? (back34 ? (nearSd < 0 ? (P.armL ?? P.armNear) : (P.armR ?? P.armNear)) : (f > 0 ? (P.armL ?? P.armNear) : (P.armR ?? P.armNear)))
+    : P.armNear;
+  const far = arm(farSd, poseFar), near = arm(nearSd, poseNear);
+  const symArmZone = hasTurn && absT < .22 && !P.farBehind;
+  const frontArmZone = !back && symArmZone;
+  const backArmZone = back && symArmZone;
   const farDarkAmt = hasTurn ? clamp01((absT - .12) / .48) : 1;
   // Khi quay lưng (back): tay đưa ra phía trước ngực/bụng sẽ bị thân che; tay buông cạnh hông hoặc đưa ra sau vẫn hiện.
   const farInChest = back && ((poseFar[0] > .18 && poseFar[1] > -1.0 && absT < .72) || absT >= .22);
-  const nearInChest = back && (poseNear[0] > .18 && poseNear[1] > -1.0 && Math.abs(near.h[0] - cx) < tw * .48 && absT < .55);
+  const nearInChest = back && absT < .22 && (poseNear[0] > .18 && poseNear[1] > -1.0);
   const armPath = (k, a, pad = 0) => {
     k.beginPath();
     traceTaper(k, a.s, a.e, swS + pad, swE + pad, false, false);
@@ -157,16 +193,23 @@ function personBody(c, S, P) {
       return light;
     };
     const upperFn = taperFn([a.s, a.e], swS, swE);
+    const rimPad = Math.max(2.6, .038 * H);
+    const rimCol = `rgba(255,248,232,${mix(.82, .46, darkAmt).toFixed(2)})`;
     // Dùng flatEnd ở cổ tay trong traceTaper để không cần clip nửa mặt phẳng — vai không bao giờ bị cắt khi gập tay lên.
     c.save();
     if (S.shortSleeve) {
-      // Áo ngắn tay: bắp tay trần → ống tay áo ngắn hơi rộng hơn → cẳng tay trần thuôn liền mạch vào cổ tay (không bị hụt cỡ so với bàn tay)
+      // Áo ngắn tay: vẽ viền sáng bao ngoài trước khi đổ khối để liền mạch ở khuỷu tay (không tạo vòng tròn cắt ngang)
       const skinCol = S.armSkin ?? (S.headPalette?.[2] === '#d8d3df' ? '#f4ecea' : '#1d1c2b');
       const bareS = swS * .82, bareE = swE * .84, bareH = swH * .92;
-      c.fillStyle = armVolume(skinCol, a.s, a.e, (bareS + bareE) * .5);
-      traceTaper(c, a.s, a.e, bareS, bareE); c.fill();
       const r = S.sleeveRatio ?? .48;
       const cut = [mix(a.s[0], a.e[0], r), mix(a.s[1], a.e[1], r)];
+      c.fillStyle = rimCol;
+      traceTaper(c, a.s, a.e, bareS + rimPad, bareE + rimPad); c.fill();
+      traceTaper(c, a.e, a.h, bareE + rimPad, bareH + rimPad, true, false); c.fill();
+      taperFn([a.s, cut], swS * 1.08 + rimPad, swS * .98 + rimPad)(c);
+      // Bắp tay trần → ống tay áo ngắn → cẳng tay trần thuôn liền mạch vào cổ tay
+      c.fillStyle = armVolume(skinCol, a.s, a.e, (bareS + bareE) * .5);
+      traceTaper(c, a.s, a.e, bareS, bareE); c.fill();
       const capFn = taperFn([a.s, cut], swS * 1.08, swS * .98);
       c.fillStyle = armVolume(S.sleeve, a.s, cut, swS * 1.04);
       capFn(c);
@@ -181,22 +224,23 @@ function personBody(c, S, P) {
       c.fillStyle = armVolume(skinCol, a.e, a.h, (bareE + bareH) * .5);
       traceTaper(c, a.e, a.h, bareE, bareH, true, false); c.fill();
     } else if (S.softArm) {
+      c.fillStyle = rimCol; armPath(c, a, rimPad);
       c.fillStyle = armVolume(S.sleeve, a.s, a.h, (swS + swH) * .5);
       fn(c);
     } else {
-      c.fillStyle = shadeHex(S.sleeve, -.26); armPath(c, a, .026 * H);
+      c.fillStyle = rimCol; armPath(c, a, rimPad);
       c.fillStyle = armVolume(S.sleeve, a.s, a.h, (swS + swH) * .5);
       fn(c);
     }
-    // Viền sáng mảnh chạy dọc mép đón sáng của ống tay để nổi khối 3D sắc nét
-    if (darkAmt < .65) {
+    // Vệt sáng chính sắc nét chạy dọc mép đón sáng của bắp tay & cẳng tay
+    {
       c.save();
-      c.beginPath(); traceTaper(c, a.s, a.e, swS, swE, false); traceTaper(c, a.e, a.h, swE, swH, false); c.clip();
+      c.lineJoin = 'round'; c.lineCap = 'round';
       const ldx = a.h[0] - a.s[0], ldy = a.h[1] - a.s[1], ll = Math.hypot(ldx, ldy) || 1;
       let lnx = ldy / ll, lny = -ldx / ll;
       if (lnx * LIGHT[0] + lny * LIGHT[1] < 0) { lnx = -lnx; lny = -lny; }
-      c.strokeStyle = `rgba(255,250,238,${(.28 * (1 - darkAmt)).toFixed(2)})`;
-      c.lineWidth = Math.max(1, .016 * H); c.lineCap = 'round';
+      c.strokeStyle = `rgba(255,252,240,${mix(.62, .28, darkAmt).toFixed(2)})`;
+      c.lineWidth = Math.max(1.2, .016 * H);
       c.beginPath();
       c.moveTo(a.s[0] + lnx * swS * .44, a.s[1] + lny * swS * .44);
       c.lineTo(a.e[0] + lnx * swE * .44, a.e[1] + lny * swE * .44);
@@ -287,8 +331,8 @@ function personBody(c, S, P) {
     c.save();
     c.translate(a.h[0] - dx / length * inset, a.h[1] - dy / length * inset);
     c.rotate(Math.atan2(dx, -dy));
-    // Hai tay cùng cỡ theo preset; ở chính diện hai bàn tay đối xứng tự nhiên quanh trục -sd.
-    const handAxis = frontArmZone ? -a.sd : f;
+    // Hai tay cùng cỡ theo preset; ở chính diện và sau lưng thẳng hai bàn tay đối xứng tự nhiên quanh trục thân.
+    const handAxis = symArmZone ? (back ? a.sd : -a.sd) : f;
     const thumbFlip = isOpen && (dx * handAxis > 0.2 * length) ? -1 : 1;
     c.scale(scale * handAxis * thumbFlip, scale);
     const defaultSkin = S.shortSleeve ? (S.armSkin ?? (S.headPalette?.[2] === '#d8d3df' ? '#f4ecea' : '#1d1c2b')) : '#121016';
@@ -327,8 +371,45 @@ function personBody(c, S, P) {
   const farMode = f > 0 ? (P.armRMode ?? P.farHandMode) : (P.armLMode ?? P.farHandMode);
   const propTarget = P.propSide === 'L' ? (f > 0 ? near : far) : P.propSide === 'R' ? (f > 0 ? far : near) : near;
   const propOnFar = Boolean(P.prop) && propTarget === far && !frontArmZone;
-  if (!P.farHidden && (!frontArmZone || farInChest)) { hand(far, true, farMode, farDarkAmt); drawArm(far, farDarkAmt); }
-  if (nearInChest) { hand(near, false, nearMode); drawArm(near, false); }
+  // Khi gập tay lên (cổ tay sát vai/khuỷu gập sâu): vẽ bắp tay/vai -> bàn tay -> cẳng tay để vai không bao giờ che bàn tay.
+  const drawArmFull = (a, isFar, mode, darkAmt) => {
+    const uDx = a.e[0] - a.s[0], uDy = a.e[1] - a.s[1];
+    const fDx = a.h[0] - a.e[0], fDy = a.h[1] - a.e[1];
+    const uL = Math.hypot(uDx, uDy) || 1, fL = Math.hypot(fDx, fDy) || 1;
+    const dot = (uDx * fDx + uDy * fDy) / (uL * fL);
+    const distToShoulder = Math.hypot(a.h[0] - a.s[0], a.h[1] - a.s[1]);
+    const foldedUp = dot < .35 || a.h[1] < a.e[1] + .12 * H || distToShoulder < .62 * H;
+    if (!foldedUp) { hand(a, isFar, mode, darkAmt); drawArm(a, darkAmt); return; }
+    // Góc sau lưng khi khuỷu gập và cẳng tay hướng về trước (xa camera hơn khuỷu): vẽ bàn tay -> cẳng tay -> bắp tay/khuỷu đè lên trên.
+    if (back && a.h[1] >= a.e[1]) {
+      hand(a, isFar, mode, darkAmt);
+      c.save();
+      traceTaper(c, a.e, a.h, swE + .04 * H, swH + .04 * H, true, true);
+      c.clip();
+      drawArm(a, darkAmt);
+      c.restore();
+      c.save();
+      traceTaper(c, a.s, a.e, swS + .04 * H, swE + .04 * H, true, false);
+      c.clip();
+      drawArm(a, darkAmt);
+      c.restore();
+      return;
+    }
+    c.save();
+    traceTaper(c, a.s, a.e, swS + .04 * H, swE + .04 * H, true, false);
+    c.clip();
+    drawArm(a, darkAmt);
+    c.restore();
+    hand(a, isFar, mode, darkAmt);
+    c.save();
+    traceTaper(c, a.e, a.h, swE + .04 * H, swH + .04 * H, true, true);
+    c.clip();
+    drawArm(a, darkAmt);
+    c.restore();
+  };
+  pushTorso();
+  if (!P.farHidden && ((!frontArmZone && !backArmZone) || farInChest)) drawArmFull(far, true, farMode, farDarkAmt);
+  if (nearInChest) drawArmFull(near, false, nearMode, 0);
   if (propOnFar || (back && P.prop && propTarget === near && nearInChest)) { c.save(); P.prop(c, propTarget, H); c.restore(); }
   // Đồ tay xa đè lên tay và tóc, rồi chân, thân và đầu che phần giao hình.
   const farPropLayer = farHolding ? mkC() : null;
@@ -336,10 +417,12 @@ function personBody(c, S, P) {
     P.farProp(farPropLayer.getContext('2d'), far, H);
     c.drawImage(farPropLayer, 0, 0);
   }
+  popTorso();
   const legDarkA = hasTurn ? (f < 0 ? clamp01((absT - .12) / .48) : 0) : (f < 0 ? 1 : 0);
   const legDarkB = hasTurn ? (f > 0 ? clamp01((absT - .12) / .48) : 0) : (f > 0 ? 1 : 0);
   drawLeg(c, S, P, P._legs[f], legDarkA);
   drawLeg(c, S, P, P._legs[-f], legDarkB);
+  pushTorso();
   // Tô khối trụ 3D theo hướng sáng LIGHT cho toàn bộ thân áo + viền sáng cạnh đón sáng
   const torsoGrad = c.createLinearGradient(cx - tw * .54, top, cx + tw * .54, top + torH * .35);
   torsoGrad.addColorStop(0, shadeHex(S.torso, .08));
@@ -391,39 +474,40 @@ function personBody(c, S, P) {
   c.restore();
   if (back && S.backDeco) S.backDeco(c, cx, top, hip, tw, H, hasTurn ? turn : f, traceTorso, P._legs, { back, absT, turn });
   else if (S.deco) S.deco(c, cx, top, hip, tw, H, hasTurn ? turn : f, traceTorso, P._legs, { back, absT, turn });
-  // Vòng bo elip chỉ dùng cho trang phục có cổ bo.
+  // Vòng bo elip đồng tâm tuyệt đối với trục cổ neckX, co nhẹ ở góc nhìn ngang để không tràn vai.
   if (S.collarRing !== false) {
+    const colRx = mix(.20, .165, absT) * H;
     c.fillStyle = S.collar;
-    ell(c, cx + turn * .03 * H, top + .02 * H, .2 * H, .07 * H); c.fill();
+    ell(c, neckX, top + .02 * H, colRx, .068 * H); c.fill();
     if (S.collarStripe) {
       c.strokeStyle = S.collarStripe; c.lineWidth = .025 * H;
-      ell(c, cx + turn * .03 * H, top + .02 * H, .17 * H, .05 * H); c.stroke();
+      ell(c, neckX, top + .02 * H, colRx * .84, .048 * H); c.stroke();
     }
   }
-  if (S.neckPhones) neckPhones(c, cx + turn * .03 * H, top + .04 * H, H, S.neckPhones, back);
-  // Cổ vẽ TRƯỚC tay gần để phần vai/tay ở góc nhìn ngang luôn đè lên chân cổ tự nhiên.
+  if (S.neckPhones) neckPhones(c, neckX, top + .04 * H, H, S.neckPhones, back);
+  // Cổ vẽ đồng tâm neckX và ăn sâu nhẹ vào chân cổ áo (lift + .14H) để luôn khớp khít ở mọi góc.
   if (lift > 0) {
-    const neck = c.createLinearGradient(hx - .10 * H, top, hx + .10 * H, top);
+    const neck = c.createLinearGradient(neckX - .10 * H, top, neckX + .10 * H, top);
     const palette = S.headPalette ?? DARK_HEAD;
     neck.addColorStop(0, palette[0]); neck.addColorStop(1, palette[2]);
     c.fillStyle = neck;
-    rr(c, hx - .097 * H, hy + R - .095 * H, .194 * H, lift + .12 * H, .048 * H);
+    rr(c, neckX - .082 * H, hy + R - .085 * H, .164 * H, lift + .13 * H, .042 * H);
     c.fill();
   }
   // tay gần (trước thân) + bóng tay đè lên thân
   // LUẬT LỚP (người dùng 28/11): tay phía trước KHÔNG được để đầu che. Khi bàn tay đưa lên ngang ngực trở lên (gần mặt) → vẽ tay trước SAU đầu/tóc.
   const nearUp = near.h[1] < top + .45 * H;
-  const nearInFront = nearUp || (Boolean(P.prop) && !propOnFar);
+  // Khi quay lưng (back): tóc lưng/gáy luôn ở lớp gần camera nhất, tay KHÔNG BAO GIỜ vẽ đè lên tóc.
+  const nearInFront = !back && (nearUp || (Boolean(P.prop) && !propOnFar));
   const farUp = far.h[1] < top + .45 * H;
   const drawFarFront = () => {
-    if (!P.farHidden) { hand(far, true, farMode, farDarkAmt); drawArm(far, farDarkAmt); }
+    if (!P.farHidden) drawArmFull(far, true, farMode, farDarkAmt);
   };
   const drawNear = () => {
-    hand(near, false, nearMode);
-    drawArm(near, false);
+    drawArmFull(near, false, nearMode, 0);
   };
   if (!back && !S.softArm && (!hasTurn || absT > .35)) castOn(c, torso, k => armPath(k, near, .03 * H), 'rgba(10,8,25,.4)', .05 * H, .05 * H);
-  if (!back && frontArmZone && !farUp) drawFarFront();
+  if ((!back && frontArmZone && !farUp) || (backArmZone && !farInChest)) drawFarFront();
   if (!nearInFront && !nearInChest) drawNear();
   headBall(c, hx, hy, R, S.headPalette);
   const headTurn = P.headTurn !== undefined ? Math.max(-1, Math.min(1, P.headTurn)) : turn;
@@ -469,7 +553,7 @@ function personBody(c, S, P) {
   const [dx, dy] = [propTarget.h[0] - propTarget.e[0], propTarget.h[1] - propTarget.e[1]];
   const forearmLength = Math.hypot(dx, dy);
   const upperX = propTarget.e[0] - propTarget.s[0], upperY = propTarget.e[1] - propTarget.s[1];
-  const bentLift = P.prop && !propOnFar && dy < -.045 * H &&
+  const bentLift = !back && P.prop && !propOnFar && dy < -.045 * H &&
     upperX * dx + upperY * dy < .5 * Math.hypot(upperX, upperY) * forearmLength;
   const propDark = propTarget === far ? farDarkAmt : false;
   const propMode = propTarget === far ? farMode : nearMode;
@@ -486,6 +570,7 @@ function personBody(c, S, P) {
     c.save(); traceTaper(c, propTarget.e, propTarget.h, swE + pad, swH + pad); c.clip(); drawArm(propTarget, propDark); c.restore();
   }
   if (nearInFront && !nearInChest && !(bentLift && propTarget === near)) drawNear();
+  popTorso();
   // Cho phép vẽ lại phần cẳng tay + bàn tay đặt lên mặt bàn khi ngồi phía sau bàn (không vẽ đè vai).
   const drawArmsOver = (targetCtx, minY = -1e9, maxY = 1e9, { forearmOnly = true } = {}) => {
     const drawLimb = (a, isFar, mode, darkA) => {

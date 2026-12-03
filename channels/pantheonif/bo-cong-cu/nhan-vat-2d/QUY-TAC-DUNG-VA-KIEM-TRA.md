@@ -97,7 +97,53 @@ Trước khi chốt một phân cảnh hay chuyển sang cảnh kế tiếp, **b
 - [ ] Bối cảnh đủ chi tiết 2.5D/3D (không khối vuông thô, không khoảng trống rỗng, đồ vật đặt đúng công năng).
 - [ ] Quần chúng đông và đa dạng (đủ đứng + ngồi tự nhiên, có người cầm điện thoại/sách/vở/ly nước), phản ứng đúng hướng & biểu cảm khi có biến cố.
 - [ ] Nhân vật di chuyển/diễn xuất đúng luật `walkPose`/`walkArms`/`TURNAROUND_POSES`, không trượt chân, không đơ.
+- [ ] **BẮT BUỘC KIỂM DUYỆT FRAME TRƯỚC KHI RENDER — Tuân thủ chuẩn thiết kế chuyển động & góc quay nhân vật trong bối cảnh:** Đối chiếu từng khung ảnh tĩnh với thiết kế chuyển động đã duyệt (`TURNAROUND_8`, `ACTIONS_8`, `anim8`, `pickDir8`, `ACTION_DIR_RULES` và Mục 8): hướng thân phải khớp vector di chuyển `(Δx, Δz)` trong bối cảnh, góc quay phù hợp hoạt động (`kick`/`jump`/`lie` ưu tiên ngang, đối thoại ưu tiên 3/4 trước, góc `Sau`/`Sau-Phải`/`Sau-Trái` đúng chiều sâu tay–lưng), không tự chế pose lệch chuẩn hoặc sai góc quay.
 - [ ] Góc quay & hướng nhìn hợp lý qua từng cú cắt, tuyệt đối không ngược hướng nhìn giữa các nhân vật.
 - [ ] Không cắt/xuyên vật thể (bàn, ghế, giường, tường, xe…); mọi tư thế ngồi đạt chuẩn `sitPose`/`sitFit`/`drawSeated` (cả góc trước, ngang và góc sau `back: true`).
 - [ ] Mọi hiệu ứng & hiện tượng (lửa, ánh sáng, gió, phép thuật, siêu năng lực, sấm sét…) đều được vẽ thuần code động sắc nét, hắt sáng đẹp và bắt mắt — **tuyệt đối không dùng ảnh tĩnh**.
 - [ ] Toàn bộ nhân vật, bối cảnh, tương tác đúng 100% skill và component đã duyệt.
+
+
+## 8. Quy tắc chọn 8 góc quay (`DIR8`) theo di chuyển & hoạt động (`ACTIONS_8`)
+
+Áp dụng cho toàn bộ nhân vật dùng hệ `TURNAROUND_8` / `anim8(action, dir, t)` trong `motion/acting.js`.
+
+- **Trần kích cỡ nhân vật trong khung camera (đã giảm 10%):** Ở cảnh toàn & cảnh trung thông thường, nhân vật cao tối đa **~30% chiều cao khung (~324 px ở 1080p)** (`HMAX = 90`, `CROWD_CAM.hPerMeter = 0.437`, `hRef = 114`, `Wide H ≈ 85–117 px`, `Medium H ≈ 130–162 px`). **Ngoại lệ:** các góc quay cận / zoom / scale focus (`Close-up` `H ≈ 210–290 px + DOF`) không áp trần này.
+
+### 8.1. Ba nguyên tắc nền tảng
+1. **Khớp vector di chuyển `(Δx, Δz)`:** Góc thân bắt buộc bám hướng dịch chuyển thực tế trong không gian 2.5D — **không** đi ngang bằng góc `front`/`back`, **không** đi sâu theo trục Z bằng góc `right`/`left`.
+2. **Ưu tiên độ đọc hình (Silhouette & Biểu cảm):** Mặc định ưu tiên **3/4 trước (`frontRight` / `frontLeft`)** cho diễn xuất/đối thoại và **ngang (`right` / `left`)** cho hành động biên độ lớn. Chỉ dùng `front` hoặc `back` khi có chủ đích dàn dựng rõ ràng.
+3. **Đổi góc có bước đệm & giữ trục 180°:** Khi nhân vật xoay hướng trong cùng một cú máy, phải đi qua góc trung gian (`turnState` / `turnValue`, ví dụ `right` → `frontRight` → `front`), tránh giật góc đột ngột. Hai nhân vật đối thoại phải dùng cặp góc đối xứng nhìn về nhau (`frontRight` ↔ `frontLeft`, `right` ↔ `left`, hoặc cặp OTS `backRight` ↔ `frontLeft`).
+
+### 8.2. Khi nào NÊN dùng & TRÁNH từng góc trong `DIR8`
+
+| Góc (`DIR8`) | Thông số | Khi nào NÊN dùng | Khi nào TRÁNH |
+|---|---|---|---|
+| **`front`** (Chính diện) | `turn: 0`, `back: false` | Cận mặt bộc lộ cảm xúc mạnh (sốc, giận, vui, suy tư); độc thoại nhìn máy quay; điểm nhìn POV của người đối diện; chạy/tiến lao thẳng về phía camera (kết hợp `worldToScreen` phóng to). | Đi/chạy ngang màn hình; đối thoại 2 người đứng cạnh nhau; đá ngang hoặc nằm. |
+| **`frontRight` / `frontLeft`** (3/4 Trước — **ưu tiên #1**) | `turn: ±0.55`, `back: false` | **Góc chuẩn cho ~60% cảnh:** đối thoại, đi/chạy chéo tiến lại gần camera (`Δz < 0, Δx ≠ 0`), ngồi bàn/ghế nói chuyện, cầm/trao đạo cụ, vẫy chào, phản ứng đám đông. Vừa rõ nét mặt vừa có khối 3D. | Pha hành động cần khoe hết biên độ sải chân/đá ngang tối đa (nên dùng `right`/`left`). |
+| **`right` / `left`** (Ngang chuẩn) | `turn: ±1`, `back: false` | Đi bộ/chạy ngang khung hình (`Δx ≠ 0, Δz ≈ 0`); rượt đuổi ngang; **đá (`kick`)**, **nhảy qua vật cản (`jump`)**, **nằm (`lie`)**; va chạm/đẩy ngã/trao đồ giữa 2 người đứng đối mặt. | Cận cảnh tâm lý cần đọc cả hai mắt và biểu cảm cân đối. |
+| **`backRight` / `backLeft`** (3/4 Sau) | `turn: ±0.45`, `back: true` | Đi/chạy chéo sâu vào bối cảnh (`Δz > 0, Δx ≠ 0`); góc **qua vai (OTS)** cho người nghe ở tiền cảnh; nhân vật quay lưng hướng về mục tiêu phía xa (bảng đen, cửa lớp, sân khấu). | Nhân vật chính đang nói thoại quan trọng hoặc thao tác tay trước ngực cần nhìn rõ chi tiết. |
+| **`back`** (Sau lưng thẳng) | `turn: 0`, `back: true` | Đi/chạy thẳng sâu vào bối cảnh theo trục Z (`Δz > 0, Δx ≈ 0`); đứng ngắm toàn cảnh rộng phía trước (cửa sổ, thành phố, đám đông, đối thủ lớn); tạo cảm giác bí ẩn/quyết tâm; hàng ghế trước quay lưng về máy quay. | Kéo dài khi nhân vật đang cầm đồ/thao tác trước ngực (bị lưng che hết tay & đạo cụ); tránh chạy thẳng lưng quá lâu nếu không có mục tiêu rõ phía trước. |
+
+### 8.3. Bảng chọn góc theo từng hành động (`ACTIONS_8`)
+
+| Hành động | Góc ưu tiên nhất | Góc phụ hợp lý (tùy kịch bản) | Lưu ý dàn dựng |
+|---|---|---|---|
+| **`idle`** (Đứng / chờ / thoại) | `frontRight` / `frontLeft` | `front` (cận cảm xúc), `backRight`/`backLeft` (OTS), `back` (nhìn bối cảnh) | Luôn kèm `breathe` + `blinkWave`; chỉnh `look` hướng đúng người/vật đang nhìn. |
+| **`walk`** (Đi bộ) | Theo vector `(Δx, Δz)`: ngang → `right`/`left`; chéo gần → `frontRight`/`frontLeft`; chéo xa → `backRight`/`backLeft` | `front` / `back` khi đi thẳng trục Z (`|Δx| ≈ 0`) | Luôn đồng bộ `walkPose` + `walkArms` theo quãng đường thực, kết hợp `worldToScreen` khi thay đổi `z`. |
+| **`run`** (Chạy) | `right` / `left` (tốc độ ngang rõ nhất) & `frontRight` / `frontLeft` (chạy chéo tới) | `backRight`/`backLeft` hoặc `back` (chạy trốn/rượt đuổi vào sâu bối cảnh); `front` ngắn 1–2s (lao vào camera) | Khi dùng `back`, thân che tay vung trước và khuỷu vung sau gập gọn; nên đặt rõ đích đến phía trước. |
+| **`kick`** (Đá chân) | **`right` / `left`** | `frontRight` / `frontLeft` (đá chéo vào mục tiêu gần) | Ưu tiên khung thấy trọn cả người ra đòn, điểm chạm và người nhận; hạn chế `front`/`back`. |
+| **`jump`** (Nhảy) | **`right` / `left`** (vượt chướng ngại) & `frontRight` / `frontLeft` (nhảy vui/bật đà) | `backRight`/`backLeft` hoặc `back` (nhảy lao về mục tiêu hậu cảnh) | Giữ đủ 3 pha nhún lấy đà – bay đỉnh – tiếp đất co gối. |
+| **`sit`** (Ngồi ghế/bàn) | `frontRight` / `frontLeft` & `right` / `left` | `back` / `backRight` / `backLeft` (ngồi hàng trước quay về bảng/sân khấu) | Bắt buộc dùng `sitPose` + `sitFit` + `drawSeated`; chọn `frontRight`/`right` nếu cần thấy tay đặt trên bàn và đạo cụ. |
+| **`wave`** (Vẫy tay) | `front` & `frontRight` / `frontLeft` | `backRight` / `backLeft` / `back` (vẫy chào tạm biệt khi đang quay đi) | Ở góc `front`/`3/4 trước` thấy rõ nụ cười & lòng bàn tay; ở góc sau tay vẫy mở thoáng ra ngoài vai. |
+| **`lie`** (Nằm) | **`right` / `left`** | `frontRight` / `frontLeft` (nằm hơi nghiêng mặt về máy quay) | Tránh `front`/`back` thuần vì bị rút ngắn trục thân, khó nhận diện tư thế nằm. |
+
+### 8.4. Công thức chọn góc nhanh theo vector di chuyển `(Δx, Δz)`
+- `|Δx| ≥ 2 · |Δz|` → **`right`** (`Δx > 0`) hoặc **`left`** (`Δx < 0`).
+- `Δz < 0` (tiến lại gần camera):
+  - `|Δx| < 0.35 · |Δz|` → **`front`**.
+  - Còn lại → **`frontRight`** (`Δx > 0`) hoặc **`frontLeft`** (`Δx < 0`).
+- `Δz > 0` (đi sâu vào bối cảnh):
+  - `|Δx| < 0.35 · |Δz|` → **`back`**.
+  - Còn lại → **`backRight`** (`Δx > 0`) hoặc **`backLeft`** (`Δx < 0`).
+- **Component hỗ trợ trực tiếp:** Dùng `pickDir8(dx, dz, { action })` và bảng `ACTION_DIR_RULES` xuất từ `char2d.js` / `motion/acting.js` để tự chọn góc chuẩn trong code cảnh.

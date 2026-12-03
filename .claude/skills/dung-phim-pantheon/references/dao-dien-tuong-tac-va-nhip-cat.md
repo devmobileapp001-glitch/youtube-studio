@@ -74,8 +74,8 @@ Dữ liệu thô lưu tại `research/video/2026-12-02-phan-tich-2137-frame-vide
 1. **Khung hình tĩnh `< 2%` toàn phim (`u5 = 0.0%`, `u4 = 0.4%`):** Không bao giờ để màn hình đứng im! Ngay cả khi không cắt cảnh, phải có chuyển động nhân vật/quần chúng + `camDolly` nhẹ (`1.00 → 1.07×`) hoặc `camFollow`.
 2. **Nhịp cắt mục tiêu:** **`21–27 cuts/phút`** (trung bình **`2.0–2.8s/shot`**, `65–82%` số shot dài `≤ 3.0s`, cao trào **`0.5–1.1s/shot`**).
 3. **Phân bổ 3 cỡ cảnh cân bằng (không khóa cứng 1 cỡ):**
-   - **Wide (Toàn cảnh `H ≈ 95–130px`):** **`30–40%`** thời lượng (thiết lập không gian, đám đông, xe cộ).
-   - **Medium (Trung cảnh `H ≈ 145–180px`):** **`40–45%`** thời lượng (tương tác 2–3 người + đạo cụ).
+   - **Wide (Toàn cảnh `H ≈ 85–117px`):** **`30–40%`** thời lượng (thiết lập không gian, đám đông, xe cộ).
+   - **Medium (Trung cảnh `H ≈ 130–162px`, trần tối đa ~30% khung / 324px):** **`40–45%`** thời lượng (tương tác 2–3 người + đạo cụ).
    - **Close-up / Micro-Insert / POV (`H ≈ 210–290px` + `DOF`):** **`15–25%`** thời lượng (cận mặt cảm xúc, cân hành lý `58 lb`, bàn chân chạm vạch vàng, đồng hồ cổ tay `9:28`, bộ đàm `8:00`, màn hình X-ray, hoặc **sơ đồ giải thích ngắn 1–2s** khi có cơ chế khoa học/luật chơi).
 4. **Tương tác đa dạng đã xác nhận qua 2.137 frame:**
    - *Xe hơi:* Mở cửa xe minivan lộ người ngồi trong → cắt vào cabin tay nắm vô lăng + GPS + phố mờ `DOF` (`u3`); mở cốp xếp túi hàng (`u5`); xe phun chống đóng băng & xe lau sàn có người lái (`u4`).
