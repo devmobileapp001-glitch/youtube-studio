@@ -89,6 +89,9 @@ Trước khi chốt một phân cảnh hay chuyển sang cảnh kế tiếp, **b
    - Khi ngồi lên ghế/bàn/giường: bắt buộc dùng `sitPose` + `sitFit` + `drawSeated` (đáy hông khít `seatY`, đế giày chạm `groundY`, gầm bàn cao hơn đùi/váy, tách đúng thứ tự lớp `back`/`front`/`under`/`top`/`props` ở cả góc trước, ngang lẫn góc sau lưng `back: true`).
 5. **Tuân thủ tuyệt đối Skill & Component đã thiết kế:**
    - Bám sát chuẩn nhân vật (Bo, Cleo `-5%`, `DIVERSE_CAST`, `TURNAROUND_POSES`), chuẩn hành động–tương tác 4–5 nhịp (`Show, Don't Tell`) và component sẵn có trong `char2d.js` / `env/` / `component-25d/`.
+6. **Vẽ mọi hiệu ứng & hiện tượng (Lửa, Ánh sáng, Gió, Phép thuật, Siêu năng lực, Sấm sét…) bằng code động — CẤM dùng ảnh tĩnh:**
+   - **Cấm tuyệt đối** dùng ảnh tĩnh cho ngọn lửa, ánh sáng, gió, phép thuật, siêu năng lực, sấm sét, khói, tia lửa hay bất kỳ hiện tượng nào.
+   - Phải vẽ bằng vector/Canvas chuyển động theo `t` với đa lớp: lõi sáng cường độ cao + lớp màu chủ đạo + quầng sáng bloom (`screen`/`lighter`), hình thái sắc nét hợp vật lý (lưỡi lửa uốn cong + tàn lửa bay, tia sét phân nhánh nhấp nháy, luồng gió vệt cong mờ, vòng phép thuật xoay đa tầng `teleportRings`/`godRays`) và **hắt ánh sáng đổi màu lên viền `crispRim`/nền sàn xung quanh** để đạt độ chuẩn xác và bắt mắt tối đa.
 
 ### Checklist chốt phân cảnh (bắt buộc PASS 100%)
 - [ ] Bối cảnh đủ chi tiết 2.5D/3D (không khối vuông thô, không khoảng trống rỗng, đồ vật đặt đúng công năng).
@@ -96,4 +99,5 @@ Trước khi chốt một phân cảnh hay chuyển sang cảnh kế tiếp, **b
 - [ ] Nhân vật di chuyển/diễn xuất đúng luật `walkPose`/`walkArms`/`TURNAROUND_POSES`, không trượt chân, không đơ.
 - [ ] Góc quay & hướng nhìn hợp lý qua từng cú cắt, tuyệt đối không ngược hướng nhìn giữa các nhân vật.
 - [ ] Không cắt/xuyên vật thể (bàn, ghế, giường, tường, xe…); mọi tư thế ngồi đạt chuẩn `sitPose`/`sitFit`/`drawSeated` (cả góc trước, ngang và góc sau `back: true`).
+- [ ] Mọi hiệu ứng & hiện tượng (lửa, ánh sáng, gió, phép thuật, siêu năng lực, sấm sét…) đều được vẽ thuần code động sắc nét, hắt sáng đẹp và bắt mắt — **tuyệt đối không dùng ảnh tĩnh**.
 - [ ] Toàn bộ nhân vật, bối cảnh, tương tác đúng 100% skill và component đã duyệt.

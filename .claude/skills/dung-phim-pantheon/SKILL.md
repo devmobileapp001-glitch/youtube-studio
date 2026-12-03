@@ -39,6 +39,9 @@ Sau khi dựng **mỗi phân cảnh** (từng scene/shot), **BẮT BUỘC** xu�
    - **Tư thế ngồi chuẩn xác 100%:** Mọi cảnh ngồi ghế/bàn phải dùng `sitPose` + `sitFit` + `drawSeated` (khóa đáy hông khít `seatY`, chân chạm sàn `groundY`, yếm bàn cao hơn đỉnh đùi/váy `≥ 0.04H–0.05H`, tách lớp `back`/`front`/`under`/`top`/`props` để ghế không đè đùi ở góc trước, tựa ghế che hông ở `back: true`, mặt bàn che đùi & giữ tay đặt đúng trên mặt bàn khi `handsOnTable: true`).
 5. **Bám sát 100% Skill & Component có sẵn:**
    - Mọi nhân vật, biểu cảm, động tác và bối cảnh phải gọi trực tiếp component chuẩn trong `char2d.js` / `bo-cong-cu/` và tuân thủ mọi luật trong `references/` (Bo/Cleo đã duyệt, `-5%` Cleo, váy co giãn `drawSkirt`, `Show, Don't Tell` 4–5 nhịp, âm thanh `-14 LUFS`, 0s khoảng lặng). Cấm tự vẽ chắp vá bên ngoài làm lệch chuẩn.
+6. **Hiệu ứng & Hiện tượng (Lửa, Ánh sáng, Gió, Phép thuật, Siêu năng lực, Sấm sét…) — Vẽ code sống động, CẤM ảnh tĩnh:**
+   - **Cấm tuyệt đối** chèn ảnh tĩnh (PNG/JPEG sticker hoặc hình đóng băng) cho ngọn lửa, tia sáng, luồng gió, vòng phép thuật, luồng siêu năng lực, tia sấm sét, khói, tia lửa, hào quang hay bất kỳ hiện tượng tự nhiên/hiệu ứng nào.
+   - Bắt buộc vẽ hoàn toàn bằng code Canvas vector động theo thời gian `t`: nhiều lớp lõi sáng trắng–vàng + quầng glow/bloom (`screen`/`lighter`), lưỡi lửa/luồng gió/tia sét gấp khúc ngẫu nhiên có chuyển động liên tục, hạt tàn lửa (`particles`/`dustPuffs`), tia quét (`godRays`, `spotlightBeams`, `teleportRings`) và hắt ánh sáng màu hiệu ứng lên viền `crispRim` của nhân vật/vật thể xung quanh sao cho chuẩn sát và bắt mắt nhất.
 
 ## Thiết kế và quy tắc nhân vật 2D
 
@@ -158,8 +161,9 @@ Các lệnh dưới đây áp dụng cho renderer lemo-opuscar. Với phim Remot
 - Đạo cụ quan trọng phải đủ to để đọc được: ô dù có tán rộng hơn đầu và vai, cán dài hơn đỉnh đầu. Đạo cụ đúng tỉ lệ thật (`SIZE`, 1 m = 460·s px) rồi phóng nhẹ nếu là đồ then chốt.
 - Nhân vật dáng gọn (chuẩn 25/11).
 
-### 7b. Hiệu ứng phép thuật
-- Vòng năng lượng phép màu là **hình tròn** (`AF.miracleAura`, vòng tròn + vòng nét đứt xoay + tia quét), không dùng khung chữ nhật (người dùng sửa 25/11).
+### 7b. Hiệu ứng, ánh sáng & hiện tượng (lửa, gió, phép thuật, siêu năng lực, sấm sét…)
+- Vòng năng lượng phép màu là **hình tròn** (`AF.miracleAura`, `teleportRings`, vòng tròn + vòng nét đứt xoay + tia quét), không dùng khung chữ nhật (người dùng sửa 25/11).
+- **Cấm dùng ảnh tĩnh (PNG/JPEG) cho mọi hiệu ứng & hiện tượng:** Mọi ngọn lửa, ánh sáng, luồng gió, phép thuật, siêu năng lực, sấm sét, khói nổ, tia lửa phải vẽ thuần code vector động theo `t` (lõi sáng + bloom + chuyển động hạt/nhánh + hắt ánh sáng lên `crispRim` nhân vật xung quanh) thật sắc nét, chuẩn vật lý và bắt mắt.
 
 ### 7c. Hook mở đầu
 - Hook vào thẳng khoảnh khắc chính trong 1–2 giây đầu. Không dùng đoạn đi bộ hay thiết lập dài: người dùng thấy thừa và đã cắt 8 giây đầu của hook crush-angel (25/11).
@@ -199,7 +203,7 @@ Các lệnh dưới đây áp dụng cho renderer lemo-opuscar. Với phim Remot
 - [ ] Đồ vật hay bối cảnh mới đã nằm trong kit chưa?
 - [ ] Bối cảnh & đạo cụ đã đạt chuẩn `u4.mp4` ([boi-canh-va-dao-cu-2d.md](references/boi-canh-va-dao-cu-2d.md)): đủ 5 lớp chiều sâu, vách kính phản chiếu 45°, sàn phối cảnh, đồ vật 2.5D có 2–3 mặt sáng/tối + bóng tiếp xúc, và `crispRim` khớp hướng đèn/cửa sổ?
 - [ ] **Show, Don't Tell & Tương tác ([dao-dien-tuong-tac-va-nhip-cat.md](references/dao-dien-tuong-tac-va-nhip-cat.md)):** Mọi sự cố/hành động quan trọng đều có chuỗi 4–5 shot hành động + điểm chạm + bối cảnh đổi trạng thái (không chỉ kể bằng lời)? Quần chúng đủ mật độ 3 tầng (8–18+ ở nơi công cộng, 5–10 ngoài phố)? Nhịp cắt trung bình đạt `1.8–2.8s/shot` và đổi Scale (`Wide`/`Medium`/`Close-up`) liên tục?
-- [ ] **Cổng Kiểm duyệt Phân cảnh (Gatekeeper 5/5):** Bối cảnh giàu chi tiết 2.5D/3D không trống/không khối vuông thô; quần chúng đông (có đứng + ngồi + cầm điện thoại/sách/vở/ly nước) nhìn chuẩn tâm điểm khi có biến cố; không ngược hướng nhìn; **không cắt xuyên bàn/ghế/giường/tường**; tư thế ngồi dùng chuẩn `sitPose`/`sitFit`/`drawSeated`; bám sát 100% skill & component?
+- [ ] **Cổng Kiểm duyệt Phân cảnh (Gatekeeper 6/6):** Bối cảnh giàu chi tiết 2.5D/3D không trống/không khối vuông thô; quần chúng đông (có đứng + ngồi + cầm điện thoại/sách/vở/ly nước) nhìn chuẩn tâm điểm khi có biến cố; không ngược hướng nhìn; **không cắt xuyên bàn/ghế/giường/tường**; tư thế ngồi dùng chuẩn `sitPose`/`sitFit`/`drawSeated`; mọi hiệu ứng/hiện tượng (lửa, sáng, gió, phép thuật, siêu năng lực, sấm sét…) vẽ vector động sắc nét bắt mắt (**không dùng ảnh tĩnh**); bám sát 100% skill & component?
 
 ## SỬA PHIM ĐÃ DỰNG: CHỈ RENDER LẠI ĐOẠN BỊ LỖI (bắt buộc — người dùng nhắc 25/11)
 Không bao giờ render lại cả phim khi chỉ sửa một đoạn (tốn thời gian và token).
