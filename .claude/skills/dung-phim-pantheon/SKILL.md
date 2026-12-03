@@ -192,6 +192,9 @@ Các lệnh dưới đây áp dụng cho renderer lemo-opuscar. Với phim Remot
 
 ## Bảng kiểm ảnh tĩnh (trước mỗi lần render)
 - [ ] **BẮT BUỘC — Tuân thủ đúng thiết kế chuyển động & quy tắc góc quay nhân vật trong bối cảnh:** Soi từng frame kiểm tra trước khi render để xác nhận nhân vật bám sát bộ thiết kế chuyển động đã duyệt (`TURNAROUND_8`, `ACTIONS_8`, `anim8`, `pickDir8`, `ACTION_DIR_RULES`, Mục 8 `quy-tac-dung-va-kiem-tra.md`): góc quay thân khớp đúng vector di chuyển `(Δx, Δz)` và đúng loại hoạt động trong bối cảnh, không tự ý dùng sai góc (ví dụ đi ngang bằng `front`, đá/nằm bằng `front`/`back`, hay sai lớp tay góc sau).
+- [ ] **BẮT BUỘC — Di chuyển/chạy đi qua đi lại linh hoạt bằng chuyển động có sẵn, TUYỆT ĐỐI KHÔNG TRƯỢT:** Mọi pha đi qua, quay đầu, chạy đi/chạy lại phải dùng chuyển động chuẩn có sẵn (`anim8('walk'/'run', ...)`, `walkPose`, `walkArms`, `pickDir8`) kết hợp logic quay qua quay lại mượt (`turnState` / `turnValue` đi qua góc trung gian khi đổi hướng), tuyệt đối không trượt tới trượt lui hay lật hướng đột ngột.
+- [ ] **BẮT BUỘC — Quy tắc tư thế nằm (`lie`):** Nhân vật nằm xuống mặt đáy/sàn mặc định **luôn ở góc nhìn ngang cơ thể** (`turn = ±1`, `right`/`left`); **chỉ khi góc quay từ trên xuống (`topDown: true`)** mới được nằm ở góc chính diện (`front`, `turn = 0`).
+- [ ] **BẮT BUỘC — Kiểm duyệt thứ tự lớp bộ phận khi tương tác tiếp xúc cơ thể (ôm, hôn, nắm tay, khoác vai, va chạm…):** Soi kỹ khung áp sát nhất giữa các nhân vật để xác nhận các lớp chồng lên nhau (tay gần/tay xa, vai, thân, đầu, tóc, chân) chuẩn xác theo chiều sâu 3D — không xuyên thân, không đè ngược lớp và bám đúng điểm tiếp xúc.
 - [ ] Có ai trượt không bước (người, quần chúng, động vật)? Đã grep `lerp(` quanh `PROPS.dog`/`actFront` ở **mọi** file cảnh, kể cả cảnh mở đầu dùng lại?
 - [ ] Giọng đúng tốc độ (đã resample 24k → 48k)?
 - [ ] Ai đang ngồi mà không có ghế hoặc vật đỡ, hay ghế lệch so với hông?
