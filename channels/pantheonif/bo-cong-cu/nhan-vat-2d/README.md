@@ -138,6 +138,7 @@ Các luật tay, đạo cụ, chuyển động và chi tiết thân áo dùng ch
 - **Chiều sâu tay góc sau (`person.js`):**
   - Góc 3/4 sau (`backRight` / `backLeft`, `absT >= .22`): đảo chiều sâu vai gần/xa (`farSd = -f`, `nearSd = f`) và giữ 2 vai sát mép ngoài lưng để tay xa bị thân che, tay gần vung đúng nhịp đối nghịch với chân.
   - Góc sau lưng thẳng (`back`, `absT < .22`): cả hai tay vung ra trước ngực đều nằm sau thân (`farInChest` / `nearInChest`); khi chạy (`run`), tay vung sau gập khuỷu gọn hướng về camera (vẽ `bàn tay → cẳng tay → bắp tay/khuỷu`), tay vung trước khép vào ngực bị lưng che tự nhiên.
+- **Quy tắc nằm (`lie`):** Nằm xuống mặt đáy/sàn mặc định luôn dùng **góc nhìn ngang cơ thể** (`turn = ±1`, `back: false`); **chỉ khi góc quay từ trên xuống** (`topDown: true`) mới dùng góc **chính diện** (`turn: 0`).
 - **Helper chọn góc tự động (`pickDir8`, `ACTION_DIR_RULES`):** Gọi `C2.pickDir8(dx, dz, { action })` để ánh xạ vector di chuyển `(Δx, Δz)` sang đúng hướng trong `DIR8`, hoặc tra cứu góc ưu tiên/tránh theo từng hành động trong `C2.ACTION_DIR_RULES` (xem chi tiết tại Mục 8 [QUY-TAC-DUNG-VA-KIEM-TRA.md](QUY-TAC-DUNG-VA-KIEM-TRA.md)).
 
 ## 6. Dàn nhân vật (màu, đồ)

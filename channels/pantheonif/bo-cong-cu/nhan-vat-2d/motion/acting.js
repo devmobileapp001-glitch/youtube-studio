@@ -394,16 +394,28 @@ function anim8(action = 'idle', dir = 'front', t = 0, opts = {}) {
   }
 
   if (action === 'lie') {
-    // Nằm áp sát sàn thật (không bay lơ lửng): xoay thân -86° theo hướng mặt & bù yOff vừa khớp lưng chạm sàn.
-    const lieDir = straight ? (back ? -1 : 1) : Math.sign(turn);
-    const bodyRot = -Math.PI * .48 * lieDir;
-    const yOff = -.25 * H;
     const breath = .02 * Math.sin(t * 1.8);
+    // Chỉ khi góc quay từ trên xuống (opts.topDown === true) mới nằm góc chính diện (turn: 0).
+    if (opts.topDown) {
+      return {
+        turn: 0, headTurn: 0, look: 0, back: false, f: 1, blink, expr: opts.expr ?? 'calm',
+        legPose: { face: [.06 + breath, .10], back: [.04 + breath, .08] },
+        bodyRot: opts.bodyRot ?? 0,
+        yOff: opts.yOff ?? 0,
+        armL: [.06 + breath, -1.48, .16, .10],
+        armR: [.06 + breath, -1.48, .16, .10],
+        nearMode: 'open',
+      };
+    }
+    // Mặc định nằm xuống mặt đáy/sàn: luôn dùng góc nhìn ngang cơ thể (turn = ±1, back = false).
+    const lieDir = straight ? (back ? -1 : 1) : Math.sign(turn);
+    const bodyRot = opts.bodyRot ?? (-Math.PI * .48 * lieDir);
+    const yOff = opts.yOff ?? (-.25 * H);
     const legPose = { face: [.32 + breath, .48 + breath], back: [.06, .12] };
     return {
-      turn: straight ? (back ? -.32 : .32) : turn,
-      headTurn: straight ? (back ? -.28 : .28) : headTurn,
-      look: .25, back, f: lieDir, blink, expr: opts.expr ?? 'calm',
+      turn: lieDir,
+      headTurn: lieDir,
+      look: .25, back: false, f: lieDir, blink, expr: opts.expr ?? 'calm',
       legPose, bodyRot, yOff,
       armNear: [.32, .82],
       armFar: [.12, -1.18],
@@ -546,9 +558,10 @@ const ACTION_DIR_RULES = {
   jump: { primary: ['right', 'left', 'frontRight', 'frontLeft'], secondary: ['backRight', 'backLeft', 'back'], avoid: [] },
   sit:  { primary: ['frontRight', 'frontLeft', 'right', 'left'], secondary: ['back', 'backRight', 'backLeft'], avoid: [] },
   wave: { primary: ['front', 'frontRight', 'frontLeft'], secondary: ['backRight', 'backLeft', 'back'], avoid: [] },
-  lie:  { primary: ['right', 'left'], secondary: ['frontRight', 'frontLeft'], avoid: ['front', 'back'] },
+  lie:  { primary: ['right', 'left'], secondary: [], avoid: ['front', 'back', 'frontRight', 'frontLeft', 'backRight', 'backLeft'], topDownOnly: ['front'] },
 };
-function pickDir8(dx = 0, dz = 0, { action = 'idle', fallback = 'frontRight' } = {}) {
+function pickDir8(dx = 0, dz = 0, { action = 'idle', fallback = 'frontRight', topDown = false } = {}) {
+  if (action === 'lie') return topDown ? 'front' : (dx < 0 ? 'left' : 'right');
   const ax = Math.abs(dx), az = Math.abs(dz);
   if (ax < 1e-4 && az < 1e-4) {
     const rule = ACTION_DIR_RULES[action];
