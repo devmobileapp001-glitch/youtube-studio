@@ -1,7 +1,7 @@
 // char2d.js — Barrel export giữ tương thích ngược cho toàn bộ component nhân vật & bối cảnh 2D
 export { setCanvas, ease, mix, mixA, clamp01, LIGHT, P2, rr, ell, mulb, shadeHex, mixHex, crescent, castOn, doubleRim, tubeFn, traceTaper, taperFn } from './core/canvas.js';
 export { person, personBody } from './core/person.js';
-export { DARK_HEAD, CLEO_HEAD, headBall, face, sweat, afro, bobHair, bunHair, partedHair, puffsHair, beanieHat, headPhones, neckPhones, drawBackViewHair } from './parts/head.js';
+export { DARK_HEAD, CLEO_HEAD, headBall, face, sweat, afro, bobHair, bunHair, partedHair, puffsHair, beanieHat, headPhones, neckPhones, drawBackViewHair, animeHairBack, animeHairFront, animeHairBackView } from './parts/head.js';
 export { GL, FIST_SILH, FIST_LINES, FIST_INDEX, capsule, glove, fist, holdHand, relaxHand, openHand } from './parts/hands.js';
 export { STAND, LEG_FACE, LEG_BACK, KNEE_FACE, KNEE_BACK, KNEE_BEND, KNEE_SHOE, mkKnee, legGeom, sitPose, drawLeg } from './parts/legs.js';
 export { OUTFIT_DECO, drawSkirt } from './parts/outfits.js';
