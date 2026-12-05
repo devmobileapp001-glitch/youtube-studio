@@ -15,13 +15,15 @@
 | 11 | Kết soi gương: Bo chọn khác, giữ một thứ tốt | 1 |
 | 12 | 3 REAL TALK có thật, mỗi cái ≤ 2 câu | 1 |
 | 13 | Đủ 4 câu cửa miệng, đúng chỗ, mỗi câu 1 lần | 1 |
-| 14 | Giọng: câu ≤ 16 chữ, có nhịp đùa bật lại, không hù doạ | 1 |
+| 14 | VO ngoài cảnh ngắn và đi thẳng vào điểm cần làm rõ. Thoại nhân vật phản ứng với việc hiện tại | 1 |
 | 15 | SIGN or NOPE gắn với một lựa chọn trong chuyện | 1 |
 | | **Tổng** | **20** |
 
-Thêm hai cờ chặn. Dính một trong hai thì không gửi, dù điểm cao:
+Các cờ chặn. Dính bất kỳ cờ nào thì không gửi, dù điểm cao:
 - (a) chép cảnh hoặc câu thoại của đối thủ;
 - (b) có con số hoặc sự thật chưa có nguồn.
+- (c) nhân vật kể lại sự kiện hoặc giải thích cốt truyện thay cảnh diễn, kể cả vừa đi vừa kể. Đọc riêng ACTION/ON SCREEN và kiểm mỗi cảnh lớn có hành động dẫn tới hệ quả. VO chỉ là giọng thu ngoài hình. Khi brief yêu cầu chỉ lời dẫn, rà tất cả câu thu đều là VO. Lời dẫn giữ vai trò bổ trợ; nếu VO phải gánh cả nguyên nhân lẫn kết quả, viết lại phần hình.
+- (d) **Cấm kẹt bối cảnh (chốt 03/12/2026):** video 8–12 phút có ít hơn **8–12 địa điểm bối cảnh khác nhau**, hoặc giữ mạch chính **quá 2 nhịp liên tiếp (~90–120 giây)** trong cùng 1 phòng, hoặc đặt luật hợp đồng tự nhốt cứng nhân vật trong 1 phòng suốt cả phim (nếu mở đầu trong 1 phòng thì sau 1–2 nhịp phải có biến cố kéo nhân vật di chuyển qua nhiều không gian).
 
 ## Chống dễ đoán và thiếu chiều sâu (thêm 25/11 sau góp ý về crush-angel v3)
 Kịch bản phải qua đủ 6 câu dưới đây mới được chấm điểm. Sai một câu thì viết lại dàn ý.

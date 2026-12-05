@@ -1076,3 +1076,183 @@ Mỗi file dữ liệu mới được thêm 1 dòng ở đây. Tìm ở đây tr
 | 2026-12-02 | hướng dẫn dựng phim | channels/pantheonif/videos/crush-succubus/huong-dan-dung-phim-chi-tiet.md | PantheonIF, crush-succubus, dao-dien, shotlist, boi-canh, goc-quay, quan-chung | Đặc tả đầy đủ 13 bối cảnh, 52 cú máy (11:45), 8 mã biểu cảm, tương tác nhân vật, số lượng & hành vi quần chúng từng cảnh để Claude dựng video chuẩn 100% ý người dùng |
 | 2026-12-03 | bộ công cụ 2D | channels/pantheonif/bo-cong-cu/nhan-vat-2d/env/vehicles.js | PantheonIF, xe cộ, 2.5D, đa góc nhìn | Bộ 6 loại phương tiện chi tiết (Sedan, SUV, Taxi, Bus, Truck, Bike) đủ 3 góc side/front/rear, hốc bánh, mâm 5 chấu, chống lật chữ khi dir=-1 |
 | 2026-12-03 | bộ công cụ 2D | channels/pantheonif/bo-cong-cu/nhan-vat-2d/env/props.js | PantheonIF, đạo cụ, kiến trúc, 2.5D | Bộ 7 đạo cụ & kết cấu chi tiết (palmTree, cityTree, trafficLight, beachUmbrella, building25D, archBridge, checkoutCounter) & sửa 6 bối cảnh worldSets.js |
+| 2026-12-03 | hồ sơ kênh | research/doi-thu/cuocsongvn8914.md | vàng, bạc, VN, Cuộc Sống VN | 205000 sub; Live giá vàng nhiều buổi mỗi ngày (video 1–2,5 giờ), tiêu đề cảm thán + liệt kê thương hiệ |
+| 2026-12-03 | hồ sơ kênh | research/doi-thu/MinhFAT.md | vàng, bạc, VN, Minh FAT | 325000 sub; Live giá vàng hằng ngày, tiêu đề cố định "Giá vàng hôm nay ngày dd/mm" |
+| 2026-12-03 | hồ sơ kênh | research/doi-thu/VTCNewstintuc.md | vàng, bạc, VN, VTC NEWS | 474000 sub; Phỏng vấn chuyên gia dài 30–70 phút (TS Bùi Ngọc Sơn, TS Nguyễn Trí Hiếu), câu hỏi kịch bả |
+| 2026-12-03 | hồ sơ kênh | research/doi-thu/DMHVlog.md | vàng, bạc, VN, DMH Vlog | 73300 sub; Livestream bảng giá vàng gần 12 giờ liên tục |
+| 2026-12-03 | hồ sơ kênh | research/doi-thu/tritue-tiente.md | vàng, bạc, VN, Trí Tuệ - Tiền Tệ | 19500 sub; Phân tích vĩ mô, tiêu đề kịch tính + so với năm 1973/2000 |
+| 2026-12-03 | hồ sơ kênh | research/doi-thu/NhaTotTV.md | vàng, bạc, VN, NHÀ TỐT | 51900 sub; Kênh bất động sản làm video cảnh báo vàng bạc 30–50 phút |
+| 2026-12-03 | hồ sơ kênh | research/doi-thu/ThaiPhamOfficialVN.md | vàng, bạc, VN, Thai Pham | 1010000 sub; Chuyên gia cá nhân bình luận Fed, vàng, nên làm gì |
+| 2026-12-03 | hồ sơ kênh | research/doi-thu/saukenvn.md | vàng, bạc, VN, saukenvn | 1190000 sub; Video giải thích dài theo câu hỏi "tại sao", lịch sử + dữ liệu |
+| 2026-12-03 | hồ sơ kênh | research/doi-thu/HocvienBovaGau.md | vàng, bạc, VN, HocvienBovaGau | 779000 sub; Hoạt hình/giải thích tài chính ngắn dễ hiểu, gắn thương hiệu DNSE |
+| 2026-12-03 | hồ sơ kênh | research/doi-thu/hoainguyentraderfulltime.md | vàng, bạc, VN, Hoài Nguyễn - Trader Full Time | 2980 sub; Live phân tích XAUUSD mỗi ngày, kéo người xem mở tài khoản sàn lấy backcom |
+| 2026-12-03 | nghiên cứu ngách | research/tu-khoa/2026-12-03-ngach-vang-bac-viet-nam.md | vàng, bạc, XAUUSD, Việt Nam, đối thủ | báo cáo toàn ngách: live giá chiếm ~59% view mẫu, 2 kênh chiếm ~86% phần live; bạc và hoạt hình giải thích còn thiếu |
+| 2026-12-03 | nghiên cứu ngách | research/tu-khoa/2026-12-03-ngach-vang-bac-viet-nam-videos.csv | vàng, bạc, XAUUSD, Việt Nam, đối thủ | 861 video từ 12 từ khóa |
+| 2026-12-03 | nghiên cứu ngách | research/tu-khoa/2026-12-03-ngach-vang-bac-viet-nam-kenh.csv | vàng, bạc, XAUUSD, Việt Nam, đối thủ | sub, số video, view trung vị 20 kênh |
+| 2026-12-03 | hồ sơ kênh | channels/vang-bac/kenh.md | vàng, bạc, motion graphic | định dạng motion graphic vàng bạc |
+| 2026-12-03 | ý tưởng | channels/vang-bac/y-tuong.csv | vàng, bạc, motion graphic | 10 ý tưởng chấm điểm |
+| 2026-12-03 | brief | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/brief.md | vàng, bạc, motion graphic | video 1 chênh lệch mua bán, chờ góc nhìn riêng (chưa xong) |
+| 2026-12-03 | kịch bản | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/script.md | vàng, SJC, chênh lệch | v1 góc A kết C, chờ góc nhìn riêng và duyệt |
+| 2026-12-03 | tự kiểm số | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/review.md | vàng, kiểm chứng | 3 số cần đối chiếu trang niêm yết (chưa PASS) |
+| 2026-12-03 | kiểm duyệt | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/review-2.md | vàng, kiểm chứng, chính sách | v1 FAIL (SJC bán ra đúng là 135,3), kèm câu thay |
+| 2026-12-03 | kịch bản | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/script.md | vàng, SJC, chênh lệch | v2 chênh 4,5 triệu, PASS kiểm duyệt, chờ đọc to |
+| 2026-12-03 | kịch bản cũ | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/script-v1.md | vàng, SJC | v1 giữ lại (số 135,8 sai) |
+| 2026-12-03 | bản dựng thử | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/test-30s/ghi-chu.md | vàng, motion graphic | thử 28 giây mở đầu: channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/test-30s/out/thu-30s-v1.mp4 |
+| 2026-12-03 | bản dựng thử v2 | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/test-30s/out/thu-30s-v2.mp4 | vàng, sticker, Muse | thêm stickman sticker và 2 clip Muse |
+| 2026-12-03 | bộ sticker | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/test-30s/stickers/ | stickman, sticker, vàng | 2 tấm sticker, 2 ảnh cảnh, 2 clip Muse |
+| 2026-12-03 | video đầy đủ v1 | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/full/out/chenh-lech-gia-vang-v1.mp4 | vàng, SJC, sticker | 3:30, chờ duyệt |
+| 2026-12-03 | phụ đề | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/full/out/phu-de.vi.srt | vàng, srt | phụ đề tiếng Việt khớp giọng |
+| 2026-12-03 | ghi chú dựng | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/full/ghi-chu.md | vàng, dựng phim | cách dựng lại và việc còn mở |
+| 2026-12-03 | kịch bản dài | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/script-v3.md | vàng, SJC, bản 8 phút | mở rộng 7:50, PASS kiểm duyệt, chờ duyệt (bản trước sửa: script-v3-truoc-duyet.md) |
+| 2026-12-03 | kiểm duyệt | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/review-3.md | vàng, kiểm chứng | phần mới của v3: PASS sau khi sửa |
+| 2026-12-03 | video dài v2 | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/full-v2/out/chenh-lech-gia-vang-v2.mp4 | vàng, SJC, sticker | 7:54, chờ duyệt |
+| 2026-12-03 | phụ đề | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/full-v2/out/phu-de.vi.srt | vàng, srt | phụ đề bản dài |
+| 2026-12-03 | ghi chú dựng | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/full-v2/ghi-chu.md | vàng, dựng phim | cách dựng và việc còn mở |
+| 2026-12-03 | nghe thử giọng | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/full-v2/voice-test/ghi-chu.md | vàng, giọng đọc | Puck (nam) và Leda (nữ), chờ chọn |
+| 2026-12-03 | brief | channels/vang-bac/videos/vang-sjc-dat-hon-the-gioi/brief.md | vàng, SJC, thế giới | video 2, chờ góc nhìn (chưa xong) |
+| 2026-12-03 | kịch bản | channels/vang-bac/videos/vang-sjc-dat-hon-the-gioi/script.md | vàng, SJC, chênh lệch thế giới | video 2 nháp v1, chưa kiểm duyệt |
+| 2026-12-03 | quyết định | channels/vang-bac/videos/vang-sjc-dat-hon-the-gioi/ | vàng, video 2 | đề tài chọn theo y-tuong.csv ý tưởng 3, chờ người dùng xác nhận |
+
+| 2026-12-03 | brief & hợp đồng | channels/pantheonif/videos/crush-nightclub-match/hop-dong.md | PantheonIF, crush-nightclub-match, Bo, Cleo, Tanner, brief | Brief + 2 hướng bối cảnh phòng Hộp Đêm + 3 phương án Twist drama cao cho ý tưởng "Nếu vô tình ghép đôi với crush tại 1 phòng Hộp Đêm"; chờ người dùng chọn |
+
+| 2026-12-03 | kịch bản (nháp v1) | channels/pantheonif/videos/crush-nightclub-match/script.md | PantheonIF, crush-nightclub-match, Bo, Cleo, Tanner, Max, romantic-thriller | Kịch bản 10:45 (11 nhịp) tiếng Anh Mỹ "What If You Accidentally Matched With Your Crush in a Nightclub Room?": phòng VIP ghép đôi giấu mặt 60p, căng thẳng áp sát PG-13, lật bẫy Tanner, twist Cleo nhận ra Bo từ phút 15; chờ duyệt |
+| 2026-12-03 | kịch bản tiếng Việt | channels/pantheonif/videos/crush-nightclub-match/script-vi.md | PantheonIF, crush-nightclub-match, duyệt, tiếng-Việt | Bản dịch tiếng Việt đầy đủ của kịch bản 10:45 để người dùng đọc duyệt nhanh || 2026-12-03 | kiểm duyệt | channels/vang-bac/videos/vang-sjc-dat-hon-the-gioi/review.md | vàng, NĐ 390, sàn vàng | video 2: PASS sau khi sửa |
+| 2026-12-03 | kịch bản v2 | channels/vang-bac/videos/vang-sjc-dat-hon-the-gioi/script.md | vàng, SJC, thế giới | ~7 phút, chờ đọc duyệt (bản trước: script-truoc-duyet.md) |
+
+| 2026-12-03 | kiểm duyệt | channels/pantheonif/videos/crush-nightclub-match/review.md | PantheonIF, crush-nightclub-match, kiem-duyet, PASS | Kiểm duyệt kịch bản v1 → sửa 4 lỗi (cài Max ghi âm Nhịp 7, cài dòng sync màn hình Nhịp 2, thêm Real Talk #2, đủ 4 câu cửa miệng) → script v2 PASS 19/20 |
+
+| 2026-12-03 | chốt dự án riêng | channels/pantheonif/videos/crush-nightclub-match/ | PantheonIF, crush-nightclub-match, đã-duyệt, chốt | Người dùng duyệt và chốt lưu dự án riêng độc lập crush-nightclub-match (script v2 10:45 PASS 19/20, bản Việt, hợp đồng, review) vào kenh.md và log.md |
+
+| 2026-12-03 | quy tắc kiểm duyệt | .claude/skills/kich-ban-pantheon/references/quy-trinh-kiem-duyet.md, .claude/skills/kich-ban-pantheon/references/checklist.md, .claude/skills/kich-ban-pantheon/SKILL.md, channels/pantheonif/QUY-TAC-KICH-BAN-DRAMA.md | PantheonIF, quy-tắc, bối-cảnh, kiểm-duyệt | Bổ sung quy tắc bắt buộc + Cờ chặn (d): mỗi kịch bản phải có ít nhất 6–7 địa điểm bối cảnh khác nhau để đa dạng góc quay, nâng Cổng chống nhạt lên PASS 6/6 |
+
+| 2026-12-03 | kịch bản v3 + quy tắc mới | channels/pantheonif/videos/crush-nightclub-match/script.md, channels/pantheonif/videos/crush-nightclub-match/script-vi.md, channels/pantheonif/videos/crush-nightclub-match/review.md | PantheonIF, crush-nightclub-match, 10-dia-diem, co-chan-d, PASS | Khóa chặt Cờ chặn (d) (8–12 địa điểm, ≤ 2 nhịp/phòng, Location Arc) vào skill & nâng cấp crush-nightclub-match lên bản v3 (11:00, 10 địa điểm khác nhau, PASS 20/20 & 6/6) || 2026-12-03 | video v1 | channels/vang-bac/videos/vang-sjc-dat-hon-the-gioi/film/out/vang-sjc-the-gioi-v1.mp4 | vàng, SJC thế giới | 7:10, chờ duyệt |
+| 2026-12-03 | phụ đề | channels/vang-bac/videos/vang-sjc-dat-hon-the-gioi/film/out/phu-de.vi.srt | vàng, srt | video 2 |
+| 2026-12-03 | ghi chú dựng | channels/vang-bac/videos/vang-sjc-dat-hon-the-gioi/film/ghi-chu.md | vàng, dựng phim | video 2, việc còn mở |
+| 2026-12-03 | nghiên cứu | research/tu-khoa/2026-12-03-boi-canh-gia-vang.md | vàng, Fed, ETF | bối cảnh thị trường (kèm .csv) |
+| 2026-12-03 | brief | channels/vang-bac/videos/nhan-dinh-gia-vang-toi/brief.md | vàng, nhận định | video 3, chờ góc nhìn (chưa xong) |
+| 2026-12-03 | kịch bản | channels/vang-bac/videos/nhan-dinh-gia-vang-toi/script.md | vàng, dự báo, kịch bản | video 3 nháp v1, chưa kiểm duyệt |
+| 2026-12-03 | kiểm duyệt | channels/vang-bac/videos/nhan-dinh-gia-vang-toi/review.md | vàng, nhận định, kiểm chứng | v1 sửa rồi PASS, 7 sửa bắt buộc |
+| 2026-12-03 | kịch bản v2 | channels/vang-bac/videos/nhan-dinh-gia-vang-toi/script.md | vàng, nhận định | PASS, chờ đọc duyệt (bản trước: script-truoc-duyet.md) |
+
+| 2026-12-03 | video full v3 | channels/pantheonif/videos/crush-nightclub-match/crush-nightclub-match-FULL-11m00-v3.mp4 | PantheonIF, crush-nightclub-match, v3, 1080p | Bản dựng đủ 11:00, 10 bối cảnh, 11 chương, 631,5 MB, chờ xem duyệt |
+| 2026-12-03 | phụ đề | channels/pantheonif/videos/crush-nightclub-match/captions-FULL-v3.srt | PantheonIF, crush-nightclub-match, v3, en-US | 32 mục đồng bộ theo timeline bốn phần |
+| 2026-12-03 | bàn giao | channels/pantheonif/videos/crush-nightclub-match/ban-giao-v3.md | PantheonIF, crush-nightclub-match, v3, kiểm tra bản xuất | Kết quả kiểm tra hình, âm thanh, phụ đề và ba điểm ghép |
+| 2026-12-03 | kịch bản v4 | channels/pantheonif/videos/crush-nightclub-match/script-v4.md | PantheonIF, crush-nightclub-match | Kịch bản Anh Mỹ 11:00 qua 12 địa điểm, chờ duyệt |
+| 2026-12-03 | bản đồ bối cảnh v4 | channels/pantheonif/videos/crush-nightclub-match/location-arc-v4.md | PantheonIF, crush-nightclub-match | 12 bối cảnh với hướng mỹ thuật và hành động, có hai địa điểm mới |
+| 2026-12-03 | video full v3 sửa sofa | channels/pantheonif/videos/crush-nightclub-match/crush-nightclub-match-FULL-11m00-v3-sofa-fix.mp4 | PantheonIF, crush-nightclub-match | 11:00, 1080p/30 fps, thay đoạn 01:40–02:45 và kiểm tra hai điểm ghép |
+| 2026-12-03 | đoạn xem sửa sofa | channels/pantheonif/videos/crush-nightclub-match/sofa-fix-01m40-02m45.mp4 | PantheonIF, crush-nightclub-match | Đoạn 65 giây xem riêng để kiểm tra tư thế và lớp ghế |
+| 2026-12-03 | video v1 | channels/vang-bac/videos/nhan-dinh-gia-vang-toi/film/out/nhan-dinh-gia-vang-v1.mp4 | vàng, nhận định | 5:27, chờ duyệt; đăng trước 20:30 04/12 |
+| 2026-12-03 | phụ đề | channels/vang-bac/videos/nhan-dinh-gia-vang-toi/film/out/phu-de.vi.srt | vàng, srt | video 3 |
+| 2026-12-03 | ghi chú dựng | channels/vang-bac/videos/nhan-dinh-gia-vang-toi/film/ghi-chu.md | vàng, dựng phim | video 3, thời hạn đăng |
+| 2026-12-03 | nhận diện kênh | channels/vang-bac/thuong-hieu/ho-so-kenh.md | vàng, tên, avatar | Que Soi Vàng, avatar A/B, mô tả (chờ chốt) |
+
+| 2026-12-03 | thumbnail Option A | channels/pantheonif/videos/crush-nightclub-match/thumb/out/sofa-masquerade-v1.jpg | PantheonIF, crush-nightclub-match, ImageGen | SHE KNEW?! · Bo và Cleo đeo mặt nạ trên sofa VIP · JPG 1280×720 |
+| 2026-12-03 | prompt thumbnail | channels/pantheonif/videos/crush-nightclub-match/thumb/brief/sofa-masquerade-v1.md | PantheonIF, crush-nightclub-match, ImageGen | Prompt và hai ảnh tham chiếu, có khung phim frame-sofa.jpg |
+| 2026-12-03 | video (đơn vị cây/chỉ) | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/full-v2/out/chenh-lech-gia-vang-v3.mp4 | vàng, cây, chỉ | 8:09, bản mới thay bản trước |
+| 2026-12-03 | video (đơn vị cây/chỉ) | channels/vang-bac/videos/vang-sjc-dat-hon-the-gioi/film/out/vang-sjc-the-gioi-v2.mp4 | vàng, cây, chỉ | 7:19, bản mới thay bản trước |
+| 2026-12-03 | video (đơn vị cây/chỉ) | channels/vang-bac/videos/nhan-dinh-gia-vang-toi/film/out/nhan-dinh-gia-vang-v2.mp4 | vàng, cây, chỉ | 5:50, bản mới thay bản trước |
+| 2026-12-03 | avatar | channels/vang-bac/thuong-hieu/avatar-C.png | vàng, bạc, kênh | avatar vàng + bạc; hồ sơ kênh đã cập nhật tên và mô tả |
+| 2026-12-03 | thumbnail Option A v2 | channels/pantheonif/videos/crush-nightclub-match/thumb/out/sofa-masquerade-v2.jpg | PantheonIF, crush-nightclub-match, ImageGen | SHE KNEW?! · Hai nhân vật ngồi sát vai, cùng đỏ mặt · JPG 1280×720 |
+| 2026-12-03 | prompt thumbnail v2 | channels/pantheonif/videos/crush-nightclub-match/thumb/brief/sofa-masquerade-v2.md | PantheonIF, crush-nightclub-match, ImageGen | Prompt chỉnh ảnh từ thumbnail v1 theo góp ý người dùng |
+| 2026-12-03 | thumbnail biến thể B | channels/pantheonif/videos/crush-nightclub-match/thumb/out/sofa-masquerade-b1.jpg | PantheonIF, crush-nightclub-match, ImageGen | SHE KNEW?! · truyện tranh 2D, ánh neon, Bo và Cleo ngồi sát nhau |
+| 2026-12-03 | prompt thumbnail B | channels/pantheonif/videos/crush-nightclub-match/thumb/brief/sofa-masquerade-b1.md | PantheonIF, crush-nightclub-match, ImageGen | Prompt biến thể truyện tranh 2D từ sofa-masquerade-v2.jpg |
+| 2026-12-03 | thumbnail cửa VIP | channels/pantheonif/videos/crush-nightclub-match/thumb/out/vip-07-door-v1.jpg | PantheonIF, crush-nightclub-match, ImageGen | Góc nhìn qua cửa hé mở, biển VIP 07, Bo và Cleo cùng đỏ mặt |
+| 2026-12-03 | prompt thumbnail cửa VIP | channels/pantheonif/videos/crush-nightclub-match/thumb/brief/vip-07-door-v1.md | PantheonIF, crush-nightclub-match, ImageGen | Prompt thiết kế bố cục mới theo góp ý người dùng |
+| 2026-12-03 | thumbnail cửa VIP cartoon v2 | channels/pantheonif/videos/crush-nightclub-match/thumb/out/vip-07-door-cartoon-v2.jpg | PantheonIF, crush-nightclub-match, ImageGen | Bố cục cửa VIP 07 với phong cách cartoon 2.5D bóng theo mẫu v2 |
+| 2026-12-03 | prompt thumbnail cửa VIP cartoon v2 | channels/pantheonif/videos/crush-nightclub-match/thumb/brief/vip-07-door-cartoon-v2.md | PantheonIF, crush-nightclub-match, ImageGen | Dùng mẫu SHE KNEW?! cho phong cách và mẫu cửa VIP 07 cho bố cục |
+| 2026-12-03 | title, mô tả và tag | channels/pantheonif/videos/crush-nightclub-match/upload-v3.md | PantheonIF, crush-nightclub-match, YouTube | Hai title ghép thumbnail SHE KNEW?! và VIP 07, mô tả tiếng Anh Mỹ và 11 chương khớp video |
+| 2026-12-03 | ảnh bìa | channels/vang-bac/thuong-hieu/anh-bia-2560x1440.jpg | vàng, bạc, kênh | Que Soi Vàng Bạc, 2560x1440 |
+| 2026-12-03 | gói đăng | channels/vang-bac/videos/nhan-dinh-gia-vang-toi/upload.md | vàng, SEO, tag | tiêu đề, mô tả, tag, bình luận ghim |
+| 2026-12-03 | gói đăng | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/upload.md | vàng, SEO, tag | tiêu đề, mô tả, tag, bình luận ghim |
+| 2026-12-03 | gói đăng | channels/vang-bac/videos/vang-sjc-dat-hon-the-gioi/upload.md | vàng, SEO, tag | tiêu đề, mô tả, tag, bình luận ghim |
+| 2026-12-03 | thumbnail | channels/vang-bac/videos/nhan-dinh-gia-vang-toi/thumbnails/ | vàng, thumbnail | 2 phương án A/B, 1280x720 |
+| 2026-12-03 | thumbnail | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/thumbnails/ | vàng, thumbnail | 2 phương án A/B, 1280x720 |
+| 2026-12-03 | thumbnail | channels/vang-bac/videos/vang-sjc-dat-hon-the-gioi/thumbnails/ | vàng, thumbnail | 2 phương án A/B, 1280x720 |
+| 2026-12-04 | video không nhãn | channels/vang-bac/videos/nhan-dinh-gia-vang-toi/film/out/nhan-dinh-gia-vang-v3.mp4 | vàng | bản đăng, đã chép ra Downloads |
+| 2026-12-04 | video không nhãn | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/full-v2/out/chenh-lech-gia-vang-v4.mp4 | vàng | bản đăng, đã chép ra Downloads |
+| 2026-12-04 | video không nhãn | channels/vang-bac/videos/vang-sjc-dat-hon-the-gioi/film/out/vang-sjc-the-gioi-v3.mp4 | vàng | bản đăng, đã chép ra Downloads |
+
+| 2026-12-04 | dự án kịch bản mới | channels/pantheonif/videos/crush-clothes-vanished-0c/ | PantheonIF, crush-clothes-vanished-0c, Bo, Cleo, Tanner, 9-dia-diem, PASS | Trọn bộ hợp đồng (Location Arc 9 địa điểm), kịch bản tiếng Anh Mỹ 11:00 (script.md), bản Việt (script-vi.md) và kiểm duyệt (review.md PASS 20/20 & 6/6) cho ý tưởng "What If You and Your Crush Lost All Your Clothes at 0°C?" |
+
+| 2026-12-04 | chốt dự án | channels/pantheonif/videos/crush-clothes-vanished-0c/ | PantheonIF, crush-clothes-vanished-0c, đã-duyệt, chốt | Người dùng duyệt và chốt chính thức dự án crush-clothes-vanished-0c (11:00, 9 địa điểm, PASS 20/20 & 6/6) vào kenh.md và log.md || 2026-12-04 | kế hoạch dựng phim | channels/pantheonif/videos/crush-clothes-vanished-0c/ke-hoach-dung-v1.md | PantheonIF, crush-clothes-vanished-0c, 2.5D | Kế hoạch 11:00, 12 đoạn, 9 nhóm bối cảnh, ba đoạn render thử, âm thanh và kiểm bản giao |
+| 2026-12-04 | timeline dựng CSV | channels/pantheonif/videos/crush-clothes-vanished-0c/timeline-dung-v1.csv | PantheonIF, crush-clothes-vanished-0c, timeline | 12 mốc đã đối chiếu kịch bản, tổng 660 giây, dự toán 274 shot |
+| 2026-12-04 | thumbnail Codex + title | channels/vang-bac/videos/nhan-dinh-gia-vang-toi/upload-2.md | vàng, title, thumbnail | 2 title A/B, mô tả mới; thumbnails/codex-A,B.jpg |
+| 2026-12-04 | thumbnail Codex + title | channels/vang-bac/videos/mua-dinh-lo-bao-nhieu/upload-2.md | vàng, title, thumbnail | 2 title A/B, mô tả mới; thumbnails/codex-A,B.jpg |
+| 2026-12-04 | thumbnail Codex + title | channels/vang-bac/videos/vang-sjc-dat-hon-the-gioi/upload-2.md | vàng, title, thumbnail | 2 title A/B, mô tả mới; thumbnails/codex-A,B.jpg |
+| 2026-12-04 | từ khóa | channels/vang-bac/thuong-hieu/tu-khoa-500.csv | vàng, bạc, keyword | 500 từ khóa theo nhóm (chưa đo lượng tìm kiếm) |
+| 2026-12-04 | caption Reel FB | channels/vang-bac/thuong-hieu/mo-ta-reel-facebook.md | vàng, facebook | 3 mô tả Reel |
+| 2026-12-04 | video đầy đủ | channels/pantheonif/videos/crush-clothes-vanished-0c/crush-clothes-vanished-0c-FULL-11m00-v1.mp4 | PantheonIF, Bo, Cleo, 2.5D | 11:00, 1080p/30 fps, 284 shot, 9 nhóm địa điểm và 12 chương |
+| 2026-12-04 | phụ đề tiếng Anh Mỹ | channels/pantheonif/videos/crush-clothes-vanished-0c/captions-en-US.srt | PantheonIF, phụ đề | 33 cue, đồng bộ bản dựng v1 |
+| 2026-12-04 | nguồn dựng và kiểm hình | channels/pantheonif/videos/crush-clothes-vanished-0c/ban-giao-v1.md | PantheonIF, 2.5D, kiểm hình | Liên kết nguồn film, báo cáo vùng cản 19.800 khung và ghi chú sửa theo cảnh |
+| 2026-12-04 | nguồn hình | channels/pantheonif/videos/crush-clothes-vanished-0c/film/ | PantheonIF, Canvas, 2.5D | `story.mjs`, `pilots.mjs`, `actors.mjs`, `sets.mjs`, `visual.mjs`, `film.mjs`, `render.mjs` |
+| 2026-12-04 | nguồn thoại và âm thanh | channels/pantheonif/videos/crush-clothes-vanished-0c/film/ | PantheonIF, tiếng Anh Mỹ, âm thanh | `dialogue.json`, `dialogue-timed.json`, `voice.py`, `mix.py`, `mux.py` |
+| 2026-12-04 | báo cáo hình học | channels/pantheonif/videos/crush-clothes-vanished-0c/film/qa-geometry-v1.json | PantheonIF, va chạm, góc nhân vật | Kết quả 19.800 khung hình, 0 lần xâm nhập vùng cản khai báo, đủ tám hướng |
+| 2026-12-04 | video v2 | channels/pantheonif/videos/crush-clothes-vanished-0c/crush-clothes-vanished-0c-FULL-11m00-v2.mp4 | PantheonIF, Bo, Cleo, núi tuyết, nhà gỗ | Bản 11:00 1080p/30 fps, 12 chương, 288 shot. Dựng lại cảnh núi tuyết, nhà gỗ, lò sưởi, hướng bước và nhịp biến mất |
+| 2026-12-04 | bàn giao v2 | channels/pantheonif/videos/crush-clothes-vanished-0c/ban-giao-v2.md | PantheonIF, bàn giao, kiểm duyệt | Mốc xem, thay đổi theo cảnh, phụ đề và thông số cuối |
+| 2026-12-04 | báo cáo hình học v2 | channels/pantheonif/videos/crush-clothes-vanished-0c/film/qa-geometry-v2.json | PantheonIF, va chạm, hướng bước | 19.800 khung, 10.740 lượt nhân vật di chuyển, 257 điểm đặt chân cho phối âm |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/kiem-tra-v2-claude.md | qa | Kiểm tra bản dựng v2 Codex: lỗi đuốc, chồng người, phụ đề in cứng |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/crush-clothes-vanished-0c-FULL-11m58-v3.mp4 | video | Bản dựng v3 11:58: hook sofa+vòng sáng, chân núi, leo núi, rèm, ôm ngủ |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/ban-giao-v3.md | bàn giao | Bàn giao v3: thay đổi, kiểm tra va chạm 0 lỗi, âm −14,9 LUFS |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/script-v3.md | kịch bản | Kịch bản v3 + 16 chương + 62 câu thoại có mốc thời gian |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/captions-en-US-v3.srt | phụ đề | Phụ đề tiếng Anh v3 |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/qa-claude-v3/ | qa | Tờ khung hình cuối + audit va chạm v3 |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/crush-clothes-vanished-0c-FULL-11m58-v4.mp4 | video | Bản v4: sửa hông Cleo, nắm tay leo núi, vào nhà, lục hòm, tay tự nhiên, núi mới |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/ban-giao-v4.md | bàn giao | Bàn giao v4 + danh sách sửa lỗi |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/script-v4.md | kịch bản | Kịch bản v4, 16 chương, 70 câu thoại |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/captions-en-US-v4.srt | phụ đề | Phụ đề tiếng Anh v4 |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/qa-claude-v4/ | qa | Khung kiểm tra + audit v4 (gồm quần chúng, khoảng cách người) |
+| 2026-12-04 | knowledge/bai-hoc.md | bài học | PantheonIF: audit phải gồm quần chúng/khoảng cách người, tay mặc định buông, hông nối chân |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/crush-clothes-vanished-0c-FULL-11m58-v5.mp4 | video | Bản v5: sửa triệt để khớp chân–thân, bỏ gaitLegs/seated/pelvis về chuẩn char2d person()+anim8()+sitPose(), bỏ cảnh tay tự vẽ, sửa quần chúng 3 tầng, 0 lỗi va chạm |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/ban-giao-v5.md | bàn giao | Bàn giao v5 + báo cáo kiểm duyệt Gatekeeper 7/7 |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/qa-claude-v5/ | qa | Khung kiểm tra final-sheet.jpg + audit-v5.json (0 lỗi / 21.540 khung) |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/crush-clothes-vanished-0c-FULL-11m58-v6.mp4 | video | Bản v6: khử triệt để tiếng rè âm thanh, bố trí lại nhân vật chân núi (bỏ quay lại), đổi cảnh leo núi thành 2 nhịp tự nhiên, 0 lỗi va chạm |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/ban-giao-v6.md | bàn giao | Bàn giao v6 + chi tiết sửa âm thanh, basecamp, slope |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/qa-claude-v6/ | qa | Khung kiểm tra final-sheet.jpg + audit-v6.json (0 lỗi / 21.540 khung) |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/crush-clothes-vanished-0c-FULL-11m58-v7.mp4 | video | Bản v7: căn chuẩn ngồi sofa, leo núi & bão tuyết chuyển động liên tục cắt cảnh mượt, chuyển động sống động toàn cục hết đứng đơ, 0 lỗi va chạm |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/ban-giao-v7.md | bàn giao | Bàn giao v7 + chi tiết sửa sofa, leo núi và chuyển động toàn cục |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/qa-claude-v7/ | qa | Khung kiểm tra final-sheet.jpg + audit-v7.json (0 lỗi / 21.540 khung) |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/crush-clothes-vanished-0c-FULL-11m58-v8.mp4 | video | Bản v8: sửa triệt để lỗi giật ngược lại trên cầu ở 1:40, nối liền mạch chuỗi leo núi→qua cầu→bão tuyết (1:04–2:02), 0 lỗi va chạm |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/ban-giao-v8.md | bàn giao | Bàn giao v8 + chi tiết sửa nối cảnh cầu và leo núi |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/qa-claude-v8/ | qa | Khung kiểm tra final-sheet.jpg + audit-v8.json (0 lỗi / 21.540 khung) |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/crush-clothes-vanished-0c-FULL-11m58-v9.mp4 | video | Bản v9: phụ đề tối đa 2 dòng căn giữa hộp nền chuẩn xác, sửa lớp mền trên sofa & ban công hết xuyên nhân vật, 0 lỗi va chạm |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/ban-giao-v9.md | bàn giao | Bàn giao v9 + chi tiết sửa phụ đề và mền |
+| 2026-12-04 | channels/pantheonif/videos/crush-clothes-vanished-0c/qa-claude-v9/ | qa | Khung kiểm tra final-sheet.jpg + audit-v9.json (0 lỗi / 21.540 khung) |
+| 2026-12-05 | knowledge/vieneu-tts.md | hướng dẫn | Cài VieNeu-TTS v3 Turbo tại ~/VieNeu-TTS, cách dùng web và scripts/audio/vieneu_doc.py |
+| 2026-12-05 | channels/pantheonif/videos/crush-clothes-vanished-0c/crush-clothes-vanished-0c-FULL-9m34-v10-1.25x.mp4 | video | Bản v10 tốc độ 1.25× (9:34, 17.232 khung 30fps thật, âm thanh atempo=1.25 giữ cao độ): sửa má hồng/máu mũi bám chặt khuôn mặt không lệch khi di chuyển |
+| 2026-12-05 | channels/pantheonif/videos/crush-clothes-vanished-0c/captions-en-US-v10-1.25x.srt | phụ đề | Phụ đề tiếng Anh đồng bộ tốc độ 1.25× cho bản v10 |
+| 2026-12-05 | channels/pantheonif/videos/crush-clothes-vanished-0c/ban-giao-v10.md | bàn giao | Bàn giao v10 (1.25×) + chi tiết sửa má hồng bám khuôn mặt |
+| 2026-12-05 | channels/pantheonif/videos/crush-clothes-vanished-0c/qa-claude-v10/ | qa | Khung kiểm tra final-sheet.jpg + audit-v10.json (0 lỗi / 21.540 khung) |
+| 2026-12-05 | channels/pantheonif/videos/crush-clothes-vanished-0c/crush-clothes-vanished-0c-FULL-9m34-v11-1.25x.mp4 | video | Bản v11 tốc độ 1.25× (9:34): tăng độ mờ gấp >2 lần và đẩy vùng làm mờ lên sát vai/cổ cho các phân đoạn mất quần áo |
+| 2026-12-05 | channels/pantheonif/videos/crush-clothes-vanished-0c/ban-giao-v11.md | bàn giao | Bàn giao v11 (1.25×) + chi tiết nâng cấp vùng làm mờ thân |
+| 2026-12-05 | channels/pantheonif/videos/crush-clothes-vanished-0c/qa-claude-v11/ | qa | Khung kiểm tra final-sheet.jpg + audit-v11.json (0 lỗi / 21.540 khung) |
+| 2026-12-05 | .claude/skills/dung-phim-pantheon/references/quy-tac-dung-va-kiem-tra.md | quy tắc skill | Bổ sung Mục 9 (10 quy tắc chống tái lỗi 2D từ crush-clothes-vanished-0c v4→v11: chân–thân, sofa/mền, má hồng, blur, sub 2 dòng, âm thanh sạch, 1.25×) |
+| 2026-12-05 | knowledge/bai-hoc.md | bài học | Ghi nhận 10 quy tắc chống tái lỗi 2D PantheonIF (05/12/2026) |
+| 2026-12-05 | channels/pantheonif/videos/crush-clothes-vanished-0c/crush-clothes-vanished-0c-FULL-9m34-FINAL-1.25x.mp4 | video final | Bản FINAL 9:34 (1.25×): 2 tay chạm đồng hồ bằng rig char2d.js, Tanner đá trúng cửa + sóng xung kích + SFX, cắt cảnh mượt từ 8:00, HUD nhiệt độ/giờ có màu nổi bật; đã xóa toàn bộ bản cũ |
+| 2026-12-05 | channels/pantheonif/videos/crush-clothes-vanished-0c/ban-giao-FINAL.md | bàn giao final | Bàn giao FINAL 1.25× của crush-clothes-vanished-0c |
+- 2026-12-05 · phân tích tiêu đề · `channels/pantheonif/videos/crush-nightclub-match/phan-tich-tieu-de-2026-12-05.md` · so 2 tiêu đề (mặt nạ / 60 phút trốn) với kịch bản Nightclub Match: tiêu đề mặt nạ khớp hơn, bù chữ nightclub ở mô tả; tiêu đề 60 phút làm phương án B
+- 2026-12-05 · tiêu đề · crush-nightclub-match: 3 phương án sửa tiêu đề 2 (giấu danh tính 60 phút) trong `phan-tich-tieu-de-2026-12-05.md`
+- 2026-12-05 · phân tích tiêu đề · `channels/pantheonif/videos/crush-succubus/phan-tich-tieu-de-2026-12-05.md` · 2 tiêu đề (Dark Secret / Under Her Spell Except You) so với kịch bản Crush Succubus: 'Under Her Spell' khớp nhất, đề xuất bản sửa có chữ crush
+- 2026-12-05 · tiêu đề · crush-succubus: 3 phương án sửa tiêu đề 2 (everyone under the spell except you) trong `phan-tich-tieu-de-2026-12-05.md`
+| 2026-12-05 | channels/pantheonif/videos/crush-clothes-vanished-0c/thumb/out/thumbnail-A-zero-clothes.jpg | thumbnail | Thumbnail A (Option A 2.5D bóng): ZERO CLOTHES?! — Bo & Cleo quấn rèm trong nhà gỗ 0°C / 24:00:00 |
+| 2026-12-05 | channels/pantheonif/videos/crush-clothes-vanished-0c/thumb/out/thumbnail-B-stuck-24h.jpg | thumbnail | Thumbnail B (Option A 2.5D bóng chia đôi 50/50): STUCK 24 HOURS?! — Bo bão tuyết 0°C vs Cleo quấn chăn 24:00:00 |
+| 2026-12-05 | channels/pantheonif/videos/crush-clothes-vanished-0c/thumb/out/thumbnail-A-v2.jpg | thumbnail | Thumbnail A v2 (Codex Option A 2.5D bóng): ZERO CLOTHES?! — Cleo & Bo cận cảnh bóng mượt hơn trong nhà gỗ |
+| 2026-12-05 | channels/pantheonif/videos/crush-clothes-vanished-0c/thumb/out/thumbnail-B-v2.jpg | thumbnail | Thumbnail B v2 (Codex Option A 2.5D bóng chia đôi 50/50): STUCK 24 HOURS?! — Bo bão tuyết 0°C vs Cleo quấn chăn ấm 24:00:00 |
+| 2026-12-05 | channels/pantheonif/videos/crush-clothes-vanished-0c/upload-FINAL-1.25x.md | gói đăng SEO | 2 title chuẩn SEO A/B test, mô tả 16 chương khớp 1.25×, tag sạch và bình luận ghim cho bản FINAL |
+
+| 2026-12-05 | brief & hợp đồng | channels/pantheonif/videos/bully-sister-likes-you/hop-dong.md | PantheonIF, bully-sister-likes-you, Bo, Cleo, Tanner, hop-dong | Hợp đồng + Location Arc 10 địa điểm + 3 phương án Twist cho ý tưởng "What If the School Bully’s Older Sister Liked You?"; chờ người dùng chọn |
+
+| 2026-12-05 | dự án kịch bản mới | channels/pantheonif/videos/bully-sister-likes-you/ | PantheonIF, bully-sister-likes-you, Bo, Cleo, Tanner, Vance, 10-dia-diem, PASS | Trọn bộ kịch bản 11:00 (script.md + script-vi.md + review.md PASS 20/20 & 6/6) theo Twist A qua 10 địa điểm cho "What If the School Bully’s Older Sister Liked You?" |
+
+| 2026-12-05 | kịch bản v2 (trái ngược vả mặt) | channels/pantheonif/videos/bully-sister-likes-you/script.md, channels/pantheonif/videos/bully-sister-likes-you/script-vi.md | PantheonIF, bully-sister-likes-you, v2, va-mat, 10-dia-diem | Nâng cấp bản v2 (11:30, 10 địa điểm) thêm 3 cặp Bị bắt nạt ↔ Vả mặt lật ngược tình thế cực đã; PASS 20/20 & 6/6 |
+
+| 2026-12-05 | chốt dự án | channels/pantheonif/videos/bully-sister-likes-you/ | PantheonIF, bully-sister-likes-you, đã-duyệt, chốt | Người dùng duyệt và chốt lưu chính thức dự án bully-sister-likes-you bản v2 (11:30, 10 địa điểm, 3 cặp vả mặt, PASS 20/20 & 6/6) vào kenh.md và log.md |
+
+| 2026-12-05 | brief & hợp đồng | channels/pantheonif/videos/transfer-student-likes-you/hop-dong.md | PantheonIF, transfer-student-likes-you, Bo, Cleo, Tanner, hop-dong | Hợp đồng + Location Arc 10 địa điểm + 3 phương án Twist cho "What If the New Transfer Student Liked You?"; chờ người dùng chọn |
+
+| 2026-12-05 | dự án kịch bản mới | channels/pantheonif/videos/transfer-student-likes-you/ | PantheonIF, transfer-student-likes-you, Bo, Cleo, Tanner, 10-dia-diem, va-mat, PASS | Trọn bộ kịch bản 11:30 (script.md + script-vi.md + review.md PASS 20/20 & 6/6) theo Twist A thiên kim tập đoàn tài trợ vả mặt hội nhà giàu Tanner qua 10 địa điểm |
+
+| 2026-12-05 | brief & hợp đồng | channels/pantheonif/videos/strongest-cute-crush/hop-dong.md | PantheonIF, strongest-cute-crush, Bo, Cleo, Tanner, hop-dong | Hợp đồng + Location Arc 10 địa điểm + 3 phương án Twist cho "What If Your Cute Crush Was Secretly the Strongest Girl Alive?"; chờ người dùng chọn |
+
+| 2026-12-05 | dự án kịch bản mới | channels/pantheonif/videos/strongest-cute-crush/ | PantheonIF, strongest-cute-crush, Bo, Cleo, Tanner, 10-dia-diem, comedy-romance, PASS | Trọn bộ kịch bản 11:30 (script.md + script-vi.md + review.md PASS 20/20 & 6/6) qua 10 địa điểm cho "What If Your Cute Crush Was Secretly the Strongest Girl Alive?" |
+
+| 2026-12-05 | chốt dự án (bộ 3) | channels/pantheonif/videos/bully-sister-likes-you/, channels/pantheonif/videos/transfer-student-likes-you/, channels/pantheonif/videos/strongest-cute-crush/ | PantheonIF, đã-duyệt, chốt, 10-dia-diem | Chốt lưu chính thức cả 3 dự án kịch bản ngày 05/12 (mỗi dự án 11:30, 10 địa điểm, PASS 20/20 & 6/6) vào kenh.md và log.md |
