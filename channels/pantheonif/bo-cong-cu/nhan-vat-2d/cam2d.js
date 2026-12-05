@@ -11,6 +11,13 @@ const easeCinema = (u) => {
   u = clamp01(u);
   return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
 };
+// Đường cong bật nhanh có độ nảy nhẹ (cho Crash Zoom-In & Snap Pull-Out mở rộng bối cảnh nhanh)
+const easeSnap = (u, overshoot = 0.06) => {
+  u = clamp01(u);
+  const fast = 1 - Math.pow(1 - u, 4);
+  const bounce = Math.sin(u * Math.PI) * Math.pow(1 - u, 1.4) * overshoot;
+  return fast + bounce;
+};
 const mix = (a, b, u) => a + (b - a) * u;
 const clampCam = (cx, cy, zoom, W = 1920, H = 1080) => {
   const halfW = (W * 0.5) / Math.max(1, zoom);
@@ -24,6 +31,8 @@ const clampCam = (cx, cy, zoom, W = 1920, H = 1080) => {
 const CAMERA_MOVES = [
   'pushIn',      // Move dần lại gần nhân vật / chi tiết (zoom-in mượt)
   'pullBack',    // Move dần ra xa mở rộng bối cảnh & đám đông
+  'snapZoomIn',  // Zoom nhanh kịch tính (Crash Zoom-In) vào mặt / đạo cụ / điểm nhấn
+  'snapZoomOut', // Scale mở rộng bối cảnh nhanh (Snap Pull-Out) hé lộ toàn cảnh / cú twist
   'orbit',       // Move vòng quanh nhân vật tạo chiều sâu 3D + parallax
   'trackPath',   // Lia máy liên tục theo diễn biến sự việc trong cùng 1 bối cảnh (one-take)
   'follow',      // Bám theo nhân vật đang di chuyển
@@ -194,6 +203,68 @@ function camPullBack(targetX, targetY, u, {
   const rawCy = mix(targetY, toCy, k);
   const pos = clamp ? clampCam(rawCx, rawCy, zoom, W, H) : { cx: rawCx, cy: rawCy };
   return { ...pos, zoom, dofBgBlur: mix(fromDof, toDof, k) };
+}
+
+/**
+ * 2b. Crash Zoom-In (Zoom nhanh kịch tính): phóng nhanh vào mặt nhân vật / chi tiết (0.3–0.6s)
+ * kèm độ nảy nhẹ và rung vi mô tạo lực nhấn cho cảnh sốc, phát hiện bất ngờ hoặc punchline.
+ */
+function camSnapZoomIn(targetX, targetY, u, {
+  fromZoom = 1.0,
+  toZoom = 2.05,
+  fromCx = 960,
+  fromCy = 540,
+  fromDof = 0,
+  toDof = 4.5,
+  overshoot = 0.08,
+  shakeAmp = 5,
+  W = 1920,
+  H = 1080,
+  clamp = true,
+} = {}) {
+  const k = easeSnap(u, overshoot);
+  const kClamped = clamp01(k);
+  const zoom = Math.max(1, mix(fromZoom, toZoom, k));
+  const rawCx = mix(fromCx, targetX, kClamped);
+  const rawCy = mix(fromCy, targetY, kClamped);
+  const pos = clamp ? clampCam(rawCx, rawCy, zoom, W, H) : { cx: rawCx, cy: rawCy };
+  const impact = Math.sin(clamp01(u) * Math.PI) * Math.pow(1 - clamp01(u), 1.2);
+  return {
+    ...pos,
+    zoom,
+    dofBgBlur: mix(fromDof, toDof, kClamped),
+    shakeX: Math.sin(u * 38) * shakeAmp * impact,
+    shakeY: Math.cos(u * 47) * shakeAmp * 0.7 * impact,
+  };
+}
+
+/**
+ * 2c. Snap Pull-Out (Scale mở rộng bối cảnh nhanh): thu nhanh từ cận cảnh ra toàn cảnh (0.35–0.65s)
+ * để hé lộ bất ngờ không gian rộng, đám đông vây quanh hoặc toàn bộ hậu quả sự việc.
+ */
+function camSnapZoomOut(targetX, targetY, u, {
+  fromZoom = 2.05,
+  toZoom = 1.0,
+  toCx = 960,
+  toCy = 540,
+  fromDof = 4.5,
+  toDof = 0,
+  overshoot = 0.05,
+  W = 1920,
+  H = 1080,
+  clamp = true,
+} = {}) {
+  const k = easeSnap(u, overshoot);
+  const kClamped = clamp01(k);
+  const zoom = Math.max(toZoom, mix(fromZoom, toZoom, kClamped));
+  const rawCx = mix(targetX, toCx, kClamped);
+  const rawCy = mix(targetY, toCy, kClamped);
+  const pos = clamp ? clampCam(rawCx, rawCy, zoom, W, H) : { cx: rawCx, cy: rawCy };
+  return {
+    ...pos,
+    zoom,
+    dofBgBlur: mix(fromDof, toDof, kClamped),
+  };
 }
 
 /**
@@ -735,6 +806,8 @@ export {
   camPullBack,
   camPushIn,
   camShake,
+  camSnapZoomIn,
+  camSnapZoomOut,
   camTrackPath,
   drawCrossDissolve,
   drawDreamTransition,
@@ -747,6 +820,7 @@ export {
   drawSwipeTransition,
   drawZoomTransition,
   easeCinema,
+  easeSnap,
   evalTimeline,
   orbitLayerX,
   renderTransition,

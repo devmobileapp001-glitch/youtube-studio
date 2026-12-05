@@ -64,9 +64,11 @@
 
 ## 3. Máy quay Điện ảnh & Chuyển cảnh mượt (`cam2d.js`)
 - **Nguyên tắc:** Hạn chế cắt cảnh cứng! Trong cùng bối cảnh dùng **Move Camera liên tục**; khi đổi bối cảnh dùng **Chuyển cảnh điện ảnh** (`renderTransition`).
-- **Move Camera điện ảnh (5 kiểu chính — `CAMERA_MOVES`):**
+- **Move Camera điện ảnh (7 kiểu chính — `CAMERA_MOVES`):**
   - `camPushIn(tx, ty, u, { fromZoom, toZoom, fromCx, fromCy, fromDof, toDof })` — Move dần lại gần nhân vật / phân cảnh (zoom-in mượt + tăng DOF).
   - `camPullBack(tx, ty, u, { fromZoom, toZoom, toCx, toCy, fromDof, toDof })` — Move dần ra xa thu nhỏ nhân vật, mở rộng bối cảnh & đám đông.
+  - `camSnapZoomIn(tx, ty, u, { fromZoom, toZoom, overshoot, shakeAmp })` — **Zoom nhanh kịch tính** (Crash Zoom-In `0.3–0.6s`, có nảy nhẹ + rung vi mô cho cảnh sốc / punchline / phát hiện bất ngờ).
+  - `camSnapZoomOut(tx, ty, u, { fromZoom, toZoom, toCx, toCy, overshoot })` — **Scale mở rộng bối cảnh nhanh** (Snap Pull-Out `0.35–0.65s` hé lộ nhanh toàn cảnh / đám đông / cú twist).
   - `camOrbit(tx, ty, u, { turnFrom, turnTo, zoomFrom, zoomTo, bgParallax: 520, fgParallax: 340, arcY })` — Move vòng quanh nhân vật xoay đồng bộ **cả bối cảnh phía sau** (trả về `turn`, `headTurn`, `deltaTurn`, `bgShiftX`, `midShiftX`, `fgShiftX`, `vpShiftX`; dùng kèm `orbitLayerX(orb, depth)` và `camParallaxLayer` để dịch tường, cửa sổ, điểm tụ sàn `vpX`, quần chúng & tiền cảnh đúng vật lý 3D).
   - `camTrackPath(waypoints, u)` — Lia máy one-take mượt qua nhiều sự việc/điểm `[{ cx, cy, zoom, dofBgBlur }, ...]` trong cùng 1 bối cảnh không cắt cảnh.
   - `camFollow(tx, ty, { zoom, leadX, leadY })`, `camDolly(fromCam, toCam, u)`, `camFocusHead(hx, hy, R, { side, zoom })`, `camShake(frame, amp)`, `easeCinema(u)`.
