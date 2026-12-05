@@ -633,6 +633,8 @@ function drawBackViewHair(c, S, hx, hy, R, H, f, headTurn) {
       drawNapeCap(hy + R * .4, 1.04);
       longHairBack(c, hx, hy, R, col, f);
     }
+  } else if (hair === 'anime') {
+    animeHairBackView(c, hx, hy, R, col, f, headTurn, S.hairTipCol);
   }
   if (S.headAcc === 'earbud') {
     if (Math.abs(headTurn) > .28) {
@@ -644,4 +646,311 @@ function drawBackViewHair(c, S, hx, hy, R, H, f, headTurn) {
     }
   } else if (S.headAcc) headPhones(c, hx, hy, R, S.headAcc, headTurn, S.headAccCol);
 }
-export { DARK_HEAD, CLEO_HEAD, headBall, face, sweat, longHairBack, wavyHairBack, wavyHairFront, longHairFront, afro, bobHair, bunHair, partedHair, puffsHair, beanieHat, headPhones, neckPhones, drawBackViewHair };
+// ── TÓC ANIME DẤU PHẨY GỢN SÓNG BỒNG BỀNH (bám sát mẫu: rẽ ngôi chữ M, lọn sóng dày mượt 3D, lộ tai nhẹ, đủ 360°) ──
+function mixHexSimple(a, b, t) {
+  const h = s => [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)];
+  const A = h(a), B = h(b);
+  const v = i => Math.round(A[i] + (B[i] - A[i]) * t).toString(16).padStart(2, '0');
+  return '#' + v(0) + v(1) + v(2);
+}
+
+// Vẽ một lọn sóng tóc phồng mượt 3D (có bóng đổ tách lớp dưới, gradient nổi sống lọn, 5 sợi tơ lụa song song chạy dọc sóng)
+function waveLock(c, pts, col, { dark = 0, shine = .42, shadow = .44, flip = 1 } = {}) {
+  const [x0, y0, c1x, c1y, c2x, c2y, tx, ty, c3x, c3y, c4x, c4y, x1, y1] = pts;
+  const p = new Path2D();
+  p.moveTo(x0, y0);
+  p.bezierCurveTo(c1x, c1y, c2x, c2y, tx, ty);
+  p.bezierCurveTo(c3x, c3y, c4x, c4y, x1, y1);
+  p.closePath();
+
+  // 1. Bóng mềm đổ xuống lớp tóc dưới (tạo độ dày nổi khối 3D như mẫu)
+  if (shadow > 0) {
+    c.save();
+    c.translate(0, .032);
+    c.fillStyle = `rgba(8,12,28,${shadow * .65})`;
+    c.fill(p);
+    c.restore();
+  }
+
+  // 2. Nền khối lọn chuyển sắc từ chân tối -> sống sóng sáng mượt -> đuôi mềm
+  const mx0 = (x0 + x1) * .5, my0 = (y0 + y1) * .5;
+  const g = c.createLinearGradient(mx0, my0, tx, ty);
+  g.addColorStop(0, shadeHex(col, -.34 + dark));
+  g.addColorStop(.26, shadeHex(col, -.04 + dark));
+  g.addColorStop(.54, shadeHex(col, .22 + dark));
+  g.addColorStop(.82, shadeHex(col, .04 + dark));
+  g.addColorStop(1, shadeHex(col, -.18 + dark));
+  c.fillStyle = g;
+  c.fill(p);
+
+  // 3. Hệ sợi lụa mịn chạy dọc sống sóng (tạo kết cấu nhiều sợi mượt mà kiểu 3D painted)
+  c.save();
+  c.clip(p);
+  c.lineCap = 'round';
+  const strands = [
+    [.82, 'rgba(8,12,28,.42)', .022, .00],
+    [.66, 'rgba(10,16,36,.32)', .016, .02],
+    [.48, 'rgba(12,20,44,.22)', .013, .04],
+    [.34, `rgba(148,188,238,${shine})`, .020, .06],
+    [.22, `rgba(195,224,255,${shine * .95})`, .014, .10],
+    [.11, `rgba(130,174,230,${shine * .65})`, .012, .08],
+  ];
+  for (const [u, scol, lw, pull] of strands) {
+    const t = flip > 0 ? u : (1 - u);
+    c.strokeStyle = scol;
+    c.lineWidth = lw;
+    c.beginPath();
+    c.moveTo(mix(x0, x1, t), mix(y0, y1, t));
+    c.bezierCurveTo(
+      mix(c1x, c4x, t), mix(c1y, c4y, t),
+      mix(c2x, c3x, t), mix(c2y, c3y, t),
+      mix(tx, mx0, pull), mix(ty, my0, pull)
+    );
+    c.stroke();
+  }
+  c.restore();
+
+  // 4. Viền tối mảnh sắc nét mép dưới lọn
+  if (shadow > 0) {
+    c.save();
+    c.strokeStyle = `rgba(8,12,28,${shadow})`;
+    c.lineWidth = .016; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(tx, ty); c.bezierCurveTo(c3x, c3y, c4x, c4y, x1, y1); c.stroke();
+    c.restore();
+  }
+}
+
+function drawAnimeEar(c, ex, ey, side, palette) {
+  const pal = palette ?? ['#f8ebde', '#e2c7b0', '#b8957a'];
+  c.save();
+  c.translate(ex, ey);
+  c.scale(side, 1);
+  const eg = c.createRadialGradient(-.03, -.04, .02, .02, .02, .22);
+  eg.addColorStop(0, pal[0]);
+  eg.addColorStop(.55, pal[1]);
+  eg.addColorStop(1, pal[2]);
+  c.fillStyle = eg;
+  c.beginPath();
+  c.moveTo(-.04, -.16);
+  c.bezierCurveTo(.16, -.20, .22, -.02, .16, .14);
+  c.bezierCurveTo(.12, .24, -.02, .24, -.08, .12);
+  c.closePath();
+  c.fill();
+  c.strokeStyle = 'rgba(110,78,60,.36)';
+  c.lineWidth = .020; c.lineCap = 'round';
+  c.beginPath();
+  c.moveTo(.02, -.06);
+  c.quadraticCurveTo(.11, .02, .05, .11);
+  c.stroke();
+  c.restore();
+}
+
+function animeHairBack(c, x, y, R, col = '#253a66', f = 1, headTurn = 0) {
+  const absT = clamp01(Math.abs(headTurn));
+  const dir = Math.abs(headTurn) > .05 ? Math.sign(headTurn) : (f || 1);
+  c.save();
+  c.translate(x, y);
+  c.scale(dir * R, R);
+
+  // Lớp nền tối dày bọc kín phía sau đầu + lọn gáy gọn gàng ôm cổ
+  const bp = mix(0, -.18, absT);
+  const backMass = new Path2D();
+  if (absT > .38) {
+    // Nghiêng 3/4 & Nhìn ngang: phom tròn đầy phía sau gáy + 3 chỏm gáy nhỏ tỉa mềm ôm cổ
+    backMass.moveTo(.08, -1.24);
+    backMass.bezierCurveTo(-.88 + bp, -1.30, -1.36 + bp, -.68, -1.28 + bp, .08);
+    backMass.bezierCurveTo(-1.24 + bp, .52, -1.04 + bp, .86, -.74 + bp, 1.04);
+    backMass.quadraticCurveTo(-.54 + bp, .94, -.44 + bp, 1.08);
+    backMass.quadraticCurveTo(-.22 + bp * .4, .96, -.08, .92);
+    backMass.lineTo(.26, -.54);
+    backMass.closePath();
+  } else {
+    // Chính diện: nền tóc sau tròn bồng hai bên thái dương, thu gọn ôm gáy (nhường chỗ cho tai nhỏ lộ nhẹ)
+    backMass.moveTo(0, -1.26);
+    backMass.bezierCurveTo(-.92, -1.30, -1.32, -.66, -1.16, .12);
+    backMass.bezierCurveTo(-1.08, .48, -.92, .72, -.72, .84);
+    backMass.quadraticCurveTo(0, .68, .72, .84);
+    backMass.bezierCurveTo(.92, .72, 1.08, .48, 1.16, .12);
+    backMass.bezierCurveTo(1.32, -.66, .92, -1.30, 0, -1.26);
+    backMass.closePath();
+  }
+  const mg = c.createLinearGradient(-1.1, -1.1, .9, 1.0);
+  mg.addColorStop(0, shadeHex(col, -.20));
+  mg.addColorStop(.55, shadeHex(col, -.34));
+  mg.addColorStop(1, shadeHex(col, -.46));
+  c.fillStyle = mg;
+  c.fill(backMass);
+
+  // Vài lọn gáy nhỏ mềm mại lộ phía sau tai/cổ ở góc nghiêng & nhìn ngang
+  if (absT > .32) {
+    waveLock(c, [-.98 + bp, .16, -1.22 + bp, .50, -1.12 + bp, .86, -.78 + bp, 1.06, -.76 + bp, .78, -.70 + bp, .52, -.60 + bp, .24], col, { dark: -.24, shine: .24, shadow: .38 });
+    waveLock(c, [-.76 + bp, .34, -.94 + bp, .66, -.84 + bp, .94, -.56 + bp, 1.08, -.54 + bp, .82, -.50 + bp, .60, -.44 + bp, .36], col, { dark: -.18, shine: .28, shadow: .34 });
+  }
+  c.restore();
+}
+
+function animeHairFront(c, x, y, R, col = '#253a66', f = 1, headTurn = 0, _tipCol = null, headPalette = null) {
+  const absT = clamp01(Math.abs(headTurn));
+  const dir = Math.abs(headTurn) > .05 ? Math.sign(headTurn) : (f || 1);
+  c.save();
+  c.translate(x, y);
+  c.scale(dir * R, R);
+
+  // 1. Tai nhỏ xinh lộ nhẹ dưới tóc mai (đúng như cả 3 góc trong hình mẫu!)
+  if (absT < .32) {
+    drawAnimeEar(c, -.96, .18, -1, headPalette);
+    drawAnimeEar(c, .96, .18, 1, headPalette);
+  } else {
+    const earX = mix(-.84, -.58, clamp01((absT - .32) / .68));
+    drawAnimeEar(c, earX, .20, -1, headPalette);
+  }
+
+  // 2. Bóng chân tóc mềm đổ lên vùng trán nhỏ ở khe ngôi giữa
+  c.save();
+  c.beginPath(); c.arc(0, 0, 1.005, 0, Math.PI * 2); c.clip();
+  const partX = mix(-.02, .48, absT);
+  const sh = new Path2D();
+  sh.moveTo(-1.18, -.16);
+  sh.quadraticCurveTo(partX - .46, -.26, partX - .18, -.54);
+  sh.quadraticCurveTo(partX, -.60, partX + .20, -.52);
+  sh.quadraticCurveTo(partX + .54, -.26, 1.18, -.18);
+  sh.lineTo(1.18, -1.26);
+  sh.lineTo(-1.18, -1.26);
+  sh.closePath();
+  c.fillStyle = 'rgba(18,22,44,.26)';
+  c.fill(sh);
+  c.restore();
+
+  // 3. Khối chỏm nền dày bồng bềnh CAO TRÒN (phồng đỉnh lên tới -1.46R đúng như ảnh mẫu!)
+  const bp = mix(0, -.18, absT);
+  const dome = new Path2D();
+  dome.moveTo(-1.12 + bp, .16 + absT * .16);
+  dome.bezierCurveTo(-1.34 + bp, -.56, -.96 + bp, -1.46, -.02 + absT * .06, -1.46);
+  dome.bezierCurveTo(.82 + absT * .04, -1.46, 1.24 - absT * .10, -.76, 1.06 - absT * .08, -.08);
+  dome.quadraticCurveTo(partX + .34, -.34, partX + .14, -.64);
+  dome.quadraticCurveTo(partX, -.72, partX - .14, -.62);
+  dome.quadraticCurveTo(partX - .48, -.28, -1.12 + bp, .16 + absT * .16);
+  dome.closePath();
+  const dg = c.createRadialGradient(-.10, -1.16, .12, 0, -.36, 1.62);
+  dg.addColorStop(0, shadeHex(col, .08));
+  dg.addColorStop(.55, shadeHex(col, -.18));
+  dg.addColorStop(1, shadeHex(col, -.42));
+  c.fillStyle = dg;
+  c.fill(dome);
+
+  // 4. Tóc mai tỉa ngắn ôm gọn trước tai (đúng như mẫu ở cả chính diện, 3/4 và nhìn ngang)
+  const sbX = mix(-.92, -.48, absT);
+  waveLock(c, [sbX - .10, -.24, sbX - .14, .06, sbX - .06, .34, sbX + .06, .48, sbX + .04, .26, sbX + .06, .04, sbX + .08, -.20], col, { dark: -.12, shine: .28, shadow: .36 });
+  waveLock(c, [sbX + .04, -.28, sbX + .02, -.02, sbX + .08, .22, sbX + .18, .34, sbX + .16, .16, sbX + .16, -.04, sbX + .16, -.24], col, { dark: -.04, shine: .32, shadow: .32 });
+  if (absT < .38) {
+    waveLock(c, [.98, -.24, 1.04, .06, .96, .34, .82, .48, .86, .26, .84, .04, .82, -.20], col, { dark: -.14, shine: .24, shadow: .34, flip: -1 });
+    waveLock(c, [.84, -.28, .86, -.02, .80, .22, .70, .34, .74, .16, .74, -.04, .74, -.24], col, { dark: -.06, shine: .28, shadow: .30, flip: -1 });
+  }
+
+  // 5. CÁC TẦNG SÓNG TÓC GỢN BỒNG BỀNH BÊN TRÁI / PHÍA SAU NGÔI (phồng cao tròn mượt, xếp lớp lông vũ vểnh nhẹ đuôi!)
+  const pX = partX;
+  const nearWaves = [
+    // Sóng tầng thấp nhất phía sau tai (chảy xuôi xuống gáy)
+    [pX - .72, -.52, -1.24 + bp, -.38, -1.36 + bp, .08, -1.16 + bp, .54, -1.04 + bp, .22, -.96 + bp, -.04, pX - .54, -.34, -.14],
+    // Sóng tầng giữa-dưới (uốn chữ S vểnh nhẹ đuôi ra ngoài cực duyên)
+    [pX - .54, -.78, -1.20 + bp, -.78, -1.40 + bp, -.32, -1.34 + bp, .14, -1.10 + bp, -.12, -.96 + bp, -.34, pX - .40, -.56, -.06],
+    // Sóng tầng giữa-trên (phồng rộng, đuôi uốn lượn mềm)
+    [pX - .36, -1.02, -1.04 + bp, -1.18, -1.36 + bp, -.76, -1.34 + bp, -.28, -1.06 + bp, -.54, -.86 + bp, -.74, pX - .26, -.78, .04],
+    // Sóng tầng đỉnh trái (vòng cung phồng CAO tròn lên tới -1.52R từ ngôi giữa!)
+    [pX - .04, -1.14, pX - .44, -1.58, -1.04 + bp, -1.38, -1.22 + bp, -.80, -.88 + bp, -1.08, pX - .44, -1.22, pX - .12, -.92, .14],
+    // Sóng đỉnh trái phụ phủ đầy vòm đỉnh
+    [pX - .14, -1.16, pX - .54, -1.50, -.98 + bp, -1.18, -1.10 + bp, -.58, -.82 + bp, -.88, pX - .44, -1.04, pX - .20, -.84, .10],
+    // Lọn mái dấu phẩy TRÁI chính (uốn cong từ khe ngôi giữa vồng cao rồi ôm xuống thái dương trái!)
+    [pX - .03, -.98, pX - .32, -1.34, pX - .82, -.92, pX - .98, -.18, pX - .66, -.52, pX - .36, -.82, pX - .14, -.60, .14],
+    // Lọn mái dấu phẩy TRÁI lớp trong (ôm sát cạnh trái khe trán chữ M nhỏ gọn)
+    [pX - .08, -.88, pX - .34, -.98, pX - .62, -.58, pX - .60, -.04, pX - .42, -.34, pX - .28, -.60, pX - .14, -.56, .08],
+    // Lọn sóng phụ che đỉnh thái dương gần (tăng độ dày phồng 3D khi nhìn nghiêng/ngang)
+    [pX - .24, -.76, pX - .70, -.58, -1.04 + bp, -.14, -.94 + bp, .36, -.76 + bp, .06, -.66 + bp, -.24, pX - .34, -.52, .02],
+  ];
+  for (const w of nearWaves) {
+    waveLock(c, w.slice(0, 14), col, { dark: w[14], shine: .46, shadow: .42, flip: 1 });
+  }
+
+  // 6. CÁC TẦNG SÓNG BÊN PHẢI NGÔI (thu gọn phối cảnh tự nhiên `fS` khi xoay ngang để KHÔNG bao giờ nhô dài như mỏ!)
+  const fS = mix(1.0, .54, absT);
+  const fx = dx => pX + dx * fS;
+  const farWaves = [
+    // Sóng tầng dưới phải (vểnh nhẹ đuôi ra ngoài)
+    [fx(.30), -.78, fx(.88), -.80, fx(1.22), -.40, fx(1.16), .06, fx(.94), -.22, fx(.74), -.44, fx(.24), -.58, -.08],
+    // Sóng tầng giữa phải (phồng tròn bồng bềnh)
+    [fx(.18), -1.02, fx(.74), -1.20, fx(1.20), -.84, fx(1.22), -.36, fx(.94), -.60, fx(.68), -.78, fx(.16), -.80, .04],
+    // Sóng tầng đỉnh phải (vòng cung chữ C PHỒNG CAO lên tới -1.56R từ ngôi giữa — chuẩn 100% ảnh mẫu!)
+    [fx(.02), -1.14, fx(.40), -1.62, fx(.96), -1.38, fx(1.14), -.78, fx(.80), -1.06, fx(.40), -1.24, fx(.10), -.90, .16],
+    // Sóng đỉnh phải phụ phủ đầy vòm đỉnh
+    [fx(.12), -1.16, fx(.52), -1.48, fx(.96), -1.16, fx(1.08), -.56, fx(.80), -.86, fx(.44), -1.02, fx(.18), -.82, .10],
+    // Lọn mái dấu phẩy PHẢI chính (uốn cong từ ngôi giữa ôm xuống trước trán/thái dương phải)
+    [fx(.03), -.98, fx(.36), -1.36, fx(.84), -.92, fx(.96), -.16, fx(.64), -.50, fx(.36), -.80, fx(.14), -.58, .16],
+    // Lọn mái dấu phẩy PHẢI lớp trong (ôm sát cạnh phải khe trán chữ M)
+    [fx(.08), -.86, fx(.34), -.96, fx(.60), -.56, fx(.56), -.04, fx(.40), -.34, fx(.26), -.58, fx(.14), -.54, .08],
+  ];
+  for (const w of farWaves) {
+    waveLock(c, w.slice(0, 14), col, { dark: w[14], shine: .48, shadow: .42, flip: -1 });
+  }
+
+  // 7. Vòm sóng chốt đỉnh ngôi giữa (tạo đỉnh phồng mềm tự nhiên như hình mẫu, không hở khe đỉnh)
+  waveLock(c, [pX - .06, -1.14, pX - .26, -1.52, pX + .12 * fS, -1.60, pX + .42 * fS, -1.36, pX + .12 * fS, -1.38, pX - .06, -1.28, pX + .06 * fS, -1.06], col, { dark: .18, shine: .54, shadow: .34, flip: 1 });
+
+  c.restore();
+}
+
+function animeHairBackView(c, x, y, R, col = '#253a66', f = 1, headTurn = 0) {
+  const dir = Math.abs(headTurn) > .05 ? Math.sign(headTurn) : (f || 1);
+  c.save();
+  c.translate(x, y);
+  c.scale(dir * R, R);
+
+  // 1. Nền khối đầu sau tròn phồng dày dặn (đồng bộ 100% phom bồng bềnh của mặt trước)
+  const base = new Path2D();
+  base.moveTo(-1.14, .22);
+  base.bezierCurveTo(-1.34, -.52, -.94, -1.32, 0, -1.32);
+  base.bezierCurveTo(.94, -1.32, 1.34, -.52, 1.14, .22);
+  base.bezierCurveTo(1.04, .70, .82, .98, .50, 1.08);
+  base.quadraticCurveTo(0, 1.14, -.50, 1.08);
+  base.bezierCurveTo(-.82, .98, -1.04, .70, -1.14, .22);
+  base.closePath();
+  const bg = c.createRadialGradient(-.18, -.92, .12, 0, -.12, 1.52);
+  bg.addColorStop(0, shadeHex(col, .16));
+  bg.addColorStop(.52, shadeHex(col, -.10));
+  bg.addColorStop(1, shadeHex(col, -.40));
+  c.fillStyle = bg;
+  c.fill(base);
+
+  // 2. Tầng lọn gáy dưới tỉa gọn ôm cổ (5 lọn mềm mại)
+  const nape = [
+    [-.92, .22, -1.14, .56, -1.04, .88, -.76, 1.06, -.68, .78, -.66, .54, -.60, .28, -.20],
+    [-.60, .34, -.74, .68, -.64, .98, -.38, 1.12, -.34, .84, -.34, .62, -.30, .38, -.14],
+    [-.26, .40, -.26, .74, -.12, 1.04, .04, 1.14, .12, .84, .14, .62, .12, .40, -.10],
+    [.18, .38, .36, .70, .54, .98, .58, 1.10, .48, .82, .42, .60, .36, .36, -.14],
+    [.56, .26, .84, .58, .98, .86, .84, 1.04, .72, .76, .66, .52, .60, .26, -.20],
+  ];
+  for (const lk of nape) {
+    waveLock(c, lk.slice(0, 14), col, { dark: lk[14], shine: .28, shadow: .36 });
+  }
+
+  // 3. Tầng sóng gợn xếp lớp từ xoáy đỉnh đầu (phồng mềm, uốn chữ S hai bên giống hệt mẫu 3/4 & ngang)
+  const backWaves = [
+    [-.58, -.74, -1.18, -.68, -1.36, -.20, -1.24, .32, -1.00, .00, -.88, -.26, -.48, -.52, -.06],
+    [-.34, -.84, -.86, -.54, -1.02, .08, -.80, .64, -.64, .22, -.54, -.16, -.26, -.58, .04],
+    [-.14, -.88, -.38, -.36, -.36, .28, -.10, .78, .04, .32, .06, -.10, .06, -.66, .10],
+    [.12, -.86, .40, -.36, .56, .26, .44, .74, .30, .28, .24, -.12, .18, -.62, .06],
+    [.34, -.82, .84, -.52, 1.04, .08, .84, .62, .66, .20, .56, -.18, .30, -.56, .02],
+    [.58, -.72, 1.18, -.64, 1.36, -.18, 1.24, .32, 1.00, .00, .88, -.26, .48, -.50, -.06],
+  ];
+  for (const lk of backWaves) {
+    waveLock(c, lk.slice(0, 14), col, { dark: lk[14], shine: .42, shadow: .38, flip: lk[0] < 0 ? 1 : -1 });
+  }
+
+  // 4. Hai vòm sóng đỉnh đầu phồng CAO tròn đồng nhất 100% với mặt trước
+  waveLock(c, [-.04, -1.14, -.44, -1.58, -1.04, -1.38, -1.20, -.80, -.86, -1.08, -.44, -1.22, -.12, -.92], col, { dark: .14, shine: .48, shadow: .36, flip: 1 });
+  waveLock(c, [.04, -1.14, .44, -1.58, 1.04, -1.38, 1.20, -.80, .86, -1.08, .44, -1.22, .12, -.92], col, { dark: .14, shine: .48, shadow: .36, flip: -1 });
+  waveLock(c, [-.06, -1.14, -.26, -1.52, .12, -1.60, .42, -1.36, .12, -1.38, -.06, -1.28, .06, -1.06], col, { dark: .18, shine: .52, shadow: .30, flip: 1 });
+
+  c.restore();
+}
+
+export { DARK_HEAD, CLEO_HEAD, headBall, face, sweat, longHairBack, wavyHairBack, wavyHairFront, longHairFront, afro, bobHair, bunHair, partedHair, puffsHair, beanieHat, headPhones, neckPhones, drawBackViewHair, animeHairBack, animeHairFront, animeHairBackView };

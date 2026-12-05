@@ -2,8 +2,9 @@ import { ell, rr, clamp01, mix } from '../core/canvas.js';
 import { DARK_HEAD, CLEO_HEAD } from '../parts/head.js';
 import { OUTFIT_DECO, CLEO_CARDIGAN, drawSkirt } from '../parts/outfits.js';
 const BO = { torso: '#2a2933', torsoDark: '#1b1a23', sleeve: '#efe4cf', cuff: '#e8702a', pants: '#2b2d3b', pantsDark: '#1f2030', pantsLight: '#5a5d78', shoe: '#f3ecdf', collar: '#1f1e27', collarStripe: '#f07a2a', tw: .74, torH: 1.0, legL: 1.3,
+  headPalette: ['#f8ebde', '#e2c7b0', '#b8957a'], faceInk: '#2d2124', hair: 'anime', hairCol: '#253b68',
   headScale: .85, headLift: .075, collarRing: false,
-  softArm: true, armSpread: .055, handStyle: { size: .22, near: '#1d1a28', far: '#1d1a28', crease: '#83798e', creaseScale: .83 },
+  softArm: true, armSpread: .055, handStyle: { size: .22, near: '#e5cbb5', far: '#c6a58c', crease: '#8a6a55', creaseScale: .83 },
   legShade: {
     followKnee: true,
     near: ['#292b3b', '#383b4e', '#242637'],

@@ -69,7 +69,8 @@ Bản giao chạy **1,25× so với timeline gốc**. Cleo giảm khoảng **5% 
   - **Đi ngang (trục X trái ↔ phải):** Dùng tư thế góc nhìn ngang chuẩn (`TURNAROUND_POSES.side`, `turn = ±1`, thân thu hẹp `~0.78×`, vai gần ở trục giữa) kết hợp `walkPose(phi)` + `walkArms(phi)`.
   - **Đi tiến lại gần camera (trục Z giảm):** Dùng tư thế **chính diện hơi nghiêng** (`turn ≈ ±0.35..±0.55`, ví dụ `TURNAROUND_POSES.left34` / `right34`) kết hợp `walkZ(...)` + `walkPose(phi)` + `walkArms(phi)`.
   - **Đi lùi sâu vào bối cảnh (trục Z tăng):** Dùng tư thế **quay lưng hơi nghiêng** (`back: true, turn ≈ ±0.35..±0.45`, ví dụ `TURNAROUND_POSES.backLeft` / `backRight`) kết hợp `walkZ(...)` + `walkPose(phi)` + `walkArms(phi)`.
-- **Ảnh tham chiếu chuẩn**: [cast-turnaround-7-goc.png](tham-chieu/cast-turnaround-7-goc.png), [cast-side-2d-chuan.png](tham-chieu/cast-side-2d-chuan.png).
+- **Ảnh tham chiếu chuẩn**: [bo-anime-chuan.png](tham-chieu/bo-anime-chuan.png), [cast-turnaround-7-goc.png](tham-chieu/cast-turnaround-7-goc.png), [cast-side-2d-chuan.png](tham-chieu/cast-side-2d-chuan.png).
+- **Thiết kế Bo chốt cố định (05/12):** Da mặt/cổ/tay kem nâu sáng (`#f8ebde` → `#e2c7b0` → `#b8957a`), `faceInk: '#2d2124'`, tóc `hair: 'anime'` xanh đêm (`#253b68`, rẽ ngôi chữ M gợn sóng 3D bồng bềnh + lộ tai nhỏ, đủ 360°), cổ ngắn gọn khít mép cổ áo đúng trục cột sống kèm bóng cằm mềm; giữ nguyên áo varsity + chữ `B` & khóa/cúc ở mặt ngực trước.
 
 ## 7. Cổng kiểm duyệt bắt buộc từng phân cảnh (cập nhật 03/12 — Gatekeeper)
 
@@ -154,3 +155,17 @@ Trước khi chốt một phân cảnh hay chuyển sang cảnh kế tiếp, **b
   - `|Δx| < 0.35 · |Δz|` → **`back`**.
   - Còn lại → **`backRight`** (`Δx > 0`) hoặc **`backLeft`** (`Δx < 0`).
 - **Component hỗ trợ trực tiếp:** Dùng `pickDir8(dx, dz, { action })` và bảng `ACTION_DIR_RULES` xuất từ `char2d.js` / `motion/acting.js` để tự chọn góc chuẩn trong code cảnh.
+
+
+## 9. Quy tắc chống tái lỗi 2D (rút từ `crush-clothes-vanished-0c` v4→v11, cập nhật 05/12/2026)
+
+1. **Cấm tự chế `p._legs` (`gaitLegs`/`seated`) và cấm hack `pelvis()` bằng `destination-over`:** Mọi trạng thái đứng, đi, chạy, ngồi, đá, nằm đều bắt buộc gọi `person()` + `anim8()` + `sitPose()` chuẩn của `char2d.js` để hông–đùi–thân khớp tuyệt đối 100%, bàn chân bám sàn, không trượt chân và không xuyên ghế. Áo khoác dày dùng `coatLen` (vd `.12`), ba lô neo theo `torsoBox.top + rig.shift + yOff`.
+2. **Ngồi ghế/sofa chuẩn tọa độ đệm thực tế:** Đặt `z` người ngồi vào **giữa mặt đệm** (không sát tựa lưng, không đè gối tựa 2 đầu), chọn góc `seatDir` 3/4 so với camera (tránh chỉ thẳng ống kính làm đùi rút về 2 que thẳng), tách riêng `seatDir` (hướng thân/đùi) và `headTurn`/`look` (hướng mặt nói chuyện).
+3. **Mền/chăn phủ trên ghế tuyệt đối không để nhân vật cắt xuyên:** Toàn bộ dải mền/chăn phải có tọa độ `z` nằm **hẳn phía trước** tọa độ `z` người ngồi theo hướng camera (vd người ở `4.66`, camera ở `>5.2` thì mền đặt ở `z = 4.78..5.12`), không đặt tâm `z` mền trùng với `z` nhân vật.
+4. **Cấm vẽ cảnh cận tay rời rạc ngoài rig (`handoff`/`rescueGrip`):** Mọi cảnh nắm tay, trao đồ, đỡ nhau phải dùng rig chuẩn `char2d.js`. Khi giơ đạo cụ trước người (`holdUp`), hạ tầm tay ngang ngực–bụng để đạo cụ không che mặt nhân vật.
+5. **Hiệu ứng trên mặt (má hồng `flush`, chảy máu mũi `nosebleed`, `emote`) phải gắn đúng hệ biến đổi của đầu:** Bắt buộc bọc cùng phép biến đổi của `person()` + `pushTorso()` (`yOff`, `bodyRot`, `rig.shift`, `hipX`, `torsoRot`), tính tọa độ theo đúng công thức `faceYaw` & `down` của `head.js` (có co phối cảnh `sq`/`sp`) và `clip` trong hình tròn đầu `R * .97` để không bao giờ lệch khi đi bộ, nghiêng người hay gật đầu.
+6. **Làm mờ thân khi mất quần áo (`bareVeil`/`blur`):** Bắt đầu ngay sát cổ/đỉnh vai (`torsoBox.top + shift - .06H`), `feather` gọn (`0.15H`), blur 2 pass dày (`max(12, 0.21H)`) kèm lớp sương mờ che kín từ vai xuống hết thân nhưng giữ đầu và khuôn mặt sắc nét.
+7. **Nối cảnh liền mạch (continuity) & luôn chuyển động sống động:** Tọa độ kết thúc của cảnh trước phải khớp chính xác tọa độ mở đầu cảnh sau (cấm đi qua cầu rồi giật ngược lại trên cầu); bỏ các pha quay lại nhìn không cần thiết hoặc cắt lật trục 180° vô lý; luôn bật chuyển động sống động toàn cục (`liveSway`, `headDrift`, `headNod`, dao động tay vi mô) kể cả khi chờ thoại dẫn chuyện.
+8. **Quần chúng & vật cản tiền cảnh:** Rải quần chúng theo 3 tầng chiều sâu trong đúng khu vực hợp lý (cấm xếp 1 hàng ngang, cấm đè nhà/lều/cổng/cột đèn/xe cộ hay đứng tràn ra bãi tuyết ngoài hàng rào); ẩn cây/vật cản tiền cảnh quá sát ống kính (`depth < 1.85`) để không che nửa khung hình.
+9. **Phụ đề in cứng (burn-in sub) tối đa 2 dòng & nền hộp cân đối:** Tự động chia tối đa 2 dòng cân bằng theo `measureText` thực tế (tự co nhẹ cỡ chữ nếu câu quá dài), chiều rộng hộp co giãn ôm đúng chữ, tâm dọc từng dòng đặt tại `boxY + padY + lineH * (i + 0.5)` khớp `textBaseline = 'middle'`.
+10. **Âm thanh sạch không rè & chuẩn xuất `1.25×`:** Cấm trộn white noise thô (`raw`) hoặc méo `tanh` gắt vào lửa/tuyết/vải — dùng bộ lọc mượt 2 lượt (`smooth`); giữ `ambient_bed` ở mức sạch (`0.012–0.026`); chỉ đặt SFX bước chân cho dàn chính (bỏ `guest*`); master qua `highpass=45 / lowpass=14500 / loudnorm=-14.5 LUFS`. Khi xuất `1.25×`, render trực tiếp ở `SPEED=1.25` (30fps thật) và đồng bộ âm thanh bằng `atempo=1.25` (giữ cao độ) + quy đổi mốc chương & file `.srt`.

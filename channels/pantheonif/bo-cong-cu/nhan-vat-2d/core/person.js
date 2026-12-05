@@ -1,7 +1,7 @@
 import { W, H, mkC, LIGHT, crescent, castOn, rr, ell, traceTaper, taperFn, shadeHex, mixHex, clamp01, ease, mix } from './canvas.js';
 import { FIST_SILH, FIST_LINES, FIST_INDEX, FIST_WRIST_CX, openHand } from '../parts/hands.js';
 import { resolveTurn, legGeom, drawLeg } from '../parts/legs.js';
-import { DARK_HEAD, headBall, face, sweat, longHairBack, wavyHairBack, wavyHairFront, longHairFront, afro, bobHair, bunHair, partedHair, puffsHair, beanieHat, headPhones, neckPhones, drawBackViewHair } from '../parts/head.js';
+import { DARK_HEAD, headBall, face, sweat, longHairBack, wavyHairBack, wavyHairFront, longHairFront, afro, bobHair, bunHair, partedHair, puffsHair, beanieHat, headPhones, neckPhones, drawBackViewHair, animeHairBack, animeHairFront } from '../parts/head.js';
 import { torsoDetails, CLEO_CARDIGAN } from '../parts/outfits.js';
 function person(c, S, P) {
   const G = legGeom(S, P);
@@ -41,6 +41,10 @@ function personBody(c, S, P) {
     if (S.hair === 'long') {
       const draw = S.wavyHair ? wavyHairBack : longHairBack;
       draw(c, hx, hy, R, S.hairCol, hairDir);
+    }
+    if (S.hair === 'anime' && !headBack) {
+      const ht = P.headTurn !== undefined ? Math.max(-1, Math.min(1, P.headTurn)) : turn;
+      animeHairBack(c, hx, hy, R, S.hairCol, hairDir, ht, S.hairTipCol);
     }
   };
   // Chuyển động thân trên linh hoạt theo hông (nghiêng/lắc theo bước chân, ngả đối trọng khi đá) mà 2 chân vẫn bám sàn.
@@ -400,12 +404,15 @@ function personBody(c, S, P) {
     c.clip();
     drawArm(a, darkAmt);
     c.restore();
-    hand(a, isFar, mode, darkAmt);
+    const handOverArm = a.h[1] < a.e[1] + .10 * H;
+    if (!handOverArm) hand(a, isFar, mode, darkAmt);
     c.save();
     traceTaper(c, a.e, a.h, swE + .04 * H, swH + .04 * H, true, true);
     c.clip();
     drawArm(a, darkAmt);
     c.restore();
+    // Khi gập tay lên (chống cằm, cầm điện thoại, che miệng), vẽ bàn tay SAU CÙNG để vai/cẳng tay không bao giờ che mất bàn tay!
+    if (handOverArm) hand(a, isFar, mode, darkAmt);
   };
   pushTorso();
   if (!P.farHidden && ((!frontArmZone && !backArmZone) || farInChest)) drawArmFull(far, true, farMode, farDarkAmt);
@@ -485,14 +492,33 @@ function personBody(c, S, P) {
     }
   }
   if (S.neckPhones) neckPhones(c, neckX, top + .04 * H, H, S.neckPhones, back);
-  // Cổ vẽ đồng tâm neckX và ăn sâu nhẹ vào chân cổ áo (lift + .14H) để luôn khớp khít ở mọi góc.
+  // Cổ ngắn gọn, đặt đúng trục cột sống (lùi nhẹ dưới hàm ở góc 3/4 & nhìn ngang, chính giữa ở góc trước/sau) và dừng khít mép cổ áo.
   if (lift > 0) {
-    const neck = c.createLinearGradient(neckX - .10 * H, top, neckX + .10 * H, top);
+    const neckShaftX = neckX - (back ? 0 : turn * .048 * H);
+    const neckW = mix(.150, .128, absT) * H;
+    const neckTop = hy + R - .055 * H;
+    const neckBot = top + (back ? .022 : .046) * H;
+    const neckH = Math.max(.04 * H, neckBot - neckTop);
+    const neck = c.createLinearGradient(neckShaftX - neckW * .55, neckTop, neckShaftX + neckW * .55, neckTop);
     const palette = S.headPalette ?? DARK_HEAD;
-    neck.addColorStop(0, palette[0]); neck.addColorStop(1, palette[2]);
+    neck.addColorStop(0, palette[0]);
+    neck.addColorStop(.55, palette[1]);
+    neck.addColorStop(1, palette[2]);
     c.fillStyle = neck;
-    rr(c, neckX - .082 * H, hy + R - .085 * H, .164 * H, lift + .13 * H, .042 * H);
+    rr(c, neckShaftX - neckW * .5, neckTop, neckW, neckH, Math.min(.036 * H, neckH * .45));
     c.fill();
+    // Bóng cằm mềm đổ lên phần trên cổ tạo chiều sâu 3D
+    if (!back) {
+      c.save();
+      rr(c, neckShaftX - neckW * .5, neckTop, neckW, neckH, Math.min(.036 * H, neckH * .45));
+      c.clip();
+      const chinSh = c.createLinearGradient(0, hy + R - .02 * H, 0, hy + R + .055 * H);
+      chinSh.addColorStop(0, 'rgba(20,12,24,.30)');
+      chinSh.addColorStop(1, 'rgba(20,12,24,0)');
+      c.fillStyle = chinSh;
+      c.fillRect(neckShaftX - neckW * .6, neckTop, neckW * 1.2, neckH);
+      c.restore();
+    }
   }
   // tay gần (trước thân) + bóng tay đè lên thân
   // LUẬT LỚP (người dùng 28/11): tay phía trước KHÔNG được để đầu che. Khi bàn tay đưa lên ngang ngực trở lên (gần mặt) → vẽ tay trước SAU đầu/tóc.
@@ -536,6 +562,7 @@ function personBody(c, S, P) {
       if (S.wavyHair) wavyHairFront(c, hx, hy, R, S.hairCol, hairDir, S.clipCol);
       else longHairFront(c, hx, hy, R, S.hairCol, hairDir, S.clipCol);
     }
+    if (S.hair === 'anime') animeHairFront(c, hx, hy, R, S.hairCol, hairDir, headTurn, S.hairTipCol, S.headPalette);
     if (S.headAcc) headPhones(c, hx, hy, R, S.headAcc, headTurn, S.headAccCol);
   };
   if (farPropLayer && (S.hair || S.headAcc)) {
