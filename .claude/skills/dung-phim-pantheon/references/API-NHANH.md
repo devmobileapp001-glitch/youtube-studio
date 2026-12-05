@@ -67,7 +67,7 @@
 - **Move Camera điện ảnh (5 kiểu chính — `CAMERA_MOVES`):**
   - `camPushIn(tx, ty, u, { fromZoom, toZoom, fromCx, fromCy, fromDof, toDof })` — Move dần lại gần nhân vật / phân cảnh (zoom-in mượt + tăng DOF).
   - `camPullBack(tx, ty, u, { fromZoom, toZoom, toCx, toCy, fromDof, toDof })` — Move dần ra xa thu nhỏ nhân vật, mở rộng bối cảnh & đám đông.
-  - `camOrbit(tx, ty, u, { turnFrom, turnTo, zoomFrom, zoomTo, bgParallax, fgParallax, arcY })` — Move vòng quanh nhân vật tạo chiều sâu 3D (trả về cả `turn`, `headTurn`, `bgShiftX`, `fgShiftX` để dùng cùng `camParallaxLayer(ctx, shiftX, shiftY, drawFn)`).
+  - `camOrbit(tx, ty, u, { turnFrom, turnTo, zoomFrom, zoomTo, bgParallax: 520, fgParallax: 340, arcY })` — Move vòng quanh nhân vật xoay đồng bộ **cả bối cảnh phía sau** (trả về `turn`, `headTurn`, `deltaTurn`, `bgShiftX`, `midShiftX`, `fgShiftX`, `vpShiftX`; dùng kèm `orbitLayerX(orb, depth)` và `camParallaxLayer` để dịch tường, cửa sổ, điểm tụ sàn `vpX`, quần chúng & tiền cảnh đúng vật lý 3D).
   - `camTrackPath(waypoints, u)` — Lia máy one-take mượt qua nhiều sự việc/điểm `[{ cx, cy, zoom, dofBgBlur }, ...]` trong cùng 1 bối cảnh không cắt cảnh.
   - `camFollow(tx, ty, { zoom, leadX, leadY })`, `camDolly(fromCam, toCam, u)`, `camFocusHead(hx, hy, R, { side, zoom })`, `camShake(frame, amp)`, `easeCinema(u)`.
 - **Chuyển cảnh điện ảnh không cắt cứng (`TRANSITION_TYPES`):**

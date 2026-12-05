@@ -197,17 +197,23 @@ function camPullBack(targetX, targetY, u, {
 }
 
 /**
- * 3. Orbit 2.5D vòng quanh nhân vật: tạo cảm giác máy quay lượn quanh nhân vật có chiều sâu 3D.
- * Trả về cả thông số camera (cx, cy, zoom, dofBgBlur) lẫn (turn, headTurn, bgShiftX, fgShiftX, back)
- * để dịch nền/tiền cảnh ngược chiều (parallax) và xoay góc nhân vật đồng bộ.
+ * 3. Orbit 2.5D vòng quanh nhân vật: tạo cảm giác máy quay lượn quanh nhân vật có chiều sâu 3D thật.
+ * Tự động đồng bộ chiều dịch chuyển của TOÀN BỘ bối cảnh phía sau (tường, cửa sổ, sàn 1 điểm tụ,
+ * quần chúng lớp giữa, vật tiền cảnh) và góc xoay nhân vật theo đúng vật lý quang học 3D.
+ *
+ * Quy ước chiều sâu `depth` trong `orbitLayerX(orb, depth)`:
+ *   depth = 0    → mặt phẳng nhân vật tâm quay (đứng yên ở tâm khung)
+ *   depth = 0.55 → lớp giữa phía sau (quần chúng, nội thất gần)
+ *   depth = 1.0  → hậu cảnh xa (tường, cửa sổ, cây cối, điểm tụ sàn vpX)
+ *   depth = -0.7 → tiền cảnh trước nhân vật (trụ cột, bóng người lướt qua)
  */
 function camOrbit(targetX, targetY, u, {
-  turnFrom = -0.55,
-  turnTo = 0.55,
+  turnFrom = 0.55,
+  turnTo = -0.55,
   zoomFrom = 1.38,
-  zoomTo = 1.48,
-  bgParallax = 140,
-  fgParallax = 240,
+  zoomTo = 1.50,
+  bgParallax = 520,
+  fgParallax = 340,
   arcY = 24,
   dofBgBlur = 2.6,
   back = false,
@@ -218,21 +224,43 @@ function camOrbit(targetX, targetY, u, {
   const k = easeCinema(u);
   const arc = Math.sin(k * Math.PI);
   const zoom = mix(zoomFrom, zoomTo, k) + arc * 0.05;
-  const rawCx = targetX + (k - 0.5) * 48;
+  const orbitDir = turnTo < turnFrom ? 1 : -1; // +1 = máy lượn trái → phải (hậu cảnh trượt sang trái)
+  const rawCx = targetX;
   const rawCy = targetY - arc * arcY;
   const pos = clamp ? clampCam(rawCx, rawCy, zoom, W, H) : { cx: rawCx, cy: rawCy };
   const turn = mix(turnFrom, turnTo, k);
-  const headTurn = mix(turnFrom, turnTo, clamp01(k * 1.08));
+  const headTurn = mix(turnFrom, turnTo, clamp01(k * 1.06));
+  const phase = (k - 0.5) * orbitDir;
+  const bgShiftX = -phase * bgParallax;
+  const midShiftX = -phase * bgParallax * 0.56;
+  const fgShiftX = phase * fgParallax;
+  const vpShiftX = -phase * bgParallax * 1.15;
+  const deltaTurn = turn - turnFrom;
   return {
     ...pos,
     zoom,
     dofBgBlur,
     turn,
     headTurn,
+    deltaTurn,
     back,
-    bgShiftX: -(k - 0.5) * bgParallax,
-    fgShiftX: (k - 0.5) * fgParallax,
+    bgShiftX,
+    midShiftX,
+    fgShiftX,
+    vpShiftX,
+    phase,
+    bgParallax,
+    fgParallax,
   };
+}
+
+/**
+ * Tính độ dịch ngang parallax cho mọi vật thể / quần chúng ở độ sâu `depth` khi dùng `camOrbit`.
+ * depth > 0: phía sau tâm quay (trượt theo hậu cảnh); depth < 0: phía trước tâm quay (trượt ngược chiều).
+ */
+function orbitLayerX(orb, depth = 1) {
+  if (!orb) return 0;
+  return depth >= 0 ? -(orb.phase ?? 0) * (orb.bgParallax ?? 520) * depth : -(orb.phase ?? 0) * (orb.fgParallax ?? 340) * depth;
 }
 
 /**
@@ -720,6 +748,7 @@ export {
   drawZoomTransition,
   easeCinema,
   evalTimeline,
+  orbitLayerX,
   renderTransition,
   walkZ,
 };
