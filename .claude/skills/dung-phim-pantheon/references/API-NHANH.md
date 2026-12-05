@@ -64,19 +64,26 @@
 
 ## 3. Máy quay Điện ảnh & Chuyển cảnh mượt (`cam2d.js`)
 - **Nguyên tắc:** Hạn chế cắt cảnh cứng! Trong cùng bối cảnh dùng **Move Camera liên tục**; khi đổi bối cảnh dùng **Chuyển cảnh điện ảnh** (`renderTransition`).
-- **Move Camera điện ảnh (7 kiểu chính — `CAMERA_MOVES`):**
+- **Move Camera điện ảnh (13 kiểu chính — `CAMERA_MOVES`):**
   - `camPushIn(tx, ty, u, { fromZoom, toZoom, fromCx, fromCy, fromDof, toDof })` — Move dần lại gần nhân vật / phân cảnh (zoom-in mượt + tăng DOF).
   - `camPullBack(tx, ty, u, { fromZoom, toZoom, toCx, toCy, fromDof, toDof })` — Move dần ra xa thu nhỏ nhân vật, mở rộng bối cảnh & đám đông.
   - `camSnapZoomIn(tx, ty, u, { fromZoom, toZoom, overshoot, shakeAmp })` — **Zoom nhanh kịch tính** (Crash Zoom-In `0.3–0.6s`, có nảy nhẹ + rung vi mô cho cảnh sốc / punchline / phát hiện bất ngờ).
   - `camSnapZoomOut(tx, ty, u, { fromZoom, toZoom, toCx, toCy, overshoot })` — **Scale mở rộng bối cảnh nhanh** (Snap Pull-Out `0.35–0.65s` hé lộ nhanh toàn cảnh / đám đông / cú twist).
   - `camOrbit(tx, ty, u, { turnFrom, turnTo, zoomFrom, zoomTo, bgParallax: 520, fgParallax: 340, arcY })` — Move vòng quanh nhân vật xoay đồng bộ **cả bối cảnh phía sau** (trả về `turn`, `headTurn`, `deltaTurn`, `bgShiftX`, `midShiftX`, `fgShiftX`, `vpShiftX`; dùng kèm `orbitLayerX(orb, depth)` và `camParallaxLayer` để dịch tường, cửa sổ, điểm tụ sàn `vpX`, quần chúng & tiền cảnh đúng vật lý 3D).
   - `camTrackPath(waypoints, u)` — Lia máy one-take mượt qua nhiều sự việc/điểm `[{ cx, cy, zoom, dofBgBlur }, ...]` trong cùng 1 bối cảnh không cắt cảnh.
-  - `camFollow(tx, ty, { zoom, leadX, leadY })`, `camDolly(fromCam, toCam, u)`, `camFocusHead(hx, hy, R, { side, zoom })`, `camShake(frame, amp)`, `easeCinema(u)`.
+  - `camVertigo(tx, ty, u, { subjectZoom, bgZoomFrom, bgZoomTo, fromDof, toDof })` — **Dolly Zoom / Vertigo** (nhân vật giữ nguyên cỡ `subjectCam`, hậu cảnh phóng to/thu nhỏ ngược chiều `bgCam` + `dofBgBlur`).
+  - `camCrane(cx, fromY, toY, u, { fromZoom, toZoom, bgParallaxY, fgParallaxY })` — **Crane Up/Down** (cẩu máy dọc từ trên cao xuống nhân vật hoặc bay lên cao mở rộng bối cảnh).
+  - `camRackFocus(u, { direction: 'fgToBg'|'bgToFg', maxBlur, zoomFrom, zoomTo })` — **Rack Focus** (chuyển tiêu cự mượt `fgBlur` ↔ `bgBlur` giữa tiền cảnh và hậu cảnh).
+  - `camOTSSlide(xA, xB, y, u, { zoom, bgParallax, fgParallax })` — **OTS Slide Glide** (trượt máy ngang mượt qua vai người tiền cảnh giữa 2 nhân vật đối thoại).
+  - `camPeekReveal(tx, ty, u, { dir, panSpan, zoomFrom, zoomTo, fgTravel })` — **Peek Reveal** (ló dần khỏi trụ cột/cửa tiền cảnh `fgCoverX` hé lộ nhân vật/sự việc).
+  - `camActionTrack(tx, ty, u, { hitU, hitWindow, baseZoom, impactZoom, hitDirX, shakeAmp })` — **Action Track + Hit-Stop** (bám tốc độ + khựng va chạm `hitStop` + bật zoom + rung định hướng).
+  - `camFollow(tx, ty, { zoom, leadX, leadY })`, `camDolly(fromCam, toCam, u)`, `camFocusHead(hx, hy, R, { side, zoom })`, `camShake(frame, amp)`, `easeCinema(u)`, `easeSnap(u)`.
 - **Chuyển cảnh điện ảnh không cắt cứng (`TRANSITION_TYPES`):**
-  - `renderTransition(ctx, W, H, type, drawFrom, drawTo, u, opts)` — `type`: `'swipe' | 'wipe' | 'zoom' | 'dissolve' | 'memory' | 'dream' | 'rewind'`.
+  - `renderTransition(ctx, W, H, type, drawFrom, drawTo, u, opts)` — `type`: `'swipe' | 'wipe' | 'zoom' | 'match' | 'dissolve' | 'memory' | 'dream' | 'rewind'`.
   - `drawSwipeTransition(ctx, W, H, drawFrom, drawTo, u, { dir: 'left'|'right'|'up'|'down', blurStrength })` — Vuốt hình ảnh sang 1 bên kèm vệt mờ tốc độ (Whip-Pan).
   - `drawForegroundWipe(ctx, W, H, drawFrom, drawTo, u, { dir, color, widthRatio })` — Vật tiền cảnh mờ (trụ cột, tường, bóng xe) lướt qua che điểm đổi cảnh.
   - `drawZoomTransition(ctx, W, H, drawFrom, drawTo, u, { focalX, focalY, peakZoom })` — Đẩy zoom xuyên tâm điểm hòa sang cảnh mới.
+  - `drawMatchTransition(ctx, W, H, drawFrom, drawTo, u, { dirX, dirY, travel })` — **Match-Action** nối khớp theo cùng hướng chuyển động giữa 2 bối cảnh.
   - `drawCrossDissolve(ctx, W, H, drawFrom, drawTo, u)` — Hòa tan mềm chuyển thời gian/cảm xúc.
   - **Hồi ức · Giấc mơ · Tua lui thời gian:**
     - `drawMemoryTransition(ctx, W, H, drawFrom, drawTo, u, { focalX, focalY })` — Tưởng nhớ/Flashback (push-in vào mắt/đầu + lóe vàng kem ấm).

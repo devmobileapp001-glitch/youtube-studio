@@ -36,6 +36,12 @@ const CAMERA_MOVES = [
   'orbit',       // Move vòng quanh nhân vật tạo chiều sâu 3D + parallax
   'trackPath',   // Lia máy liên tục theo diễn biến sự việc trong cùng 1 bối cảnh (one-take)
   'follow',      // Bám theo nhân vật đang di chuyển
+  'vertigo',     // Dolly Zoom / Vertigo (nhân vật giữ nguyên cỡ, hậu cảnh phóng to/thu nhỏ ngược chiều)
+  'crane',       // Cẩu máy lên cao / hạ từ trên xuống (Crane Up / Crane Down)
+  'rackFocus',   // Chuyển nét mượt từ tiền cảnh sang hậu cảnh hoặc ngược lại
+  'otsSlide',    // Trượt máy qua vai mượt giữa 2 nhân vật đối thoại
+  'peekReveal',  // Ló dần từ sau vật tiền cảnh (cột, cửa, vai) hé lộ nhân vật/sự việc
+  'actionTrack', // Bám hành động có quán tính + khựng đòn hit-stop & giật zoom va chạm
 ];
 
 const TRANSITION_TYPES = [
@@ -46,6 +52,7 @@ const TRANSITION_TYPES = [
   'memory',      // Hồi ức / tưởng nhớ (push-in nhẹ vào mắt/đầu + lóe sáng vàng kem ấm -> cảnh ký ức)
   'dream',       // Giấc mơ / tưởng tượng (gợn sóng sương mù tím-xanh bồng bềnh + halo mơ màng)
   'rewind',      // Tua lui thời gian (sọc quét tua ngược + kéo zoom nhẹ + ký hiệu ◀◀ rõ ràng)
+  'match',       // Match-Action nối khớp theo cùng hướng chuyển động sang cảnh mới
 ];
 
 // 3 tầng nhịp cắt cảnh đo từ u4.mp4 (giây/shot)
@@ -361,6 +368,195 @@ function camTrackPath(waypoints, u, { W = 1920, H = 1080, clamp = true } = {}) {
     zoom,
     dofBgBlur: mix(a.dofBgBlur ?? 0, b.dofBgBlur ?? 0, localU),
   };
+}
+
+/**
+ * 6. Dolly Zoom / Vertigo (Hiệu ứng chóng mặt Hitchcock):
+ * Nhân vật giữ nguyên cỡ ở tâm khung, trong khi hậu cảnh phóng to hoặc thu nhỏ ngược chiều + tăng DOF.
+ */
+function camVertigo(targetX, targetY, u, {
+  subjectZoom = 1.48,
+  bgZoomFrom = 1.0,
+  bgZoomTo = 1.65,
+  fromDof = 0.5,
+  toDof = 4.2,
+  W = 1920,
+  H = 1080,
+} = {}) {
+  const k = easeCinema(u);
+  const pos = clampCam(targetX, targetY, subjectZoom, W, H);
+  const bgZoom = mix(bgZoomFrom, bgZoomTo, k);
+  const bgPos = clampCam(targetX, targetY, bgZoom, W, H);
+  return {
+    subjectCam: { ...pos, zoom: subjectZoom },
+    bgCam: { ...bgPos, zoom: bgZoom },
+    dofBgBlur: mix(fromDof, toDof, k),
+    k,
+  };
+}
+
+/**
+ * 7. Crane Up / Crane Down: cẩu máy theo trục dọc từ trên cao hạ xuống nhân vật hoặc bay lên cao thu nhỏ bối cảnh.
+ */
+function camCrane(cx, fromY, toY, u, {
+  fromZoom = 1.55,
+  toZoom = 1.0,
+  bgParallaxY = 120,
+  fgParallaxY = 180,
+  W = 1920,
+  H = 1080,
+  clamp = true,
+} = {}) {
+  const k = easeCinema(u);
+  const zoom = mix(fromZoom, toZoom, k);
+  const rawCy = mix(fromY, toY, k);
+  const pos = clamp ? clampCam(cx, rawCy, zoom, W, H) : { cx, cy: rawCy };
+  return {
+    ...pos,
+    zoom,
+    bgShiftY: (k - 0.5) * bgParallaxY,
+    fgShiftY: -(k - 0.5) * fgParallaxY,
+  };
+}
+
+/**
+ * 8. Rack Focus: chuyển nét mượt từ tiền cảnh sang hậu cảnh ('fgToBg') hoặc ngược lại ('bgToFg').
+ */
+function camRackFocus(u, {
+  direction = 'fgToBg',
+  maxBlur = 7.0,
+  zoomFrom = 1.24,
+  zoomTo = 1.30,
+  cx = 960,
+  cy = 540,
+} = {}) {
+  const k = easeCinema(u);
+  const fgBlur = direction === 'fgToBg' ? mix(0, maxBlur, k) : mix(maxBlur, 0, k);
+  const bgBlur = direction === 'fgToBg' ? mix(maxBlur, 0, k) : mix(0, maxBlur, k);
+  return {
+    cx,
+    cy,
+    zoom: mix(zoomFrom, zoomTo, k),
+    fgBlur,
+    bgBlur,
+    k,
+  };
+}
+
+/**
+ * 9. OTS Slide Glide: trượt máy ngang mượt qua sau vai giữa 2 người đối thoại (xA ↔ xB) kèm parallax.
+ */
+function camOTSSlide(xA, xB, y, u, {
+  zoom = 1.44,
+  bgParallax = 190,
+  fgParallax = 320,
+  W = 1920,
+  H = 1080,
+} = {}) {
+  const k = easeCinema(u);
+  const rawCx = mix(xA, xB, k);
+  const pos = clampCam(rawCx, y, zoom, W, H);
+  return {
+    ...pos,
+    zoom,
+    bgShiftX: -(k - 0.5) * bgParallax,
+    fgShiftX: (k - 0.5) * fgParallax,
+    k,
+  };
+}
+
+/**
+ * 10. Reveal From Behind Object (Peek Reveal): ló dần từ sau vật tiền cảnh (cột/cửa/tường) để hé lộ cảnh.
+ */
+function camPeekReveal(targetX, targetY, u, {
+  dir = 'right',
+  panSpan = 260,
+  zoomFrom = 1.48,
+  zoomTo = 1.26,
+  fgTravel = 980,
+  W = 1920,
+  H = 1080,
+} = {}) {
+  const k = easeCinema(u);
+  const s = dir === 'right' ? 1 : -1;
+  const zoom = mix(zoomFrom, zoomTo, k);
+  const pos = clampCam(targetX - s * (1 - k) * panSpan * 0.45, targetY, zoom, W, H);
+  return {
+    ...pos,
+    zoom,
+    bgShiftX: -s * k * 90,
+    fgCoverX: s < 0 ? mix(W * 0.35, W + 240, k) : mix(W * 0.65 - fgTravel * 0.15, -fgTravel, k),
+    k,
+  };
+}
+
+/**
+ * 11. Action Track + Hit-Stop: bám hành động có quán tính, khựng nhẹ tại mốc va chạm `hitU` + bật zoom + rung định hướng.
+ */
+function camActionTrack(targetX, targetY, u, {
+  hitU = 0.52,
+  hitWindow = 0.14,
+  baseZoom = 1.24,
+  impactZoom = 1.62,
+  hitDirX = 1,
+  shakeAmp = 14,
+  W = 1920,
+  H = 1080,
+} = {}) {
+  const dist = Math.abs(u - hitU);
+  const hitStrength = dist < hitWindow ? Math.cos((dist / hitWindow) * Math.PI * 0.5) : 0;
+  const afterHit = clamp01((u - hitU) / Math.max(0.05, 1 - hitU));
+  const zoom = baseZoom + hitStrength * (impactZoom - baseZoom) + afterHit * 0.10;
+  const pos = clampCam(targetX + hitStrength * hitDirX * 26, targetY, zoom, W, H);
+  return {
+    ...pos,
+    zoom,
+    hitStop: dist < hitWindow * 0.35,
+    hitStrength,
+    shakeX: hitStrength * Math.sin(u * 95) * shakeAmp * hitDirX,
+    shakeY: hitStrength * Math.cos(u * 82) * shakeAmp * 0.55,
+  };
+}
+
+/**
+ * 12. Match-Action Transition: chuyển cảnh nối khớp theo cùng hướng chuyển động (dirX, dirY) kèm zoom nhẹ.
+ */
+function drawMatchTransition(ctx, W, H, drawFrom, drawTo, u, {
+  dirX = 1,
+  dirY = 0,
+  travel = 240,
+} = {}) {
+  const k = easeCinema(u);
+  const vel = Math.sin(clamp01(u) * Math.PI);
+  ctx.save();
+  if (drawFrom && k < 0.98) {
+    ctx.save();
+    ctx.globalAlpha = clamp01(1 - k * 1.15);
+    applyCamera(ctx, W, H, {
+      cx: W * 0.5 + dirX * k * travel,
+      cy: H * 0.5 + dirY * k * travel,
+      zoom: mix(1.0, 1.18, k),
+    });
+    drawFrom(ctx);
+    ctx.restore();
+  }
+  if (drawTo && k > 0.08) {
+    const k2 = clamp01((k - 0.08) / 0.92);
+    ctx.save();
+    ctx.globalAlpha = ease(k2);
+    applyCamera(ctx, W, H, {
+      cx: W * 0.5 - dirX * (1 - k2) * travel,
+      cy: H * 0.5 - dirY * (1 - k2) * travel,
+      zoom: mix(1.16, 1.0, easeCinema(k2)),
+    });
+    drawTo(ctx);
+    ctx.restore();
+  }
+  if (vel > 0.12) {
+    ctx.fillStyle = `rgba(255,250,240,${0.12 * vel})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+  ctx.restore();
 }
 
 /**
@@ -682,6 +878,7 @@ function renderTransition(ctx, W, H, type, drawFrom, drawTo, u, opts = {}) {
   if (type === 'memory') return drawMemoryTransition(ctx, W, H, drawFrom, drawTo, u, opts);
   if (type === 'dream') return drawDreamTransition(ctx, W, H, drawFrom, drawTo, u, opts);
   if (type === 'rewind') return drawRewindTransition(ctx, W, H, drawFrom, drawTo, u, opts);
+  if (type === 'match') return drawMatchTransition(ctx, W, H, drawFrom, drawTo, u, opts);
   return u < 0.5 ? drawFrom?.(ctx) : drawTo?.(ctx);
 }
 
@@ -798,21 +995,28 @@ export {
   TRANSITION_TYPES,
   applyCamera,
   buildShotTimeline,
+  camActionTrack,
+  camCrane,
   camDolly,
   camFocusHead,
   camFollow,
+  camOTSSlide,
   camOrbit,
   camParallaxLayer,
+  camPeekReveal,
   camPullBack,
   camPushIn,
+  camRackFocus,
   camShake,
   camSnapZoomIn,
   camSnapZoomOut,
   camTrackPath,
+  camVertigo,
   drawCrossDissolve,
   drawDreamTransition,
   drawForegroundWipe,
   drawLetterbox,
+  drawMatchTransition,
   drawMemoryGrade,
   drawMemoryTransition,
   drawPOVPhone,
