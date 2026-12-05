@@ -34,6 +34,9 @@ const TRANSITION_TYPES = [
   'wipe',        // Vật tiền cảnh (cột, tường, bóng xe) lướt qua che điểm đổi cảnh
   'zoom',        // Zoom-through đẩy xuyên vào tâm điểm rồi hòa mượt sang cảnh mới
   'dissolve',    // Hòa tan mềm (chuyển thời gian / cảm xúc)
+  'memory',      // Hồi ức / tưởng nhớ (push-in nhẹ vào mắt/đầu + lóe sáng vàng kem ấm -> cảnh ký ức)
+  'dream',       // Giấc mơ / tưởng tượng (gợn sóng sương mù tím-xanh bồng bềnh + halo mơ màng)
+  'rewind',      // Tua lui thời gian (sọc quét tua ngược + kéo zoom nhẹ + ký hiệu ◀◀ rõ ràng)
 ];
 
 // 3 tầng nhịp cắt cảnh đo từ u4.mp4 (giây/shot)
@@ -405,13 +408,181 @@ function drawCrossDissolve(ctx, W, H, drawFrom, drawTo, u) {
 }
 
 /**
- * Bộ điều phối chuyển cảnh thống nhất: type = 'swipe' | 'wipe' | 'zoom' | 'dissolve' | 'cut'.
+ * 5e. Chuyển cảnh Tưởng nhớ / Hồi ức (Flashback / Memory):
+ * Push-in nhẹ vào mắt/đầu nhân vật đang nhớ + lóe sáng vàng kem ấm rồi mở sang cảnh ký ức.
+ */
+function drawMemoryTransition(ctx, W, H, drawFrom, drawTo, u, {
+  focalX = W * 0.5,
+  focalY = H * 0.42,
+  flashCol = 'rgba(255, 244, 220, 0.88)',
+  gradeStrength = 0.85,
+} = {}) {
+  const k = easeCinema(u);
+  const peak = Math.sin(clamp01(u) * Math.PI);
+  ctx.save();
+  if (k < 0.52 && drawFrom) {
+    const k1 = clamp01(k / 0.52);
+    ctx.save();
+    applyCamera(ctx, W, H, { cx: mix(W * 0.5, focalX, k1 * 0.65), cy: mix(H * 0.5, focalY, k1 * 0.65), zoom: mix(1, 1.38, k1) });
+    drawFrom(ctx);
+    ctx.restore();
+  } else if (drawTo) {
+    const k2 = clamp01((k - 0.48) / 0.52);
+    ctx.save();
+    applyCamera(ctx, W, H, { cx: W * 0.5, cy: H * 0.5, zoom: mix(1.16, 1.0, easeCinema(k2)) });
+    drawTo(ctx);
+    ctx.restore();
+    drawMemoryGrade(ctx, W, H, 'memory', gradeStrength * ease(k2));
+  }
+  // Lóe sáng vàng kem ấm & viền sương mềm tại đỉnh chuyển cảnh
+  if (peak > 0.02) {
+    ctx.save();
+    ctx.globalAlpha = peak * peak;
+    ctx.fillStyle = flashCol;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/**
+ * 5f. Chuyển cảnh Giấc mơ / Tưởng tượng (Dream / Fantasy):
+ * Chuyển mượt bồng bềnh kèm sóng sương mù tím-xanh và vòng halo mơ màng để khán giả nhận ra ngay là giấc mơ.
+ */
+function drawDreamTransition(ctx, W, H, drawFrom, drawTo, u, {
+  gradeStrength = 0.85,
+} = {}) {
+  const k = easeCinema(u);
+  const wave = Math.sin(clamp01(u) * Math.PI);
+  const driftY = -wave * 18;
+  ctx.save();
+  if (drawFrom && k < 0.98) {
+    ctx.save();
+    ctx.globalAlpha = clamp01(1 - k);
+    applyCamera(ctx, W, H, { cx: W * 0.5, cy: H * 0.5 + driftY, zoom: mix(1, 1.12, k) });
+    drawFrom(ctx);
+    ctx.restore();
+  }
+  if (drawTo && k > 0.02) {
+    ctx.save();
+    ctx.globalAlpha = clamp01(k);
+    applyCamera(ctx, W, H, { cx: W * 0.5, cy: H * 0.5 - driftY * 0.6, zoom: mix(1.10, 1.0, k) });
+    drawTo(ctx);
+    ctx.restore();
+    drawMemoryGrade(ctx, W, H, 'dream', gradeStrength * k);
+  }
+  // Quầng sương mơ màng tím-xanh bồng bềnh quanh mép khung
+  if (wave > 0.02) {
+    const g = ctx.createRadialGradient(W * 0.5, H * 0.5, W * 0.16, W * 0.5, H * 0.5, W * 0.64);
+    g.addColorStop(0, `rgba(235, 225, 255, ${0.28 * wave})`);
+    g.addColorStop(0.6, `rgba(175, 160, 255, ${0.42 * wave})`);
+    g.addColorStop(1, `rgba(120, 180, 255, ${0.58 * wave})`);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  }
+  ctx.restore();
+}
+
+/**
+ * 5g. Chuyển cảnh Tua lui thời gian (Time Rewind):
+ * Kéo ngược khung hình nhẹ + sọc quét tua ngược + biểu tượng ◀◀ điện ảnh để người xem hiểu ngay đang quay về quá khứ.
+ */
+function drawRewindTransition(ctx, W, H, drawFrom, drawTo, u, {
+  showHud = true,
+  gradeStrength = 0.75,
+} = {}) {
+  const k = easeCinema(u);
+  const vel = Math.sin(clamp01(u) * Math.PI);
+  ctx.save();
+  // Kéo giật ngược nhẹ theo trục ngang + zoom-out/in tạo cảm giác tua băng
+  const jitterX = Math.sin(u * 42) * 14 * vel;
+  if (k < 0.5 && drawFrom) {
+    ctx.save();
+    applyCamera(ctx, W, H, { cx: W * 0.5 + jitterX, cy: H * 0.5, zoom: mix(1.0, 0.94, vel) });
+    drawFrom(ctx);
+    ctx.restore();
+  } else if (drawTo) {
+    ctx.save();
+    applyCamera(ctx, W, H, { cx: W * 0.5 - jitterX * 0.6, cy: H * 0.5, zoom: mix(0.95, 1.0, clamp01((k - 0.5) * 2)) });
+    drawTo(ctx);
+    ctx.restore();
+    drawMemoryGrade(ctx, W, H, 'past', gradeStrength * clamp01((k - 0.5) * 2));
+  }
+  // Vệt quét ngang & dải nhiễu tua ngược điện ảnh
+  if (vel > 0.05) {
+    ctx.save();
+    ctx.fillStyle = `rgba(110, 200, 255, ${0.14 * vel})`;
+    ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < 9; i++) {
+      const sy = ((i * 137 + u * 900) % H);
+      const sh = 6 + (i % 3) * 8;
+      ctx.fillStyle = i % 2 === 0 ? `rgba(220, 245, 255, ${0.26 * vel})` : `rgba(25, 35, 65, ${0.22 * vel})`;
+      ctx.fillRect(0, sy, W, sh);
+    }
+    if (showHud) {
+      ctx.fillStyle = `rgba(240, 248, 255, ${0.88 * vel})`;
+      ctx.font = '700 34px Fredoka, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('◀◀ REWIND', 72, 108);
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/**
+ * Lớp màu nhận diện duy trì trong suốt phân cảnh Hồi ức ('memory'), Giấc mơ ('dream') hoặc Quá khứ ('past')
+ * để khán giả luôn phân biệt rõ với thực tại cho tới khi chuyển cảnh quay lại.
+ */
+function drawMemoryGrade(ctx, W, H, mode = 'memory', strength = 1) {
+  const s = clamp01(strength);
+  if (s <= 0.01) return;
+  ctx.save();
+  if (mode === 'memory') {
+    // Tông vàng hổ phách ấm + viền tối mềm hoài niệm
+    ctx.fillStyle = `rgba(238, 198, 138, ${0.14 * s})`;
+    ctx.fillRect(0, 0, W, H);
+    const v = ctx.createRadialGradient(W * 0.5, H * 0.5, W * 0.28, W * 0.5, H * 0.5, W * 0.66);
+    v.addColorStop(0, 'rgba(0,0,0,0)');
+    v.addColorStop(0.72, `rgba(62, 42, 22, ${0.18 * s})`);
+    v.addColorStop(1, `rgba(38, 24, 12, ${0.46 * s})`);
+    ctx.fillStyle = v;
+    ctx.fillRect(0, 0, W, H);
+  } else if (mode === 'dream') {
+    // Tông sương tím-xanh pastel mơ màng + viền sáng mờ ảo
+    ctx.fillStyle = `rgba(170, 150, 248, ${0.11 * s})`;
+    ctx.fillRect(0, 0, W, H);
+    const v = ctx.createRadialGradient(W * 0.5, H * 0.5, W * 0.26, W * 0.5, H * 0.5, W * 0.66);
+    v.addColorStop(0, 'rgba(255,255,255,0)');
+    v.addColorStop(0.72, `rgba(195, 185, 255, ${0.18 * s})`);
+    v.addColorStop(1, `rgba(225, 232, 255, ${0.42 * s})`);
+    ctx.fillStyle = v;
+    ctx.fillRect(0, 0, W, H);
+  } else if (mode === 'past') {
+    // Tông phim quá khứ hơi lạnh-dịu + viền vignette tinh tế
+    ctx.fillStyle = `rgba(120, 165, 210, ${0.10 * s})`;
+    ctx.fillRect(0, 0, W, H);
+    const v = ctx.createRadialGradient(W * 0.5, H * 0.5, W * 0.30, W * 0.5, H * 0.5, W * 0.66);
+    v.addColorStop(0, 'rgba(0,0,0,0)');
+    v.addColorStop(1, `rgba(14, 20, 38, ${0.42 * s})`);
+    ctx.fillStyle = v;
+    ctx.fillRect(0, 0, W, H);
+  }
+  ctx.restore();
+}
+
+/**
+ * Bộ điều phối chuyển cảnh thống nhất:
+ * type = 'swipe' | 'wipe' | 'zoom' | 'dissolve' | 'memory' | 'dream' | 'rewind' | 'cut'.
  */
 function renderTransition(ctx, W, H, type, drawFrom, drawTo, u, opts = {}) {
   if (type === 'swipe') return drawSwipeTransition(ctx, W, H, drawFrom, drawTo, u, opts);
   if (type === 'wipe') return drawForegroundWipe(ctx, W, H, drawFrom, drawTo, u, opts);
   if (type === 'zoom') return drawZoomTransition(ctx, W, H, drawFrom, drawTo, u, opts);
   if (type === 'dissolve') return drawCrossDissolve(ctx, W, H, drawFrom, drawTo, u);
+  if (type === 'memory') return drawMemoryTransition(ctx, W, H, drawFrom, drawTo, u, opts);
+  if (type === 'dream') return drawDreamTransition(ctx, W, H, drawFrom, drawTo, u, opts);
+  if (type === 'rewind') return drawRewindTransition(ctx, W, H, drawFrom, drawTo, u, opts);
   return u < 0.5 ? drawFrom?.(ctx) : drawTo?.(ctx);
 }
 
@@ -538,9 +709,13 @@ export {
   camShake,
   camTrackPath,
   drawCrossDissolve,
+  drawDreamTransition,
   drawForegroundWipe,
   drawLetterbox,
+  drawMemoryGrade,
+  drawMemoryTransition,
   drawPOVPhone,
+  drawRewindTransition,
   drawSwipeTransition,
   drawZoomTransition,
   easeCinema,

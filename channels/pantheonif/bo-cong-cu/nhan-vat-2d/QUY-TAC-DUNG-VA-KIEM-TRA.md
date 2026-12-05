@@ -109,7 +109,7 @@ Trước khi chốt một phân cảnh hay chuyển sang cảnh kế tiếp, **b
 - [ ] Góc quay & hướng nhìn hợp lý qua từng cú cắt, tuyệt đối không ngược hướng nhìn giữa các nhân vật.
 - [ ] Không cắt/xuyên vật thể (bàn, ghế, giường, tường, xe…); mọi tư thế ngồi đạt chuẩn `sitPose`/`sitFit`/`drawSeated` (cả góc trước, ngang và góc sau `back: true`).
 - [ ] Mọi hiệu ứng & hiện tượng (lửa, ánh sáng, gió, phép thuật, siêu năng lực, sấm sét…) đều được vẽ thuần code động sắc nét, hắt sáng đẹp và bắt mắt — **tuyệt đối không dùng ảnh tĩnh**.
-- [ ] **Quay phim điện ảnh — Hạn chế cắt cảnh cứng (`cam2d.js`):** Trong cùng một bối cảnh ưu tiên move máy liên tục (`camPushIn`, `camPullBack`, `camOrbit` + `camParallaxLayer`, `camTrackPath`, `camFollow`) theo diễn biến; khi chuyển bối cảnh ưu tiên chuyển cảnh mượt (`drawSwipeTransition`, `drawForegroundWipe`, `drawZoomTransition`, `drawCrossDissolve`).
+- [ ] **Quay phim điện ảnh — Hạn chế cắt cảnh cứng (`cam2d.js`):** Trong cùng một bối cảnh ưu tiên move máy liên tục (`camPushIn`, `camPullBack`, `camOrbit` + `camParallaxLayer`, `camTrackPath`, `camFollow`) theo diễn biến; khi chuyển bối cảnh ưu tiên chuyển cảnh mượt (`drawSwipeTransition`, `drawForegroundWipe`, `drawZoomTransition`, `drawCrossDissolve`); riêng đoạn **tưởng nhớ / giấc mơ / tua lui thời gian** bắt buộc dùng `drawMemoryTransition` / `drawDreamTransition` / `drawRewindTransition` kèm `drawMemoryGrade` để người xem nhận biết ngay.
 - [ ] Toàn bộ nhân vật, bối cảnh, tương tác đúng 100% skill và component đã duyệt.
 
 

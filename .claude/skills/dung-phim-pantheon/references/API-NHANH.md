@@ -71,11 +71,16 @@
   - `camTrackPath(waypoints, u)` — Lia máy one-take mượt qua nhiều sự việc/điểm `[{ cx, cy, zoom, dofBgBlur }, ...]` trong cùng 1 bối cảnh không cắt cảnh.
   - `camFollow(tx, ty, { zoom, leadX, leadY })`, `camDolly(fromCam, toCam, u)`, `camFocusHead(hx, hy, R, { side, zoom })`, `camShake(frame, amp)`, `easeCinema(u)`.
 - **Chuyển cảnh điện ảnh không cắt cứng (`TRANSITION_TYPES`):**
-  - `renderTransition(ctx, W, H, type, drawFrom, drawTo, u, opts)` — `type`: `'swipe' | 'wipe' | 'zoom' | 'dissolve'`.
+  - `renderTransition(ctx, W, H, type, drawFrom, drawTo, u, opts)` — `type`: `'swipe' | 'wipe' | 'zoom' | 'dissolve' | 'memory' | 'dream' | 'rewind'`.
   - `drawSwipeTransition(ctx, W, H, drawFrom, drawTo, u, { dir: 'left'|'right'|'up'|'down', blurStrength })` — Vuốt hình ảnh sang 1 bên kèm vệt mờ tốc độ (Whip-Pan).
   - `drawForegroundWipe(ctx, W, H, drawFrom, drawTo, u, { dir, color, widthRatio })` — Vật tiền cảnh mờ (trụ cột, tường, bóng xe) lướt qua che điểm đổi cảnh.
   - `drawZoomTransition(ctx, W, H, drawFrom, drawTo, u, { focalX, focalY, peakZoom })` — Đẩy zoom xuyên tâm điểm hòa sang cảnh mới.
   - `drawCrossDissolve(ctx, W, H, drawFrom, drawTo, u)` — Hòa tan mềm chuyển thời gian/cảm xúc.
+  - **Hồi ức · Giấc mơ · Tua lui thời gian:**
+    - `drawMemoryTransition(ctx, W, H, drawFrom, drawTo, u, { focalX, focalY })` — Tưởng nhớ/Flashback (push-in vào mắt/đầu + lóe vàng kem ấm).
+    - `drawDreamTransition(ctx, W, H, drawFrom, drawTo, u)` — Giấc mơ/Tưởng tượng (trôi bồng bềnh + sương tím-xanh mơ màng).
+    - `drawRewindTransition(ctx, W, H, drawFrom, drawTo, u, { showHud: true })` — Tua lui thời gian (kéo ngược + sọc quét + `◀◀ REWIND`).
+    - `drawMemoryGrade(ctx, W, H, 'memory'|'dream'|'past', strength)` — Giữ tông màu & viền nhận diện xuyên suốt đoạn hồi ức/giấc mơ/quá khứ.
 - **Tiện ích khác:** `PACING`, `SHOT_PRESETS` (9 góc), `applyCamera(ctx, W, H, cam)`, `buildShotTimeline(beats, fps)`, `evalTimeline(tl, frame)`, `walkZ(zFrom, zTo, u, opts)`, `drawLetterbox(ctx, W, H, barH)`, `drawPOVPhone(ctx, W, H, drawScreenFn)`.
 
 ---
