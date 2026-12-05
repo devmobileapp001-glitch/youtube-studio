@@ -101,3 +101,7 @@ Dự án đang làm duy nhất của PantheonIF. Clip Muse thuộc project 79.
 - 2026-12-05: **strongest-cute-crush** (*What If Your Cute Crush Was Secretly the Strongest Girl Alive?*) · Viết xong trọn bộ kịch bản v1 theo Twist A (11:30, 12 nhịp qua **10 địa điểm khác nhau**, leo thang khối lượng `650 → 4,000 lbs`, PASS 20/20 & Cổng chống nhạt 6/6, đạt Cờ chặn `(d)`): `hop-dong.md`, `script.md`, `script-vi.md`, `review.md` · `videos/strongest-cute-crush/`. Chờ người dùng đọc duyệt.
 
 - 2026-12-05: **Chốt trọn bộ 3 dự án kịch bản ngày 05/12** (`bully-sister-likes-you`, `transfer-student-likes-you`, `strongest-cute-crush`): cả 3 đều đã đạt **PASS 20/20 & Cổng chống nhạt 6/6** (mỗi kịch bản 11:30, 10 địa điểm riêng biệt) và lưu chính thức vào `kenh.md`, `videos/log.md` và `INDEX.md`.
+
+- 2026-12-05: **crush-parents-away** (*What If Your Crush Invited You Over While Her Parents Were Away?*) · Viết xong trọn bộ kịch bản v1 theo đúng cốt truyện người dùng (Cleo sợ ma gọi Bo qua xem phim ngủ sofa, 3 pha ma đe dọa, sáng bố mẹ về Bo trốn tủ áo/ban công/sân sau, cú lật Tanner giả ma + kết lửng bóng ma thật): **11:30, 10 địa điểm, PASS 20/20 & 6/6** · `videos/crush-parents-away/`. Chờ người dùng đọc duyệt.
+
+- 2026-12-05: **crush-parents-away** · Người dùng **ĐÃ DUYỆT & CHỐT LƯU** thành dự án riêng (`videos/crush-parents-away/`): 11:30, 10 địa điểm, PASS 20/20 & 6/6; chuẩn bị commit và đẩy GitHub.

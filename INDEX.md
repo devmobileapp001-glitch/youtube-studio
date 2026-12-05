@@ -1256,3 +1256,9 @@ Mỗi file dữ liệu mới được thêm 1 dòng ở đây. Tìm ở đây tr
 | 2026-12-05 | dự án kịch bản mới | channels/pantheonif/videos/strongest-cute-crush/ | PantheonIF, strongest-cute-crush, Bo, Cleo, Tanner, 10-dia-diem, comedy-romance, PASS | Trọn bộ kịch bản 11:30 (script.md + script-vi.md + review.md PASS 20/20 & 6/6) qua 10 địa điểm cho "What If Your Cute Crush Was Secretly the Strongest Girl Alive?" |
 
 | 2026-12-05 | chốt dự án (bộ 3) | channels/pantheonif/videos/bully-sister-likes-you/, channels/pantheonif/videos/transfer-student-likes-you/, channels/pantheonif/videos/strongest-cute-crush/ | PantheonIF, đã-duyệt, chốt, 10-dia-diem | Chốt lưu chính thức cả 3 dự án kịch bản ngày 05/12 (mỗi dự án 11:30, 10 địa điểm, PASS 20/20 & 6/6) vào kenh.md và log.md |
+
+| 2026-12-05 | brief & hợp đồng | channels/pantheonif/videos/crush-parents-away/hop-dong.md | PantheonIF, crush-parents-away, Bo, Cleo, Tanner, hop-dong | Hợp đồng + Location Arc 10 địa điểm + 3 phương án Twist cho "What If Your Crush Invited You Over While Her Parents Were Away?"; chờ người dùng chọn |
+
+| 2026-12-05 | kịch bản hoàn chỉnh | channels/pantheonif/videos/crush-parents-away/script.md, script-vi.md, review.md | PantheonIF, crush-parents-away, Bo, Cleo, Tanner, horror-comedy, 10-dia-diem, PASS | Kịch bản 11:30 (10 địa điểm, PASS 20/20 & 6/6) theo cốt truyện Cleo sợ ma gọi Bo qua xem phim ngủ sofa, ma hù dọa, sáng bố mẹ về Bo trốn lúng túng & cú lật Tanner + bóng ma thật |
+
+| 2026-12-05 | chốt dự án | channels/pantheonif/videos/crush-parents-away/ | PantheonIF, crush-parents-away, đã-duyệt, chốt | Người dùng duyệt và chốt lưu chính thức dự án crush-parents-away (11:30, 10 địa điểm, PASS 20/20 & 6/6) vào kenh.md và log.md |
