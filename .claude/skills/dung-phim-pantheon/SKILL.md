@@ -15,9 +15,12 @@ description: Dựng phim hoạt hình 2D trông như 3D cho kênh PantheonIF b�
 ## 1. Quy trình 5 bước (Không lỗi · Không lệch Skill)
 
 1. **Tra API & chọn component sẵn có:** Mở [API-NHANH.md](references/API-NHANH.md) → chọn sẵn nhân vật (`BO`, `CLEO`, `DIVERSE_CAST`), bối cảnh (`env/*.js`, `component-25d`), máy quay (`cam2d.js`) và động tác (`anim8`, `pickDir8`, `drawSeated`). **Cấm tự vẽ chắp vá bên ngoài** nếu component đã có.
-2. **Dựng cảnh theo luật Show, Don't Tell (4–5 nhịp) & Nhịp cắt nhanh:**
+2. **Dựng cảnh theo luật Show, Don't Tell (4–5 nhịp) & Quay phim Điện ảnh (Hạn chế cắt cảnh cứng):**
    - Mọi sự cố/hành động cụ thể phải dựng đủ chuỗi: *Thiết lập (`1.0–1.5s`) → Chạm vật/người (`0.8–1.4s`) → Tác động vật lý đổi trạng thái bối cảnh (`0.6–1.2s`) → Phản ứng 2 người (`1.2–1.8s`) → Quần chúng (`1.0–1.5s`)*.
-   - Nhịp cắt mục tiêu **`1.8–2.8s/shot`** (cao trào **`0.5–1.1s/shot`**), luôn luân phiên Scale `Wide (H 85–117)` ↔ `Medium (H 130–162, trần tối đa ~30% khung / 324px)` ↔ `Close-up (H 210–290 + cameraDOF)`.
+   - **Ưu tiên Move Camera điện ảnh thay cho cắt cảnh cứng (`cam2d.js`):**
+     - **Trong cùng 1 bối cảnh:** Hạn chế cắt cảnh nhảy góc; thay bằng move máy mượt liên tục: **Push-In** (`camPushIn` — tiến dần lại gần nhân vật/chi tiết), **Pull-Back** (`camPullBack` — lùi dần mở rộng bối cảnh), **Orbit 2.5D** (`camOrbit` + `camParallaxLayer` — lượn vòng quanh nhân vật tạo chiều sâu 3D), **One-Take Track** (`camTrackPath` / `camFollow` — lia máy theo diễn biến từ sự việc A sang sự việc B).
+     - **Khi đổi địa điểm/phân cảnh lớn:** Hạn chế hard-cut khô; ưu tiên chuyển cảnh điện ảnh qua `renderTransition`: **Vuốt cảnh Whip-Pan** (`drawSwipeTransition`), **Vật tiền cảnh lướt qua** (`drawForegroundWipe`), **Zoom-Through** (`drawZoomTransition`), hoặc **Cross-Dissolve** (`drawCrossDissolve`).
+   - Luôn luân phiên Scale `Wide (H 85–117)` ↔ `Medium (H 130–162, trần tối đa ~30% khung / 324px)` ↔ `Close-up (H 210–290 + cameraDOF)`.
    - Thuần code Canvas/Remotion: **CẤM Google Flow/Veo**, **CẤM dùng ảnh tĩnh (PNG/JPEG)** cho hiệu ứng/hiện tượng (lửa, sáng, gió, phép thuật, siêu năng lực, sấm sét…).
 3. **Chạy script kiểm tra tĩnh trước khi render:**
    ```bash
@@ -53,7 +56,7 @@ Mọi phân cảnh **PHẢI PASS 7/7** trên ảnh kiểm tra tĩnh trước khi
    - Mọi cảnh ngồi bắt buộc dùng `sitPose` + `sitFit` + `drawSeated` (khóa đáy hông khít `seatY`, giày chạm `groundY`, tách đúng lớp ghế/bàn/tay ở cả góc trước, ngang và `back: true`).
 5. **Bám sát 100% Skill & Component có sẵn:** Gọi trực tiếp từ `char2d.js` / `cam2d.js` / `component-25d`, không tự vẽ đè phá chuẩn Bo/Cleo, không biến dạng `perspective`/`dutch` làm mờ ảnh.
 6. **Hiệu ứng & Hiện tượng vẽ code vector động — CẤM ảnh tĩnh:** Lửa, ánh sáng, gió, phép thuật, siêu năng lực, sấm sét, khói, tia lửa phải vẽ thuần Canvas vector động theo `t` (lõi sáng + bloom `screen`/`lighter` + hạt + hắt ánh sáng màu lên `crispRim` nhân vật/nền xung quanh).
-7. **Nhân vật luôn chuyển động linh hoạt, tự nhiên — HẠN CHẾ TỐI ĐA đứng yên chờ thoại dẫn chuyện:** Kể cả khi chạy voice-over dẫn chuyện, nhân vật vẫn phải có chuyển động chủ động (đổi cử chỉ tay, bước dịch, xoay đầu/liếc mắt, tương tác đạo cụ/bối cảnh, đổi biểu cảm kèm `breathe`/`blinkWave`). Nếu đoạn dẫn dài → chia chuỗi hành động hoặc cắt góc máy theo mạch kể.
+7. **Nhân vật luôn chuyển động linh hoạt & Chuyển cảnh bằng Move Camera điện ảnh:** Kể cả khi chạy voice-over dẫn chuyện, nhân vật phải luôn có chuyển động chủ động (đổi cử chỉ, bước dịch, xoay đầu/liếc mắt, tương tác đạo cụ kèm `breathe`/`blinkWave`). Đồng thời hạn chế cắt cảnh cứng liên tục — ưu tiên `camPushIn`, `camPullBack`, `camOrbit`, `camTrackPath` trong cùng bối cảnh và `drawSwipeTransition` / `drawForegroundWipe` / `drawZoomTransition` khi chuyển bối cảnh.
 
 ---
 

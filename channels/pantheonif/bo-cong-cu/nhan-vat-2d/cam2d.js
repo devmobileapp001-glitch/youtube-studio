@@ -6,7 +6,35 @@ const ease = (u) => {
   u = clamp01(u);
   return u * u * (3 - 2 * u);
 };
+// Đường cong tăng/giảm tốc điện ảnh (mượt như Steadicam / ray dolly)
+const easeCinema = (u) => {
+  u = clamp01(u);
+  return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+};
 const mix = (a, b, u) => a + (b - a) * u;
+const clampCam = (cx, cy, zoom, W = 1920, H = 1080) => {
+  const halfW = (W * 0.5) / Math.max(1, zoom);
+  const halfH = (H * 0.5) / Math.max(1, zoom);
+  return {
+    cx: Math.max(halfW, Math.min(W - halfW, cx)),
+    cy: Math.max(halfH, Math.min(H - halfH, cy)),
+  };
+};
+
+const CAMERA_MOVES = [
+  'pushIn',      // Move dần lại gần nhân vật / chi tiết (zoom-in mượt)
+  'pullBack',    // Move dần ra xa mở rộng bối cảnh & đám đông
+  'orbit',       // Move vòng quanh nhân vật tạo chiều sâu 3D + parallax
+  'trackPath',   // Lia máy liên tục theo diễn biến sự việc trong cùng 1 bối cảnh (one-take)
+  'follow',      // Bám theo nhân vật đang di chuyển
+];
+
+const TRANSITION_TYPES = [
+  'swipe',       // Vuốt hình ảnh (whip-pan / slide) sang trái/phải/lên/xuống kèm vệt mờ tốc độ
+  'wipe',        // Vật tiền cảnh (cột, tường, bóng xe) lướt qua che điểm đổi cảnh
+  'zoom',        // Zoom-through đẩy xuyên vào tâm điểm rồi hòa mượt sang cảnh mới
+  'dissolve',    // Hòa tan mềm (chuyển thời gian / cảm xúc)
+];
 
 // 3 tầng nhịp cắt cảnh đo từ u4.mp4 (giây/shot)
 const PACING = {
@@ -122,6 +150,272 @@ function camShake(frame, amp = 6, speed = 1.9) {
 }
 
 /**
+ * 1. Push-In / Dolly-In điện ảnh: move dần lại gần nhân vật hoặc phân cảnh (như zoom-in mượt).
+ */
+function camPushIn(targetX, targetY, u, {
+  fromZoom = 1.0,
+  toZoom = 1.72,
+  fromCx = 960,
+  fromCy = 540,
+  fromDof = 0,
+  toDof = 4.0,
+  W = 1920,
+  H = 1080,
+  clamp = true,
+} = {}) {
+  const k = easeCinema(u);
+  const zoom = mix(fromZoom, toZoom, k);
+  const rawCx = mix(fromCx, targetX, k);
+  const rawCy = mix(fromCy, targetY, k);
+  const pos = clamp ? clampCam(rawCx, rawCy, zoom, W, H) : { cx: rawCx, cy: rawCy };
+  return { ...pos, zoom, dofBgBlur: mix(fromDof, toDof, k) };
+}
+
+/**
+ * 2. Pull-Back / Dolly-Out điện ảnh: move dần ra xa nhân vật, thu nhỏ nhân vật và mở rộng bối cảnh.
+ */
+function camPullBack(targetX, targetY, u, {
+  fromZoom = 1.72,
+  toZoom = 1.0,
+  toCx = 960,
+  toCy = 540,
+  fromDof = 4.0,
+  toDof = 0,
+  W = 1920,
+  H = 1080,
+  clamp = true,
+} = {}) {
+  const k = easeCinema(u);
+  const zoom = mix(fromZoom, toZoom, k);
+  const rawCx = mix(targetX, toCx, k);
+  const rawCy = mix(targetY, toCy, k);
+  const pos = clamp ? clampCam(rawCx, rawCy, zoom, W, H) : { cx: rawCx, cy: rawCy };
+  return { ...pos, zoom, dofBgBlur: mix(fromDof, toDof, k) };
+}
+
+/**
+ * 3. Orbit 2.5D vòng quanh nhân vật: tạo cảm giác máy quay lượn quanh nhân vật có chiều sâu 3D.
+ * Trả về cả thông số camera (cx, cy, zoom, dofBgBlur) lẫn (turn, headTurn, bgShiftX, fgShiftX, back)
+ * để dịch nền/tiền cảnh ngược chiều (parallax) và xoay góc nhân vật đồng bộ.
+ */
+function camOrbit(targetX, targetY, u, {
+  turnFrom = -0.55,
+  turnTo = 0.55,
+  zoomFrom = 1.38,
+  zoomTo = 1.48,
+  bgParallax = 140,
+  fgParallax = 240,
+  arcY = 24,
+  dofBgBlur = 2.6,
+  back = false,
+  W = 1920,
+  H = 1080,
+  clamp = true,
+} = {}) {
+  const k = easeCinema(u);
+  const arc = Math.sin(k * Math.PI);
+  const zoom = mix(zoomFrom, zoomTo, k) + arc * 0.05;
+  const rawCx = targetX + (k - 0.5) * 48;
+  const rawCy = targetY - arc * arcY;
+  const pos = clamp ? clampCam(rawCx, rawCy, zoom, W, H) : { cx: rawCx, cy: rawCy };
+  const turn = mix(turnFrom, turnTo, k);
+  const headTurn = mix(turnFrom, turnTo, clamp01(k * 1.08));
+  return {
+    ...pos,
+    zoom,
+    dofBgBlur,
+    turn,
+    headTurn,
+    back,
+    bgShiftX: -(k - 0.5) * bgParallax,
+    fgShiftX: (k - 0.5) * fgParallax,
+  };
+}
+
+/**
+ * 4. Track-Path One-Take: lia máy mượt liên tục qua nhiều điểm/sự việc trong cùng 1 bối cảnh không cắt cảnh.
+ * waypoints: [{ cx, cy, zoom?, dofBgBlur? }, ...]
+ */
+function camTrackPath(waypoints, u, { W = 1920, H = 1080, clamp = true } = {}) {
+  if (!waypoints || !waypoints.length) return { cx: W * 0.5, cy: H * 0.5, zoom: 1, dofBgBlur: 0 };
+  if (waypoints.length === 1) {
+    const p = waypoints[0];
+    const z = p.zoom ?? 1;
+    const pos = clamp ? clampCam(p.cx ?? W * 0.5, p.cy ?? H * 0.5, z, W, H) : { cx: p.cx ?? W * 0.5, cy: p.cy ?? H * 0.5 };
+    return { ...pos, zoom: z, dofBgBlur: p.dofBgBlur ?? 0 };
+  }
+  const segCount = waypoints.length - 1;
+  const scaled = clamp01(u) * segCount;
+  const idx = Math.min(segCount - 1, Math.floor(scaled));
+  const localU = easeCinema(scaled - idx);
+  const a = waypoints[idx];
+  const b = waypoints[idx + 1];
+  const zoom = mix(a.zoom ?? 1, b.zoom ?? 1, localU);
+  const rawCx = mix(a.cx ?? W * 0.5, b.cx ?? W * 0.5, localU);
+  const rawCy = mix(a.cy ?? H * 0.5, b.cy ?? H * 0.5, localU);
+  const pos = clamp ? clampCam(rawCx, rawCy, zoom, W, H) : { cx: rawCx, cy: rawCy };
+  return {
+    ...pos,
+    zoom,
+    dofBgBlur: mix(a.dofBgBlur ?? 0, b.dofBgBlur ?? 0, localU),
+  };
+}
+
+/**
+ * Helper vẽ lớp nền hoặc tiền cảnh có dịch chuyển parallax (dùng cùng camOrbit / camTrackPath).
+ */
+function camParallaxLayer(ctx, shiftX = 0, shiftY = 0, drawFn) {
+  ctx.save();
+  ctx.translate(shiftX, shiftY);
+  if (drawFn) drawFn(ctx);
+  ctx.restore();
+}
+
+/**
+ * 5a. Chuyển cảnh Vuốt hình (Whip-Pan / Swipe Slide): vuốt cảnh A sang 1 bên rồi kéo cảnh B vào mượt kèm vệt mờ tốc độ.
+ */
+function drawSwipeTransition(ctx, W, H, drawFrom, drawTo, u, { dir = 'left', blurStrength = 1.0 } = {}) {
+  const k = easeCinema(u);
+  const vel = Math.sin(clamp01(u) * Math.PI);
+  const horiz = dir === 'left' || dir === 'right';
+  const sign = (dir === 'left' || dir === 'up') ? -1 : 1;
+  const span = horiz ? W : H;
+  const offA = sign * k * span;
+  const offB = offA - sign * span;
+
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+  ctx.save();
+  ctx.translate(horiz ? offA : 0, horiz ? 0 : offA);
+  if (drawFrom) drawFrom(ctx);
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(horiz ? offB : 0, horiz ? 0 : offB);
+  if (drawTo) drawTo(ctx);
+  ctx.restore();
+
+  // Vệt mờ tốc độ điện ảnh ở mép nối khi vuốt nhanh
+  if (vel > 0.08 && blurStrength > 0) {
+    const seam = horiz ? (sign < 0 ? W + offA : offA) : (sign < 0 ? H + offA : offA);
+    const band = 110 * vel * blurStrength;
+    const grad = horiz
+      ? ctx.createLinearGradient(seam - band, 0, seam + band, 0)
+      : ctx.createLinearGradient(0, seam - band, 0, seam + band);
+    grad.addColorStop(0, 'rgba(18,20,34,0)');
+    grad.addColorStop(0.5, `rgba(18,20,34,${0.48 * vel * blurStrength})`);
+    grad.addColorStop(1, 'rgba(18,20,34,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+  }
+  ctx.restore();
+}
+
+/**
+ * 5b. Chuyển cảnh Foreground Wipe: vật tiền cảnh mờ (trụ cột, mép tường, bóng xe) lướt qua che điểm đổi cảnh.
+ */
+function drawForegroundWipe(ctx, W, H, drawFrom, drawTo, u, {
+  dir = 'left',
+  color = '#12131d',
+  widthRatio = 0.28,
+  softEdge = 54,
+} = {}) {
+  const k = easeCinema(u);
+  const barW = W * widthRatio;
+  const totalSpan = W + barW + softEdge * 2;
+  const x = dir === 'left' ? W + softEdge - k * totalSpan : -barW - softEdge + k * totalSpan;
+  const mid = x + barW * 0.5;
+
+  ctx.save();
+  // Bên đã lướt qua vẽ cảnh B, bên chưa lướt qua vẽ cảnh A
+  ctx.save();
+  ctx.beginPath();
+  if (dir === 'left') ctx.rect(0, 0, Math.max(0, mid), H);
+  else ctx.rect(Math.min(W, mid), 0, Math.max(0, W - mid), H);
+  ctx.clip();
+  if (drawFrom) drawFrom(ctx);
+  ctx.restore();
+
+  ctx.save();
+  ctx.beginPath();
+  if (dir === 'left') ctx.rect(Math.max(0, mid), 0, Math.max(0, W - mid), H);
+  else ctx.rect(0, 0, Math.max(0, mid), H);
+  ctx.clip();
+  if (drawTo) drawTo(ctx);
+  ctx.restore();
+
+  // Trụ/vật tiền cảnh mờ lướt qua mép nối
+  const g = ctx.createLinearGradient(x - softEdge, 0, x + barW + softEdge, 0);
+  g.addColorStop(0, 'rgba(12,13,22,0)');
+  g.addColorStop(0.22, color);
+  g.addColorStop(0.78, color);
+  g.addColorStop(1, 'rgba(12,13,22,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(x - softEdge, 0, barW + softEdge * 2, H);
+  ctx.restore();
+}
+
+/**
+ * 5c. Chuyển cảnh Zoom-Through: đẩy zoom nhanh vào tâm điểm cảnh A rồi hòa mượt sang cảnh B.
+ */
+function drawZoomTransition(ctx, W, H, drawFrom, drawTo, u, {
+  focalX = W * 0.5,
+  focalY = H * 0.5,
+  peakZoom = 2.1,
+} = {}) {
+  const k = easeCinema(u);
+  ctx.save();
+  if (k < 0.99 && drawFrom) {
+    ctx.save();
+    ctx.globalAlpha = clamp01(1 - Math.max(0, (k - 0.35) / 0.55));
+    applyCamera(ctx, W, H, { cx: mix(W * 0.5, focalX, k), cy: mix(H * 0.5, focalY, k), zoom: mix(1, peakZoom, k) });
+    drawFrom(ctx);
+    ctx.restore();
+  }
+  if (k > 0.25 && drawTo) {
+    const k2 = clamp01((k - 0.25) / 0.75);
+    ctx.save();
+    ctx.globalAlpha = ease(k2);
+    applyCamera(ctx, W, H, { cx: W * 0.5, cy: H * 0.5, zoom: mix(1.28, 1.0, easeCinema(k2)) });
+    drawTo(ctx);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/**
+ * 5d. Chuyển cảnh Cross-Dissolve mềm (nhảy thời gian hoặc chuyển nhịp cảm xúc).
+ */
+function drawCrossDissolve(ctx, W, H, drawFrom, drawTo, u) {
+  const k = easeCinema(u);
+  ctx.save();
+  if (drawFrom) {
+    ctx.save();
+    ctx.globalAlpha = 1 - k;
+    drawFrom(ctx);
+    ctx.restore();
+  }
+  if (drawTo) {
+    ctx.save();
+    ctx.globalAlpha = k;
+    drawTo(ctx);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/**
+ * Bộ điều phối chuyển cảnh thống nhất: type = 'swipe' | 'wipe' | 'zoom' | 'dissolve' | 'cut'.
+ */
+function renderTransition(ctx, W, H, type, drawFrom, drawTo, u, opts = {}) {
+  if (type === 'swipe') return drawSwipeTransition(ctx, W, H, drawFrom, drawTo, u, opts);
+  if (type === 'wipe') return drawForegroundWipe(ctx, W, H, drawFrom, drawTo, u, opts);
+  if (type === 'zoom') return drawZoomTransition(ctx, W, H, drawFrom, drawTo, u, opts);
+  if (type === 'dissolve') return drawCrossDissolve(ctx, W, H, drawFrom, drawTo, u);
+  return u < 0.5 ? drawFrom?.(ctx) : drawTo?.(ctx);
+}
+
+/**
  * Xây timeline cắt cảnh từ danh sách beats:
  * beats: [{ id?, type: 'wide'|'medium'|'ots'|'closeThird'|'pov'|'topdown', dur?: number, pacing?: 'burst'|'dialogue'|'establish', ... }]
  */
@@ -228,16 +522,29 @@ function drawPOVPhone(ctx, W, H, drawScreenFn, {
 }
 
 export {
+  CAMERA_MOVES,
   PACING,
   SHOT_PRESETS,
+  TRANSITION_TYPES,
   applyCamera,
   buildShotTimeline,
   camDolly,
   camFocusHead,
   camFollow,
+  camOrbit,
+  camParallaxLayer,
+  camPullBack,
+  camPushIn,
   camShake,
+  camTrackPath,
+  drawCrossDissolve,
+  drawForegroundWipe,
   drawLetterbox,
   drawPOVPhone,
+  drawSwipeTransition,
+  drawZoomTransition,
+  easeCinema,
   evalTimeline,
+  renderTransition,
   walkZ,
 };

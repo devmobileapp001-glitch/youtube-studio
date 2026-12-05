@@ -62,13 +62,21 @@
 
 ---
 
-## 3. Máy quay & Dựng nhịp (`cam2d.js`)
-- `PACING`: nhịp cắt chuẩn (`1.8–2.8s/shot`, cao trào `0.5–1.1s/shot`).
-- `SHOT_PRESETS`: 9 góc chuẩn (`wide`, `medium`, `ots`, `closeThird`, `pov`, `topdown`, `back`, `zApproach`, `lowAngle`).
-- `applyCamera(ctx, cam, W, H)`, `camDolly(...)`, `camFollow(...)`, `camFocusHead(...)`, `camShake(...)`.
-- `buildShotTimeline(shots)`, `evalTimeline(tl, t)` → tự động tính shot hiện tại & local time `lt`.
-- `walkZ(t, z0, z1, ...)` → di chuyển trục Z 3D mượt.
-- `drawLetterbox(ctx, W, H, barH)`, `drawPOVPhone(ctx, W, H, drawScreenFn)`.
+## 3. Máy quay Điện ảnh & Chuyển cảnh mượt (`cam2d.js`)
+- **Nguyên tắc:** Hạn chế cắt cảnh cứng! Trong cùng bối cảnh dùng **Move Camera liên tục**; khi đổi bối cảnh dùng **Chuyển cảnh điện ảnh** (`renderTransition`).
+- **Move Camera điện ảnh (5 kiểu chính — `CAMERA_MOVES`):**
+  - `camPushIn(tx, ty, u, { fromZoom, toZoom, fromCx, fromCy, fromDof, toDof })` — Move dần lại gần nhân vật / phân cảnh (zoom-in mượt + tăng DOF).
+  - `camPullBack(tx, ty, u, { fromZoom, toZoom, toCx, toCy, fromDof, toDof })` — Move dần ra xa thu nhỏ nhân vật, mở rộng bối cảnh & đám đông.
+  - `camOrbit(tx, ty, u, { turnFrom, turnTo, zoomFrom, zoomTo, bgParallax, fgParallax, arcY })` — Move vòng quanh nhân vật tạo chiều sâu 3D (trả về cả `turn`, `headTurn`, `bgShiftX`, `fgShiftX` để dùng cùng `camParallaxLayer(ctx, shiftX, shiftY, drawFn)`).
+  - `camTrackPath(waypoints, u)` — Lia máy one-take mượt qua nhiều sự việc/điểm `[{ cx, cy, zoom, dofBgBlur }, ...]` trong cùng 1 bối cảnh không cắt cảnh.
+  - `camFollow(tx, ty, { zoom, leadX, leadY })`, `camDolly(fromCam, toCam, u)`, `camFocusHead(hx, hy, R, { side, zoom })`, `camShake(frame, amp)`, `easeCinema(u)`.
+- **Chuyển cảnh điện ảnh không cắt cứng (`TRANSITION_TYPES`):**
+  - `renderTransition(ctx, W, H, type, drawFrom, drawTo, u, opts)` — `type`: `'swipe' | 'wipe' | 'zoom' | 'dissolve'`.
+  - `drawSwipeTransition(ctx, W, H, drawFrom, drawTo, u, { dir: 'left'|'right'|'up'|'down', blurStrength })` — Vuốt hình ảnh sang 1 bên kèm vệt mờ tốc độ (Whip-Pan).
+  - `drawForegroundWipe(ctx, W, H, drawFrom, drawTo, u, { dir, color, widthRatio })` — Vật tiền cảnh mờ (trụ cột, tường, bóng xe) lướt qua che điểm đổi cảnh.
+  - `drawZoomTransition(ctx, W, H, drawFrom, drawTo, u, { focalX, focalY, peakZoom })` — Đẩy zoom xuyên tâm điểm hòa sang cảnh mới.
+  - `drawCrossDissolve(ctx, W, H, drawFrom, drawTo, u)` — Hòa tan mềm chuyển thời gian/cảm xúc.
+- **Tiện ích khác:** `PACING`, `SHOT_PRESETS` (9 góc), `applyCamera(ctx, W, H, cam)`, `buildShotTimeline(beats, fps)`, `evalTimeline(tl, frame)`, `walkZ(zFrom, zTo, u, opts)`, `drawLetterbox(ctx, W, H, barH)`, `drawPOVPhone(ctx, W, H, drawScreenFn)`.
 
 ---
 
