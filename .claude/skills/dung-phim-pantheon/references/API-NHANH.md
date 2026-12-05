@@ -32,7 +32,13 @@
 ### Dàn nhân vật đã chốt (`presets/cast.js`)
 - **Nhân vật chính (CẤM tự ý đổi màu/tóc/áo):**
   - `BO` *(chốt 05/12)*: da kem nâu sáng `#f8ebde→#e2c7b0→#b8957a`, `faceInk: '#2d2124'`, tóc `hair: 'anime'` xanh đêm `#253b68`, cổ ngắn gọn, áo varsity `#2a2933` + tay kem + sọc cam + chữ `B` ở mặt ngực trước.
-  - `CLEO` *(chốt 29/11, nhỏ hơn Bo ~5%)*: da trắng ngà, tóc sóng dài nâu + kẹp hoa, cardigan hồng trễ vai + váy xếp ly `drawSkirt`. Biến thể: `CLEO_EVENING`, `CLEO_OUTFITS.straight`, `CLEO_OUTFITS.vNeck`.
+  - `CLEO` *(chốt 29/11, nhỏ hơn Bo ~5%)*: da trắng ngà, tóc sóng dài nâu + kẹp hoa, cardigan hồng trễ vai + váy xếp ly `drawSkirt`. Biến thể váy dạ hội: `CLEO_EVENING`, `CLEO_OUTFITS.straight`, `CLEO_OUTFITS.vNeck`.
+  - **Biến thể Cleo đội mũ len trắng 3D (`knitBeanieHat`, chốt 05/12 — đủ 360°):**
+    - `CLEO_BEANIE` (`CLEO_OUTFITS.beanie`): mũ len trắng + cardigan hồng & váy navy gốc.
+    - `CLEO_MATCHA` (`CLEO_OUTFITS.matcha`): mũ len trắng + áo xanh bơ pastel `#8db49c` + váy nâu caramel `#8e5d44`.
+    - `CLEO_SKY` (`CLEO_OUTFITS.sky`): mũ len trắng + áo xanh thiên thanh `#8ab4d8` + váy xám than `#4b5568`.
+    - `CLEO_BERRY` (`CLEO_OUTFITS.berry`): mũ len trắng + áo kem sữa `#efe2d0` + váy đỏ burgundy `#8f3147`.
+    - `CLEO_LAVENDER` (`CLEO_OUTFITS.lavender`): mũ len trắng + áo tím oải hương `#b69cd6` + váy xanh denim `#405b82`.
 - **Vai phụ & quần chúng:** `MAX`, `TANNER`, `AGENT`, `PILOT`, `GROUND_CREW`, `DAD`, `GRANDMA`, `BUSKER`, `COMMUTER`, `TRAVELER`, `VENDOR`, `KID`, `TEE_ORANGE`, `TEE_TEAL`, `TEE_PURPLE_GYM`, `TEE_GREY_GYM`, `MOM_APRON`.
 - **Trộn quần chúng:** `DIVERSE_CAST` (mảng đa dạng sẵn), `withShortSleeve(preset, opts)`.
 

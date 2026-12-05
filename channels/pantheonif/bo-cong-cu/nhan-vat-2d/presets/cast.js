@@ -53,7 +53,7 @@ const MAX = { torso: '#5fa35a', torsoDark: '#3f7d42', sleeve: '#5fa35a', cuff: '
   deco: OUTFIT_DECO.hoodie({ cordCol: '#f3ecdf', pocketCol: 'rgba(0,0,0,.14)', hoodCol: '#3f7d42' }) };
 const TANNER = { torso: '#34495e', torsoDark: '#253546', sleeve: '#ece6da', cuff: '#dcd5c7', ribbedCuff: true, pants: '#22303c', pantsDark: '#18222c', pantsLight: '#55687c', shoe: '#ece6da', soleCol: '#c6c1ba', shoeStyle: 'side', collar: '#ece6da', hair: 'cap', hairCol: '#d64040', tw: .78, torH: 1.12, legL: 1.42, stance: .22, hipW: .15, legs: 'knee',
   deco: OUTFIT_DECO.vest({ shirtCol: '#ece6da', vestDark: 'rgba(0,0,0,.2)' }) };
-const CLEO = { torso: CLEO_CARDIGAN, torsoDark: '#c27d93', sleeve: CLEO_CARDIGAN, cuff: '#f6ead8', pants: '#f7f1f2', pantsDark: '#e0d9e3', pantsLight: '#fffaf9', shoe: '#8e2a3c', soleCol: '#5e1a27', shoeH: .145, collar: '#ede4e6', hair: 'long', hairCol: '#5a3326', clipCol: '#ff9ec0', lash: true, sizeScale: .95, tw: .55, sleeveW: .175, torH: .98, legL: 1.45, hipGap: .115, thighW: .115,
+const CLEO = { torso: CLEO_CARDIGAN, torsoDark: '#c27d93', sleeve: CLEO_CARDIGAN, cuff: '#f6ead8', pants: '#f7f1f2', pantsDark: '#e0d9e3', pantsLight: '#fffaf9', shoe: '#8e2a3c', soleCol: '#5e1a27', shoeH: .145, collar: '#ede4e6', hair: 'long', hairCol: '#5a3326', clipCol: '#ff9ec0', cuteBeanie: '#f6d6e2', lash: true, sizeScale: .95, tw: .55, sleeveW: .175, torH: .98, legL: 1.45, hipGap: .115, thighW: .115,
   headPalette: CLEO_HEAD, headScale: .82, headLift: .075, collarRing: false, faceInk: '#443747', wavyHair: true, chestFit: .064, chestLift: .04,
   softArm: true, handStyle: { size: .18, near: '#faf6f5', far: '#ece6ed', crease: '#c5becc' },
   legShade: {
@@ -115,11 +115,69 @@ function cleoNeckline(shape, color, shade, accent) {
     });
   };
 }
+function makeCleoBeanie({ topCol, topDark, beltCol, btnCol, cuffCol, skirtTop, skirtBot, pleatCol, shoeCol, soleCol, hatCol = '#f6f4f2' }) {
+  const makeSkirtOpts = (opts) => ({
+    ...(opts || {}),
+    pleatCol,
+    fill: (ctx, lx, rx, wy, by) => {
+      const g = ctx.createLinearGradient(lx, wy, rx, by);
+      g.addColorStop(0, skirtTop);
+      g.addColorStop(1, skirtBot);
+      return g;
+    },
+  });
+  return {
+    ...CLEO,
+    hat: 'beanie',
+    hatCol,
+    torso: topCol,
+    torsoDark: topDark,
+    sleeve: topCol,
+    cuff: cuffCol,
+    shoe: shoeCol,
+    soleCol,
+    torsoWidth: ({ tw = .55 }) => tw,
+    deco: (c, cx, top, hip, tw, H, f, _traceTorso, legs, opts) => {
+      if (!opts?.back) {
+        c.fillStyle = btnCol;
+        for (let k = 1; k < 4; k++) { ell(c, cx + f * .03 * H, top + .18 * H + k * .16 * H, .022 * H, .022 * H); c.fill(); }
+      }
+      c.fillStyle = beltCol; c.fillRect(cx - tw / 2, hip - .2 * H, tw, .05 * H);
+      drawSkirt(c, cx, hip, tw, H, f, legs, makeSkirtOpts(opts));
+    },
+    backDeco: (c, cx, _top, hip, tw, H, f, _traceTorso, legs, opts) => {
+      c.fillStyle = beltCol; c.fillRect(cx - tw / 2, hip - .2 * H, tw, .05 * H);
+      drawSkirt(c, cx, hip, tw, H, f, legs, makeSkirtOpts(opts));
+    },
+  };
+}
+const CLEO_BEANIE = { ...CLEO, hat: 'beanie', hatCol: '#f6f4f2' };
+const CLEO_MATCHA = makeCleoBeanie({
+  topCol: '#8db49c', topDark: '#668c76', beltCol: '#5a7e68', btnCol: '#fff7eb', cuffCol: '#f6efe4',
+  skirtTop: '#8e5d44', skirtBot: '#613b29', pleatCol: '#45271a', shoeCol: '#583424', soleCol: '#361e14',
+});
+const CLEO_SKY = makeCleoBeanie({
+  topCol: '#8ab4d8', topDark: '#618cb3', beltCol: '#527ba1', btnCol: '#ffffff', cuffCol: '#f2f6fa',
+  skirtTop: '#4b5568', skirtBot: '#2f3747', pleatCol: '#1f2532', shoeCol: '#2e394e', soleCol: '#1c2330',
+});
+const CLEO_BERRY = makeCleoBeanie({
+  topCol: '#efe2d0', topDark: '#d2bea6', beltCol: '#bfa78b', btnCol: '#8a5a42', cuffCol: '#fbf6ef',
+  skirtTop: '#8f3147', skirtBot: '#611b2c', pleatCol: '#42101c', shoeCol: '#6f2134', soleCol: '#46121f',
+});
+const CLEO_LAVENDER = makeCleoBeanie({
+  topCol: '#b69cd6', topDark: '#8d74ad', beltCol: '#7c639c', btnCol: '#fff9fd', cuffCol: '#f5effa',
+  skirtTop: '#405b82', skirtBot: '#283e5e', pleatCol: '#1a2b44', shoeCol: '#4c365e', soleCol: '#2e1f3b',
+});
 const CLEO_OUTFITS = {
   straight: {...CLEO_EVENING, torso: '#292536', torsoDark: '#1b1927',
     deco: cleoNeckline('straight', '#302b3f', '#221f31', '#9b829b')},
   vNeck: {...CLEO_EVENING, torso: '#4c586a', torsoDark: '#303949',
-    deco: cleoNeckline('v', '#55667a', '#363d55', '#a2b5d0')}
+    deco: cleoNeckline('v', '#55667a', '#363d55', '#a2b5d0')},
+  beanie: CLEO_BEANIE,
+  matcha: CLEO_MATCHA,
+  sky: CLEO_SKY,
+  berry: CLEO_BERRY,
+  lavender: CLEO_LAVENDER,
 };
 
 // ───────── DÀN NHÂN VẬT MỞ RỘNG (tổng hợp & đa dạng hoá từ videomau2.mp4) ─────────
@@ -242,4 +300,4 @@ const MOM_APRON = {
 
 const DIVERSE_CAST = { AGENT, PILOT, GROUND_CREW, DAD, GRANDMA, BUSKER, COMMUTER, TRAVELER, VENDOR, KID, TEE_ORANGE, TEE_TEAL, TEE_PURPLE_GYM, TEE_GREY_GYM, MOM_APRON };
 
-export { BO, MAX, TANNER, CLEO, CLEO_EVENING, CLEO_OUTFITS, AGENT, PILOT, GROUND_CREW, DAD, GRANDMA, BUSKER, COMMUTER, TRAVELER, VENDOR, KID, TEE_ORANGE, TEE_TEAL, TEE_PURPLE_GYM, TEE_GREY_GYM, MOM_APRON, withShortSleeve, DIVERSE_CAST };
+export { BO, MAX, TANNER, CLEO, CLEO_BEANIE, CLEO_MATCHA, CLEO_SKY, CLEO_BERRY, CLEO_LAVENDER, CLEO_EVENING, CLEO_OUTFITS, AGENT, PILOT, GROUND_CREW, DAD, GRANDMA, BUSKER, COMMUTER, TRAVELER, VENDOR, KID, TEE_ORANGE, TEE_TEAL, TEE_PURPLE_GYM, TEE_GREY_GYM, MOM_APRON, withShortSleeve, DIVERSE_CAST };

@@ -1,7 +1,7 @@
 import { W, H, mkC, LIGHT, crescent, castOn, rr, ell, traceTaper, taperFn, shadeHex, mixHex, clamp01, ease, mix } from './canvas.js';
 import { FIST_SILH, FIST_LINES, FIST_INDEX, FIST_WRIST_CX, openHand } from '../parts/hands.js';
 import { resolveTurn, legGeom, drawLeg } from '../parts/legs.js';
-import { DARK_HEAD, headBall, face, sweat, longHairBack, wavyHairBack, wavyHairFront, longHairFront, afro, bobHair, bunHair, partedHair, puffsHair, beanieHat, headPhones, neckPhones, drawBackViewHair, animeHairBack, animeHairFront } from '../parts/head.js';
+import { DARK_HEAD, headBall, face, sweat, longHairBack, wavyHairBack, wavyHairFront, longHairFront, afro, bobHair, bunHair, partedHair, puffsHair, beanieHat, cuteBeanie, knitBeanieHat, headPhones, neckPhones, drawBackViewHair, animeHairBack, animeHairFront } from '../parts/head.js';
 import { torsoDetails, CLEO_CARDIGAN } from '../parts/outfits.js';
 function person(c, S, P) {
   const G = legGeom(S, P);
@@ -540,7 +540,11 @@ function personBody(c, S, P) {
   const faceYaw = hasTurn ? ((P.look ?? .58) * headTurn + (P.gaze ?? 0)) : ((P.look ?? 0) * f);
   if (!headBack) face(c, hx, hy, R, { look: faceYaw, down: P.down || 0, expr: P.expr, blink: P.blink || 0, mouthOpen: P.mouthOpen, lash: S.lash, ink: S.faceInk, lid: S.headPalette?.[1], glasses: S.glasses, glassesCol: S.glassesCol, glassesChain: S.glassesChain, facialHair: S.facialHair, facialHairCol: S.facialHairCol });
   const drawFrontHair = c => {
-    if (headBack) { drawBackViewHair(c, S, hx, hy, R, H, hairDir, headTurn); return; }
+    if (headBack) {
+      drawBackViewHair(c, S, hx, hy, R, H, hairDir, headTurn);
+      if (S.cuteBeanie && S.hat !== 'beanie') cuteBeanie(c, hx, hy, R, S.cuteBeanie, hairDir, true);
+      return;
+    }
     if (S.hair === 'afro') afro(c, hx, hy - .05 * H, R, S.hairCol, false);
     if (S.hair === 'cap') {
       const capG = c.createLinearGradient(hx - R, hy - R, hx + R, hy);
@@ -559,10 +563,12 @@ function personBody(c, S, P) {
     if (S.hair === 'parted') partedHair(c, hx, hy, R, S.hairCol, hairDir, S.hairStreak);
     if (S.hair === 'puffs') puffsHair(c, hx, hy, R, S.hairCol, false);
     if (S.hair === 'long') {
-      if (S.wavyHair) wavyHairFront(c, hx, hy, R, S.hairCol, hairDir, S.clipCol);
-      else longHairFront(c, hx, hy, R, S.hairCol, hairDir, S.clipCol);
+      if (S.wavyHair) wavyHairFront(c, hx, hy, R, S.hairCol, hairDir, S.hat === 'beanie' ? null : S.clipCol);
+      else longHairFront(c, hx, hy, R, S.hairCol, hairDir, S.hat === 'beanie' ? null : S.clipCol);
     }
     if (S.hair === 'anime') animeHairFront(c, hx, hy, R, S.hairCol, hairDir, headTurn, S.hairTipCol, S.headPalette);
+    if (S.cuteBeanie && S.hat !== 'beanie') cuteBeanie(c, hx, hy, R, S.cuteBeanie, hairDir, false);
+    if (S.hat === 'beanie') knitBeanieHat(c, hx, hy, R, S.hatCol ?? '#f6f4f2', headTurn, false, { clipCol: S.clipCol, hairDir });
     if (S.headAcc) headPhones(c, hx, hy, R, S.headAcc, headTurn, S.headAccCol);
   };
   if (farPropLayer && (S.hair || S.headAcc)) {

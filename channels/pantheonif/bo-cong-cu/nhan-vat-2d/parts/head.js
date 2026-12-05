@@ -620,7 +620,7 @@ function drawBackViewHair(c, S, hx, hy, R, H, f, headTurn) {
         c.stroke();
       }
       c.restore();
-      if (S.clipCol) {
+      if (S.clipCol && S.hat !== 'beanie') {
         const ccx = hx + f * R * .66, ccy = hy - R * .72;
         for (let pt = 0; pt < 5; pt++) {
           const a = pt / 5 * Math.PI * 2 - Math.PI / 2;
@@ -635,6 +635,9 @@ function drawBackViewHair(c, S, hx, hy, R, H, f, headTurn) {
     }
   } else if (hair === 'anime') {
     animeHairBackView(c, hx, hy, R, col, f, headTurn, S.hairTipCol);
+  }
+  if (S.hat === 'beanie') {
+    knitBeanieHat(c, hx, hy, R, S.hatCol ?? '#f6f4f2', headTurn, true);
   }
   if (S.headAcc === 'earbud') {
     if (Math.abs(headTurn) > .28) {
@@ -953,4 +956,285 @@ function animeHairBackView(c, x, y, R, col = '#253a66', f = 1, headTurn = 0) {
   c.restore();
 }
 
-export { DARK_HEAD, CLEO_HEAD, headBall, face, sweat, longHairBack, wavyHairBack, wavyHairFront, longHairFront, afro, bobHair, bunHair, partedHair, puffsHair, beanieHat, headPhones, neckPhones, drawBackViewHair, animeHairBack, animeHairFront, animeHairBackView };
+// Mũ len nhỏ cute đội hơi xéo qua 1 bên đầu (dùng cho Cleo, hỗ trợ đủ 360° cả mặt trước & quay lưng)
+function cuteBeanie(c, x, y, R, col = '#f6d6e2', f = 1, back = false) {
+  const side = back ? -f : f;
+  c.save();
+  // Đặt lệch sang một bên đỉnh đầu & nghiêng xéo ~22°
+  c.translate(x + side * R * .34, y - R * .92);
+  c.rotate(side * .38);
+
+  const w = R * .62, h = R * .48;
+  // Bóng tiếp xúc mềm giữa mũ và tóc
+  c.fillStyle = 'rgba(40,22,28,.18)';
+  ell(c, 0, h * .28, w * .92, h * .22); c.fill();
+
+  // Thân mũ len nồi phồng tròn
+  const dome = new Path2D();
+  dome.moveTo(-w * .86, h * .18);
+  dome.bezierCurveTo(-w * .98, -h * .65, -w * .45, -h * 1.12, 0, -h * 1.12);
+  dome.bezierCurveTo(w * .45, -h * 1.12, w * .98, -h * .65, w * .86, h * .18);
+  dome.closePath();
+  const g = c.createLinearGradient(-w * .6, -h, w * .6, h * .3);
+  g.addColorStop(0, shadeHex(col, .18));
+  g.addColorStop(.52, col);
+  g.addColorStop(1, shadeHex(col, -.22));
+  c.fillStyle = g;
+  c.fill(dome);
+
+  // Gân đan len mềm theo chiều dọc mũ
+  c.save();
+  c.clip(dome);
+  c.strokeStyle = shadeHex(col, -.18);
+  c.globalAlpha = .42;
+  c.lineWidth = Math.max(1, R * .032);
+  c.lineCap = 'round';
+  for (const k of [-.52, -.26, 0, .26, .52]) {
+    c.beginPath();
+    c.moveTo(k * w * .25, -h * 1.05);
+    c.quadraticCurveTo(k * w * 1.15, -h * .42, k * w * 1.12, h * .20);
+    c.stroke();
+  }
+  // Điểm sáng mềm đỉnh mũ
+  c.globalAlpha = .34;
+  c.fillStyle = '#fff9fc';
+  ell(c, -w * .24, -h * .64, w * .28, h * .16, -.28); c.fill();
+  c.restore();
+
+  // Viền bo len gập ôm đầu
+  const bandCol = shadeHex(col, -.08);
+  c.fillStyle = bandCol;
+  rr(c, -w * .92, h * .02, w * 1.84, h * .34, h * .17); c.fill();
+  c.strokeStyle = shadeHex(col, -.26);
+  c.globalAlpha = .45;
+  c.lineWidth = Math.max(1, R * .025);
+  for (let i = -3; i <= 3; i++) {
+    const bx = i * w * .24;
+    c.beginPath(); c.moveTo(bx, h * .06); c.lineTo(bx, h * .32); c.stroke();
+  }
+  c.globalAlpha = 1;
+
+  // Cục bông pom-pom nhỏ tròn xoe trên đỉnh chóp
+  const py = -h * 1.18, pr = R * .19;
+  c.fillStyle = shadeHex(col, -.12);
+  ell(c, 0, py + pr * .12, pr * 1.02, pr * .96); c.fill();
+  c.fillStyle = '#fff7fa';
+  ell(c, -pr * .08, py - pr * .04, pr * .92, pr * .88); c.fill();
+  c.fillStyle = '#ffffff';
+  ell(c, -pr * .28, py - pr * .24, pr * .34, pr * .26, -.3); c.fill();
+
+  c.restore();
+}
+
+// ── MŨ LEN POM-POM ĐAN GÂN 3D (chuẩn mẫu Cleo đội mũ len trắng, đủ 360°) ──
+function knitBeanieHat(c, x, y, R, col = '#f6f4f2', headTurn = 0, back = false, { clipCol = null, hairDir = 1 } = {}) {
+  const ht = Math.max(-1, Math.min(1, headTurn || 0));
+  const hatScaleX = back ? .76 : .84;
+  const hatScaleY = .50;
+  const dir = (back ? -1 : 1) * (hairDir || 1);
+  // Mặt trước nghiêng thuận theo độ dốc wavyHairFront; mặt sau khớp đúng vòm dome của drawBackViewHair
+  const tiltAng = back ? .07 : -dir * .09;
+  const ribDark = shadeHex(col, -.36);
+  const ribSoft = shadeHex(col, -.26);
+  const rimLine = shadeHex(col, -.32);
+  c.save();
+  c.translate(x + (back ? R * .02 : dir * R * .02), y - R * (back ? 1.07 : 1.14));
+  c.rotate(tiltAng);
+  c.scale(R * hatScaleX, R * hatScaleY);
+
+  const shiftX = -ht * .08;
+  const pomX = shiftX * 1.15;
+  const pomY = -1.66;
+  const pomR = .38;
+
+  // 1. Cục bông Pom-Pom xù mềm trên đỉnh mũ (bù tỉ lệ X/Y để luôn tròn đều)
+  c.save();
+  c.translate(pomX, pomY);
+  c.scale(hatScaleY / hatScaleX, 1);
+  c.translate(-pomX, -pomY);
+  c.save(); c.globalAlpha = .24; c.fillStyle = ribDark;
+  ell(c, pomX, pomY + pomR * .82, pomR * .82, pomR * .24); c.fill(); c.restore();
+  c.lineCap = 'round';
+  for (let i = 0; i < 36; i++) {
+    const a = (i / 36) * Math.PI * 2;
+    const len = pomR * (.96 + (i % 3) * .08);
+    const ex = pomX + Math.cos(a) * len;
+    const ey = pomY + Math.sin(a) * len * .94;
+    c.strokeStyle = i % 2 === 0 ? '#ffffff' : shadeHex(col, -.08);
+    c.lineWidth = .056;
+    c.beginPath();
+    c.moveTo(pomX + Math.cos(a) * pomR * .42, pomY + Math.sin(a) * pomR * .42);
+    c.lineTo(ex, ey);
+    c.stroke();
+  }
+  const pg = c.createRadialGradient(pomX - pomR * .28, pomY - pomR * .32, pomR * .06, pomX + pomR * .08, pomY + pomR * .12, pomR * 1.04);
+  pg.addColorStop(0, '#ffffff');
+  pg.addColorStop(.52, col);
+  pg.addColorStop(.84, shadeHex(col, -.10));
+  pg.addColorStop(1, shadeHex(col, -.22));
+  c.fillStyle = pg;
+  ell(c, pomX, pomY, pomR * .94, pomR * .88); c.fill();
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2 + .2;
+    const rr0 = pomR * (.26 + (i % 3) * .20);
+    c.save();
+    c.globalAlpha = i % 2 === 0 ? .72 : .26;
+    c.strokeStyle = i % 2 === 0 ? '#ffffff' : ribDark;
+    c.lineWidth = .024;
+    c.beginPath();
+    c.moveTo(pomX + Math.cos(a) * rr0 * .7, pomY + Math.sin(a) * rr0 * .7);
+    c.lineTo(pomX + Math.cos(a) * rr0 * 1.15, pomY + Math.sin(a) * rr0 * 1.15);
+    c.stroke();
+    c.restore();
+  }
+  c.restore();
+
+  // 2. Chỏm mũ len đan gân 3D (gọn cân đối ±1.38R, ôm tròn đầu & tóc)
+  const crown = new Path2D();
+  crown.moveTo(-1.38, -.16);
+  crown.bezierCurveTo(-1.42, -1.06, -.80 + shiftX, -1.48, shiftX, -1.48);
+  crown.bezierCurveTo(.80 + shiftX, -1.48, 1.42, -1.06, 1.38, -.16);
+  crown.quadraticCurveTo(0, -.82, -1.38, -.16);
+  crown.closePath();
+
+  const cg = c.createRadialGradient(-.30 + shiftX, -1.20, .12, .06 + shiftX, -.80, 1.62);
+  cg.addColorStop(0, '#ffffff');
+  cg.addColorStop(.48, col);
+  cg.addColorStop(.82, shadeHex(col, -.12));
+  cg.addColorStop(1, shadeHex(col, -.24));
+  c.fillStyle = cg;
+  c.fill(crown);
+
+  c.save();
+  c.clip(crown);
+  c.lineCap = 'round';
+  for (let i = -7; i <= 7; i++) {
+    const u = i / 7;
+    const bx = u * 1.40;
+    const cx0 = mix(shiftX, bx, .58);
+    c.save(); c.globalAlpha = .34; c.strokeStyle = ribDark;
+    c.lineWidth = .026;
+    c.beginPath();
+    c.moveTo(shiftX + u * .16, -1.46);
+    c.quadraticCurveTo(cx0, -.98, bx, -.14);
+    c.stroke(); c.restore();
+
+    c.strokeStyle = 'rgba(255, 255, 255, .68)';
+    c.lineWidth = .018;
+    c.beginPath();
+    c.moveTo(shiftX + u * .16 - .024, -1.44);
+    c.quadraticCurveTo(cx0 - .026, -.98, bx - .028, -.16);
+    c.stroke();
+
+    c.save(); c.globalAlpha = .24; c.strokeStyle = ribSoft;
+    c.lineWidth = .013;
+    for (let s = 1; s <= 5; s++) {
+      const t0 = s / 6;
+      const mt = 1 - t0;
+      const sx = mt * mt * (shiftX + u * .16) + 2 * mt * t0 * cx0 + t0 * t0 * bx;
+      const sy = mt * mt * (-1.46) + 2 * mt * t0 * (-.98) + t0 * t0 * (-.14);
+      c.beginPath();
+      c.moveTo(sx - .034, sy - .022);
+      c.lineTo(sx, sy + .016);
+      c.lineTo(sx + .034, sy - .022);
+      c.stroke();
+    }
+    c.restore();
+  }
+  c.restore();
+
+  // 3. Viền vành mũ gập dày (Ribbed Folded Cuff) uốn cong khớp chính xác mép ngoài mái tóc 2 bên
+  const sideTopY = back ? .06 : .00;
+  const sideBotY = back ? .40 : .34;
+  const topArchMid = back ? -.62 : -.68;
+  const botArchMid = back ? -.14 : -.20;
+  const topCtrlY = 2 * topArchMid - (sideTopY - .16);
+  const botCtrlY = 2 * botArchMid - (sideBotY + .02);
+
+  const cuff = new Path2D();
+  cuff.moveTo(-1.48, sideBotY);
+  cuff.bezierCurveTo(-1.53, sideTopY - .04, -1.41, sideTopY - .16, -1.25, sideTopY - .16);
+  cuff.quadraticCurveTo(shiftX * .4, topCtrlY, 1.25, sideTopY - .16);
+  cuff.bezierCurveTo(1.41, sideTopY - .16, 1.53, sideTopY - .04, 1.48, sideBotY);
+  cuff.bezierCurveTo(1.41, sideBotY + .12, 1.26, sideBotY + .10, 1.14, sideBotY + .02);
+  cuff.quadraticCurveTo(shiftX * .4, botCtrlY, -1.14, sideBotY + .02);
+  cuff.bezierCurveTo(-1.26, sideBotY + .10, -1.41, sideBotY + .12, -1.48, sideBotY);
+  cuff.closePath();
+
+  c.save();
+  c.translate(0, .050);
+  c.fillStyle = 'rgba(32, 36, 46, .24)';
+  c.fill(cuff);
+  c.restore();
+
+  const fg = c.createLinearGradient(0, topArchMid - .06, 0, sideBotY + .10);
+  fg.addColorStop(0, '#ffffff');
+  fg.addColorStop(.40, col);
+  fg.addColorStop(.76, shadeHex(col, -.10));
+  fg.addColorStop(1, shadeHex(col, -.22));
+  c.fillStyle = fg;
+  c.fill(cuff);
+
+  c.save();
+  c.clip(cuff);
+  c.lineCap = 'round';
+  for (let i = -10; i <= 10; i++) {
+    const u = i / 10;
+    const rx = u * 1.44;
+    const archTop = (1 - u * u) * (topArchMid - (sideTopY - .16));
+    const archBot = (1 - u * u) * (botArchMid - (sideBotY + .02));
+    const yTop = sideTopY - .22 + archTop;
+    const yBot = sideBotY + .12 + archBot;
+    const tilt = u * .10;
+    c.save(); c.globalAlpha = .38; c.strokeStyle = ribDark;
+    c.lineWidth = .026;
+    c.beginPath();
+    c.moveTo(rx - tilt, yTop);
+    c.quadraticCurveTo(rx, (yTop + yBot) * .5, rx + tilt, yBot);
+    c.stroke(); c.restore();
+
+    c.strokeStyle = 'rgba(255, 255, 255, .74)';
+    c.lineWidth = .018;
+    c.beginPath();
+    c.moveTo(rx - tilt - .028, yTop + .02);
+    c.quadraticCurveTo(rx - .028, (yTop + yBot) * .5, rx + tilt - .028, yBot - .02);
+    c.stroke();
+  }
+  c.strokeStyle = 'rgba(255, 255, 255, .66)';
+  c.lineWidth = .024;
+  c.beginPath();
+  c.moveTo(-1.32, sideTopY - .09);
+  c.quadraticCurveTo(shiftX * .4, topCtrlY + .07, 1.32, sideTopY - .09);
+  c.stroke();
+  c.restore();
+
+  c.save(); c.globalAlpha = .34; c.strokeStyle = rimLine;
+  c.lineWidth = .018;
+  c.stroke(cuff); c.restore();
+
+  c.restore();
+
+  // 4. Kẹp hoa 5 cánh hồng của Cleo giữ nguyên kích thước gốc, lộ xinh ngay dưới mép vành mũ
+  if (!back && clipCol) {
+    c.save();
+    c.translate(x, y);
+    c.scale(R, R);
+    const fSide = -(hairDir || 1);
+    const fx = fSide * .92 + ht * .08;
+    const fy = -.66;
+    for (let pt = 0; pt < 5; pt++) {
+      const a = (pt / 5) * Math.PI * 2 - Math.PI / 2;
+      const px = fx + Math.cos(a) * .112;
+      const py = fy + Math.sin(a) * .112;
+      c.fillStyle = shadeHex(clipCol, -.24);
+      ell(c, px, py + .030, .088, .098, a + Math.PI / 2); c.fill();
+      c.fillStyle = clipCol;
+      ell(c, px, py, .086, .098, a + Math.PI / 2); c.fill();
+    }
+    c.fillStyle = '#ffe28a';
+    ell(c, fx, fy, .062, .062); c.fill();
+    c.restore();
+  }
+}
+
+export { DARK_HEAD, CLEO_HEAD, headBall, face, sweat, longHairBack, wavyHairBack, wavyHairFront, longHairFront, afro, bobHair, bunHair, partedHair, puffsHair, beanieHat, cuteBeanie, knitBeanieHat, headPhones, neckPhones, drawBackViewHair, animeHairBack, animeHairFront, animeHairBackView };
