@@ -52,9 +52,11 @@ tóm tắt 1 dòng: Kịch bản 11:30 (12 nhịp qua 10 địa điểm) "What I
 - **VO:** Five days earlier, nobody knew her name. Here's the deal.
 - **ON SCREEN:** `5 DAYS EARLIER` | Thẻ hợp đồng: **THE TRANSFER RULE — ONE NEW STUDENT. ZERO STATUS. EVERYBODY JUDGES BY THE PRICE TAG — EXCEPT YOU.** *(Chữ nhỏ cài kẽ hở: `The Vanguard Foundation funded every camera in the building.`)*
 - **VISUAL & CAMERA (`SET_01` — Lớp học sáng nắng, 14 học sinh):**
-  - *Shot 1:* Thầy **Mr. Okafor** giới thiệu học sinh mới: *"Class, meet Cleo. She just transferred in today."*
+  - *Shot 1:* Thầy **Mr. Okafor** giới thiệu học sinh mới:
+- **MR. OKAFOR:** Class, meet Cleo. She just transferred in today.
   - *Shot 2 (Cài chi tiết #1):* Cleo mặc cardigan giản dị, đeo chiếc ba lô vải cũ — **chỉ có một chiếc huy hiệu vàng cực nhỏ hình chữ V (*Vanguard*) gắn góc quai ba lô** mà không ai để ý!
-  - *Shot 3:* **Tanner** vỗ mạnh lên chiếc ghế trống cạnh mình đầy tự tin: *"Best seat's right here, Cleo."*
+  - *Shot 3:* **Tanner** vỗ mạnh lên chiếc ghế trống cạnh mình đầy tự tin:
+- **TANNER:** Best seat's right here, Cleo.
   - *Shot 4:* Cleo mỉm cười lịch sự… rồi **đi thẳng qua bàn Tanner**, bước xuống tận góc cuối ngồi cạnh **Bo**! Cả lớp ồ lên xì xào.
 - **CLEO:** Mind if I share your desk? You look like the only person actually taking notes.
 - **BO:** *(đỏ mặt)* Uh— yeah! Sure!
@@ -64,7 +66,8 @@ tóm tắt 1 dòng: Kịch bản 11:30 (12 nhịp qua 10 địa điểm) "What I
 ### [01:40–02:35] NHỊP 3 · CÚ TỪ CHỐI NGOÀI HÀNH LANG (`SET_02`: Hành lang tủ đồ)
 - **VO:** By second period, Tanner's pride is already bruised. So he pulls out the heavy artillery: his dad's credit card.
 - **VISUAL & CAMERA (`SET_02` — Hành lang 12 học sinh đứng xem):**
-  - *Shot 1:* Tanner chặn trước tủ đồ của Cleo, cố tình giơ cổ tay đeo chiếc đồng hồ đắt tiền: *"Forget sitting with Bo. Come to our VIP table at lunch. I'll cover everything."*
+  - *Shot 1:* Tanner chặn trước tủ đồ của Cleo, cố tình giơ cổ tay đeo chiếc đồng hồ đắt tiền:
+- **TANNER:** Forget sitting with Bo. Come to our VIP table. I'll cover everything.
   - *Shot 2:* Cleo khép cửa tủ đồ gọn gàng, nhìn thẳng Tanner:
 - **CLEO:** No thanks. I prefer people who don't brag about their dad's wallet.
   - *Shot 3:* Cả hành lang bật cười khúc khích. `TANNER'S EGO` sụt xuống **`85%`** — Tanner quay sang lườm Bo cháy mắt!
@@ -78,7 +81,9 @@ tóm tắt 1 dòng: Kịch bản 11:30 (12 nhịp qua 10 địa điểm) "What I
 - **TANNER:** Oops! Two broke scholarship kids sharing one cheap lunch. Cute.
   - *Shot 2 (Vả mặt #1 cực duyên):* Bo định đứng dậy thì Cleo nhẹ nhàng đặt tay lên vai Bo, rút khăn giấy lau sạch bàn trong 2 giây rồi lấy từ túi ra **hộp cơm nhà làm thứ hai cực ngon** đặt trước mặt Bo, liếc lạnh Tanner:
 - **CLEO:** Funny how all that money still couldn't buy you basic manners.
-  - *Shot 3:* Cả nhà ăn ồ lên cười vào mặt Tanner! **Max** vỗ tay bàn bên: *"Bro. She just ended him."* `TANNER'S EGO: 70%`.
+  - *Shot 3:* Cả nhà ăn ồ lên cười vào mặt Tanner! **Max** vỗ tay bàn bên:
+- **MAX:** Bro. She just ended him!
+- **ON SCREEN:** `TANNER'S EGO: 70%`
 
 ---
 
@@ -96,9 +101,12 @@ tóm tắt 1 dòng: Kịch bản 11:30 (12 nhịp qua 10 địa điểm) "What I
 ### [04:45–05:45] NHỊP 6 · SÂN THỂ THAO — PHA BẮT NẠT #2 (`SET_05`: Sân thể thao ngoài trời)
 - **VO:** Small print. Big problem. When Tanner can't buy respect, he wrecks yours.
 - **VISUAL & CAMERA (`SET_05` — Bãi cỏ sân thể thao ngoài trời):**
-  - *Shot 1 (Bị bắt nạt #2):* Đàn em của Tanner cướp hộp bìa đựng bản vẽ mô hình khoa học của Bo, **ném văng ra giữa bãi cỏ ướt** rồi cười cợt: *"Save the science fair for people who can afford real parts!"*
-  - *Shot 2:* Bo nghiến răng chạy ra nhặt từng trang bản vẽ lấm bùn; **Max** lo lắng kéo tay Bo: *"Bro. No. His dad sits on the school board. One word from him and you're toast!"*
-  - *Shot 3:* Cleo chạy tới nhặt phụ Bo, ánh mắt cô ánh lên vẻ lạnh lùng hiếm thấy khi nhìn theo bóng Tanner: *"Let's see how long his dad stays on that board."*
+  - *Shot 1 (Bị bắt nạt #2):* Đàn em của Tanner cướp hộp bìa đựng bản vẽ mô hình khoa học của Bo, **ném văng ra giữa bãi cỏ ướt** rồi cười cợt:
+- **BULLY:** Save the science fair for people who can afford real parts!
+  - *Shot 2:* Bo nghiến răng chạy ra nhặt từng trang bản vẽ lấm bùn; **Max** lo lắng kéo tay Bo:
+- **MAX:** Bro. No. His dad's on the school board. You're toast!
+  - *Shot 3:* Cleo chạy tới nhặt phụ Bo, ánh mắt cô ánh lên vẻ lạnh lùng hiếm thấy khi nhìn theo bóng Tanner:
+- **CLEO:** Let's see how long his dad stays on that board.
 
 ---
 
@@ -108,7 +116,8 @@ tóm tắt 1 dòng: Kịch bản 11:30 (12 nhịp qua 10 địa điểm) "What I
   - *Shot 1 (Cài chi tiết #3):* Hai người bước ra khỏi hiệu sách thì trời đổ mưa rào. Từ phía bên kia đường, **một chiếc sedan đen siêu sang có tài xế mặc vest** từ từ dừng lại, nháy đèn pha hướng về phía Cleo!
   - *Shot 2:* Cleo lập tức **khẽ lắc đầu, đưa tay ra hiệu sau lưng cho tài xế lái đi tiếp** trước khi Bo kịp nhìn sang!
   - *Shot 3 (Khoảnh khắc ngọt ngào):* Bo mở chiếc **ô cũ hơi sờn** của mình che nghiêng sang phía Cleo (vai Bo ướt nửa bên). Cleo mỉm cười, khẽ bước sát lại dưới chiếc ô cũ:
-- **CLEO:** Best ride I've had all year.
+- **BO:** *(ngượng ngùng)* Here— take the dry side. Was that limo waving at us?
+- **CLEO:** *(cười khẽ)* Wrong car. Best ride I've had all year.
 
 ---
 
@@ -118,6 +127,7 @@ tóm tắt 1 dòng: Kịch bản 11:30 (12 nhịp qua 10 địa điểm) "What I
 - **VO:** That night, your rebuilt project sits ready for the anniversary showcase. Tanner decides to end you both before sunrise.
 - **VISUAL & CAMERA (`SET_07` — Phòng thí nghiệm ban đêm tối đèn):**
   - *Shot 1:* **Tanner** lén lẻn vào phòng thí nghiệm, **đập nát mô hình dự án của Bo & Cleo**, rồi tự làm xước mô hình của chính mình và đặt **chiếc bút khắc tên Bo** (hắn lấy trộm ở lớp) ngay bên cạnh để đổ tội ngược!
+- **TANNER:** *(cười khẩy một mình trong bóng tối)* Let's see Bo survive this. Say goodbye to the fair!
   - *Shot 2 (Cài kẽ hở cực rõ):* Trên góc trần phòng thí nghiệm, **một chiếc camera an ninh mới tinh có logo chữ V vàng (*Vanguard Foundation*)** khẽ nháy chấm đèn đỏ đang ghi hình toàn bộ! Tanner hoàn toàn không hay biết.
 
 ---
@@ -127,7 +137,9 @@ tóm tắt 1 dòng: Kịch bản 11:30 (12 nhịp qua 10 địa điểm) "What I
 - **VISUAL & CAMERA (`SET_08` — Văn phòng Hiệu trưởng căng thẳng):**
   - *Shot 1:* **Ông Sterling (bố Tanner)** — mặc vest đắt tiền, Phó Hội phụ huynh — đập mạnh tay xuống bàn Hiệu trưởng trong khi Tanner giả vờ làm nạn nhân:
 - **MR. STERLING:** This boy sabotaged my son's project! Expel him before the anniversary assembly — and cancel that transfer girl's scholarship for covering for him!
-  - *Shot 2:* Thầy Hiệu trưởng bối rối nhìn Bo. Bo siết chặt tay không biết kêu oan thế nào — thì **Cleo** bình tĩnh bấm gửi một tin nhắn ngắn trên điện thoại: **`Dad. Come to the auditorium now. Bring the lab camera feed.`**
+  - *Shot 2:* Thầy Hiệu trưởng bối rối nhìn Bo. Bo siết chặt tay kêu oan thì **Cleo** bình tĩnh bấm gửi tin nhắn trên điện thoại (`Dad. Come to the auditorium now. Bring the lab camera feed.`):
+- **BO:** That's a lie! Someone stole my pen!
+- **CLEO:** *(lạnh lùng nhìn Tanner)* Give us two minutes, Principal.
 - **ON SCREEN:** `TANNER'S EGO: 100%` (tưởng thắng chắc!)
 
 ---

@@ -54,7 +54,9 @@ tóm tắt 1 dòng: Kịch bản 11:00 (12 nhịp qua 9 địa điểm) "What If
 - **VO:** Six hours earlier, you had three layers of winter gear. Here's the deal.
 - **ON SCREEN:** `6 HOURS EARLIER` | Thẻ hợp đồng băng giá: **THE FROST CABIN DEAL — 24 HOURS. ZERO CLOTHES. SURVIVE 0°C UNTIL THE CLOCK HITS ZERO.** *(Dòng chữ nhỏ: `Real clothes dissolve on touch. Only the clock knows when 24 hours end.`)*
 - **VISUAL & CAMERA:**
-  - *Shot 1 (`SET_01` — Trạm khởi hành chân núi, sáng sớm):* Nhóm sinh viên đại học (Bo, Cleo, Max, Tanner) đeo ba lô chuẩn bị leo đỉnh Pinecrest. **Tanner** cười khẩy chỉ tay sang lối mòn hẹp bên trái, đẩy Bo và Cleo đi trước: *"Take the north ridge, Bo. Faster view for Cleo!"* Max nhíu mày: *"Bro. No. Clouds look ugly."*
+  - *Shot 1 (`SET_01` — Trạm khởi hành chân núi, sáng sớm):* Nhóm sinh viên đại học (Bo, Cleo, Max, Tanner) đeo ba lô chuẩn bị leo đỉnh Pinecrest. **Tanner** cười khẩy chỉ tay sang lối mòn hẹp bên trái, đẩy Bo và Cleo đi trước:
+- **TANNER:** Take the north ridge, Bo. Faster view for Cleo!
+- **MAX:** *(nhíu mày)* Bro. No. Those clouds look ugly.
   - *Shot 2 (`SET_02` — Đường mòn sườn núi tuyết 0°C):* Gió tuyết bất ngờ ập tới mù mịt. Biển chỉ đường bị tuyết phủ kín, điện thoại cả hai hiện **`NO SIGNAL`**. Tuyết rơi dày bịt lối xuống núi — Bo và Cleo hoàn toàn lạc khỏi đoàn.
 - **CLEO:** *(run lập cập)* Tanner sent us up the closed trail! We can't go back down in this!
 
@@ -63,7 +65,9 @@ tóm tắt 1 dòng: Kịch bản 11:00 (12 nhịp qua 9 địa điểm) "What If
 ### [01:45–02:35] NHỊP 3 · CĂN NHÀ GỖ BỎ HOANG TRÊN ĐỈNH (`SET_03` → `SET_04`)
 - **VO:** Then, through the snow, you spot a roof. Empty. Unlocked. And freezing cold.
 - **VISUAL & CAMERA:**
-  - *Shot 1 (`SET_03` — Hiên ngoài ngôi nhà gỗ phủ đầy tuyết, 0°C):* Giữa bão tuyết trắng xóa trên đỉnh núi, một ngôi nhà gỗ cũ hiện ra. Bo gõ cửa gọi: *"Hello?! Anybody home?"* Không ai trả lời. Gió gào rít mạnh hơn — Bo đẩy cánh cửa gỗ kẹt mở dìu Cleo bước vào trú tạm 1 đêm.
+  - *Shot 1 (`SET_03` — Hiên ngoài ngôi nhà gỗ phủ đầy tuyết, 0°C):* Giữa bão tuyết trắng xóa trên đỉnh núi, một ngôi nhà gỗ cũ hiện ra. Bo đập cửa gọi lớn:
+- **BO:** Hello?! Anybody home?!
+  - *Bước vào nhà:* Không ai trả lời. Gió gào rít mạnh hơn — Bo đẩy cánh cửa gỗ kẹt mở dìu Cleo bước vào trú tạm 1 đêm.
   - *Shot 2 (`SET_04` — Phòng khách lò sưởi):* Cả hai đặt ba lô xuống, Bo nhanh tay xếp củi khô nhóm lửa trong lò sưởi. Ngay khoảnh khắc ngọn lửa bùng sáng sưởi ấm căn phòng…
   - *Shot 3:* Chiếc **đồng hồ gỗ phủ sương băng** phía trên lò sưởi đột nhiên bật sáng chữ số **`24:00:00`** → luồng sáng xanh quét qua → *POOF!* Toàn bộ quần áo trên người lẫn trong ba lô biến mất sạch!
 - **BO:** *(quấn kín rèm kẻ sọc, thò đúng cái đầu ra)* Okay… tell me I'm hallucinating from the cold!
@@ -78,7 +82,10 @@ tóm tắt 1 dòng: Kịch bản 11:00 (12 nhịp qua 9 địa điểm) "What If
 - **VISUAL & CAMERA (`SET_05` — Tầng áp mái đầy rương gỗ, mạng nhện, ánh sáng lọt qua cửa sổ tròn):**
   - *Shot 1:* Bo (quấn rèm kẻ sọc buộc dây thừng quanh eo như áo choàng La Mã) và Cleo (quấn chăn chần bông dày) rón rén leo lên gác mái mở rương gỗ cũ.
   - *Shot 2 (Phép thử hài hước):* Bo reo lên vớ lấy một chiếc áo len cũ → vừa chạm tay vào, chiếc áo lập tức **tan biến *POOF!* thành bụi tuyết trắng**! Cleo thử chạm vào chiếc áo khoác lông → cũng **tan biến ngay lập tức**!
+- **BO:** *(há hốc)* Hey! A sweater— wait, it vanished?!
+- **CLEO:** *(hoảng hốt)* Mine too! Look under that chest— a diary!
   - *Shot 3 (Insert cuốn nhật ký cổ):* Dưới đáy rương, Bo tìm thấy **cuốn nhật ký cũ** của chủ nhà gỗ năm 1974: *"Rule of the Frost Clock: Any garment touched vanishes for 24 hours. Curtains, blankets, and canvas remain. Keep the fire alive—or the clock freezes too."*
+- **BO:** *(đọc nhanh)* "Keep the fire alive… or the clock freezes too."
 - **VO:** Real talk: at zero degrees Celsius, wet skin or thin air drops your core body temperature fast — hypothermia can start in under thirty minutes without insulation.
 - **ON SCREEN:** `TEMP: 0°C` | `TIME LEFT: 21:40:00`
 
@@ -101,7 +108,9 @@ tóm tắt 1 dòng: Kịch bản 11:00 (12 nhịp qua 9 địa điểm) "What If
 - **VISUAL & CAMERA (`SET_07` — Bên ngoài kho củi sau nhà, bão tuyết gào rít giữa rừng thông đêm):**
   - *Shot 1:* Trong nhà, ngọn lửa lò sưởi tắt lịm dần thành than hồng, hơi thở phả ra khói trắng. Nhiệt kế tụt xuống **`-2°C`**. Củi trong nhà đã hết sạch!
   - *Shot 2:* Không còn cách nào khác, Bo buộc chặt thêm một **tấm bạt dày** trùm kín bên ngoài lớp rèm cửa, mở cửa sau lao ra **kho củi cách nhà 15 mét giữa bão tuyết đêm**!
+- **BO:** *(run cầm cập, thở ra khói trắng)* Two minutes… just grab the wood and run!
   - *Shot 3 (Nguy hiểm ập tới):* Gió bão quất rát mặt. Bo ôm đầy một bó củi khô quay đầu lại thì **một cành thông nặng tuyết gãy rơi sầm xuống chặn lối về**, đồng thời **hai cặp mắt vàng sáng rực của sói núi** hiện ra trong bóng tối bìa rừng! Gió giật mạnh làm dây buộc tấm bạt trên vai Bo tuột lỏng — Bo trượt chân ngã xuống nền tuyết lạnh buốt!
+- **BO:** *(lùi lại, hoảng hốt)* Wolves?! Wait— stay back!
 - **ON SCREEN:** `TEMP: -2°C` | `TIME LEFT: 09:45:00`
 
 ---
@@ -137,7 +146,10 @@ tóm tắt 1 dòng: Kịch bản 11:00 (12 nhịp qua 9 địa điểm) "What If
 - **MAX:** *(ngoài cửa kéo tay Tanner)* Bro, stop filming! Just check if they're okay!
   - *Shot 2 (Close-up đồng hồ cổ — The Loophole!):* Bo chạy tới nhìn sát chiếc đồng hồ cổ trên bệ lò sưởi — **một lớp băng dày từ đêm −2°C đang bám cứng vào trục kim đồng hồ**, khiến mỗi giây trôi qua chậm gấp 3 lần! Thực tế 24 tiếng **ĐÃ GẦN HẾT RỒI**, chỉ vì lớp băng làm đồng hồ bị đứng trễ!
   - *Shot 3 (Action gấp rút):* Bo vội kéo chiếc ghế đứng lên, hét Cleo đưa thanh sắt khơi lửa đang nóng rực từ lò sưởi! Cả hai cùng **hơ hơi nóng và áp hai bàn tay ấm quanh viền kính đồng hồ** làm lớp băng tan chảy *RẮC — RẮC*!
-  - *Shot 4:* Ngoài cửa, Tanner giơ chân chuẩn bị đạp tung chốt gỗ: *"Three… two…"*
+- **BO:** The gears are frozen! Grab the fire poker— hurry!
+- **CLEO:** *(áp tay quanh kính)* Faster! He's kicking the door!
+  - *Shot 4:* Ngoài cửa, Tanner giơ chân chuẩn bị đạp tung chốt gỗ:
+- **TANNER:** Three… two…!
   - *Shot 5:* Lớp băng trên trục đồng hồ vỡ tan! Kim đồng hồ quay vút đi bù lại 30 phút bị đóng băng: **`00:00:03 … 00:00:02 … 00:00:01 … 00:00:00`!**
 
 ---

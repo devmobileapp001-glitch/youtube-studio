@@ -70,8 +70,13 @@ tóm tắt 1 dòng: Kịch bản 11:00 (11 nhịp qua 10 địa điểm khác nh
 - **ON SCREEN:** Thẻ hợp đồng neon: **THE BLIND-MATCH DEAL — 60 MINUTES. STAY PAIRED. NO REMOVING MASKS. COMPLETE EVERY WRISTBAND PROMPT — OR YOUR MATCH GOES LIVE ON THE MAIN SCREEN.** *(Dòng chữ nhỏ cài kẽ hở: `All VIP wristbands stay synced to the main stage feed during reveal.`)*
 - **VISUAL & CAMERA:**
   - *Shot 1 (`SET_02` — Giảng đường đại học, buổi chiều):* Bo ngồi bàn giữa; **Cleo** bước ngang qua lạnh lùng phớt lờ cậu, phía sau là **Tanner** cười khẩy khoe khoang với đám bạn.
-  - *Shot 2 (`SET_03` — Phố đêm & Cổng hộp đêm Velvet Pulse):* Đèn neon rực rỡ giữa phố đêm, hàng dài sinh viên đeo mặt nạ xếp hàng. **Max** khoác vai kéo Bo bước qua cổng: *"One night out, Bo! Behind a mask, nobody knows you."*
-  - *Shot 3 (`SET_04` — Sảnh Neon & Khu quét vòng tay):* Giữa sảnh rực ánh tím-xanh, Tanner nắm cổ tay kéo Cleo lại bàn VIP nhưng bị cô giật mạnh tay ra bước thẳng vào lối quét vòng tay. Đám đông xô đẩy làm vòng tay Bo vô tình quệt máy quét ngay sau Cleo → **`MATCH #07`**! Nhân viên đẩy cửa mở đưa Bo vào Phòng #07 ngay sau lưng cô.
+  - *Shot 2 (`SET_03` — Phố đêm & Cổng hộp đêm Velvet Pulse):* Đèn neon rực rỡ giữa phố đêm, hàng dài sinh viên đeo mặt nạ xếp hàng. **Max** khoác vai kéo Bo bước qua cổng:
+- **MAX:** One night out, Bo! Behind a mask, nobody knows you.
+  - *Shot 3 (`SET_04` — Sảnh Neon & Khu quét vòng tay):* Giữa sảnh rực ánh tím-xanh, Tanner nắm cổ tay kéo Cleo lại bàn VIP nhưng bị cô giật mạnh tay ra bước thẳng vào lối quét vòng tay.
+- **TANNER:** Get back here, Cleo!
+- **CLEO:** Don't touch me!
+  - *Khoảnh khắc ghép đôi:* Đám đông xô đẩy làm vòng tay Bo vô tình quệt máy quét ngay sau Cleo → **`MATCH #07`**! Nhân viên đẩy cửa mở đưa Bo vào Phòng #07 ngay sau lưng cô.
+- **STAFF:** Match 07! Inside, both of you!
 
 ---
 
@@ -150,7 +155,10 @@ tóm tắt 1 dòng: Kịch bản 11:00 (11 nhịp qua 10 địa điểm khác nh
 - **VO:** Read it again. "All VIP wristbands stay synced to the main stage feed during reveal." Tanner wanted the whole club watching Match 07. Perfect.
 - **VISUAL & CAMERA (`SET_08`):**
   - *Shot 1:* Bo nhìn thấy **hộp đồng bộ tín hiệu VIP (`VIP STAGE SYNC BOX`)** gắn cạnh bảng đèn neon trên sân thượng — có khe quét vòng tay `MATCH #07` và cổng `CAST FEED`!
-  - *Shot 2 (Fast cuts):* Bo chỉ vào hộp tín hiệu: *"Give me your phone. The blackmail texts."* Cleo mở khóa đưa ngay cho Bo. Bo quét hai vòng tay `MATCH #07` để xác thực chủ phòng, cắm thẳng điện thoại Cleo vào cổng phát màn hình lớn!
+  - *Shot 2 (Fast cuts):* Bo chỉ nhanh vào hộp tín hiệu:
+- **BO:** Give me your phone. The blackmail texts.
+- **CLEO:** *(hoảng hốt mở khóa)* Wait— you're casting them?!
+- **BO:** *(quét hai vòng tay `MATCH #07`, cắm cáp)* Trust me. Watch.
   - *Shot 3 (Insert tin nhắn Bo gửi Max):* *"MAX! I synced Cleo's phone to Channel 07! Plug your recording in when the countdown hits zero!"*
 
 ---
@@ -158,9 +166,12 @@ tóm tắt 1 dòng: Kịch bản 11:00 (11 nhịp qua 10 địa điểm khác nh
 ### [08:25–09:05] NHỊP 9 · BỤC DJ — MAX BẤM GHI ÂM (`SET_09`: Bục DJ & Sàn nhảy chính)
 - **VO:** You don't fight a bully in the dark. You hand him a bigger microphone.
 - **VISUAL & CAMERA (`SET_09` — Bục DJ rực sáng & sàn nhảy hàng trăm sinh viên):**
-  - *Shot 1 (Flashback ngắn 3 giây + Hiện tại tại bục DJ):* Ngay cạnh bục DJ, Tanner vừa nhét tiền vào tay kỹ thuật viên cười khẩy: *"Just unlock Match 07's feed, I'll pay triple!"* — ngay sau cột loa đen bên cạnh, **Max giơ điện thoại bấm nút `REC` ghi âm trọn vẹn câu nói đó**!
+  - *Shot 1 (Flashback ngắn 3 giây + Hiện tại tại bục DJ):* Ngay cạnh bục DJ, Tanner vừa nhét tiền vào tay kỹ thuật viên cười khẩy:
+- **TANNER:** Just unlock Match 07's feed. I'll pay triple!
+- **MAX:** *(nép sau cột loa đen, giơ điện thoại bấm nút `REC`)* Gotcha, Tanner.
   - *Shot 2:* Điện thoại Max rung tin nhắn của Bo. Max nhếch mép cười ranh mãnh, nhân lúc kỹ thuật viên mải quay phim nhìn lên màn hình chính, Max cắm phắt cáp âm thanh từ điện thoại mình vào **Kênh 07** và đặt tay lên cần gạt âm lượng!
-  - *Shot 3 (Countdown):* Hàng trăm người dưới sàn nhảy cùng đếm ngược theo màn hình LED khổng lồ: **`5 … 4 … 3 … 2 … 1 …`**
+  - *Shot 3 (Countdown):* Hàng trăm người dưới sàn nhảy cùng đếm ngược theo màn hình LED khổng lồ:
+- **CROWD:** Five! Four! Three! Two! One!
 
 ---
 
@@ -171,8 +182,12 @@ tóm tắt 1 dòng: Kịch bản 11:00 (11 nhịp qua 10 địa điểm khác nh
 - **VISUAL & CAMERA (`SET_09`):**
   - *Shot 1 (Epic reveal):* **BÙM!** Màn hình LED khổng lồ sau lưng Tanner bừng sáng — không phải ảnh bôi nhọ Cleo, mà là **toàn bộ chuỗi tin nhắn tống tiền bằng ảnh cắt ghép giả mạo** của Tanner gửi cho Cleo!
   - *Shot 2:* Cùng tích tắc đó, Max gạt phắt cần loa: giọng chính Tanner vang dội khắp hộp đêm — ***"Just unlock Match 07's feed, I'll pay triple!"***
-  - *Shot 3 (Reaction montage):* Hàng trăm sinh viên quay phắt điện thoại chĩa thẳng vào mặt Tanner la ó dữ dội (*"BOO!!"*, *"What a creep!"*). Tanner mặt tái mét đánh rơi micro, bị hai bảo vệ to lớn lập tức **áp giải tống cổ ra khỏi hộp đêm**!
-  - *Shot 4:* Từ lan can tầng trên nhìn xuống, Bo và Cleo khẽ cười nhẹ nhõm; dưới bục DJ, **Max** giơ ngón cái hướng lên: *"Bro. Legendary."*
+  - *Shot 3 (Reaction montage):* Hàng trăm sinh viên quay phắt điện thoại chĩa thẳng vào mặt Tanner la ó dữ dội (*"BOO!!"*, *"What a creep!"*).
+- **TANNER:** *(hoảng loạn đánh rơi micro)* Turn it off! Turn that off!
+- **SECURITY:** *(hai bảo vệ bước tới khóa vai)* Out. Right now.
+  - *Shot 4:* Từ lan can tầng trên nhìn xuống, Bo và Cleo khẽ cười nhẹ nhõm; dưới bục DJ, **Max** giơ ngón cái hướng lên:
+- **CLEO:** *(thở phào nhìn Bo)* We actually pulled it off.
+- **MAX:** Bro. Legendary!
 
 ---
 

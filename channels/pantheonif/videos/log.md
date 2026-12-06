@@ -105,3 +105,9 @@ Dự án đang làm duy nhất của PantheonIF. Clip Muse thuộc project 79.
 - 2026-12-05: **crush-parents-away** (*What If Your Crush Invited You Over While Her Parents Were Away?*) · Viết xong trọn bộ kịch bản v1 theo đúng cốt truyện người dùng (Cleo sợ ma gọi Bo qua xem phim ngủ sofa, 3 pha ma đe dọa, sáng bố mẹ về Bo trốn tủ áo/ban công/sân sau, cú lật Tanner giả ma + kết lửng bóng ma thật): **11:30, 10 địa điểm, PASS 20/20 & 6/6** · `videos/crush-parents-away/`. Chờ người dùng đọc duyệt.
 
 - 2026-12-05: **crush-parents-away** · Người dùng **ĐÃ DUYỆT & CHỐT LƯU** thành dự án riêng (`videos/crush-parents-away/`): 11:30, 10 địa điểm, PASS 20/20 & 6/6; chuẩn bị commit và đẩy GitHub.
+
+- 2026-12-05 (chiều): **Rà soát & bổ sung thoại toàn bộ 7 kịch bản mới** (`crush-succubus`, `crush-nightclub-match`, `crush-clothes-vanished-0c`, `bully-sister-likes-you`, `transfer-student-likes-you`, `strongest-cute-crush`, `crush-parents-away`): tách và thêm mới hàng loạt câu thoại ngắn phản ứng trực tiếp theo hành động (26–36 dòng thoại nhân vật mỗi kịch bản, **0 nhịp nào bị trống thoại/đứng im**). Sẵn sàng để người dùng kiểm tra hoặc đẩy lên GitHub.
+
+- 2026-12-06: **crush-christmas-gift** (*What If Your Crush Appeared Inside Your Mystery Christmas Gift?*) · Viết xong trọn bộ kịch bản v1 theo Twist A (11:30, 12 nhịp qua **10 địa điểm khác nhau**, mọi nhịp đều có thoại ngắn sinh động, PASS 20/20 & Cổng chống nhạt 6/6): `hop-dong.md`, `script.md`, `script-vi.md`, `review.md` · `videos/crush-christmas-gift/`. Chờ người dùng đọc duyệt.
+
+- 2026-12-06: **crush-christmas-gift** · Người dùng **ĐÃ DUYỆT & CHỐT LƯU** thành dự án riêng (`videos/crush-christmas-gift/`): 11:30, 10 địa điểm, 39 dòng thoại, PASS 20/20 & 6/6. Đang commit và đẩy lên GitHub cùng bản nâng cấp thoại 7 kịch bản.

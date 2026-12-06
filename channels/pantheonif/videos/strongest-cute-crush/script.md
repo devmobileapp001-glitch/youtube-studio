@@ -42,9 +42,11 @@ tóm tắt 1 dòng: Kịch bản 11:30 (12 nhịp qua 10 địa điểm) "What I
 - **VO:** What if your cute crush was secretly the strongest girl alive — and she begged you never to tell a soul? Here's the deal: she looks like she couldn't hurt a fly. Until your soda gets stuck.
 - **ON SCREEN:** `TITLE: What If Your Cute Crush Was Secretly the Strongest Girl Alive?` | HUD góc phải: `WEIGHT LIFTED: 650 LBS`
 - **VISUAL & CAMERA (`SET_01` — Hành lang vắng trước máy bán nước tự động):**
-  - *Shot 1:* Bo đập nhẹ vào máy bán nước vì lon soda bị kẹt. **Cleo** (váy cardigan hồng dịu dàng, nụ cười cực ngọt) bước tới: *"Need a hand, Bo?"*
+  - *Shot 1:* Bo đập nhẹ vào máy bán nước vì lon soda bị kẹt. **Cleo** (váy cardigan hồng dịu dàng, nụ cười cực ngọt) bước tới:
+- **CLEO:** Need a hand, Bo?
   - *Shot 2 (Cú sốc hài hước):* Trước khi Bo kịp đáp, Cleo cúi xuống, **luồn MỘT TAY dưới đáy chiếc máy bán nước nặng 650 lbs (~300 kg)**, nhấc bổng cả cái máy lên không trung nhẹ như nâng gối bông, lắc nhẹ một cái cho lon soda rơi *cộp* xuống rồi đặt máy xuống êm ru!
-  - *Shot 3:* Bo đứng hóa đá. **Max** đi ngang qua rơi luôn miếng snack: *"Bro. No. Did she just curl a vending machine?!"*
+  - *Shot 3:* Bo đứng hóa đá. **Max** đi ngang qua rơi luôn miếng snack:
+- **MAX:** Bro. No. Did she just curl a vending machine?!
 - **CLEO:** *(đỏ mặt che miệng hoảng hốt)* Wait— you saw that?! Please don't tell anyone!
 
 ---
@@ -53,8 +55,11 @@ tóm tắt 1 dòng: Kịch bản 11:30 (12 nhịp qua 10 địa điểm) "What I
 - **VO:** Real talk: human muscles normally use only about sixty percent of their peak force — your brain puts a safety lock on them so you don't snap your own tendons. Cleo's lock? Never installed.
 - **ON SCREEN:** Thẻ hợp đồng: **THE SECRET DEAL — KEEP HER SUPERHUMAN STRENGTH HIDDEN. ZERO WITNESSES. ZERO SLIP-UPS.** *(Chữ nhỏ: `The hardest thing to hide is a reflex when someone you care about is in danger.`)*
 - **VISUAL & CAMERA (`SET_02` — Lớp học sáng nắng, 14 học sinh):**
-  - *Shot 1:* Cleo ngồi cạnh Bo, thì thầm năn nỉ: *"Promise me you won't tell, Bo?"* Bo gật đầu: *"My lips are sealed. Honestly… it's kinda cool."*
-  - *Shot 2 (Hài hước):* Nghe Bo khen, Cleo ngượng đỏ bừng mặt, tay vô thức siết mạnh — *RẮC!* Cây bút chì trên tay cô **vỡ vụn thành mùn cưa**, còn mép bàn gỗ in hẳn **5 dấu ngón tay lõm sâu**! Bo vội lấy quyển vở che lại giúp cô.
+  - *Shot 1:* Cleo ngồi cạnh Bo, thì thầm năn nỉ:
+- **CLEO:** Promise me you won't tell, Bo?
+- **BO:** My lips are sealed. Honestly… it's kinda cool.
+  - *Shot 2 (Hài hước):* Nghe Bo khen, Cleo ngượng đỏ bừng mặt, tay vô thức siết mạnh — *RẮC!* Cây bút chì trên tay cô **vỡ vụn thành mùn cưa**, còn mép bàn gỗ in hẳn **5 dấu ngón tay lõm sâu**! Bo vội lấy quyển vở che lại giúp cô:
+- **BO:** *(cười gượng)* Uh— let's cover that dent!
 
 ---
 
@@ -63,18 +68,24 @@ tóm tắt 1 dòng: Kịch bản 11:30 (12 nhịp qua 10 địa điểm) "What I
 - **VISUAL & CAMERA (`SET_03` — Nhà ăn đông 14 học sinh):**
   - *Shot 1 (Bị bắt nạt #1):* Bo đang cố vặn nắp một lọ nước ép bị kẹt chặt. **Tanner** (đội trưởng thể thao to con) đi ngang qua cười nhạo trước cả nhà ăn:
 - **TANNER:** Still got noodle arms, Bo? Let a real guy show you— *(Tanner gồng đỏ cả mặt mà nắp lọ vẫn không nhúc nhích!)*
-  - *Shot 2 (Vả mặt #1 cực duyên):* Cleo mỉm cười ngọt ngào bước tới: *"Mind if I try?"* Cô chỉ đặt 2 ngón tay xoay nhẹ một cái *PÓP!* — **nắp bật tung ra kèm viền nắp hơi méo nhẹ**!
+  - *Shot 2 (Vả mặt #1 cực duyên):* Cleo mỉm cười ngọt ngào bước tới:
+- **CLEO:** Mind if I try?
+  - *Bung nắp:* Cô chỉ đặt 2 ngón tay xoay nhẹ một cái *PÓP!* — **nắp bật tung ra kèm viền nắp hơi méo nhẹ**!
   - *Shot 3:* Tanner quê độ định hất khay đồ ăn của Bo thì Cleo vô tình tựa nhẹ tay lên mép khay sắt nặng của Tanner — chiếc khay trượt vèo đi 5 mét chạm tường! Cả nhà ăn ồ lên cười.
+- **TANNER:** *(há hốc)* Wait— what just happened?!
 
 ---
 
 ### [02:50–03:55] NHỊP 4 · PHÒNG TẬP TẠ — VẢ MẶT #2 (`SET_04`: Phòng tập tạ trường học)
 - **VO:** Tanner refuses to lose face. So during gym class, he invites everyone to the weight room.
 - **VISUAL & CAMERA (`SET_04` — Phòng tập tạ đông 12 học sinh đứng xem):**
-  - *Shot 1 (Bị bắt nạt #2):* Tanner gồng mình đẩy thanh tạ **315 lbs**, thở hổn hển khoe cơ bắp trước mặt Cleo rồi chỉ vào Bo: *"Your turn, Bo! Oh right— you can't even lift the empty bar!"*
-  - *Shot 2 (Vả mặt #2 kinh điển):* Đám bạn Tanner cười ầm ĩ. Cleo vờ cầm khăn lau chạy tới dọn vệ sinh giá tạ: *"Oops, spilled some chalk under here!"*
+  - *Shot 1 (Bị bắt nạt #2):* Tanner gồng mình đẩy thanh tạ **315 lbs**, thở hổn hển khoe cơ bắp trước mặt Cleo rồi chỉ vào Bo:
+- **TANNER:** Your turn, Bo! Oh right— you can't even lift the bar!
+  - *Shot 2 (Vả mặt #2 kinh điển):* Đám bạn Tanner cười ầm ĩ. Cleo vờ cầm khăn lau chạy tới dọn vệ sinh giá tạ:
+- **CLEO:** Oops, spilled some chalk under here!
   - *Shot 3:* Trước mắt Tanner và Bo, Cleo **dùng MỘT TAY nhấc bổng nguyên thanh tạ 315 lbs lên ngang vai**, tay kia thong thả lau bụi bên dưới rồi đặt xuống nhẹ tênh không một tiếng động!
-  - *Shot 4:* Thanh tạ không hề rung. Cằm Tanner rớt xuống sàn. **Max** che miệng: *"Bro… she just dusted under Tanner's personal record."*
+  - *Shot 4:* Thanh tạ không hề rung. Cằm Tanner rớt xuống sàn. **Max** che miệng:
+- **MAX:** Bro… she just dusted under Tanner's record!
 - **ON SCREEN:** `WEIGHT LIFTED: 315 LBS (ONE HAND)`
 
 ---
@@ -85,8 +96,12 @@ tóm tắt 1 dòng: Kịch bản 11:30 (12 nhịp qua 10 địa điểm) "What I
 - **VO:** Tanner's ego is officially shattered. So after school, he gets petty.
 - **VISUAL & CAMERA (`SET_05` — Bãi đỗ xe chiều muộn):**
   - *Shot 1:* Tanner cố tình đỗ chiếc xe thể thao **3,200 lbs** chắn sát rạt giá để xe đạp của Bo để Bo không lấy xe về được!
-  - *Shot 2 (Cảnh hài đỉnh cao):* Cleo nhìn quanh tưởng vắng người, mỉm cười nói nhỏ: *"Watch this."* Cô cúi xuống nắm cản sau, **nhấc bổng hẳn đuôi chiếc xe 3,200 lbs xoay ngang 90 độ** dọn lối rộng thênh thang cho Bo dắt xe đạp ra!
+- **BO:** Seriously?! He boxed my bike in!
+  - *Shot 2 (Cảnh hài đỉnh cao):* Cleo nhìn quanh tưởng vắng người, mỉm cười nói nhỏ:
+- **CLEO:** Watch this.
+  - *Nhấc xe:* Cô cúi xuống nắm cản sau, **nhấc bổng hẳn đuôi chiếc xe 3,200 lbs xoay ngang 90 độ** dọn lối rộng thênh thang cho Bo dắt xe đạp ra!
   - *Shot 3 (Nguy cơ cài sẵn):* Từ sau cột bê tông phía xa, **Tanner** vừa quay lại lấy đồ — mắt hắn trợn tròn, tay run rẩy **giơ điện thoại quay lén trọn vẹn 3 giây cuối** cảnh Cleo hạ đuôi xe xuống đất!
+- **TANNER:** *(thì thầm đắc thắng)* No way… got it on camera!
 - **ON SCREEN:** `WEIGHT LIFTED: 3,200 LBS` | `SECRET EXPOSURE: 40%`
 
 ---
@@ -118,7 +133,9 @@ tóm tắt 1 dòng: Kịch bản 11:30 (12 nhịp qua 10 địa điểm) "What I
 - **VISUAL & CAMERA (`SET_08` — Sân khấu Lễ hội rực đèn, 300 học sinh phía dưới):**
   - *Shot 1:* Tanner chạy vọt ra giữa sân khấu giơ điện thoại định cắm vào máy chiếu; Bo lao theo đuổi sát để ngăn lại.
   - *Shot 2 (Thảm họa!):* **BÙM!!** Dây cáp cuối cùng nổ đứt! Toàn bộ **giàn đèn thép khổng lồ nặng 4,000 lbs** từ trên cao rung lắc dữ dội rồi **rơi thẳng xuống ngay trên đầu Bo và Tanner**!
-  - *Shot 3:* Cả 300 học sinh hét thất thanh! Tanner ngã khuỵu sợ cứng người; Bo vội đẩy Tanner ra nhưng chân Bo vướng dây loa ngã xuống — không còn đường thoát!
+- **BO:** *(hét lớn đẩy Tanner ra)* Look out above! Move!
+- **TANNER:** *(ngã khuỵu sợ cứng người)* Help!!
+  - *Shot 3:* Cả 300 học sinh hét thất thanh! Bo vừa đẩy Tanner ra khỏi vùng nguy hiểm thì chân Bo vướng dây loa ngã xuống — không còn đường thoát!
 
 ---
 
@@ -127,7 +144,9 @@ tóm tắt 1 dòng: Kịch bản 11:30 (12 nhịp qua 10 địa điểm) "What I
 - **VISUAL & CAMERA (`SET_08` — Cảnh đinh điện ảnh slow-motion!):**
   - *Shot 1 (Close-up Cleo ở cánh gà):* Cleo thấy Bo sắp bị giàn thép đè — ký ức bị gọi là *"quái vật"* vụt qua 0.5 giây rồi tan biến hoàn toàn!
   - *Shot 2 (Epic climax):* Cleo lao vút như tia chớp ra giữa sân khấu, nhảy chắn trên đầu Bo, **giơ thẳng HAI BÀN TAY đỡ trọn toàn bộ giàn đèn thép nặng 4,000 lbs**!
-  - *Shot 3:* Mặt sàn gỗ dưới gót giày Cleo **nứt thành hình mạng nhện**, gió áp suất thổi tung mái tóc dài và tà váy cardigan của cô! Cleo nghiến răng gồng sức rồi **nhẹ nhàng đặt giàn thép sang một bên** an toàn tuyệt đối!
+- **BO:** *(ngước nhìn kinh hãi)* Cleo?! No, run!
+- **CLEO:** *(nghiến răng gồng sức)* I'm NOT letting that hit you!
+  - *Shot 3:* Mặt sàn gỗ dưới gót giày Cleo **nứt thành hình mạng nhện**, gió áp suất thổi tung mái tóc dài và tà váy cardigan của cô! Cleo **nhẹ nhàng đặt giàn thép sang một bên** an toàn tuyệt đối!
 - **ON SCREEN:** `WEIGHT LIFTED: 4,000 LBS` | `SECRET EXPOSURE: 100%`
 - **SFX:** Tiếng thép va chạm *KENG-RẦM*, tiếng gỗ nứt, tiếng im lặng tuyệt đối 2 giây.
 
@@ -139,7 +158,8 @@ tóm tắt 1 dòng: Kịch bản 11:30 (12 nhịp qua 10 địa điểm) "What I
 - **VO:** Two seconds of dead silence. Cleo braces for the word she's been running from her whole life.
 - **VISUAL & CAMERA (`SET_09` — Sảnh & sân khấu sau sự cố):**
   - *Shot 1 (Cảm xúc mạnh):* Cleo đứng thở dốc giữa ánh đèn, cúi gằm mặt run rẩy sợ cả trường sẽ ghê sợ mình như trường cũ.
-  - *Shot 2 (Payoff vỡ òa):* Bo là người đầu tiên đứng dậy **vỗ tay thật lớn** — ngay lập tức **Max** hét lên *"THAT WAS INSANE!!"* và **toàn bộ 300 học sinh vỡ òa vỗ tay reo hò gọi tên Cleo như siêu anh hùng**! Nước mắt hạnh phúc lăn trên má Cleo.
+  - *Shot 2 (Payoff vỡ òa):* Bo là người đầu tiên đứng dậy **vỗ tay thật lớn** — ngay lập tức **Max** hét lên và **toàn bộ 300 học sinh vỡ òa vỗ tay reo hò gọi tên Cleo như siêu anh hùng**! Nước mắt hạnh phúc lăn trên má Cleo.
+- **MAX:** *(hét vang hội trường)* THAT WAS INSANE!!
   - *Shot 3:* **Tanner** lồm cồm bò dậy mặt trắng bệch, giơ điện thoại lên trước mặt Cleo và Bo, **tự tay bấm `DELETE` xóa sạch đoạn clip quay lén**:
 - **TANNER:** *(lắp bắp cúi đầu)* You… you just saved my life. I'm sorry. I'll never mess with either of you again.
 
@@ -148,9 +168,11 @@ tóm tắt 1 dòng: Kịch bản 11:30 (12 nhịp qua 10 địa điểm) "What I
 ### [10:35–11:30] NHỊP 12 · PHỐ CHIỀU HOÀNG HÔN — CÕNG BO BẰNG MỘT TAY (`SET_10`: Phố hoàng hôn về nhà)
 - **VO:** Real talk: psychologists call it the pratfall effect — when someone incredible shows a human side, people don't fear them. They love them even more.
 - **VISUAL & CAMERA (`SET_10` — Con đường hoàng hôn vàng rực):**
-  - *Shot 1 (Hài & Ngọt đỉnh cao):* Bo bị trẹo nhẹ mắt cá chân lúc né giàn thép nên đi hơi khập khiễng. Cleo mỉm cười dịu dàng: *"My turn to carry you."*
+  - *Shot 1 (Hài & Ngọt đỉnh cao):* Bo bị trẹo nhẹ mắt cá chân lúc né giàn thép nên đi hơi khập khiễng. Cleo mỉm cười dịu dàng:
+- **CLEO:** My turn to carry you.
   - *Shot 2:* Cleo **nhấc bổng Bo ngồi lên vai / bế gọn Bo bằng MỘT TAY nhẹ tênh như bế mèo**, tay còn lại cầm 2 cây kem ốc quế thong thả đi dọc phố hoàng hôn!
-  - *Shot 3:* **Max** đạp xe ngang qua rớt hàm: *"Bro… she's carrying you like a backpack?!"*
+  - *Shot 3:* **Max** đạp xe ngang qua rớt hàm:
+- **MAX:** Bro… she's carrying you like a backpack?!
 - **BO:** *(đỏ mặt nhưng cười tít mắt)* Best ride in town!
   - *Cắt sang màn hình đen.*
 - **VO:** She can lift four thousand pounds — and still melts when you smile. So… would you sign up to date the strongest girl alive? Comment **SIGN** or **NOPE** below.

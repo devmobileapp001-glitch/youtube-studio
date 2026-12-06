@@ -49,8 +49,11 @@ tóm tắt 1 dòng: Kịch bản 11:45 (13 nhịp) bản v4 đã PASS kiểm duy
 - **VISUAL & CAMERA:**
   - *Shot 1 (Wide → Slow-motion tracking — Cổng trường sáng sớm):* Nắng sáng chiếu xuyên hàng cây. Cleo bước qua cổng trong bộ **`CLEO_ALLURE_NORMAL`** (áo đen nhung cổ V lệch vai, choker đá tím, váy xếp ly đỏ rượu vang sẫm, tất đen quá gối, tóc dài gợn sóng đen ánh rượu vang), quanh bước chân thoang thoảng làn sương hồng-tím ma mị cực mảnh.
   - *Shot 2 (Tracking dọc hành lang):* Hàng loạt học sinh cả nam lẫn nữ đứng sát tủ đồ đồng loạt quay ngoắt đầu nhìn theo. Vài người **đôi mắt lập tức biến thành hình trái tim ❤️** phát sáng, tay buông rơi cả sách vở mà không hay biết.
+- **STUDENT 1:** *(thì thầm ngẩn ngơ)* Did she just smile at me?
   - *Shot 3 (Cảnh hài đinh — Mép sân bóng rổ):* Cleo thong thả đi ngang qua mép sân bóng. Từ xa, một **quả bóng rổ** vô tình bị chuyền trượt, bay vun vút thẳng về phía đầu Cleo! Ngay tích tắc sắp va chạm, **một cậu con trai với đôi mắt biến thành 2 trái tim ❤️❤️** bay vút người qua khung hình như siêu nhân, **đỡ trọn quả bóng rổ thay cho Cleo** (*BONK!*). Cậu ta **nằm thẳng cẳng bất tỉnh tại chỗ** trên sân, nhưng **đôi mắt vẫn mở to hình trái tim** đầy mãn nguyện. Cleo chỉ khẽ hất tóc, mỉm cười nhẹ rồi bước qua.
+- **BALL BOY:** *(nằm bất tỉnh, mắt vẫn ❤️❤️, cười ngây ngô)* …Worth it.
   - *Shot 4 (Montage — Nhà ăn):* Cleo lướt qua căng-tin. Một nam sinh quay đầu nhìn theo làm trượt khay cơm; **thầy giáo** đang uống cà phê khựng cứng giữa chừng, gọng kính trượt xuống chóp mũi; **cô lao công** dừng hẳn cây lau nhà, hai tay ôm ngực, mắt lấp lánh trái tim nhìn theo bóng Cleo.
+- **JANITOR:** *(thở dài mê mẩn)* Like a movie star…
   - *Shot 5 (Medium — Cửa thư viện):* Cleo đẩy cửa bước vào thư viện. Căn phòng đang im phăng phắc bỗng rộ lên những tiếng thì thầm ngưỡng mộ, hàng chục ánh mắt dõi theo từng bước chân của cô.
 - **SFX:** Tiếng chuông trường xa xa, tiếng ngân ma mị (`ethereal chime`), tiếng bóng rổ đập *BONK!* + tiếng ngã *thud*, tiếng khay cơm trượt, tiếng xì xào trong thư viện.
 
@@ -67,6 +70,7 @@ tóm tắt 1 dòng: Kịch bản 11:45 (13 nhịp) bản v4 đã PASS kiểm duy
 - **BO:** Uh… h-hi? Did you need… this table?
 - **VISUAL & CAMERA:**
   - *Shot 6 (Medium):* Cleo không trả lời. Cô thoáng nhướng mày đầy thích thú khi thấy Bo chỉ đỏ mặt chứ không bị thôi miên. Rồi cô nhẹ nhàng đứng dậy, đẩy ghế vào gọn gàng và xoay người bước đi, để lại Bo ngồi ngỡ ngàng, tim đập thình thịch.
+- **BO:** *(thở ra nhẹ nhõm, tự nhủ)* Wait… why did she look at me like that?
 - **ON SCREEN:** `CHARM RESISTANCE: 98%` (khẽ rung nhẹ rồi đứng yên)
 - **SFX:** Tiếng ghế gỗ kéo trên sàn, tiếng tim Bo đập *thump-thump* rõ dần, tiếng bước chân Cleo nhỏ dần về phía cửa.
 
@@ -115,9 +119,11 @@ tóm tắt 1 dòng: Kịch bản 11:45 (13 nhịp) bản v4 đã PASS kiểm duy
   - *Shot 1 (Wide — Phố đêm thành phố, mưa bắt đầu lất phất):* Bo kéo mũ hoodie đi dọc vỉa hè ánh đèn neon phản chiếu trên mặt đường ướt. Phía rất xa bên kia đại lộ, một chiếc **xe sang màu đen bóng** lướt tới dừng ngay trước sảnh *Grand View Hotel*.
   - *Shot 2 (Medium — Bo nấp góc tường):* Bo khựng bước khi thoáng thấy dáng người quen. Cậu lập tức **nấp gọn vào góc tường con hẻm đối diện, chỉ thò nửa đầu ra quan sát**.
   - *Shot 3 (Long lens POV của Bo từ xa):* Cửa xe sang mở ra. **Cleo** bước xuống trong bộ trang phục tối màu quyến rũ, đi cạnh cô là **một người đàn ông lạ mặt** mặc vest đắt tiền. Ông ta cười nói đầy mê mẩn rồi cùng Cleo bước nhanh qua cửa xoay vào khách sạn.
+- **BO:** *(thì thầm kinh ngạc)* Cleo? Who is that guy?
   - *Shot 4 (Tilt up — Mặt tiền khách sạn trong mưa):* Mưa bắt đầu nặng hạt hơn. Bo nheo mắt nhìn theo ánh đèn vừa bật sáng ở **một ô cửa sổ tầng cao** của tòa khách sạn.
   - *Shot 5 (Climax flash — Hiệu ứng sấm sét):* **ĐOÀNG!!** Một tia **sấm sét** trắng lòa xé rách bầu trời đêm. Đúng khoảnh khắc ánh chớp lóe sáng rực phía sau rèm cửa sổ, hiện rõ **hình bóng của một Succubus khổng lồ với 2 sừng, 2 cánh dơi dang rộng và cái đuôi hình trái tim** — chỉ chớp nhoáng trong nửa giây rồi lập tức trở lại ô cửa sổ bình thường! Bo phía dưới chết sững, lưng dán chặt vào bức tường ướt.
   - *Shot 6 (Time lapse ngắn — Vài phút sau):* Cửa xoay khách sạn bật mở. **Cleo bước ra ngoài một mình** dưới màn mưa mà chẳng cần ô. Gương mặt cô **rạng rỡ, tràn đầy sức sống và vui vẻ kỳ lạ** khi bước khuất vào góc phố. Bo đứng nép đó chờ thêm, mắt dán chặt vào cửa khách sạn… nhưng **tuyệt nhiên không thấy người đàn ông kia đi ra**.
+- **BO:** *(run giọng nhìn cánh cửa trống)* Wait… where did he go?!
 - **SFX:** Tiếng mưa rơi nặng dần, tiếng cửa xe sang đóng trầm, tiếng sấm sét nổ vang rền, tiếng tĩnh điện rè nhẹ.
 
 ---
@@ -163,10 +169,14 @@ tóm tắt 1 dòng: Kịch bản 11:45 (13 nhịp) bản v4 đã PASS kiểm duy
 - **VISUAL & CAMERA:**
   - *Shot 1 (Wide — Con hẻm vắng sau khu nhà thể chất, chiều muộn):* Bo đi đường tắt sau trường định về thẳng nhà thì khựng lại. Cách đó vài chục mét, **Cleo đang dẫn Dylan** (cậu nam sinh từng đuổi Bo ở thư viện) đi sâu vào **con hẻm tối sau trường**. Mắt Dylan đang hóa trái tim lờ đờ, bước đi như người mộng du.
   - *Shot 2 (Medium — Bo nấp sau góc tường/thùng rác):* Bo nín thở thò mắt nhìn vào trong hẻm.
-  - *Shot 3 (Biến hình trực diện — `FX_SUCCUBUS_TRANSFORM` 5 pha):* Vào góc khuất, Cleo khẽ nâng cằm Dylan lên, mắt lóe tia tím rực. Làn khói đen-tím cuộn xoắn ốc từ chân lên đầu bọc kín cô rồi vỡ tung thành tàn tro tím — **Cleo chuyển hoàn toàn sang Dạng Màu Đen (`CLEO_SUCCUBUS_DARK`)**: đầu & cơ thể đen tuyền có rim-light tím neon, khoác **bộ váy corset Gothic đen bất đối xứng sexy ma mị** (tà sau bay như khói, găng tay dài, bốt cao quá gối, mặt dây chuyền pha lê tím rực sáng), **2 sừng cong mọc vút lên, 2 cánh dơi khổng lồ bung mở tạo sóng gió, đuôi hình trái tim uốn lượn** trong bóng tối!
+  - *Shot 3 (Biến hình trực diện — `FX_SUCCUBUS_TRANSFORM` 5 pha):* Vào góc khuất, Cleo khẽ nâng cằm Dylan lên, mắt lóe tia tím rực.
+- **CLEO:** *(giọng trầm mê hoặc)* Just look at me, Dylan.
+- **DYLAN:** *(mắt hóa ❤️❤️, đờ đẫn)* Anything you say, Cleo…
+  - *Biến hình:* Làn khói đen-tím cuộn xoắn ốc từ chân lên đầu bọc kín cô rồi vỡ tung thành tàn tro tím — **Cleo chuyển hoàn toàn sang Dạng Màu Đen (`CLEO_SUCCUBUS_DARK`)**: đầu & cơ thể đen tuyền có rim-light tím neon, khoác **bộ váy corset Gothic đen bất đối xứng sexy ma mị** (tà sau bay như khói, găng tay dài, bốt cao quá gối, mặt dây chuyền pha lê tím rực sáng), **2 sừng cong mọc vút lên, 2 cánh dơi khổng lồ bung mở tạo sóng gió, đuôi hình trái tim uốn lượn** trong bóng tối!
   - *Shot 4 (Cảnh hút sinh lực siêu nhiên — An toàn YouTube):* Cleo đặt lòng bàn tay trước ngực Dylan. Một **dòng ánh sáng xanh-tím rực rỡ** bị kéo rút ra khỏi cơ thể Dylan, xoáy tròn truyền thẳng vào người Cleo. Sắc mặt Dylan tái nhợt dần rồi gục khuỵu xuống nền đất, thở yếu ớt.
   - *Shot 5 (Close-up Bo):* Bo kinh hoàng đến tột độ, đôi mắt mở to hết cỡ, **hai tay vội bịt chặt miệng mình lại** để chặn tiếng hét, lưng ép sát vào tường gạch lạnh toát.
   - *Shot 6 (Biến mất bất ngờ):* Đúng lúc Bo nín thở đến nghẹt, Cleo bất ngờ khựng đầu lại như cảm nhận được ánh nhìn từ phía góc tường… nhưng thay vì đi tới, đôi cánh dơi khổng lồ bỗng vỗ mạnh tạo một cơn gió giật — **Cleo bay vụt thẳng lên không trung rồi biến mất hút** vào nền trời chạng vạng!
+- **BO:** *(thở dốc bỏ tay khỏi miệng)* No way… she's really a succubus!
 - **ON SCREEN:** `CHARM RESISTANCE: 85%` (chuyển viền cảnh báo đỏ)
 - **SFX:** Tiếng năng lượng bị hút ù trầm, tiếng Dylan ngã khuỵu, tiếng tim Bo đập dồn, tiếng cánh dơi vỗ *WHOOSH* xé gió.
 
@@ -179,23 +189,24 @@ tóm tắt 1 dòng: Kịch bản 11:45 (13 nhịp) bản v4 đã PASS kiểm duy
 - **VISUAL & CAMERA (Chuỗi 3 lần câu dẫn tăng cấp độ căng thẳng):**
   - **Lần 1 — Dẫn dụ vào con hẻm (Chiều hôm sau):**
     - Bo đang đi bộ về gần góc hẻm vắng thì Cleo đột nhiên bước ra chắn trước mặt, ánh mắt dịu dàng, chỉ vào trong hẻm tối.
-    - **CLEO:** Hey Bo… I dropped my silver charm back there. It's dark — walk in with me?
+- **CLEO:** Hey Bo… I dropped my silver charm back there. It's dark— walk in with me?
     - Bo liếc xuống vũng nước mưa dưới chân Cleo — thoáng thấy **bóng đôi cánh dơi khẽ cựa quậy**. Bo lập tức lùi lại hai bước.
-    - **BO:** Sorry! My mom's waiting at home. I gotta run! *(Bo quay lưng đi thẳng thật nhanh, không ngoái lại).*
+- **BO:** Sorry! My mom's waiting at home. I gotta run!
   - **Lần 2 — Rủ đi quán cà phê (Trưa hôm sau nữa):**
     - Ở hành lang trường vắng người, Cleo cầm sẵn 2 ly cà phê nóng, bước sát tới bên Bo và **mỉm cười** (*FOCUS KHUÔN MẶT CLEO*).
-    - **CLEO:** You look exhausted, Bo. Come to the quiet cafe around the corner with me after school. Just the two of us.
+- **CLEO:** You look exhausted, Bo. Coffee around the corner— just us?
     - Max đứng gần đó trố mắt định đẩy lưng Bo đi, nhưng Bo túm tay áo Max kéo giật lại.
-    - **BO:** Can't. Huge history test tomorrow. Bye!
+- **BO:** Can't. Huge history test tomorrow. Bye!
     - *Close-up Cleo:* Bóng Bo vừa khuất, nụ cười ngọt ngào trên môi Cleo **tắt lịm hoàn toàn**, đôi mắt cô lóe lên ánh tím lạnh lẽo đầy bực tức.
   - **Lần 3 — Cái bẫy khách sạn (Tối thứ Sáu):**
     - *Insert điện thoại Bo:* Trời đang đổ mưa lớn. Điện thoại Bo rung liên hồi — một tin nhắn khẩn từ đúng số của **Max**: *"BO! Emergency! My phone's at 2%. I'm stuck at Grand View Hotel, Room 404. Please come NOW! Don't tell Mom!"*
     - Bo lo cho bạn thân nên hoàn toàn không nghi ngờ, vội khoác áo mưa lao ra ngoài tới khách sạn.
-    - Bo chạy dọc hành lang tầng 4 vắng lặng, gõ cửa **Room 404**. Cánh cửa tự khẽ mở hé vào khoảng tối.
-    - Bo đẩy cửa bước vào, gọi gấp: *"Max? Are you okay—"*
+    - Bo chạy dọc hành lang tầng 4 vắng lặng, gõ cửa **Room 404**. Cánh cửa tự khẽ mở hé vào khoảng tối. Bo đẩy cửa bước vào gọi gấp:
+- **BO:** Max? Are you okay—
     - *Reveal (FOCUS KHUÔN MẶT CLEO):* Phòng tối om, chỉ có ánh chớp ngoài cửa sổ. Không có bóng dáng Max đâu cả. **Cleo** đang đứng giữa phòng, quay chậm người lại và **mỉm cười** đầy đắc thắng.
-    - **CLEO:** You're much harder to invite than I thought, Bo.
+- **CLEO:** You're much harder to invite than I thought, Bo.
     - Bo chết trân trong một nhịp tim rồi **hoảng hốt quay phắt người định lao ra cửa** — nhưng cánh cửa phòng lập tức **đóng sầm khóa chặt** bởi luồng khí tím!
+- **BO:** *(đập tay lên cửa khóa)* Wait— open the door!
 - **SFX:** Tiếng tin nhắn *ping-ping*, tiếng mưa rơi ngoài phố, tiếng cửa kẹt mở rồi *RẦM!* đóng sập khóa chốt.
 
 ---
@@ -271,6 +282,7 @@ tóm tắt 1 dòng: Kịch bản 11:45 (13 nhịp) bản v4 đã PASS kiểm duy
   - *Shot 2 (Mirror scene — Góc cuối thư viện, y hệt Nhịp 2):* Bo thở phào nhẹ nhõm, ngồi lại đúng chiếc bàn cuối thư viện quen thuộc, đeo tai nghe một bên và mở quyển sách ra đọc.
   - *Shot 3 (Over-the-shoulder):* Bỗng một bóng người dừng lại chặn ánh nắng trước bàn Bo. Chiếc ghế đối diện từ từ kéo ra.
   - *Shot 4 (Close-up — FOCUS KHUÔN MẶT):* Bo ngẩng đầu lên, mắt mở to kinh ngạc. Đối diện cậu là **một cô gái mới chuyển trường** (hoặc Cleo với kiểu tóc mới, không còn làn sương ma mị, đôi mắt bình thường nhưng ánh lên một tia sáng tím cực nhỏ)… cô chống cằm nhìn Bo đúng một nhịp rồi **mỉm cười**.
+- **CLEO:** *(thì thầm dịu nhẹ)* Is this seat taken, Bo?
   - *Shot 5 (Tilt down — Sàn gỗ dưới gầm bàn thư viện):* Ánh nắng chiều hắt bóng cô xuống sàn — **cái bóng khẽ vẫy một chiếc đuôi hình trái tim**, rồi lập tức trở lại bình thường.
   - *Cắt sang màn hình đen.*
 - **VO:** She found you again. And this time, nobody even knows she exists. Would you run… or stay? Comment **RUN** or **STAY** below.
