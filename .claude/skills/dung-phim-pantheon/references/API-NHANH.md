@@ -70,12 +70,12 @@
 
 ## 3. Máy quay Điện ảnh & Chuyển cảnh mượt (`cam2d.js`)
 - **Nguyên tắc:** Hạn chế cắt cảnh cứng! Trong cùng bối cảnh dùng **Move Camera liên tục**; khi đổi bối cảnh dùng **Chuyển cảnh điện ảnh** (`renderTransition`).
-- **Move Camera điện ảnh (13 kiểu chính — `CAMERA_MOVES`):**
+- **Move Camera điện ảnh (18 kiểu chính — `CAMERA_MOVES`):**
   - `camPushIn(tx, ty, u, { fromZoom, toZoom, fromCx, fromCy, fromDof, toDof })` — Move dần lại gần nhân vật / phân cảnh (zoom-in mượt + tăng DOF).
   - `camPullBack(tx, ty, u, { fromZoom, toZoom, toCx, toCy, fromDof, toDof })` — Move dần ra xa thu nhỏ nhân vật, mở rộng bối cảnh & đám đông.
   - `camSnapZoomIn(tx, ty, u, { fromZoom, toZoom, overshoot, shakeAmp })` — **Zoom nhanh kịch tính** (Crash Zoom-In `0.3–0.6s`, có nảy nhẹ + rung vi mô cho cảnh sốc / punchline / phát hiện bất ngờ).
   - `camSnapZoomOut(tx, ty, u, { fromZoom, toZoom, toCx, toCy, overshoot })` — **Scale mở rộng bối cảnh nhanh** (Snap Pull-Out `0.35–0.65s` hé lộ nhanh toàn cảnh / đám đông / cú twist).
-  - `camOrbit(tx, ty, u, { turnFrom, turnTo, zoomFrom, zoomTo, bgParallax: 520, fgParallax: 340, arcY })` — Move vòng quanh nhân vật xoay đồng bộ **cả bối cảnh phía sau** (trả về `turn`, `headTurn`, `deltaTurn`, `bgShiftX`, `midShiftX`, `fgShiftX`, `vpShiftX`; dùng kèm `orbitLayerX(orb, depth)` và `camParallaxLayer` để dịch tường, cửa sổ, điểm tụ sàn `vpX`, quần chúng & tiền cảnh đúng vật lý 3D).
+  - `camOrbit(tx, ty, u, { turnFrom, turnTo, zoomFrom, zoomTo, bgParallax: 520, fgParallax: 340, arcY })` — Move vòng quanh nhân vật xoay đồng bộ **cả bối cảnh phía sau** (trả về `turn`, `headTurn`, `deltaTurn`, `bgShiftX`, `midShiftX`, `fgShiftX`, `vpShiftX`; dùng kèm `orbitLayerX(orb, depth)` và `camParallaxLayer`).
   - `camTrackPath(waypoints, u)` — Lia máy one-take mượt qua nhiều sự việc/điểm `[{ cx, cy, zoom, dofBgBlur }, ...]` trong cùng 1 bối cảnh không cắt cảnh.
   - `camVertigo(tx, ty, u, { subjectZoom, bgZoomFrom, bgZoomTo, fromDof, toDof })` — **Dolly Zoom / Vertigo** (nhân vật giữ nguyên cỡ `subjectCam`, hậu cảnh phóng to/thu nhỏ ngược chiều `bgCam` + `dofBgBlur`).
   - `camCrane(cx, fromY, toY, u, { fromZoom, toZoom, bgParallaxY, fgParallaxY })` — **Crane Up/Down** (cẩu máy dọc từ trên cao xuống nhân vật hoặc bay lên cao mở rộng bối cảnh).
@@ -83,6 +83,13 @@
   - `camOTSSlide(xA, xB, y, u, { zoom, bgParallax, fgParallax })` — **OTS Slide Glide** (trượt máy ngang mượt qua vai người tiền cảnh giữa 2 nhân vật đối thoại).
   - `camPeekReveal(tx, ty, u, { dir, panSpan, zoomFrom, zoomTo, fgTravel })` — **Peek Reveal** (ló dần khỏi trụ cột/cửa tiền cảnh `fgCoverX` hé lộ nhân vật/sự việc).
   - `camActionTrack(tx, ty, u, { hitU, hitWindow, baseZoom, impactZoom, hitDirX, shakeAmp })` — **Action Track + Hit-Stop** (bám tốc độ + khựng va chạm `hitStop` + bật zoom + rung định hướng).
+  - **Quay toàn cảnh bối cảnh không có nhân vật (5 kiểu Establish — mở đầu trước diễn biến: nhà, trường học, sân trường, tòa nhà, thành phố, đường, núi):**
+    - `camEstablishOrbit(pivotX, pivotY, u, { dir, zoomFrom, zoomTo, bgParallax, fgParallax, arcY })` — **Drone Orbit quanh công trình** (lượn vòng quanh ngôi nhà, trường học, tòa nhà, ngọn núi với parallax 3D đa lớp).
+    - `camEstablishApproach(targetX, targetY, u, { fromZoom, toZoom, fromCx, fromCy, driftX, driftY })` — **Zoom tiến từ từ vào bối cảnh** (từ toàn cảnh rộng tiến dần về phía cổng trường / cửa nhà / ô cửa sổ sắp có diễn biến).
+    - `camEstablishFlyover(u, { fromX, toX, fromY, toY, zoomFrom, zoomTo, bgParallax, fgParallax })` — **Bay lia Panorama (Flyover)** lướt ngang qua thành phố, con đường, sân trường, dãy núi.
+    - `camEstablishTiltReveal(u, { cx, fromY, toY, fromZoom, toZoom, bgParallaxY, fgParallaxY })` — **Hạ máy từ bầu trời xuống** (mở đầu bằng mây trời/mặt trời rồi hạ mượt xuống hé lộ ngôi nhà/trường học/thành phố bên dưới).
+    - `camEstablishPullReveal(focusX, focusY, u, { fromZoom, toZoom, toCx, toCy })` — **Lùi dần từ chi tiết mở ra toàn cảnh** (từ 1 cửa sổ/biển trường lùi ra thấy cả khu phố, thành phố hay thung lũng núi).
+    - `establishLayerOffset(est, depth)` — trả về `{ x, y }` dịch chuyển parallax chuẩn theo độ sâu (`depth > 0`: nền xa, `0`: công trình chính, `< 0`: tiền cảnh).
   - `camFollow(tx, ty, { zoom, leadX, leadY })`, `camDolly(fromCam, toCam, u)`, `camFocusHead(hx, hy, R, { side, zoom })`, `camShake(frame, amp)`, `easeCinema(u)`, `easeSnap(u)`.
 - **Chuyển cảnh điện ảnh không cắt cứng (`TRANSITION_TYPES`):**
   - `renderTransition(ctx, W, H, type, drawFrom, drawTo, u, opts)` — `type`: `'swipe' | 'wipe' | 'zoom' | 'match' | 'dissolve' | 'memory' | 'dream' | 'rewind'`.
