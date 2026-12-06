@@ -40,8 +40,13 @@ const CAMERA_MOVES = [
   'crane',       // Cẩu máy lên cao / hạ từ trên xuống (Crane Up / Crane Down)
   'rackFocus',   // Chuyển nét mượt từ tiền cảnh sang hậu cảnh hoặc ngược lại
   'otsSlide',    // Trượt máy qua vai mượt giữa 2 nhân vật đối thoại
-  'peekReveal',  // Ló dần từ sau vật tiền cảnh (cột, cửa, vai) hé lộ nhân vật/sự việc
-  'actionTrack', // Bám hành động có quán tính + khựng đòn hit-stop & giật zoom va chạm
+  'peekReveal',          // Ló dần từ sau vật tiền cảnh (cột, cửa, vai) hé lộ nhân vật/sự việc
+  'actionTrack',         // Bám hành động có quán tính + khựng đòn hit-stop & giật zoom va chạm
+  'establishOrbit',      // Quay vòng quanh công trình/bối cảnh không có nhân vật (nhà, trường, tòa nhà, núi)
+  'establishApproach',   // Zoom tiến từ từ từ toàn cảnh bối cảnh lại gần cửa/cửa sổ sắp diễn ra cảnh kế
+  'establishFlyover',    // Bay lia toàn cảnh panorama ngang qua thành phố, con đường, sân trường, dãy núi
+  'establishTiltReveal', // Bắt đầu từ bầu trời/mây rồi hạ máy từ từ hé lộ ngôi nhà/trường học/thành phố bên dưới
+  'establishPullReveal', // Lùi dần từ 1 chi tiết bối cảnh (cửa sổ, biển trường) mở rộng ra cả khu phố/thế giới
 ];
 
 const TRANSITION_TYPES = [
@@ -516,6 +521,243 @@ function camActionTrack(targetX, targetY, u, {
     shakeX: hitStrength * Math.sin(u * 95) * shakeAmp * hitDirX,
     shakeY: hitStrength * Math.cos(u * 82) * shakeAmp * 0.55,
   };
+}
+
+/**
+ * 13. Establish Orbit (Quay vòng quanh công trình/bối cảnh — KHÔNG cần nhân vật):
+ * Tạo góc quay flycam/drone lượn vòng quanh 1 ngôi nhà, trường học, tòa nhà hoặc ngọn núi
+ * giúp người xem nắm tổng quan không gian 3D trước khi nhân vật xuất hiện.
+ * Dùng kèm `establishLayerOffset(est, depth)`:
+ *   depth = 0    → công trình trung tâm (nhà, trường, tòa nhà)
+ *   depth = 0.55 → lớp cảnh trung gian (sân, hàng cây, nhà xung quanh)
+ *   depth = 1.0  → hậu cảnh xa (núi, chân trời thành phố, bầu trời)
+ *   depth = -0.7 → tiền cảnh gần máy (cổng, tán cây, cột điện lướt ngang nhanh)
+ */
+function camEstablishOrbit(pivotX = 960, pivotY = 540, u = 0, {
+  dir = 1,            // +1: bay trái → phải; -1: bay phải → trái
+  zoomFrom = 1.04,
+  zoomTo = 1.18,
+  bgParallax = 420,
+  fgParallax = 360,
+  arcY = 38,
+  dofBgBlur = 0,
+  W = 1920,
+  H = 1080,
+  clamp = true,
+} = {}) {
+  const k = easeCinema(u);
+  const arc = Math.sin(k * Math.PI);
+  const zoom = mix(zoomFrom, zoomTo, k) + arc * 0.04;
+  const sweep = (k - 0.5) * 2 * dir; // -1 → +1
+  const rawCx = pivotX;
+  const rawCy = pivotY - arc * arcY;
+  const pos = clamp ? clampCam(rawCx, rawCy, zoom, W, H) : { cx: rawCx, cy: rawCy };
+  const farShiftX = -sweep * bgParallax * 0.5;
+  const fgShiftX = sweep * fgParallax * 0.5;
+  return {
+    ...pos,
+    zoom,
+    dofBgBlur,
+    angle: sweep,
+    skyShiftX: farShiftX * 0.32,
+    farShiftX,
+    midShiftX: farShiftX * 0.52,
+    nearShiftX: fgShiftX * 0.45,
+    fgShiftX,
+    vpShiftX: farShiftX * 0.85,
+    shiftY: 0,
+    arcLiftY: -arc * arcY,
+    _bgBaseX: farShiftX,
+    _fgBaseX: fgShiftX,
+    _bgBaseY: 0,
+    _fgBaseY: 0,
+  };
+}
+
+/**
+ * 14. Establish Approach (Zoom tiến từ từ vào bối cảnh — Slow Glide-In):
+ * Bắt đầu từ toàn cảnh rộng (thành phố, khu phố, sân trường, dãy núi) rồi tiến chậm mượt
+ * về phía ngôi nhà, cổng trường hoặc ô cửa sổ nơi diễn biến tiếp theo sắp bắt đầu.
+ */
+function camEstablishApproach(targetX = 960, targetY = 520, u = 0, {
+  fromZoom = 1.0,
+  toZoom = 1.62,
+  fromCx = 960,
+  fromCy = 500,
+  driftX = 28,
+  driftY = -16,
+  parallaxX = 110,
+  parallaxY = 35,
+  fromDof = 0,
+  toDof = 1.4,
+  W = 1920,
+  H = 1080,
+  clamp = true,
+} = {}) {
+  const k = easeCinema(u);
+  const drift = Math.sin(k * Math.PI);
+  const zoom = mix(fromZoom, toZoom, k);
+  const rawCx = mix(fromCx, targetX, k) + drift * driftX;
+  const rawCy = mix(fromCy, targetY, k) + drift * driftY;
+  const pos = clamp ? clampCam(rawCx, rawCy, zoom, W, H) : { cx: rawCx, cy: rawCy };
+  const farShiftX = -k * parallaxX * 0.35;
+  const fgShiftX = k * parallaxX;
+  const farShiftY = -k * parallaxY * 0.3;
+  const fgShiftY = k * parallaxY;
+  return {
+    ...pos,
+    zoom,
+    dofBgBlur: mix(fromDof, toDof, k),
+    skyShiftX: farShiftX * 0.35,
+    farShiftX,
+    midShiftX: farShiftX * 0.5,
+    fgShiftX,
+    farShiftY,
+    fgShiftY,
+    progress: k,
+    _bgBaseX: farShiftX,
+    _fgBaseX: fgShiftX,
+    _bgBaseY: farShiftY,
+    _fgBaseY: fgShiftY,
+  };
+}
+
+/**
+ * 15. Establish Flyover (Bay lia toàn cảnh Panorama — ngang qua thành phố, con đường, sân trường, núi):
+ * Trượt máy mượt theo chiều ngang/chéo kèm parallax 4 lớp tạo cảm giác quay flycam trên cao.
+ */
+function camEstablishFlyover(u = 0, {
+  fromX = 760,
+  toX = 1160,
+  fromY = 520,
+  toY = 540,
+  zoomFrom = 1.24,
+  zoomTo = 1.28,
+  bgParallax = 280,
+  fgParallax = 340,
+  W = 1920,
+  H = 1080,
+  clamp = true,
+} = {}) {
+  const k = easeCinema(u);
+  const zoom = mix(zoomFrom, zoomTo, k);
+  const rawCx = mix(fromX, toX, k);
+  const rawCy = mix(fromY, toY, k);
+  const pos = clamp ? clampCam(rawCx, rawCy, zoom, W, H) : { cx: rawCx, cy: rawCy };
+  const dir = toX >= fromX ? 1 : -1;
+  const sweep = (k - 0.5) * 2 * dir;
+  const farShiftX = -sweep * bgParallax * 0.5;
+  const fgShiftX = -sweep * fgParallax * 0.5;
+  return {
+    ...pos,
+    zoom,
+    dofBgBlur: 0,
+    panProgress: k,
+    skyShiftX: farShiftX * 0.25,
+    farShiftX,
+    midShiftX: farShiftX * 0.6,
+    fgShiftX,
+    _bgBaseX: farShiftX,
+    _fgBaseX: fgShiftX,
+    _bgBaseY: 0,
+    _fgBaseY: 0,
+  };
+}
+
+/**
+ * 16. Establish Tilt-Down Reveal (Hạ máy từ bầu trời/mây xuống hé lộ bối cảnh):
+ * Kiểu mở cảnh kinh điển trong anime & điện ảnh: mở đầu bằng mây trời/mặt trời/trăng rồi
+ * hạ máy mượt xuống ngôi nhà, ngôi trường hoặc con phố nơi câu chuyện chuẩn bị diễn ra.
+ */
+function camEstablishTiltReveal(u = 0, {
+  cx = 960,
+  fromY = 300,
+  toY = 620,
+  fromZoom = 1.38,
+  toZoom = 1.06,
+  bgParallaxY = 180,
+  fgParallaxY = 240,
+  W = 1920,
+  H = 1080,
+  clamp = true,
+} = {}) {
+  const k = easeCinema(u);
+  const zoom = mix(fromZoom, toZoom, k);
+  const rawCy = mix(fromY, toY, k);
+  const pos = clamp ? clampCam(cx, rawCy, zoom, W, H) : { cx, cy: rawCy };
+  const sweepY = k - 0.5;
+  const farShiftY = -sweepY * bgParallaxY;
+  const fgShiftY = sweepY * fgParallaxY;
+  return {
+    ...pos,
+    zoom,
+    dofBgBlur: 0,
+    skyShiftY: farShiftY * 0.35,
+    farShiftY,
+    midShiftY: farShiftY * 0.55,
+    fgShiftY,
+    _bgBaseX: 0,
+    _fgBaseX: 0,
+    _bgBaseY: farShiftY,
+    _fgBaseY: fgShiftY,
+  };
+}
+
+/**
+ * 17. Establish Pull-Back Reveal (Lùi dần từ chi tiết bối cảnh mở ra toàn bộ không gian):
+ * Khởi đầu từ 1 ô cửa sổ, biển tên trường, mái nhà hoặc góc phố rồi lùi chậm ra toàn cảnh
+ * để người xem thấy vị trí ngôi nhà/trường nằm giữa cả thành phố hoặc thung lũng núi.
+ */
+function camEstablishPullReveal(focusX = 960, focusY = 520, u = 0, {
+  fromZoom = 1.78,
+  toZoom = 1.0,
+  toCx = 960,
+  toCy = 540,
+  parallaxX = 90,
+  parallaxY = 36,
+  fromDof = 1.8,
+  toDof = 0,
+  W = 1920,
+  H = 1080,
+  clamp = true,
+} = {}) {
+  const k = easeCinema(u);
+  const zoom = mix(fromZoom, toZoom, k);
+  const rawCx = mix(focusX, toCx, k);
+  const rawCy = mix(focusY, toCy, k);
+  const pos = clamp ? clampCam(rawCx, rawCy, zoom, W, H) : { cx: rawCx, cy: rawCy };
+  const inv = 1 - k;
+  const farShiftX = inv * parallaxX * 0.3;
+  const fgShiftX = -inv * parallaxX;
+  const farShiftY = inv * parallaxY * 0.3;
+  const fgShiftY = -inv * parallaxY;
+  return {
+    ...pos,
+    zoom,
+    dofBgBlur: mix(fromDof, toDof, k),
+    farShiftX,
+    fgShiftX,
+    farShiftY,
+    fgShiftY,
+    _bgBaseX: farShiftX,
+    _fgBaseX: fgShiftX,
+    _bgBaseY: farShiftY,
+    _fgBaseY: fgShiftY,
+  };
+}
+
+/**
+ * Tính dịch chuyển { x, y } chuẩn theo độ sâu `depth` cho mọi hàm Establish:
+ *   depth > 0 (0..1)  → hậu cảnh xa (núi, chân trời, bầu trời)
+ *   depth = 0         → công trình trọng tâm (ngôi nhà, trường học)
+ *   depth < 0 (-1..0) → tiền cảnh gần máy (cây, cổng, mái nhà gần)
+ */
+function establishLayerOffset(est, depth = 1) {
+  if (!est) return { x: 0, y: 0 };
+  if (depth >= 0) {
+    return { x: (est._bgBaseX || 0) * depth, y: (est._bgBaseY || 0) * depth };
+  }
+  return { x: (est._fgBaseX || 0) * Math.abs(depth), y: (est._fgBaseY || 0) * Math.abs(depth) };
 }
 
 /**
@@ -998,6 +1240,11 @@ export {
   camActionTrack,
   camCrane,
   camDolly,
+  camEstablishApproach,
+  camEstablishFlyover,
+  camEstablishOrbit,
+  camEstablishPullReveal,
+  camEstablishTiltReveal,
   camFocusHead,
   camFollow,
   camOTSSlide,
@@ -1025,6 +1272,7 @@ export {
   drawZoomTransition,
   easeCinema,
   easeSnap,
+  establishLayerOffset,
   evalTimeline,
   orbitLayerX,
   renderTransition,
