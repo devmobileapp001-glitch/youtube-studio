@@ -8,7 +8,7 @@ description: Dựng phim hoạt hình cho kênh PantheonIF với chuẩn mới *
 > **Quy tắc tiết kiệm token (BẮT BUỘC cho Claude / Codex / mọi AI):**
 > 1. **MẶC ĐỊNH MỌI VIDEO MỚI DÙNG BỐI CẢNH 3D THREE.JS + NHÂN VẬT 2.5D:** Đọc file này + [API-THREE3D.md](references/API-THREE3D.md) (và tra nhanh nhân vật/động tác ở [API-NHANH.md](references/API-NHANH.md) khi cần, tổng ~3.5k token). Chỉ mở thêm 1 skill con `threejs-*` khi thực sự cần hiệu ứng nâng cao (shader, postprocessing, lighting đặc biệt).
 > 2. **KHÔNG** đọc các file phân tích lịch sử (`phan-tich-*.md`, `archive-kit-cu.md`) hoặc đọc hết từng file JS trong `env/` trừ khi thực sự cần sửa nội bộ component.
-> 3. Chỉ tra thêm file chuyên sâu theo bảng định tuyến ở cuối khi cần.
+> 3. **Tra cứu nhanh qua Graphify (tiết kiệm tối đa token):** Khi cần tìm nhanh hàm 3D/2D, skill con `threejs-*` hoặc liên kết giữa tài liệu và code mà không mở nguyên file dài, chạy `.venv-graphify/bin/graphify query "<từ khóa>"` (chỉ mục đã lập tại `graphify-out/`). Chỉ tra thêm file chuyên sâu theo bảng định tuyến ở cuối khi cần.
 
 ---
 
