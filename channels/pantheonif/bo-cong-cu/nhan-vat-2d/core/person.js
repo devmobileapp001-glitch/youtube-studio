@@ -27,11 +27,13 @@ function personBody(c, S, P) {
   const pinkOffShoulder = S.torso === CLEO_CARDIGAN && S.collarRing === false;
   const chestLift = ((S.chestLift ?? 0) + (pinkOffShoulder ? .045 : 0)) * H;
   const neckline = top + .235 * H;
-  const R = H * .425 * (S.headScale ?? 1);
-  const lift = (S.headLift ?? 0) * H;
+  // Tỷ lệ đầu–cổ–thân cân đối theo cơ thể người (~4.5–4.7 đầu): thu gọn đầu vừa vặn bờ vai và luôn có cổ nối tự nhiên.
+  const headScaleAdj = S.headScale ? mix(1, S.headScale, .45) : 1;
+  const R = H * .345 * headScaleAdj;
+  const lift = (S.headLift ?? .078) * H;
   // Trục cổ–cổ áo thống nhất cho cả 8 góc quay: đầu, cổ và vòng cổ áo luôn đồng tâm, không bị lệch.
   const neckX = cx + (back ? 0 : turn * .018 * H);
-  const hx = neckX, hy = top + .08 * H - R - lift;
+  const hx = neckX, hy = top + .045 * H - R - lift;
   const hairDir = hasTurn && absT < .01 ? 1 : f;
   const drawBackHair = () => {
     if (S.hair === 'afro') afro(c, hx, hy - .05 * H, R, S.hairCol, true);
@@ -527,7 +529,7 @@ function personBody(c, S, P) {
     }
     c.restore();
   }
-  torsoDetails(c, S, cx, top, hip, tw, H, back);
+  torsoDetails(c, S, cx, top, hip, tw, H, back, hasTurn ? turn : f);
   if (pinkOffShoulder) {
     // Giữ hình thân. Đổi màu toàn bộ phần phía trên mép ngang của áo hồng.
     const left = cx - tw, right = cx + tw;
@@ -542,37 +544,37 @@ function personBody(c, S, P) {
   else if (S.deco) S.deco(c, cx, top, hip, tw, H, hasTurn ? turn : f, traceTorso, P._legs, { back, absT, turn });
   // Vòng bo elip đồng tâm tuyệt đối với trục cổ neckX, co nhẹ ở góc nhìn ngang để không tràn vai.
   if (S.collarRing !== false) {
-    const colRx = mix(.20, .165, absT) * H;
+    const colRx = mix(.185, .152, absT) * H;
     c.fillStyle = S.collar;
-    ell(c, neckX, top + .02 * H, colRx, .068 * H); c.fill();
+    ell(c, neckX, top + .022 * H, colRx, .062 * H); c.fill();
     if (S.collarStripe) {
-      c.strokeStyle = S.collarStripe; c.lineWidth = .025 * H;
-      ell(c, neckX, top + .02 * H, colRx * .84, .048 * H); c.stroke();
+      c.strokeStyle = S.collarStripe; c.lineWidth = .022 * H;
+      ell(c, neckX, top + .022 * H, colRx * .84, .044 * H); c.stroke();
     }
   }
   if (S.neckPhones) neckPhones(c, neckX, top + .04 * H, H, S.neckPhones, back);
-  // Cổ ngắn gọn, đặt đúng trục cột sống (lùi nhẹ dưới hàm ở góc 3/4 & nhìn ngang, chính giữa ở góc trước/sau) và dừng khít mép cổ áo.
+  // Cổ nối đầu–thân tự nhiên cho MỌI nhân vật: bo tròn chân cổ cắm gọn vào vòng cổ áo, có bóng cằm mềm tạo khối 3D.
   if (lift > 0) {
-    const neckShaftX = neckX - (back ? 0 : turn * .048 * H);
-    const neckW = mix(.150, .128, absT) * H;
-    const neckTop = hy + R - .055 * H;
-    const neckBot = top + (back ? .022 : .046) * H;
-    const neckH = Math.max(.04 * H, neckBot - neckTop);
+    const neckShaftX = neckX - (back ? 0 : turn * .032 * H);
+    const neckW = mix(.162, .138, absT) * H;
+    const neckTop = hy + R - .045 * H;
+    const neckBot = top + (S.collarRing === false ? .062 : .034) * H;
+    const neckH = Math.max(.05 * H, neckBot - neckTop);
     const neck = c.createLinearGradient(neckShaftX - neckW * .55, neckTop, neckShaftX + neckW * .55, neckTop);
     const palette = S.headPalette ?? DARK_HEAD;
     neck.addColorStop(0, palette[0]);
     neck.addColorStop(.55, palette[1]);
     neck.addColorStop(1, palette[2]);
     c.fillStyle = neck;
-    rr(c, neckShaftX - neckW * .5, neckTop, neckW, neckH, Math.min(.036 * H, neckH * .45));
+    rr(c, neckShaftX - neckW * .5, neckTop, neckW, neckH, Math.min(neckW * .44, neckH * .45));
     c.fill();
     // Bóng cằm mềm đổ lên phần trên cổ tạo chiều sâu 3D
     if (!back) {
       c.save();
-      rr(c, neckShaftX - neckW * .5, neckTop, neckW, neckH, Math.min(.036 * H, neckH * .45));
+      rr(c, neckShaftX - neckW * .5, neckTop, neckW, neckH, Math.min(neckW * .44, neckH * .45));
       c.clip();
-      const chinSh = c.createLinearGradient(0, hy + R - .02 * H, 0, hy + R + .055 * H);
-      chinSh.addColorStop(0, 'rgba(20,12,24,.30)');
+      const chinSh = c.createLinearGradient(0, hy + R - .025 * H, 0, hy + R + .06 * H);
+      chinSh.addColorStop(0, 'rgba(20,12,24,.34)');
       chinSh.addColorStop(1, 'rgba(20,12,24,0)');
       c.fillStyle = chinSh;
       c.fillRect(neckShaftX - neckW * .6, neckTop, neckW * 1.2, neckH);

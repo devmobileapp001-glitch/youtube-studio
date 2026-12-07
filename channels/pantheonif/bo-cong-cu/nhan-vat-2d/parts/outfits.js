@@ -1,5 +1,17 @@
 import { ell, rr, clamp01, mix } from '../core/canvas.js';
-function torsoDetails(c, spec, x, top, hip, w, h, back = false) {
+// Cylindrical 3D projection for front-chest outfit details at any turn angle (-1..1).
+// At front view (f=0): midX=cx, sqX=1 (100% identical to original flat design).
+// At 3/4 & side view (|f|>0): shifts centerline smoothly toward front chest edge and foreshortens width.
+function frontGeom(cx, tw, f = 0) {
+  const t = Math.max(-1, Math.min(1, f || 0));
+  const absT = Math.abs(t);
+  const midX = cx + t * tw * mix(.22, .44, absT);
+  const sqX = mix(1, .34, absT * absT);
+  const rx = (off) => midX + off * sqX;
+  return { t, absT, midX, sqX, rx };
+}
+
+function torsoDetails(c, spec, x, top, hip, w, h, back = false, f = 0) {
   function seam(ax, ay, bx, by, contrast = .30) {
     c.lineCap = 'round';
     c.lineWidth = h * .022;
@@ -14,22 +26,24 @@ function torsoDetails(c, spec, x, top, hip, w, h, back = false) {
     seam(x, top + .14 * h, x, hip - .14 * h, .16);
     return;
   }
+  const { absT, rx } = frontGeom(x, w, f);
+  const showSide = (side) => absT < .42 || side * Math.sign(f) <= 0; // hide far pocket rotated behind torso
   if (spec.torso === '#2a2933' && spec.cuff === '#e8702a') {
     for (const side of [-1, 1]) {
-      seam(x + side * .36 * w, hip - .30 * h, x + side * .18 * w, hip - .22 * h, .46);
+      if (showSide(side)) seam(rx(side * .36 * w), hip - .30 * h, rx(side * .18 * w), hip - .22 * h, .46);
     }
   } else if (spec.torso === '#5fa35a' && spec.hair === 'afro') {
     for (const side of [-1, 1]) {
-      seam(x + side * .28 * w, hip - .51 * h, x + side * .19 * w, hip - .38 * h, .37);
+      if (showSide(side)) seam(rx(side * .28 * w), hip - .51 * h, rx(side * .19 * w), hip - .38 * h, .37);
     }
     seam(x - .32 * w, hip - .12 * h, x + .32 * w, hip - .12 * h);
   } else if (spec.torso === CLEO_CARDIGAN && spec.collarRing === false) {
     for (const side of [-1, 1]) {
-      seam(x + side * .34 * w, top + .43 * h, x + side * .24 * w, hip - .24 * h, .24);
+      if (showSide(side)) seam(rx(side * .34 * w), top + .43 * h, rx(side * .24 * w), hip - .24 * h, .24);
     }
   } else {
-    seam(x - .38 * w, hip - .24 * h, x - .19 * w, hip - .16 * h, .33);
-    seam(x + .36 * w, hip - .28 * h, x + .22 * w, hip - .21 * h, .28);
+    if (showSide(-1)) seam(rx(-.38 * w), hip - .24 * h, rx(-.19 * w), hip - .16 * h, .33);
+    if (showSide(1)) seam(rx(.36 * w), hip - .28 * h, rx(.22 * w), hip - .21 * h, .28);
     seam(x - .39 * w, hip - .082 * h, x + .39 * w, hip - .082 * h, .26);
   }
 }
@@ -67,13 +81,15 @@ const OUTFIT_DECO = {
       }
       c.restore(); return;
     }
+    const { midX, sqX, rx } = frontGeom(cx, tw, f);
     c.fillStyle = shirtCol;
-    c.beginPath(); c.moveTo(cx - .14 * H, top - .02 * H); c.lineTo(cx + .14 * H, top - .02 * H);
-    c.lineTo(cx + f * .02 * H, top + .34 * H); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(rx(-.14 * H), top - .02 * H); c.lineTo(rx(.14 * H), top - .02 * H);
+    c.lineTo(midX, top + .34 * H); c.closePath(); c.fill();
     c.strokeStyle = vestDark; c.lineWidth = .02 * H;
-    c.beginPath(); c.moveTo(cx - .14 * H, top); c.lineTo(cx + f * .02 * H, top + .34 * H); c.lineTo(cx + .14 * H, top); c.stroke();
+    c.beginPath(); c.moveTo(rx(-.14 * H), top); c.lineTo(midX, top + .34 * H); c.lineTo(rx(.14 * H), top); c.stroke();
     c.fillStyle = vestDark; c.fillRect(cx - tw / 2, hip - .1 * H, tw, .11 * H);
-    c.fillStyle = 'rgba(0,0,0,.22)'; c.fillRect(cx + f * .02 * H, top + .34 * H, .018 * H, hip - top - .44 * H);
+    const seamW = Math.max(.010 * H, .018 * H * sqX);
+    c.fillStyle = 'rgba(0,0,0,.22)'; c.fillRect(midX - seamW / 2, top + .34 * H, seamW, hip - top - .44 * H);
     if (strapCol) {
       c.strokeStyle = strapCol; c.lineWidth = .085 * H; c.lineCap = 'butt';
       c.beginPath(); c.moveTo(cx - tw * .42, top - .02 * H); c.lineTo(cx + tw * .46, hip - .02 * H); c.stroke();
@@ -88,24 +104,25 @@ const OUTFIT_DECO = {
       c.fillStyle = 'rgba(0,0,0,.22)'; c.fillRect(cx - .008 * H, top + .08 * H, .016 * H, hip - top - .1 * H);
       c.restore(); return;
     }
+    const { midX, sqX, rx } = frontGeom(cx, tw, f);
     c.fillStyle = shirtCol;
-    c.beginPath(); c.moveTo(cx - .15 * H, top - .02 * H); c.lineTo(cx + .15 * H, top - .02 * H);
-    c.lineTo(cx + f * .02 * H, top + .42 * H); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(rx(-.15 * H), top - .02 * H); c.lineTo(rx(.15 * H), top - .02 * H);
+    c.lineTo(midX, top + .42 * H); c.closePath(); c.fill();
     c.fillStyle = tieCol;
-    c.beginPath(); c.moveTo(cx + f * .02 * H - .03 * H, top + .06 * H); c.lineTo(cx + f * .02 * H + .03 * H, top + .06 * H);
-    c.lineTo(cx + f * .02 * H + .04 * H, top + .36 * H); c.lineTo(cx + f * .02 * H, top + .42 * H);
-    c.lineTo(cx + f * .02 * H - .04 * H, top + .36 * H); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(rx(-.03 * H), top + .06 * H); c.lineTo(rx(.03 * H), top + .06 * H);
+    c.lineTo(rx(.04 * H), top + .36 * H); c.lineTo(midX, top + .42 * H);
+    c.lineTo(rx(-.04 * H), top + .36 * H); c.closePath(); c.fill();
     c.fillStyle = lapelCol;
     for (const s of [-1, 1]) {
-      c.beginPath(); c.moveTo(cx + s * .15 * H, top); c.lineTo(cx + s * .23 * H, top + .14 * H);
-      c.lineTo(cx + f * .02 * H, top + .42 * H); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(rx(s * .15 * H), top); c.lineTo(rx(s * .23 * H), top + .14 * H);
+      c.lineTo(midX, top + .42 * H); c.closePath(); c.fill();
     }
     const pSide = Math.abs(f) < .2 ? -1 : -Math.sign(f);
     c.fillStyle = pocketCol;
-    c.beginPath(); c.moveTo(cx + pSide * .22 * H, top + .3 * H); c.lineTo(cx + pSide * .12 * H, top + .26 * H);
-    c.lineTo(cx + pSide * .09 * H, top + .3 * H); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(rx(pSide * .22 * H), top + .3 * H); c.lineTo(rx(pSide * .12 * H), top + .26 * H);
+    c.lineTo(rx(pSide * .09 * H), top + .3 * H); c.closePath(); c.fill();
     c.fillStyle = 'rgba(0,0,0,.35)';
-    for (const y of [top + .5 * H, top + .68 * H]) { ell(c, cx + f * .02 * H, y, .022 * H, .022 * H); c.fill(); }
+    for (const y of [top + .5 * H, top + .68 * H]) { ell(c, midX, y, .022 * H * Math.max(.5, sqX), .022 * H); c.fill(); }
     c.restore();
   },
   coat: ({ innerCol = '#d9a43b', lapelCol = 'rgba(0,0,0,.20)', scarfCol = null, btnCol = 'rgba(255,245,230,.85)', beltCol = null } = {}) => (c, cx, top, hip, tw, H, f, traceTorso, _legs, opts) => {
@@ -125,18 +142,19 @@ const OUTFIT_DECO = {
       return;
     }
     // Áo trong (cổ lọ/len) lộ giữa vạt áo khoác dài
+    const { midX, sqX, rx } = frontGeom(cx, tw, f);
     c.fillStyle = innerCol;
-    c.beginPath(); c.moveTo(cx - .15 * H, top - .02 * H); c.lineTo(cx + .15 * H, top - .02 * H);
-    c.lineTo(cx + f * .03 * H + .11 * H, hip + .28 * H); c.lineTo(cx + f * .03 * H - .11 * H, hip + .28 * H); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(rx(-.15 * H), top - .02 * H); c.lineTo(rx(.15 * H), top - .02 * H);
+    c.lineTo(rx(.11 * H), hip + .28 * H); c.lineTo(rx(-.11 * H), hip + .28 * H); c.closePath(); c.fill();
     c.fillStyle = lapelCol;
     for (const s of [-1, 1]) {
-      c.beginPath(); c.moveTo(cx + s * .15 * H, top); c.lineTo(cx + s * .28 * H, top + .16 * H);
-      c.lineTo(cx + f * .02 * H + s * .08 * H, top + .48 * H); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(rx(s * .15 * H), top); c.lineTo(rx(s * .28 * H), top + .16 * H);
+      c.lineTo(rx(s * .08 * H), top + .48 * H); c.closePath(); c.fill();
     }
     c.strokeStyle = lapelCol; c.lineWidth = .018 * H;
-    c.beginPath(); c.moveTo(cx + f * .03 * H, top + .45 * H); c.lineTo(cx + f * .03 * H, hip + .32 * H); c.stroke();
+    c.beginPath(); c.moveTo(midX, top + .45 * H); c.lineTo(midX, hip + .32 * H); c.stroke();
     c.fillStyle = btnCol;
-    for (const y of [top + .52 * H, top + .72 * H, hip - .02 * H]) { ell(c, cx + f * .05 * H, y, .021 * H, .021 * H); c.fill(); }
+    for (const y of [top + .52 * H, top + .72 * H, hip - .02 * H]) { ell(c, rx(.02 * H), y, .021 * H * Math.max(.5, sqX), .021 * H); c.fill(); }
     if (beltCol) { c.fillStyle = beltCol; c.fillRect(cx - tw / 2, hip - .26 * H, tw, .065 * H); }
     c.restore();
     if (scarfCol) {
@@ -154,25 +172,28 @@ const OUTFIT_DECO = {
       c.fillStyle = 'rgba(0,0,0,.22)'; c.fillRect(cx - .008 * H, top + .08 * H, .016 * H, hip - top - .1 * H);
       c.restore(); return;
     }
+    const { midX, sqX, rx } = frontGeom(cx, tw, f);
     c.fillStyle = shirtCol;
-    c.beginPath(); c.moveTo(cx - .15 * H, top - .02 * H); c.lineTo(cx + .15 * H, top - .02 * H);
-    c.lineTo(cx + f * .03 * H, top + .44 * H); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(rx(-.15 * H), top - .02 * H); c.lineTo(rx(.15 * H), top - .02 * H);
+    c.lineTo(midX, top + .44 * H); c.closePath(); c.fill();
     c.fillStyle = tieCol;
-    c.beginPath(); c.moveTo(cx + f * .03 * H - .035 * H, top + .05 * H); c.lineTo(cx + f * .03 * H + .035 * H, top + .05 * H);
-    c.lineTo(cx + f * .03 * H + .042 * H, top + .38 * H); c.lineTo(cx + f * .03 * H, top + .45 * H);
-    c.lineTo(cx + f * .03 * H - .042 * H, top + .38 * H); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(rx(-.035 * H), top + .05 * H); c.lineTo(rx(.035 * H), top + .05 * H);
+    c.lineTo(rx(.042 * H), top + .38 * H); c.lineTo(midX, top + .45 * H);
+    c.lineTo(rx(-.042 * H), top + .38 * H); c.closePath(); c.fill();
     c.fillStyle = 'rgba(0,0,0,.22)';
     for (const s of [-1, 1]) {
-      c.beginPath(); c.moveTo(cx + s * .15 * H, top); c.lineTo(cx + s * .24 * H, top + .16 * H);
-      c.lineTo(cx + f * .03 * H, top + .44 * H); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(rx(s * .15 * H), top); c.lineTo(rx(s * .24 * H), top + .16 * H);
+      c.lineTo(midX, top + .44 * H); c.closePath(); c.fill();
     }
     const side = f === 0 ? -1 : -Math.sign(f);
     if (badgeCol) {
-      c.fillStyle = badgeCol; rr(c, cx + side * .17 * H - .055 * H, top + .30 * H, .11 * H, .055 * H, .012 * H); c.fill();
+      const bw = .11 * H * Math.max(.45, sqX);
+      c.fillStyle = badgeCol; rr(c, rx(side * .17 * H) - bw / 2, top + .30 * H, bw, .055 * H, .012 * H); c.fill();
     }
     if (radioCol) {
-      c.fillStyle = radioCol; rr(c, cx - side * .19 * H - .04 * H, hip - .36 * H, .08 * H, .15 * H, .02 * H); c.fill();
-      c.fillRect(cx - side * .19 * H + .018 * H, hip - .44 * H, .016 * H, .09 * H);
+      const rw = .08 * H * Math.max(.45, sqX);
+      c.fillStyle = radioCol; rr(c, rx(-side * .19 * H) - rw / 2, hip - .36 * H, rw, .15 * H, .02 * H); c.fill();
+      c.fillRect(rx(-side * .19 * H) + .018 * H * sqX, hip - .44 * H, .016 * H, .09 * H);
     }
     c.restore();
   },
@@ -190,13 +211,14 @@ const OUTFIT_DECO = {
       c.fillStyle = 'rgba(0,0,0,.22)'; c.fillRect(cx - .008 * H, top + .08 * H, .016 * H, hip - top - .1 * H);
       c.restore(); return;
     }
+    const { midX, sqX, rx } = frontGeom(cx, tw, f);
     c.fillStyle = shirtCol;
-    c.beginPath(); c.moveTo(cx - .16 * H, top - .02 * H); c.lineTo(cx + .16 * H, top - .02 * H);
-    c.lineTo(cx + f * .02 * H, top + .42 * H); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(rx(-.16 * H), top - .02 * H); c.lineTo(rx(.16 * H), top - .02 * H);
+    c.lineTo(midX, top + .42 * H); c.closePath(); c.fill();
     c.fillStyle = tieCol;
-    c.beginPath(); c.moveTo(cx + f * .02 * H - .032 * H, top + .05 * H); c.lineTo(cx + f * .02 * H + .032 * H, top + .05 * H);
-    c.lineTo(cx + f * .02 * H + .038 * H, top + .36 * H); c.lineTo(cx + f * .02 * H, top + .42 * H);
-    c.lineTo(cx + f * .02 * H - .038 * H, top + .36 * H); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(rx(-.032 * H), top + .05 * H); c.lineTo(rx(.032 * H), top + .05 * H);
+    c.lineTo(rx(.038 * H), top + .36 * H); c.lineTo(midX, top + .42 * H);
+    c.lineTo(rx(-.038 * H), top + .36 * H); c.closePath(); c.fill();
     // Cầu vai 4 vạch vàng cơ trưởng
     for (const s of [-1, 1]) {
       const ex = cx + s * tw * .35;
@@ -207,7 +229,7 @@ const OUTFIT_DECO = {
     // Hàng cúc đôi vàng
     c.fillStyle = goldCol;
     for (const y of [top + .54 * H, top + .72 * H]) {
-      for (const s of [-.07, .07]) { ell(c, cx + f * .02 * H + s * H, y, .019 * H, .019 * H); c.fill(); }
+      for (const s of [-.07, .07]) { ell(c, rx(s * H), y, .019 * H * Math.max(.5, sqX), .019 * H); c.fill(); }
     }
     c.restore();
   },
@@ -219,8 +241,10 @@ const OUTFIT_DECO = {
     c.fillRect(cx - tw / 2, top + .42 * H, tw, .07 * H);
     c.fillRect(cx - tw / 2, hip - .18 * H, tw, .07 * H);
     if (!opts?.back) {
-      c.fillStyle = '#242936'; c.fillRect(cx + f * .03 * H - .015 * H, top + .05 * H, .03 * H, hip - top + .1 * H);
-      c.fillStyle = '#1b1f29'; rr(c, cx - tw * .34, top + .19 * H, .09 * H, .16 * H, .02 * H); c.fill();
+      const { midX, sqX, rx } = frontGeom(cx, tw, f);
+      const zw = .03 * H * Math.max(.5, sqX);
+      c.fillStyle = '#242936'; c.fillRect(midX - zw / 2, top + .05 * H, zw, hip - top + .1 * H);
+      c.fillStyle = '#1b1f29'; rr(c, rx(-tw * .34), top + .19 * H, .09 * H * Math.max(.5, sqX), .16 * H, .02 * H); c.fill();
     }
     c.restore();
   },
@@ -232,14 +256,15 @@ const OUTFIT_DECO = {
       c.fillStyle = 'rgba(0,0,0,.16)'; c.fillRect(cx - .008 * H, top + .08 * H, .016 * H, hip + .18 * H - top);
       c.restore(); return;
     }
+    const { sqX, rx } = frontGeom(cx, tw, f);
     c.fillStyle = innerCol;
-    c.beginPath(); c.moveTo(cx - .15 * H, top - .02 * H); c.lineTo(cx + .15 * H, top - .02 * H);
-    c.lineTo(cx + f * .02 * H + .09 * H, hip + .26 * H); c.lineTo(cx + f * .02 * H - .09 * H, hip + .26 * H); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(rx(-.15 * H), top - .02 * H); c.lineTo(rx(.15 * H), top - .02 * H);
+    c.lineTo(rx(.09 * H), hip + .26 * H); c.lineTo(rx(-.09 * H), hip + .26 * H); c.closePath(); c.fill();
     c.strokeStyle = trimCol; c.lineWidth = .028 * H;
-    c.beginPath(); c.moveTo(cx - .16 * H, top); c.lineTo(cx + f * .02 * H - .08 * H, hip + .26 * H); c.stroke();
-    c.beginPath(); c.moveTo(cx + .16 * H, top); c.lineTo(cx + f * .02 * H + .08 * H, hip + .26 * H); c.stroke();
+    c.beginPath(); c.moveTo(rx(-.16 * H), top); c.lineTo(rx(-.08 * H), hip + .26 * H); c.stroke();
+    c.beginPath(); c.moveTo(rx(.16 * H), top); c.lineTo(rx(.08 * H), hip + .26 * H); c.stroke();
     c.fillStyle = btnCol;
-    for (const y of [top + .34 * H, top + .54 * H, top + .74 * H]) { ell(c, cx + f * .03 * H + .09 * H, y, .021 * H, .021 * H); c.fill(); }
+    for (const y of [top + .34 * H, top + .54 * H, top + .74 * H]) { ell(c, rx(.09 * H), y, .021 * H * Math.max(.5, sqX), .021 * H); c.fill(); }
     c.restore();
   },
   turtleneck: ({ stripeA = '#49a6a6', stripeB = '#e5b95c', hemCol = 'rgba(0,0,0,.24)', collarCol = '#263452' } = {}) => (c, cx, top, hip, tw, H, f, traceTorso) => {
@@ -268,11 +293,12 @@ const OUTFIT_DECO = {
       for (const s of [-1, 1]) { c.beginPath(); c.moveTo(cx, hip - .33 * H); c.lineTo(cx + s * .11 * H, hip - .18 * H); c.stroke(); }
       c.restore(); return;
     }
-    c.fillStyle = zipCol; c.fillRect(cx + f * .04 * H - .015 * H, top + .02 * H, .03 * H, .24 * H);
+    const { midX, sqX, rx } = frontGeom(cx, tw, f);
+    c.fillStyle = zipCol; c.fillRect(midX - .015 * H * Math.max(.5, sqX), top + .02 * H, .03 * H * Math.max(.5, sqX), .24 * H);
     c.fillStyle = apronCol;
-    rr(c, cx - tw * .38, top + .20 * H, tw * .76, hip - top - .12 * H, .04 * H); c.fill();
-    for (const s of [-.22, .22]) { c.fillRect(cx + s * tw - .03 * H, top - .02 * H, .06 * H, .25 * H); }
-    c.fillStyle = pocketCol; rr(c, cx - tw * .22, hip - .46 * H, tw * .44, .18 * H, .03 * H); c.fill();
+    rr(c, rx(-tw * .38), top + .20 * H, tw * .76 * sqX, hip - top - .12 * H, .04 * H); c.fill();
+    for (const s of [-.22, .22]) { c.fillRect(rx(s * tw) - .03 * H * sqX, top - .02 * H, .06 * H * sqX, .25 * H); }
+    c.fillStyle = pocketCol; rr(c, rx(-tw * .22), hip - .46 * H, tw * .44 * sqX, .18 * H, .03 * H); c.fill();
     c.restore();
   },
   puffer: ({ ribCol = 'rgba(0,0,0,.22)', zipCol = '#ececf2', collarCol = '#8c2830' } = {}) => (c, cx, top, hip, tw, H, f, traceTorso, _legs, opts) => {
@@ -282,7 +308,11 @@ const OUTFIT_DECO = {
     for (const y of [top + .25 * H, top + .46 * H, top + .67 * H]) {
       c.beginPath(); c.moveTo(cx - tw, y); c.lineTo(cx + tw, y); c.stroke();
     }
-    if (!opts?.back) { c.fillStyle = zipCol; c.fillRect(cx + f * .03 * H - .014 * H, top + .04 * H, .028 * H, hip - top); }
+    if (!opts?.back) {
+      const { midX, sqX } = frontGeom(cx, tw, f);
+      const zw = .028 * H * Math.max(.5, sqX);
+      c.fillStyle = zipCol; c.fillRect(midX - zw / 2, top + .04 * H, zw, hip - top);
+    }
     c.restore();
     c.save(); c.fillStyle = collarCol;
     rr(c, cx - .23 * H, top - .04 * H, .46 * H, .10 * H, .045 * H); c.fill();
@@ -314,18 +344,20 @@ const OUTFIT_DECO = {
       c.beginPath(); c.moveTo(cx - tw * .31, top + .10 * H); c.quadraticCurveTo(cx, top + .31 * H, cx + tw * .31, top + .10 * H); c.stroke();
       c.restore(); return;
     }
+    const { midX, sqX, rx } = frontGeom(cx, tw, f);
     c.fillStyle = hoodCol;
     ell(c, cx - f * .04 * H, top + .04 * H, tw * .42, .12 * H); c.fill();
     if (traceTorso) { traceTorso(c); c.clip(); }
     c.strokeStyle = cordCol; c.lineWidth = .02 * H; c.lineCap = 'round';
     for (const d of [-.085, .085]) {
-      c.beginPath(); c.moveTo(cx + d * H, top + .07 * H); c.lineTo(cx + d * H, top + .42 * H); c.stroke();
-      c.fillStyle = cordCol; ell(c, cx + d * H, top + .43 * H, .018 * H, .022 * H); c.fill();
+      const dx = rx(d * H);
+      c.beginPath(); c.moveTo(dx, top + .07 * H); c.lineTo(dx, top + .42 * H); c.stroke();
+      c.fillStyle = cordCol; ell(c, dx, top + .43 * H, .018 * H * Math.max(.55, sqX), .022 * H); c.fill();
     }
     c.fillStyle = pocketCol;
     const pk = new Path2D();
-    pk.moveTo(cx - tw * .33, hip - .46 * H); pk.lineTo(cx + tw * .33, hip - .46 * H);
-    pk.lineTo(cx + tw * .26, hip - .18 * H); pk.lineTo(cx - tw * .26, hip - .18 * H); pk.closePath();
+    pk.moveTo(rx(-tw * .33), hip - .46 * H); pk.lineTo(rx(tw * .33), hip - .46 * H);
+    pk.lineTo(rx(tw * .26), hip - .18 * H); pk.lineTo(rx(-tw * .26), hip - .18 * H); pk.closePath();
     c.fill(pk);
     c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(cx - tw / 2, hip - .11 * H, tw, .12 * H);
     c.restore();

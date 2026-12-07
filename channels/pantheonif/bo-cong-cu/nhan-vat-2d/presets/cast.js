@@ -63,9 +63,12 @@ const CLEO = { torso: CLEO_CARDIGAN, torsoDark: '#c27d93', sleeve: CLEO_CARDIGAN
   // Chuẩn Cleo (H là đường kính đầu): hai đùi gọn trong thân (.115H), váy xếp ly dùng drawSkirt co giãn theo 2 đùi.
   // Áo đen, xám và các màu thay thế rộng ít nhất .68H ở gấu. Cardigan hồng giữ eo chiết.
   torsoWidth: ({ torso, tw = .55 }) => torso === CLEO_CARDIGAN ? tw : Math.max(tw, .68),
-  deco: (c, cx, top, hip, tw, H, f, _traceTorso, legs, opts) => {   // Hàng cúc dưới cổ ngang (ẩn ở mặt sau), eo chiết và váy xếp ly xanh than co giãn theo chân.
+  deco: (c, cx, top, hip, tw, H, f, _traceTorso, legs, opts) => {   // Hàng cúc dưới cổ ngang trượt đúng theo hình trụ mặt trước, eo chiết và váy xếp ly xanh than co giãn theo chân.
     if (!opts?.back) {
-      c.fillStyle = '#fff4e6'; for (let k = 1; k < 4; k++) { ell(c, cx + f * .03 * H, top + .18 * H + k * .16 * H, .022 * H, .022 * H); c.fill(); }
+      const absT = Math.abs(f || 0);
+      const btnX = cx + (f || 0) * tw * mix(.22, .44, absT);
+      const btnRx = mix(.022, .012, absT) * H;
+      c.fillStyle = '#fff4e6'; for (let k = 1; k < 4; k++) { ell(c, btnX, top + .18 * H + k * .16 * H, btnRx, .022 * H); c.fill(); }
     }
     c.fillStyle = '#b86a82'; c.fillRect(cx - tw / 2, hip - .2 * H, tw, .05 * H);
     drawSkirt(c, cx, hip, tw, H, f, legs, opts); },
@@ -139,8 +142,11 @@ function makeCleoBeanie({ topCol, topDark, beltCol, btnCol, cuffCol, skirtTop, s
     torsoWidth: ({ tw = .55 }) => tw,
     deco: (c, cx, top, hip, tw, H, f, _traceTorso, legs, opts) => {
       if (!opts?.back) {
+        const absT = Math.abs(f || 0);
+        const btnX = cx + (f || 0) * tw * mix(.22, .44, absT);
+        const btnRx = mix(.022, .012, absT) * H;
         c.fillStyle = btnCol;
-        for (let k = 1; k < 4; k++) { ell(c, cx + f * .03 * H, top + .18 * H + k * .16 * H, .022 * H, .022 * H); c.fill(); }
+        for (let k = 1; k < 4; k++) { ell(c, btnX, top + .18 * H + k * .16 * H, btnRx, .022 * H); c.fill(); }
       }
       c.fillStyle = beltCol; c.fillRect(cx - tw / 2, hip - .2 * H, tw, .05 * H);
       drawSkirt(c, cx, hip, tw, H, f, legs, makeSkirtOpts(opts));
