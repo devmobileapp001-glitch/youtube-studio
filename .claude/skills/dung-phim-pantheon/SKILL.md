@@ -64,12 +64,34 @@ Mọi phân cảnh **PHẢI PASS 7/7** trên ảnh kiểm tra tĩnh trước khi
 
 ---
 
-## 4. Quy tắc tạo Component mới (nếu thực sự chưa có)
+## 4. Nguyên tắc Hệ thống & Lỗi CẤM Lặp lại (Áp dụng cho mọi video)
+
+1. **Giọng đọc & Phụ đề:** Bản hoàn chỉnh dùng giọng **Kokoro ONNX v1.0** (`voice_kokoro.py`, 48 kHz, tiếng Anh Mỹ); phụ đề luôn tự ngắt đa dòng theo biên khung (`subtitles()`), cấm tràn mép.
+2. **Diễn xuất, Biểu cảm & Trạng thái đứng yên:**
+   - Khi đang nói (`talking: true`), bắt buộc giữ nguyên biểu cảm mắt/mày/hiệu ứng cảm xúc (`furious`, `seething`, `jealous`, `scared`, `shy`, `sad`, `skeptic`, `proud`, `vein`…), miệng biến thiên theo cảm xúc — cấm reset về mặt trung tính.
+   - **Cấm lắc lư vô nghĩa (idle sway)** khi đứng nghe/chờ; cảm xúc cao trào (tức giận, hoảng sợ, bất ngờ…) phải thể hiện rõ qua ngôn ngữ cơ thể (đỏ mặt/gân tức, dậm chân, rung người, cử chỉ tay).
+3. **Bối cảnh 3D siêu chi tiết (80–90% thực tế), Logic không gian & Move Camera rõ nét (QUAN TRỌNG NHẤT):**
+   - **Độ chi tiết 3D cho MỌI vật thể trong khung hình:** Bất kỳ chi tiết nào xuất hiện trong bối cảnh (kiến trúc, mái dốc phẳng 3D thay cho khối vuông bậc thang, cửa có bản lề xoay mở thật, nội thất/vật dụng đúng công năng phòng, cây cối phân lớp, đường phố & nhà xung quanh…) đều phải vẽ thật chi tiết, có khối 3D và đạt **80–90% độ chân thực**. **TUYỆT ĐỐI CẤM** vẽ đơn giản dạng 2D phẳng, vẽ kiểu khối vuông vuông sơ sài hay để nhiều khoảng trống đơn điệu.
+   - **Move Camera nhanh hơn, rõ ràng hơn & có chủ đích:** Mọi chuyển động máy quay (xoay quanh `orbit`, bay từ xa vào gần `approach`, `dollyIn/Out`, `pan`, `crane`, bám theo nhân vật & diễn biến `track`) phải có biên độ và tốc độ đủ rõ để người xem cảm nhận rõ không gian 3D đang chuyển động — tránh move quá chậm/nhỏ như đứng yên; luôn truyền đúng object `{ move: '...' }` trong `cuts`.
+   - **Kỹ thuật & Logic không gian:** Phương tiện và vật thể lớn chỉ đặt ở nơi có lối tiếp cận hợp lý (đường phố, bãi đỗ, tầng thượng có đường dốc xe…). Vật trải phẳng trên sàn gạch/caro đặt `bias ≤ -3.5`; khóa biên camera ở không gian hẹp chống cắt xuyên tường/tủ; `l.box()` luôn dùng `#hex` + `{ alpha }` (cấm `rgba(...)`).
+4. **Tư thế ngồi, Trang phục góc ngang & Hợp ngữ cảnh:**
+   - Ngồi ghế/yên phải căn đáy hông khít mặt ngồi (khi ngồi yên cao > `0.50m` như xe đạp/mô-tô, nâng `floor` tương ứng để vượt trần kẹp `seatHeightPx`), chân chạm sàn/gác chân; ghế xoay ngang dùng `sideChair` đúng chiều tựa lưng và Z-sort chuẩn với bàn/ghế để không cắt xuyên nhân vật.
+   - Trang phục/phụ kiện mặc ngoài (váy, tạp dề, áo khoác…) ở góc nghiêng/ngang phải bám đúng mặt phẳng thân người, không lệch trục. Trang phục phải phù hợp hoạt động thực tế (lái xe/vận động mạnh mặc đồ gọn, quần dài; đi xe máy đội mũ bảo hiểm full-face cỡ đủ lớn che kín tóc).
+5. **Xen kẽ lớp 3D khi tương tác với phương tiện / người khác:**
+   - Khi cưỡi xe hoặc ôm/tựa nhau ở góc ngang, bắt buộc tách lớp trước–sau đúng vật lý: chi phía xa ẩn sau thân xe/người (`hideFarLeg: true`), chỉ chi phía gần đè lên mặt ngoài (lớp tiền cảnh sắp Z ở cùng độ cao `y` với thân người và `z` nhỏ hơn để cánh tay gần luôn phủ đè lên thân áo); tay ôm của người ngồi sau xen kẽ đúng lớp (`nearHidden: true` + vẽ tay gần ở lớp tiền cảnh).
+6. **Chuyển động Đạo cụ (Thể thao / Hành động) & Quần chúng:**
+   - Đạo cụ đang điều khiển (bóng, vật dẫn/ném…) luôn bám đúng hướng di chuyển và vị trí phía trước tay thuận (cấm trôi ra sau lưng khi đổi hướng); chuỗi động tác phải đa dạng theo tình huống thay vì lặp đơn điệu. Quần chúng luôn nhìn và phản ứng tự nhiên theo diễn biến trung tâm.
+7. **Quy trình Render & Quản lý phiên bản:**
+   - Khi sửa cục bộ chỉ render lại đúng các segment bị ảnh hưởng rồi ghép ffmpeg; dùng `caffeinate -i` cho render dài; chỉ giữ bản MP4 cuối cùng (xóa bản cũ sau khi xác nhận đạt).
+
+---
+
+## 5. Quy tắc tạo Component mới (nếu thực sự chưa có)
 - Không vẽ cứng trong file shot. Thêm vào `channels/pantheonif/bo-cong-cu/nhan-vat-2d/env/` (hoặc `parts/`), export lại qua `char2d.js`, tham số hoá màu/trạng thái/`t`, rồi cập nhật 1 dòng vào [API-NHANH.md](references/API-NHANH.md).
 
 ---
 
-## 5. Bảng định tuyến tài liệu (Chỉ mở khi thực sự cần)
+## 6. Bảng định tuyến tài liệu (Chỉ mở khi thực sự cần)
 
 | Khi cần tra | Mở file |
 |---|---|

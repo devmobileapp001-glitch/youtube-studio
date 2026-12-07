@@ -22,7 +22,7 @@ function personBody(c, S, P) {
   const { hasTurn, turn, absT, f, back } = resolveTurn(P);
   const headBack = P.headBack ?? back;
   const H = S.H * (S.sizeScale ?? 1), x = P.x, y = P.y, legL = (S.legL ?? 1.42) * H, torH = (S.torH ?? 1.12) * H;
-  const tw = (S.torsoWidth?.(S) ?? S.tw ?? .68) * H * (hasTurn ? mix(1.04, .78, ease(absT)) : .82);   // góc ngang thu hẹp bề rộng thân (~0.78) so với chính diện
+  const tw = (S.torsoWidth?.(S) ?? S.tw ?? .68) * H * (S.buff ? 1.34 : 1) * (hasTurn ? mix(1.04, .78, ease(absT)) : .82);   // góc ngang thu hẹp bề rộng thân (~0.78); buff mở rộng vai V-taper!
   const hip = y - legL - .08 * H, top = hip - torH, cx = x;
   const pinkOffShoulder = S.torso === CLEO_CARDIGAN && S.collarRing === false;
   const chestLift = ((S.chestLift ?? 0) + (pinkOffShoulder ? .045 : 0)) * H;
@@ -109,7 +109,7 @@ function personBody(c, S, P) {
   const torso = k => { traceTorso(k); k.fill(); };
   const handSize = S.handStyle?.size ?? (S.shortSleeve ? .185 : .22);
   const wristInset = .035 * H;
-  const sw = (S.sleeveW ?? .2) * H;
+  const sw = (S.sleeveW ?? .2) * H * (S.buff ? 1.42 : 1);
   const swS = sw * (S.sleeveTop ?? 1.24), swE = sw * (S.sleeveElbow ?? .95), swH = sw * (S.sleeveWrist ?? .74);
   // tay xa (sau thân), đồng thời hỗ trợ armL / armR và góc xoay liên tục turn (-1..0..1); vai trên rộng và thuôn dần về cổ tay
   // Góc 3/4 nhìn từ sau (Sau-Phải / Sau-Trái): vai phía mặt hướng tới (+f) xoay gần camera hơn, vai phía đối diện (-f) xa camera hơn.
@@ -201,7 +201,46 @@ function personBody(c, S, P) {
     const rimCol = `rgba(255,248,232,${mix(.82, .46, darkAmt).toFixed(2)})`;
     // Dùng flatEnd ở cổ tay trong traceTaper để không cần clip nửa mặt phẳng — vai không bao giờ bị cắt khi gập tay lên.
     c.save();
-    if (S.shortSleeve) {
+    if (S.buff) {
+      // Hình thái lực điền 3D: tay áo xắn ngắn lộ CÁNH TAY TRẦN CƠ BẮP CUỒN CUỘN (màu da ấm tách hẳn áo, vai delta + u bicep + cẳng tay săn chắc + đường tách cơ 3D!)
+      const skinCol = S.armSkin ?? '#f4c7ad';
+      const uDx = a.e[0] - a.s[0], uDy = a.e[1] - a.s[1], uL = Math.hypot(uDx, uDy) || 1;
+      const ux = uDx / uL, uy = uDy / uL;
+      const nx = -uy * (a.sd || 1), ny = ux * (a.sd || 1); // pháp tuyến hướng ra phía trước bắp tay
+      const angU = Math.atan2(uDy, uDx), angF = Math.atan2(a.h[1] - a.e[1], a.h[0] - a.e[0]);
+      const cut = [mix(a.s[0], a.e[0], .22), mix(a.s[1], a.e[1], .22)];
+      const bic = [mix(a.s[0], a.e[0], .55) + nx * swS * .20, mix(a.s[1], a.e[1], .55) + ny * swS * .20];
+      const fmid = [mix(a.e[0], a.h[0], .36), mix(a.e[1], a.h[1], .36)];
+      const fL = Math.hypot(a.h[0] - a.e[0], a.h[1] - a.e[1]) || 1;
+      const drawMuscleShape = (k, pad) => {
+        k.beginPath();
+        traceTaper(k, a.s, a.e, swS * .94 + pad, swE * .84 + pad, false, false);
+        traceTaper(k, a.e, a.h, swE * .92 + pad, swH * .76 + pad, true, false);
+        // Vai cơ delta tròn nổi khối + u bắp tay bicep cao săn chắc + bắp cẳng tay thuôn
+        k.ellipse(a.s[0] + ux * uL * .18, a.s[1] + uy * uL * .18, swS * .66 + pad, swS * .56 + pad, angU, 0, Math.PI * 2);
+        k.ellipse(bic[0], bic[1], uL * .32 + pad, swS * .54 + pad, angU, 0, Math.PI * 2);
+        k.ellipse(fmid[0], fmid[1], fL * .34 + pad, swE * .54 + pad, angF, 0, Math.PI * 2);
+        k.fill();
+      };
+      c.fillStyle = rimCol; drawMuscleShape(c, rimPad);
+      c.fillStyle = armVolume(skinCol, a.s, a.e, swS * 1.08); drawMuscleShape(c, 0);
+      // Ống tay áo xắn ngắn gọn sát cầu vai (tách màu rõ với cánh tay trần cơ bắp)
+      const capFn = taperFn([a.s, cut], swS * 1.14, swS * 1.04);
+      c.fillStyle = armVolume(S.sleeve, a.s, cut, swS * 1.10); capFn(c);
+      // Đường nét tách cơ delta–bicep, viền bóng bắp tay & rãnh cẳng tay sắc nét tạo khối cơ bắp thật!
+      c.strokeStyle = '#9c5a40'; c.lineWidth = Math.max(1.6, .022 * H); c.lineCap = 'round';
+      c.beginPath();
+      // Viền gấu tay áo xắn
+      c.moveTo(cut[0] - nx * swS * .52, cut[1] - ny * swS * .52);
+      c.lineTo(cut[0] + nx * swS * .52, cut[1] + ny * swS * .52);
+      // Đường cong nổi khối bicep
+      c.moveTo(bic[0] - ux * uL * .20 + nx * swS * .24, bic[1] - uy * uL * .20 + ny * swS * .24);
+      c.quadraticCurveTo(bic[0] + nx * swS * .46, bic[1] + ny * swS * .46, bic[0] + ux * uL * .22 + nx * swS * .14, bic[1] + uy * uL * .22 + ny * swS * .14);
+      // Đường tách cơ cẳng tay
+      c.moveTo(mix(a.e[0], a.h[0], .18) + nx * swE * .14, mix(a.e[1], a.h[1], .18) + ny * swE * .14);
+      c.lineTo(mix(a.e[0], a.h[0], .58) + nx * swE * .10, mix(a.e[1], a.h[1], .58) + ny * swE * .10);
+      c.stroke();
+    } else if (S.shortSleeve) {
       // Áo ngắn tay: vẽ viền sáng bao ngoài trước khi đổ khối để liền mạch ở khuỷu tay (không tạo vòng tròn cắt ngang)
       const skinCol = S.armSkin ?? (S.headPalette?.[2] === '#d8d3df' ? '#f4ecea' : '#1d1c2b');
       const bareS = swS * .82, bareE = swE * .84, bareH = swH * .92;
@@ -427,8 +466,8 @@ function personBody(c, S, P) {
   popTorso();
   const legDarkA = hasTurn ? (f < 0 ? clamp01((absT - .12) / .48) : 0) : (f < 0 ? 1 : 0);
   const legDarkB = hasTurn ? (f > 0 ? clamp01((absT - .12) / .48) : 0) : (f > 0 ? 1 : 0);
-  drawLeg(c, S, P, P._legs[f], legDarkA);
-  drawLeg(c, S, P, P._legs[-f], legDarkB);
+  if (!P.hideFarLeg) drawLeg(c, S, P, P._legs[f], legDarkA);
+  if (!P.hideNearLeg) drawLeg(c, S, P, P._legs[-f], legDarkB);
   pushTorso();
   // Tô khối trụ 3D theo hướng sáng LIGHT cho toàn bộ thân áo + viền sáng cạnh đón sáng
   const torsoGrad = c.createLinearGradient(cx - tw * .54, top, cx + tw * .54, top + torH * .35);
@@ -466,6 +505,26 @@ function personBody(c, S, P) {
     under.addColorStop(0, '#23172b13');
     under.addColorStop(1, '#23172b00');
     c.fillStyle = under; c.fillRect(-1, 0, 2, 1.7);
+    c.restore();
+  }
+  if (S.buff && !back) {
+    // Khối cơ ngực lực điền chữ V (2 tấm cơ ngực vuông vạm vỡ + đường chia giữa ngực + rãnh cơ bụng nhẹ)
+    c.save();
+    const midX = cx + turn * .04 * H;
+    const yTop = top + .26 * H, yBot = top + .58 * H;
+    c.strokeStyle = 'rgba(72,54,48,.42)'; c.lineWidth = Math.max(1.5, .020 * H); c.lineCap = 'round';
+    // Đường chia giữa 2 tấm cơ ngực (sternum)
+    c.beginPath(); c.moveTo(midX, yTop + .04 * H); c.lineTo(midX, yBot); c.stroke();
+    for (const side of [-1, 1]) {
+      const xIn = midX + side * .02 * H, xOut = midX + side * tw * .40;
+      c.fillStyle = 'rgba(255,250,240,.22)';
+      c.beginPath();
+      c.moveTo(xIn, yTop); c.lineTo(xOut, yTop + .04 * H); c.lineTo(xOut - side * .04 * H, yBot); c.lineTo(xIn, yBot - .02 * H);
+      c.closePath(); c.fill();
+      c.beginPath();
+      c.moveTo(xIn, yBot - .02 * H); c.lineTo(xOut - side * .04 * H, yBot); c.lineTo(xOut, yTop + .10 * H);
+      c.stroke();
+    }
     c.restore();
   }
   torsoDetails(c, S, cx, top, hip, tw, H, back);
@@ -530,7 +589,7 @@ function personBody(c, S, P) {
     if (!P.farHidden) drawArmFull(far, true, farMode, farDarkAmt);
   };
   const drawNear = () => {
-    drawArmFull(near, false, nearMode, 0);
+    if (!P.nearHidden) drawArmFull(near, false, nearMode, 0);
   };
   if (!back && !S.softArm && (!hasTurn || absT > .35)) castOn(c, torso, k => armPath(k, near, .03 * H), 'rgba(10,8,25,.4)', .05 * H, .05 * H);
   if ((!back && frontArmZone && !farUp) || (backArmZone && !farInChest)) drawFarFront();
@@ -538,7 +597,7 @@ function personBody(c, S, P) {
   headBall(c, hx, hy, R, S.headPalette);
   const headTurn = P.headTurn !== undefined ? Math.max(-1, Math.min(1, P.headTurn)) : turn;
   const faceYaw = hasTurn ? ((P.look ?? .58) * headTurn + (P.gaze ?? 0)) : ((P.look ?? 0) * f);
-  if (!headBack) face(c, hx, hy, R, { look: faceYaw, down: P.down || 0, expr: P.expr, blink: P.blink || 0, mouthOpen: P.mouthOpen, lash: S.lash, ink: S.faceInk, lid: S.headPalette?.[1], glasses: S.glasses, glassesCol: S.glassesCol, glassesChain: S.glassesChain, facialHair: S.facialHair, facialHairCol: S.facialHairCol });
+  if (!headBack) face(c, hx, hy, R, { look: faceYaw, down: P.down || 0, expr: P.expr, talking: !!P.talking, browLift: P.browLift || 0, blink: P.blink || 0, mouthOpen: P.mouthOpen, lash: S.lash, ink: S.faceInk, lid: S.headPalette?.[1], glasses: S.glasses, glassesCol: S.glassesCol, glassesChain: S.glassesChain, facialHair: S.facialHair, facialHairCol: S.facialHairCol });
   const drawFrontHair = c => {
     if (headBack) {
       drawBackViewHair(c, S, hx, hy, R, H, hairDir, headTurn);

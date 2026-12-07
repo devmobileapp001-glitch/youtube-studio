@@ -258,20 +258,18 @@ function anim8(action = 'idle', dir = 'front', t = 0, opts = {}) {
   const H = (opts.S?.H ?? opts.H ?? 100) * (opts.S?.sizeScale ?? 1);
 
   if (action === 'idle') {
-    const legPose = breathe(t, opts.amp ?? .85);
+    const legPose = breathe(t, 0);
     if (straight) {
-      const sway = .012 * Math.sin(t * 1.7);
       return {
         turn, headTurn, look, back, f, blink, expr: opts.expr ?? 'calm', legPose,
-        armL: [.03 + sway, -1.56, .055, .02],
-        armR: [.03 + sway, -1.56, .055, .02],
+        armL: [.03, -1.56, .055, .02],
+        armR: [.03, -1.56, .055, .02],
       };
     }
-    const sway = .02 * Math.sin(t * 1.7);
     return {
       turn, headTurn, look, back, f, blink, expr: opts.expr ?? 'calm', legPose,
-      armNear: [.07 + sway, -1.38 + sway],
-      armFar: [-.04 - sway, -1.46],
+      armNear: [.07, -1.38],
+      armFar: [-.04, -1.46],
     };
   }
 

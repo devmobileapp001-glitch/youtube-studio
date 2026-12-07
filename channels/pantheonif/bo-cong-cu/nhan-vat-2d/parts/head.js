@@ -26,40 +26,118 @@ function headBall(c, x, y, R, palette = DARK_HEAD) {
   }
   c.restore();
 }
-function face(c, x, y, R, o) {   // mặt trắng trượt trên cầu: o.look (-1..1), o.down, o.expr, o.blink (0..1)
+function face(c, x, y, R, o) {   // mặt trắng trượt trên cầu: o.look (-1..1), o.down, o.expr, o.talking, o.browLift, o.blink (0..1)
   const ink = o.ink ?? '#f6f1e6', eyeFill = o.ink ? '#fffdfb' : ink;
+  const lidCol = o.lid ?? (o.ink ? '#f7f4f0' : '#222335');
+  const expr = o.expr || 'calm';
+  const talking = !!o.talking || expr === 'talk';
+  const browLift = o.browLift || 0;
   const yaw = Math.max(-1, Math.min(1, o.look || 0)), blink = clamp01(o.blink || 0);
   const fx = x + yaw * R * .38, fy = y + (o.down || 0) * R * .22;
+  const isSeething = expr === 'seething' || expr === 'suppressed';
+  const isAngry = expr === 'angry' || expr === 'furious' || expr === 'grit' || isSeething;
+  const isScared = expr === 'scared' || expr === 'terrified';
+  const isShock = expr === 'shock' || expr === 'gasp' || expr === 'surprised';
+  const isJealous = expr === 'jealous' || expr === 'envious';
+  const isWorried = expr === 'worried' || expr === 'nervous';
+  const isSad = expr === 'sad' || expr === 'hurt';
+  const isHappy = expr === 'happy' || expr === 'grin' || expr === 'laugh';
+  const isWarm = isHappy || expr === 'smile' || expr === 'proud' || expr === 'confident' || expr === 'shy' || expr === 'blush';
+  const isShy = expr === 'shy' || expr === 'blush';
+  const isSkeptic = expr === 'skeptic' || expr === 'suspicious';
+  const isBored = expr === 'bored' || expr === 'annoyed';
+  const isSmirk = expr === 'smirk' || expr === 'proud' || expr === 'confident';
+
   for (const sd of [-1, 1]) {
     const farAmt = clamp01(-sd * yaw / .35);
     const sq = mix(1, .7, farAmt), sp = mix(1, .8, farAmt);
     const ex = fx + sd * R * .3 * sp, ey = fy - R * .02;
-    if (blink > .68 || o.expr === 'laugh') {
-      c.save(); c.strokeStyle = ink; c.lineWidth = R * (o.expr === 'laugh' ? .075 : .055); c.lineCap = 'round';
-      const happyArc = o.expr === 'smile' || o.expr === 'happy' || o.expr === 'laugh';
+    if (blink > .68 || expr === 'laugh') {
+      c.save(); c.strokeStyle = ink; c.lineWidth = R * (expr === 'laugh' ? .075 : .055); c.lineCap = 'round';
+      const happyArc = isWarm;
       c.beginPath();
       c.moveTo(ex - R * .13 * sq, ey + (happyArc ? R * .03 : -R * .01));
       c.quadraticCurveTo(ex, ey + (happyArc ? -R * .11 : R * .09), ex + R * .13 * sq, ey + (happyArc ? R * .03 : -R * .01));
       c.stroke(); c.restore();
     } else {
-      const eyeRy = R * .19 * mix(1, .22, blink);
+      const eyeScaleY = isScared ? 1.22 : isShock ? 1.18 : isWorried ? 1.07 : isJealous ? .86 : isAngry ? .92 : 1.0;
+      const eyeRy = R * .19 * eyeScaleY * mix(1, .22, blink);
+      const pupilScale = isScared ? .56 : isShock ? .66 : isAngry ? .86 : 1.0;
       c.fillStyle = eyeFill; ell(c, ex, ey, R * .14 * sq, eyeRy); c.fill();
       if (o.ink) { c.strokeStyle = ink; c.lineWidth = R * .029; c.stroke(); }
-      if (o.expr === 'smirk' || o.expr === 'bored') { c.save(); ell(c, ex, ey, R * .14 * sq, eyeRy); c.clip(); c.fillStyle = '#151422'; ell(c, ex + yaw * R * .05 * sq, ey + R * .03, R * .085 * sq, R * .12); c.fill(); c.fillStyle = o.lid ?? '#222335'; c.fillRect(ex - R * .2, ey - R * .25, R * .4, R * .2); c.restore(); }
-      else {
-        c.save(); ell(c, ex, ey, R * .14 * sq, eyeRy); c.clip();
-        c.fillStyle = '#151422'; ell(c, ex + yaw * R * .05 * sq, ey + (o.down || 0) * R * .06, R * .085 * sq, R * .12); c.fill();
-        c.fillStyle = 'rgba(255,255,255,.95)'; ell(c, ex + yaw * R * .03 - R * .03, ey - R * .05, R * .028, R * .034); c.fill();
-        c.restore();
+
+      c.save(); ell(c, ex, ey, R * .14 * sq, eyeRy); c.clip();
+      const sideGlance = isJealous ? (yaw >= 0 ? .06 : -.06) * R * sq : 0;
+      const px = ex + yaw * R * .05 * sq + sideGlance;
+      const py = ey + (isSmirk || isBored ? R * .025 : (o.down || 0) * R * .06);
+      c.fillStyle = '#151422';
+      ell(c, px, py, R * .085 * pupilScale * sq, R * .12 * pupilScale); c.fill();
+      // Main + secondary eye catchlight for lifelike eyes
+      c.fillStyle = 'rgba(255,255,255,.95)';
+      ell(c, px - R * .03 * pupilScale, py - R * .05 * pupilScale, R * .030 * pupilScale, R * .036 * pupilScale); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.55)';
+      ell(c, px + R * .028 * pupilScale, py + R * .042 * pupilScale, R * .014 * pupilScale, R * .016 * pupilScale); c.fill();
+      // Sad glistening lower tear sheen
+      if (isSad || isScared) {
+        c.fillStyle = 'rgba(210,238,255,.65)';
+        ell(c, ex, ey + eyeRy * .72, R * .11 * sq, R * .045); c.fill();
       }
+      // Expressive upper eyelids
+      if (isSmirk || isBored || isJealous || (isSkeptic && sd < 0)) {
+        const drop = isBored ? .01 : isJealous ? .00 : isSkeptic ? -.02 : -.04;
+        c.fillStyle = lidCol;
+        c.fillRect(ex - R * .22, ey - R * .26, R * .44, R * (.22 + drop));
+      } else if (isAngry) {
+        // Angled V-lid cutting across inner upper eye
+        c.fillStyle = lidCol;
+        c.beginPath();
+        c.moveTo(ex - R * .22, ey - R * .26);
+        c.lineTo(ex + R * .22, ey - R * .26);
+        c.lineTo(ex + R * .22, ey + (sd < 0 ? -R * .03 : -R * .14));
+        c.lineTo(ex - R * .22, ey + (sd < 0 ? -R * .14 : -R * .03));
+        c.closePath(); c.fill();
+      } else if (isHappy && !talking) {
+        // Gentle smiling lower-cheek lift
+        c.fillStyle = lidCol;
+        c.beginPath();
+        c.ellipse(ex, ey + eyeRy * 1.18, R * .18 * sq, R * .09, 0, Math.PI, Math.PI * 2);
+        c.fill();
+      }
+      c.restore();
     }
     if (o.lash && blink <= .68) { c.save(); c.strokeStyle = ink; c.lineWidth = R * .035; c.lineCap = 'round'; const ox = ex + sd * R * .1 * sq, oy = ey - R * .14;   // mi cong vểnh ra ngoài
       for (const k of [0, 1]) { c.beginPath(); c.moveTo(ox - sd * R * .02 * k, oy + R * .02 * k); c.quadraticCurveTo(ox + sd * R * .07, oy - R * .02 + R * .03 * k, ox + sd * R * (.1 + .02 * k), oy - R * .08 + R * .05 * k); c.stroke(); } c.restore();
-      c.fillStyle = 'rgba(255,140,170,.28)'; ell(c, ex + sd * R * .04, ey + R * .25, R * .11 * sq, R * .055); c.fill(); }
-    // mày lo: đầu trong nhướn lên
-    c.strokeStyle = ink; c.lineWidth = R * .07; c.lineCap = 'round'; c.beginPath();
-    const by = ey - R * (.3 - .05 * blink), inner = o.expr === 'worried' ? -R * .07 : o.expr === 'smirk' || o.expr === 'angry' || o.expr === 'grit' ? R * .07 : 0;
-    if (sd < 0) { c.moveTo(ex - R * .13 * sq, by + R * .02); c.lineTo(ex + R * .12 * sq, by + inner); } else { c.moveTo(ex - R * .12 * sq, by + inner); c.lineTo(ex + R * .13 * sq, by + R * .02); } c.stroke();
+      c.fillStyle = isShy ? 'rgba(255,110,150,.52)' : 'rgba(255,140,170,.28)'; ell(c, ex + sd * R * .04, ey + R * .25, R * (isShy ? .15 : .11) * sq, R * (isShy ? .075 : .055)); c.fill();
+    } else if (isShy) {
+      // Soft blush even on characters without lashes (e.g. Bo)
+      c.fillStyle = 'rgba(255,120,145,.38)'; ell(c, ex + sd * R * .03, ey + R * .24, R * .13 * sq, R * .065); c.fill();
+    }
+    // Expressive eyebrows with speech browLift & asymmetric acting
+    c.strokeStyle = ink; c.lineWidth = R * (isAngry ? .082 : .07); c.lineCap = 'round'; c.beginPath();
+    let by = ey - R * (.30 - .05 * blink + browLift);
+    let inner = 0, outer = R * .02;
+    if (isScared) { by -= R * .08; inner = -R * .11; outer = R * .05; }
+    else if (isShock) { by -= R * .07; inner = -R * .04; outer = -R * .01; }
+    else if (isWorried || isShy) { inner = -R * .085; outer = R * .035; }
+    else if (isSad) { inner = -R * .075; outer = R * .075; }
+    else if (isJealous) { by += R * .035; inner = R * .08; outer = R * .01; }
+    else if (isAngry) { by += R * .04; inner = R * .10; outer = -R * .03; }
+    else if (isSkeptic) {
+      if (sd > 0) { by -= R * .06; inner = -R * .02; outer = -R * .03; }
+      else { by += R * .03; inner = R * .03; outer = R * .01; }
+    } else if (isSmirk) {
+      if (sd > 0) { by -= R * .035; inner = R * .02; outer = -R * .03; }
+      else { by += R * .02; inner = R * .05; outer = R * .01; }
+    } else if (isBored) { by += R * .04; inner = R * .01; outer = R * .01; }
+    else if (isWarm) { by -= R * .025; inner = -R * .02; outer = R * .01; }
+    if (sd < 0) {
+      c.moveTo(ex - R * .135 * sq, by + outer);
+      c.quadraticCurveTo(ex, by + (inner + outer) * .4 - (isShock || isScared || isWarm ? R * .03 : 0), ex + R * .125 * sq, by + inner);
+    } else {
+      c.moveTo(ex - R * .125 * sq, by + inner);
+      c.quadraticCurveTo(ex, by + (inner + outer) * .4 - (isShock || isScared || isWarm ? R * .03 : 0), ex + R * .135 * sq, by + outer);
+    }
+    c.stroke();
   }
   if (o.glasses) {
     const gCol = o.glassesCol ?? '#e6c37a', bridgeY = fy - R * .04;
@@ -97,8 +175,74 @@ function face(c, x, y, R, o) {   // mặt trắng trượt trên cầu: o.look (
     c.restore();
   }
   c.strokeStyle = ink; c.lineWidth = R * .05; c.lineCap = 'round'; c.beginPath();
-  if (o.expr === 'worried') { c.moveTo(mx - R * .12, my + R * .02); c.quadraticCurveTo(mx - R * .06, my - R * .04, mx, my + R * .01); c.quadraticCurveTo(mx + R * .06, my + R * .05, mx + R * .12, my - R * .01); c.stroke(); }
-  else if (o.expr === 'happy' || o.expr === 'grin') {
+  if (talking) {
+    // Emotion-aware talking mouth: preserves character mood while speaking!
+    const open = clamp01(o.mouthOpen ?? .6);
+    if (isWarm) {
+      c.fillStyle = ink;
+      const mw = R * mix(.11, .16, open), mh = R * mix(.04, .14, open);
+      c.beginPath();
+      c.moveTo(mx - mw, my - R * .03);
+      c.quadraticCurveTo(mx, my - R * .01, mx + mw, my - R * .03);
+      c.quadraticCurveTo(mx + mw * .85, my + mh, mx, my + mh);
+      c.quadraticCurveTo(mx - mw * .85, my + mh, mx - mw, my - R * .03);
+      c.closePath(); c.fill();
+    } else if (isSeething) {
+      // Forced tight clenched-teeth mouth while seething & trying to talk politely
+      c.save();
+      const gw = R * mix(.20, .25, open), gh = R * mix(.085, .125, open);
+      c.fillStyle = ink; rr(c, mx - gw * .5, my - gh * .5, gw, gh, gh * .42); c.fill();
+      c.strokeStyle = lidCol; c.lineWidth = Math.max(1, R * .018);
+      for (let k = 1; k <= 4; k++) { const tx = mx - gw * .5 + (k / 5) * gw; c.beginPath(); c.moveTo(tx, my - gh * .42); c.lineTo(tx, my + gh * .42); c.stroke(); }
+      c.restore();
+    } else if (isAngry) {
+      c.fillStyle = ink;
+      const mw = R * mix(.10, .16, open), mh = R * mix(.04, .12, open);
+      c.beginPath();
+      c.moveTo(mx - mw, my + R * .04);
+      c.quadraticCurveTo(mx, my - mh * .65, mx + mw, my + R * .04);
+      c.quadraticCurveTo(mx, my + mh * .85, mx - mw, my + R * .04);
+      c.closePath(); c.fill();
+    } else if (isWorried || isSad || isScared || isJealous) {
+      c.fillStyle = ink;
+      const mw = R * mix(.07, .12, open), mh = R * mix(.035, isScared ? .11 : .085, open);
+      c.beginPath();
+      c.moveTo(mx - mw, my + R * .035);
+      c.quadraticCurveTo(mx, my - mh * .5, mx + mw, my + R * .035);
+      c.quadraticCurveTo(mx, my + mh * .75, mx - mw, my + R * .035);
+      c.closePath(); c.fill();
+    } else if (isShock) {
+      c.fillStyle = ink;
+      ell(c, mx, my + R * .015, R * mix(.06, .095, open), R * mix(.06, .115, open)); c.fill();
+    } else {
+      c.fillStyle = ink;
+      ell(c, mx, my, mix(.065, .115, open) * R, mix(.022, .078, open) * R); c.fill();
+    }
+  } else if (isSeething) {
+    // Tức giận nhưng không thể làm gì: cắn chặt răng cười gượng/nuốt cục tức
+    c.save();
+    const gw = R * .25, gh = R * .105;
+    c.fillStyle = ink; rr(c, mx - gw * .5, my - gh * .5, gw, gh, gh * .44); c.fill();
+    c.strokeStyle = lidCol; c.lineWidth = Math.max(1, R * .018);
+    for (let k = 1; k <= 4; k++) { const tx = mx - gw * .5 + (k / 5) * gw; c.beginPath(); c.moveTo(tx, my - gh * .42); c.lineTo(tx, my + gh * .42); c.stroke(); }
+    c.restore();
+  } else if (isScared) {
+    // Miệng há run sợ hãi
+    c.save(); c.fillStyle = ink;
+    ell(c, mx, my + R * .03, R * .075, R * .115); c.fill();
+    c.restore();
+  } else if (isJealous) {
+    // Miệng bĩu ghen tỵ nhếch lệch
+    c.moveTo(mx - R * .12, my + R * .04);
+    c.quadraticCurveTo(mx - R * .02, my - R * .03, mx + R * .11, my + R * .015);
+    c.stroke();
+  } else if (isWorried) {
+    c.moveTo(mx - R * .12, my + R * .02); c.quadraticCurveTo(mx - R * .06, my - R * .04, mx, my + R * .01); c.quadraticCurveTo(mx + R * .06, my + R * .05, mx + R * .12, my - R * .01); c.stroke();
+  } else if (isSad) {
+    c.moveTo(mx - R * .11, my + R * .05); c.quadraticCurveTo(mx, my - R * .05, mx + R * .11, my + R * .05); c.stroke();
+  } else if (expr === 'angry' || expr === 'furious') {
+    c.moveTo(mx - R * .13, my + R * .055); c.quadraticCurveTo(mx, my - R * .075, mx + R * .13, my + R * .055); c.stroke();
+  } else if (expr === 'happy' || expr === 'grin') {
     c.fillStyle = ink;
     c.beginPath();
     c.moveTo(mx - R * .15, my - R * .03);
@@ -106,29 +250,29 @@ function face(c, x, y, R, o) {   // mặt trắng trượt trên cầu: o.look (
     c.quadraticCurveTo(mx + R * .14, my + R * .15, mx, my + R * .15);
     c.quadraticCurveTo(mx - R * .14, my + R * .15, mx - R * .15, my - R * .03);
     c.closePath(); c.fill();
-  }
-  else if (o.expr === 'smile') {
+  } else if (expr === 'smile' || expr === 'proud' || expr === 'confident') {
     c.moveTo(mx - R * .14, my - R * .03);
     c.quadraticCurveTo(mx, my + R * .12, mx + R * .14, my - R * .03);
     c.stroke();
-  }
-  else if (o.expr === 'smirk') {
+  } else if (isShy) {
+    c.moveTo(mx - R * .09, my - R * .01);
+    c.quadraticCurveTo(mx, my + R * .075, mx + R * .09, my - R * .01);
+    c.stroke();
+  } else if (expr === 'smirk') {
     const sm = Math.max(-1, Math.min(1, yaw / .25)), pos = Math.max(0, sm), neg = Math.max(0, -sm);
     c.moveTo(mx - R * (.11 + .03 * neg - .01 * pos), my + R * (.02 * pos - .05 * neg));
     c.quadraticCurveTo(mx + R * .02 * sm, my + R * .065, mx + R * (.11 + .03 * pos - .01 * neg), my + R * (.02 * neg - .05 * pos));
     c.stroke();
-  }
-  else if (o.expr === 'laugh') {
-    // Miệng cười chữ D lớn trắng sáng (chuẩn videomau1 12_hug_sunset, 01_hallway)
+  } else if (isSkeptic) {
+    c.moveTo(mx - R * .10, my + R * .02); c.lineTo(mx + R * .10, my - R * .025); c.stroke();
+  } else if (expr === 'laugh') {
     c.save(); c.fillStyle = ink;
     c.beginPath();
     c.moveTo(mx - R * .17, my - R * .03);
     c.lineTo(mx + R * .17, my - R * .03);
     c.quadraticCurveTo(mx, my + R * .22, mx - R * .17, my - R * .03);
     c.closePath(); c.fill(); c.restore();
-  }
-  else if (o.expr === 'grit') {
-    // Miệng cắn răng trắng có vạch dọc chia kẽ răng (chuẩn videomau1 04_run_hay, 09_skid_land, 11_prone_reach)
+  } else if (expr === 'grit') {
     c.save();
     const gw = R * .24, gh = R * .11;
     c.fillStyle = ink;
@@ -139,18 +283,15 @@ function face(c, x, y, R, o) {   // mặt trắng trượt trên cầu: o.look (
       c.beginPath(); c.moveTo(tx, my - gh * .44); c.lineTo(tx, my + gh * .44); c.stroke();
     }
     c.restore();
-  }
-  else if (o.expr === 'shock' || o.expr === 'gasp') {
-    // Miệng chữ O tròn trắng mở lớn (chuẩn videomau1 01_hallway)
+  } else if (isShock) {
     c.save(); c.fillStyle = ink;
     ell(c, mx, my + R * .02, R * .085, R * .105); c.fill();
     c.restore();
+  } else if (isBored) {
+    c.moveTo(mx - R * .09, my + R * .015); c.lineTo(mx + R * .09, my + R * .015); c.stroke();
+  } else {
+    c.moveTo(mx - R * .08, my); c.quadraticCurveTo(mx, my + R * .025, mx + R * .08, my); c.stroke();
   }
-  else if (o.expr === 'talk') {
-    const open = clamp01(o.mouthOpen ?? 1);
-    c.fillStyle = ink; ell(c, mx, my, mix(.07, .1, open) * R, mix(.025, .07, open) * R); c.fill();
-  }
-  else { c.moveTo(mx - R * .07, my); c.lineTo(mx + R * .07, my); c.stroke(); }
   if (o.facialHair === 'mustache') {
     const mSq = mix(1, .84, Math.abs(yaw)), my0 = my - R * .115;
     c.save(); c.fillStyle = o.facialHairCol ?? '#593b28';

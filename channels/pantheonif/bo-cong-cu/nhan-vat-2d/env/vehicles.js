@@ -15,7 +15,7 @@ function groundShadow(c, cx, cy, rx, ry, alpha = 0.28) {
   c.restore();
 }
 
-function wheel25D(c, cx, cy, r, { rimCol = '#dce2ec', brakeCol = '#c94b42', spokes = 5 } = {}) {
+function wheel25D(c, cx, cy, r, { rimCol = '#dce2ec', brakeCol = '#c94b42', spokes = 5, wheelSpin = 0 } = {}) {
   c.save();
   // Hốc bánh khoét sâu tối + viền chắn bùn nhẹ phía trên
   c.fillStyle = '#141720';
@@ -46,15 +46,24 @@ function wheel25D(c, cx, cy, r, { rimCol = '#dce2ec', brakeCol = '#c94b42', spok
   c.lineWidth = Math.max(2, r * 0.14);
   c.beginPath(); c.arc(cx, cy, r * 0.59, 0, Math.PI * 2); c.stroke();
 
-  // 5 chấu mâm hợp kim
+  // 5 chấu mâm hợp kim (xoay theo góc lăn bánh wheelSpin)
   c.strokeStyle = rimCol;
   c.lineWidth = Math.max(1.6, r * 0.12);
   c.lineCap = 'round';
   for (let i = 0; i < spokes; i++) {
-    const a = (i / spokes) * Math.PI * 2 - Math.PI * 0.5;
+    const a = (i / spokes) * Math.PI * 2 - Math.PI * 0.5 + wheelSpin;
     c.beginPath();
     c.moveTo(cx + Math.cos(a) * r * 0.14, cy + Math.sin(a) * r * 0.14);
     c.lineTo(cx + Math.cos(a) * r * 0.56, cy + Math.sin(a) * r * 0.56);
+    c.stroke();
+  }
+  // Vạch đánh dấu nhẹ trên thành lốp để thấy rõ độ lăn tròn khi xe chạy
+  c.strokeStyle = 'rgba(255,255,255,0.16)';
+  c.lineWidth = Math.max(1.2, r * 0.06);
+  for (let i = 0; i < 3; i++) {
+    const a = (i / 3) * Math.PI * 2 + wheelSpin;
+    c.beginPath();
+    c.arc(cx, cy, r * 0.80, a, a + 0.32);
     c.stroke();
   }
   // Nắp chụp trục bánh
@@ -84,7 +93,7 @@ function drawGlassGloss(c, x, y, w, h) {
   c.fill();
 }
 
-function drawCarSide(c, w, h, { type = 'sedan', col = '#355c7d', dir = 1, glass = '#8eb8d9', rimCol = '#dce2ec', lights = true, roofSign = '' } = {}) {
+function drawCarSide(c, w, h, { type = 'sedan', col = '#355c7d', dir = 1, glass = '#8eb8d9', rimCol = '#dce2ec', lights = true, roofSign = '', wheelSpin = 0 } = {}) {
   const isSUV = type === 'suv';
   const isTaxi = type === 'taxi';
   const bodyCol = isTaxi ? '#eab32e' : col;
@@ -265,7 +274,7 @@ function drawCarSide(c, w, h, { type = 'sedan', col = '#355c7d', dir = 1, glass 
     c.strokeStyle = shadeHex(bodyCol, 0.16);
     c.lineWidth = Math.max(2, h * 0.022);
     c.beginPath(); c.arc(wx, wheelY - wr * 0.05, wr * 1.24, Math.PI * 1.06, Math.PI * 1.94); c.stroke();
-    wheel25D(c, wx, wheelY, wr, { rimCol });
+    wheel25D(c, wx, wheelY, wr, { rimCol, wheelSpin });
   }
 }
 
