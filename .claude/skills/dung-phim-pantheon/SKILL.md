@@ -39,8 +39,15 @@ description: Dựng phim hoạt hình cho kênh PantheonIF với chuẩn mới *
 ## 2. Thiết kế Nhân vật đã Chốt (CẤM tự ý thay đổi)
 
 - **Bo (chốt 05/12/2026):** Preset `BO` ([bo-anime-chuan.png](../../../channels/pantheonif/bo-cong-cu/nhan-vat-2d/tham-chieu/bo-anime-chuan.png)). Da kem nâu sáng ấm (`headPalette: ['#f8ebde', '#e2c7b0', '#b8957a']`, `faceInk: '#2d2124'`), tóc anime dấu phẩy gợn sóng xanh đêm (`hair: 'anime'`, `hairCol: '#253b68'`, rẽ ngôi chữ M, lộ tai nhỏ, đủ 360°), cổ ngắn gọn đúng trục cột sống kèm bóng cằm mềm. Áo varsity `#2a2933`, tay áo kem `#efe4cf` tạo khối mềm, bo cam `#e8702a`/`#f07a2a`, chữ `B` + khóa/cúc luôn ở mặt ngực trước; bàn tay `0.22H` đồng tông da.
-- **Cleo (chốt 29/11, cập nhật mũ len 05/12/2026):** Preset `CLEO` (`-5%` cỡ so với Bo), `CLEO_OUTFITS.straight`, `CLEO_OUTFITS.vNeck`. Da trắng ngà, tóc sóng dài nâu + kẹp hoa + **mũ len nhỏ cute đội hơi xéo qua 1 bên** (`cuteBeanie: '#f6d6e2'`, có gân len & cục pom-pom, tự lật 360°), cardigan hồng trễ vai + váy xếp ly xanh than co giãn `drawSkirt` (không lộ đùi khi ngồi).
+- **Cleo (chốt 29/11, cập nhật mũ len 05/12/2026):** Preset `CLEO` (`-5%` cỡ so với Bo), `CLEO_OUTFITS.straight`, `CLEO_OUTFITS.vNeck`, và **5 bản đội mũ len trắng 3D** (`CLEO_BEANIE`, `CLEO_MATCHA`, `CLEO_SKY`, `CLEO_BERRY`, `CLEO_LAVENDER`). Da trắng ngà, tóc sóng dài nâu + kẹp hoa, váy xếp ly co giãn `drawSkirt` (không lộ đùi khi ngồi).
 - **Quần chúng & Vai phụ:** Dùng `DIVERSE_CAST`, `TEE_*`, `MOM_APRON`, `withShortSleeve` và `crowdAct` + `worldToScreen` + `crowdLayout`.
+
+### Chuẩn Dựng Bối cảnh 3D Three.js + Nhân vật 2.5D (Chốt 07/12/2026 — [API-THREE3D.md](references/API-THREE3D.md))
+- **Bối cảnh 3D thật (Three.js — `three3d.js`):** **TUYỆT ĐỐI CẤM** vẽ khối hộp góc vuông sắc (`BoxGeometry`). Mọi kiến trúc, tường, mái, cửa, bậc thềm, ghế, xe bắt buộc dùng `roundedBoxGeo` / `pitchedRoofGeo` bo cạnh mềm kèm texture PBR dịu ít nhiễu (`makeBrickMat`, `makeShingleMat`, `makePlazaMat`, `makeGrassMat`, `makeWoodMat`) để nền sâu mịn, không tranh nét với nhân vật.
+- **Nhân vật 2.5D chuẩn `char2d.js` đứng trong thế giới 3D:** Dùng `createActor25D(person, spec, { doubleRimFn: doubleRim })` + `updateActor25D(actor, stage.camera, { x, z, setMeta, facingYaw, pose })` — giữ 100% nét vẽ tinh xảo của Bo/Cleo và tự xoay mượt 360° (`front → 3/4 → side → back`) theo góc `stage.camera` khi bay vòng 3D.
+- **Tạo khối 3D & nổi bật chuẩn `Video Mẫu`:** Đã tích hợp sẵn trong `actor25d.js`: tạo khối sáng-tối nội khối (`source-atop`), **rim light 1 phía sắc nét `#fff3d1`** (KHÔNG viền đen dày kiểu sticker), bóng tiếp đất AO gọn ôm giày + bóng nắng dịu.
+- **Chống cắt xuyên bối cảnh 3D tuyệt đối:** Bắt buộc truyền `setMeta` (`{ groundY(x, z), obstacles }`) từ hàm dựng bối cảnh 3D vào `updateActor25D` để nhân vật tự khớp cao độ sân/bậc thềm (tính cả bevel) và tự né tường/cột/ghế/bụi cây (`resolveObstacles3D`).
+- **Render Remotion WebGL:** Luôn render deterministic theo `frame / fps` với `createStage3D` (`preserveDrawingBuffer: true`) và cờ `--gl=angle`; kiểm tra tĩnh bằng `node channels/pantheonif/bo-cong-cu/three3d/check-scene-3d.mjs <file>`.
 
 ---
 

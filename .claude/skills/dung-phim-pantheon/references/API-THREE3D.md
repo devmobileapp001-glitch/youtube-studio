@@ -50,3 +50,25 @@
   - `buildCityDowntown3D(scene, { glowWindows })` — Đại lộ thành phố 3D (cao ốc bo cạnh mềm, cửa sổ phát sáng, vạch qua đường, cây, đèn, xe).
   - `buildMountainValley3D(scene)` — Thung lũng núi chóp tuyết 3D + rừng thông.
 - **Đạo cụ rời:** `buildHouse3D`, `buildTree3D`, `buildBush3D`, `buildBench3D`, `buildLampPost3D`, `buildCar3D`, `buildWindow3D`.
+
+---
+
+## 5. Công thức Chuẩn Dựng Scene 3D + Nhân vật 2.5D (Copy-Paste Mẫu)
+```js
+// 1. Khởi tạo Stage 3D + Bối cảnh 3D bo cạnh mềm (lấy setMeta để chống cắt xuyên!)
+const stage = createStage3D(canvas, { width: 1920, height: 1080, mood: 'day', fov: 42, shadows: true });
+const schoolMeta = buildSchoolCampus3D(stage.scene, { title: 'OAKDALE HIGH SCHOOL' });
+
+// 2. Tạo nhân vật 2.5D chuẩn char2d.js (Bo, Cleo Berry mũ len trắng...)
+const bo = createActor25D(person, BO, { doubleRimFn: doubleRim, worldHeight: 1.82 });
+const cleo = createActor25D(person, CLEO_BERRY, { doubleRimFn: doubleRim, worldHeight: 1.72 });
+stage.scene.add(bo.group, cleo.group);
+
+// 3. Mỗi frame: cập nhật Camera 3D TRƯỚC -> updateActor25D SAU (tự xoay 360° & tự né vật cản!)
+cam3DOrbit(stage.camera, [0, 1.25, 5.2], u, { radius: 4.6, startAngle: 0, endAngle: 1.2, height: 0.85 });
+updateActor25D(bo, stage.camera, { x: -0.95, z: 5.2, setMeta: schoolMeta, facingYaw: 0.6, pose: { expr: 'talk', legPose: STAND } });
+updateActor25D(cleo, stage.camera, { x: 0.90, z: 5.25, setMeta: schoolMeta, facingYaw: -0.6, pose: { expr: 'happy', legPose: STAND } });
+stage.render(t);
+```
+- **Ảnh tham chiếu chuẩn:** `channels/pantheonif/bo-cong-cu/three3d/tham-chieu/hybrid-3d-25d-chuan.png` & `hybrid-3d-25d-4-goc.png`.
+- **Lệnh render Remotion WebGL:** `npx remotion render src/index.ts <CompId> out.mp4 --gl=angle`
