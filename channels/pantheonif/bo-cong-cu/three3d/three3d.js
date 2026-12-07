@@ -1,4 +1,4 @@
-// three3d.js — Barrel export chuẩn cho Bộ Công Cụ Dựng Phim 3D Three.js PantheonIF
+// three3d.js — Barrel export chuẩn cho Bộ Công Cụ Dựng Phim 3D Three.js + Nhân vật 2.5D PantheonIF
 export {
   MOOD_PRESETS,
   makeMat,
@@ -7,6 +7,16 @@ export {
   createStage3D,
   enableShadows,
 } from './core/stage3d.js';
+
+export {
+  roundedBoxGeo,
+  pitchedRoofGeo,
+  makeBrickMat,
+  makeShingleMat,
+  makePlazaMat,
+  makeGrassMat,
+  makeWoodMat,
+} from './core/geo3d.js';
 
 export {
   CAMERA_MOVES_3D,
@@ -24,6 +34,13 @@ export {
   cam3DEstablishTiltReveal,
 } from './cam3d.js';
 
+// Cầu nối CHÍNH THỨC: Nhân vật 2.5D (char2d.js) đặt trong bối cảnh 3D Three.js, tự xoay 360° theo Camera 3D
+export {
+  createActor25D,
+  updateActor25D,
+} from './chars/actor25d.js';
+
+// Tùy chọn nhân vật 3D nguyên khối (chỉ dùng khi cần 3D full-mesh)
 export {
   drawFace2D,
   createCharacter3D,
@@ -45,6 +62,9 @@ export {
 
 export {
   buildTree3D,
+  buildBush3D,
+  buildBench3D,
+  buildLampPost3D,
   buildCar3D,
   buildWindow3D,
   buildHouse3D,

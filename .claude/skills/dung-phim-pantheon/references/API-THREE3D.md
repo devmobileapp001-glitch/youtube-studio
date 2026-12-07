@@ -1,51 +1,50 @@
-# API Nhanh 3D — Bộ Công Cụ Three.js PantheonIF (`three3d.js`)
+# API Nhanh 3D — Bối Cảnh 3D Three.js Siêu Chi Tiết + Nhân Vật 2.5D (`three3d.js`)
 
-> **Thư mục gốc:** `channels/pantheonif/bo-cong-cu/three3d/` (entry duy nhất: `three3d.js`).
-> **Kiểm tra tĩnh trước khi render:** `node channels/pantheonif/bo-cong-cu/three3d/check-scene-3d.mjs <file-scene.tsx>`
-> **Quy tắc Remotion / Headless WebGL:** LUÔN dùng `createStage3D(canvas, ...)` (đã bật sẵn `preserveDrawingBuffer: true`, `ACESFilmicToneMapping`, `PCFSoftShadowMap`, 3-point lighting, SkyDome & Fog) và render **deterministically theo `frame / fps`** — KHÔNG dùng `requestAnimationFrame`.
+> **Kiến trúc CHUẨN PantheonIF (chốt 07/12/2026):**
+> - **Bối cảnh:** Dựng **3D thật bằng Three.js**, **TUYỆT ĐỐI KHÔNG vẽ khối hộp góc vuông thô (`BoxGeometry`)** — mọi tường, mái, cửa, ghế, bậc thềm, xe phải dùng `roundedBoxGeo` / `pitchedRoofGeo` bo cạnh mềm kèm texture PBR thủ tục (`makeBrickMat`, `makeShingleMat`, `makePlazaMat`, `makeGrassMat`, `makeWoodMat`).
+> - **Nhân vật:** Giữ nguyên **Nhân vật 2.5D chuẩn từ `char2d.js`** (`BO`, `CLEO`, `CLEO_BERRY`, `CLEO_SKY`, `CLEO_MATCHA`, `CLEO_LAVENDER`, `DIVERSE_CAST`) đưa vào không gian 3D qua `createActor25D` + `updateActor25D` — tự xoay mượt đủ 360° theo góc Camera 3D, đúng chiều sâu Z, che khuất thật sau vật thể 3D và có bóng tiếp đất mềm!
+> - **Kiểm tra tĩnh:** `node channels/pantheonif/bo-cong-cu/three3d/check-scene-3d.mjs <file-scene.tsx>`
 
 ---
 
-## 1. Khởi tạo Stage 3D & Chất liệu (`core/stage3d.js`)
+## 1. Stage 3D, Hình khối bo tròn & Texture PBR (`core/stage3d.js`, `core/geo3d.js`)
 - `createStage3D(canvas, { width: 1920, height: 1080, mood: 'day'|'sunset'|'night'|'indoor', fov: 42, shadows: true })`
-  → trả về `{ THREE, renderer, scene, camera, lights, sky, render(t), dispose() }`.
-- `makeMat(color, { roughness, metalness, emissive, emissiveIntensity, transparent, opacity, map, flatShading })`
-- `makeCanvasTex(w, h, drawFn)` — tạo texture 2D dán lên vật thể 3D (khuôn mặt, biển hiệu, logo áo).
-- `enableShadows(obj, cast = true, receive = true)` — bật đổ bóng cho cả nhánh Object3D.
+  → `{ THREE, renderer, scene, camera, lights, sky, render(t), dispose() }` *(đã bật `preserveDrawingBuffer: true`, `PCFShadowMap`, `ACESFilmicToneMapping`, SkyDome + mây 3D)*.
+- **Hình khối bo mềm (thay thế hoàn toàn `BoxGeometry`):**
+  - `roundedBoxGeo(w, h, d, radius = 0.08, bevel = 0.04)` — khối hộp bo tròn mọi cạnh.
+  - `pitchedRoofGeo(spanW, peakH, depth, bevel = 0.05)` — mái dốc chữ A 3D bo cạnh.
+- **Chất liệu & Texture PBR thủ tục:** `makeBrickMat`, `makeShingleMat`, `makePlazaMat`, `makeGrassMat`, `makeWoodMat`, `makeMat`, `makeCanvasTex`, `enableShadows`.
 
 ---
 
-## 2. Nhân vật 3D có khớp xương (`chars/rig3d.js`, `chars/cast3d.js`)
-- `createCharacter3D(spec)` → trả về `{ root, parts: { hips, torso, head, armL, armR, legL, legR }, setFace(opts) }`.
-- `poseChar3D(char, { action, t, x, y, z, rotY, headYaw, headPitch, expr, blink, mouthOpen, lookX, lookY })`:
-  - `action`: `'idle' | 'walk' | 'run' | 'sit' | 'wave' | 'talk' | 'jump'`.
-  - `expr`: `'calm' | 'smile' | 'happy' | 'laugh' | 'worried' | 'angry' | 'furious' | 'shock' | 'shy' | 'sad'`.
-- **Dàn nhân vật chuẩn:**
-  - `BO_3D` — tóc anime xanh đêm `#253b68`, da kem nâu ấm, áo varsity đen + tay kem + bo cam + chữ `B` trước ngực.
-  - `CLEO_3D` — tóc sóng nâu + kẹp hoa hồng 5 cánh, cardigan hồng + váy xếp ly 3D.
-  - **5 bản Cleo đội mũ len trắng 3D:** `CLEO_BEANIE_3D`, `CLEO_MATCHA_3D`, `CLEO_SKY_3D`, `CLEO_BERRY_3D`, `CLEO_LAVENDER_3D`.
-  - **Vai phụ & Quần chúng:** `MAX_3D`, `TANNER_3D`, `DIVERSE_CAST_3D`.
+## 2. Nhân vật 2.5D trong Thế giới 3D (`chars/actor25d.js` + `char2d.js`)
+- `createActor25D(person, spec, { doubleRimFn: doubleRim, worldHeight: 1.78, canvasW: 512, canvasH: 768, charH: 128 })`
+  - Đặt `actor.group` vào `stage.scene` (`stage.scene.add(actor.group)`).
+- `updateActor25D(actor, stage.camera, { x, y, z, facingYaw, pose, autoTurn: true, rim: true })`
+  - `facingYaw`: hướng mặt nhân vật trong thế giới 3D (`0`: nhìn `+Z`, `Math.PI/2`: nhìn `+X`, `Math.PI`: nhìn `-Z`).
+  - Tự tính `turn` (`-1..+1`) & `back` (`true/false`) theo góc nhìn thật của `stage.camera` khi máy quay bay vòng 360°!
+  - `pose`: truyền thẳng toàn bộ pose chuẩn `char2d.js` (`expr`, `legPose`, `walkPose(phi)`, `walkArms(phi)`, `sitPose`, `armNear`, `armFar`, `blink`, `mouthOpen`, `look`, `prop`...).
 
 ---
 
 ## 3. Máy quay Điện ảnh 3D thật (`cam3d.js` — 10 kiểu `CAMERA_MOVES_3D`)
-- `cam3DOrbit(camera, target, u, { radius, endRadius, startAngle, endAngle, height, endHeight, arcLift, fov })` — Bay vòng 360° thật quanh nhân vật hoặc công trình.
-- `cam3DPushIn(camera, fromPos, toPos, lookTarget, u, { fromFov, toFov, arcY })` — Dolly tiến mượt vào nhân vật / cửa nhà / cổng trường.
-- `cam3DPullBack(camera, fromPos, toPos, lookFrom, lookTo, u, { fromFov, toFov })` — Lùi mượt mở rộng toàn cảnh 3D.
-- `cam3DSnapZoom(camera, pos, lookTarget, u, { fromFov, toFov, overshoot, shakeAmp })` — Crash Zoom-In / Snap Pull-Out kịch tính.
-- `cam3DTrackPath(camera, posPoints, lookPoints, u, { fov })` — Bay one-take dọc đường cong Catmull-Rom 3D xuyên bối cảnh.
-- `cam3DCrane(camera, target, u, { radius, angle, fromY, toY, lookYFrom, lookYTo })` — Cẩu máy dọc 3D.
-- `cam3DVertigo(camera, target, u, { fromFov, toFov, baseDist, angle, height })` — Dolly Zoom quang học 3D thật.
-- `cam3DFollow(camera, targetPos, offset, { leadX, leadZ, fov })` — Bám theo nhân vật di chuyển 3D.
-- `cam3DEstablishFlyover(camera, fromPos, toPos, fromLook, toLook, u, { arcY, fov })` — Flycam lia toàn cảnh bối cảnh không có nhân vật.
-- `cam3DEstablishTiltReveal(camera, pos, skyLook, landLook, u, { fromFov, toFov, dropY })` — Mở từ bầu trời/mây rồi nghiêng máy 3D xuống hé lộ công trình.
+- `cam3DOrbit(camera, target, u, { radius, endRadius, startAngle, endAngle, height, endHeight, arcLift, fov })`
+- `cam3DPushIn(camera, fromPos, toPos, lookTarget, u, { fromFov, toFov, arcY })`
+- `cam3DPullBack(camera, fromPos, toPos, lookFrom, lookTo, u, { fromFov, toFov })`
+- `cam3DSnapZoom(camera, pos, lookTarget, u, { fromFov, toFov, overshoot, shakeAmp })`
+- `cam3DTrackPath(camera, posPoints, lookPoints, u, { fov })`
+- `cam3DCrane(camera, target, u, { radius, angle, fromY, toY, lookYFrom, lookYTo })`
+- `cam3DVertigo(camera, target, u, { fromFov, toFov, baseDist, angle, height })`
+- `cam3DFollow(camera, targetPos, offset, { leadX, leadZ, fov })`
+- `cam3DEstablishFlyover(camera, fromPos, toPos, fromLook, toLook, u, { arcY, fov })`
+- `cam3DEstablishTiltReveal(camera, pos, skyLook, landLook, u, { fromFov, toFov, dropY })`
 
 ---
 
-## 4. Bối cảnh & Đạo cụ 3D sẵn có (`env/sets3d.js`)
+## 4. Bối cảnh & Đạo cụ 3D siêu chi tiết (`env/sets3d.js` — 0 góc vuông thô)
 - **4 Bối cảnh lớn hoàn chỉnh:**
-  - `buildSuburbanStreet3D(scene, { glowWindows })` — Khu phố ngoại ô 3D (4 nhà mái dốc chữ A, hiên cột, đường nhựa, vỉa hè, cây, đèn đường, ô tô).
-  - `buildSchoolCampus3D(scene, { title, glowWindows })` — Trường học 3D 2 tầng (`OAKDALE HIGH SCHOOL`), mái tam giác, bậc tam cấp, 12 cửa sổ, sân trường & hàng cây.
-  - `buildCityDowntown3D(scene, { glowWindows })` — Đại lộ trung tâm 3D với cao ốc nhiều tầng, lưới cửa sổ phát sáng, vạch qua đường, cây & xe.
+  - `buildSuburbanStreet3D(scene, { glowWindows })` — Khu phố ngoại ô 3D (nhà mái ngói dốc, cỏ textured, vỉa hè bo cạnh, bụi hoa, cây, đèn đường cổ điển, xe bo tròn).
+  - `buildSchoolCampus3D(scene, { title, glowWindows })` — Trường `OAKDALE HIGH SCHOOL` (tường gạch textured bo cạnh, mái ngói, đồng hồ tròn, 2 trụ cột, cửa kính đôi có khung gỗ & tay nắm đồng, bậc tam cấp bo, ghế gỗ sân trường, bụi hoa, đèn đường, cây xanh).
+  - `buildCityDowntown3D(scene, { glowWindows })` — Đại lộ thành phố 3D (cao ốc bo cạnh mềm, cửa sổ phát sáng, vạch qua đường, cây, đèn, xe).
   - `buildMountainValley3D(scene)` — Thung lũng núi chóp tuyết 3D + rừng thông.
-- **Đạo cụ rời lắp ghép:** `buildHouse3D`, `buildTree3D`, `buildCar3D`, `buildWindow3D`.
+- **Đạo cụ rời:** `buildHouse3D`, `buildTree3D`, `buildBush3D`, `buildBench3D`, `buildLampPost3D`, `buildCar3D`, `buildWindow3D`.

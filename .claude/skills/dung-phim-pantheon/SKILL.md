@@ -1,6 +1,6 @@
 ---
 name: dung-phim-pantheon
-description: Dựng phim hoạt hình 2D-như-3D (`char2d.js`, `cam2d.js`, `component-25d`) VÀ dựng bối cảnh + nhân vật 3D thật bằng Three.js (`three3d.js`, `cam3d.js`, Remotion) cho kênh PantheonIF. Đã tối ưu tiết kiệm token và cổng kiểm duyệt 7/7 để mọi AI (Claude, Codex, Antigravity) dựng chính xác, không lỗi, không lệch thiết kế. Dùng khi dựng, sửa, tạo shot hoặc render video PantheonIF (2D/2.5D hoặc 3D Three.js).
+description: Dựng phim hoạt hình cho kênh PantheonIF với chuẩn mới **Bối cảnh 3D thật bằng Three.js bo cạnh siêu chi tiết (0 khối góc vuông thô) + Nhân vật 2.5D chuẩn `char2d.js`** (`three3d.js`, `cam3d.js`, `createActor25D`, Remotion), đồng thời hỗ trợ đầy đủ bộ 2D/2.5D (`char2d.js`, `cam2d.js`). Tối ưu tiết kiệm token và cổng kiểm duyệt 7/7 để mọi AI (Claude, Codex, Antigravity) dựng chính xác, không lỗi, không lệch thiết kế.
 ---
 
 # Dựng Phim 2D PantheonIF (Single Source of Truth)
