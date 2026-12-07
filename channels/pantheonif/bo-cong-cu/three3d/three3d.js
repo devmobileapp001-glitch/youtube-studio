@@ -38,6 +38,7 @@ export {
 export {
   createActor25D,
   updateActor25D,
+  resolveObstacles3D,
 } from './chars/actor25d.js';
 
 // Tùy chọn nhân vật 3D nguyên khối (chỉ dùng khi cần 3D full-mesh)

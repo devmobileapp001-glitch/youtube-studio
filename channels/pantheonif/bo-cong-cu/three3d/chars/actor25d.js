@@ -1,6 +1,7 @@
-// chars/actor25d.js — Cầu nối đưa Nhân vật 2.5D chuẩn (char2d.js: Bo, Cleo, Quần chúng) vào thế giới 3D Three.js!
-// Giữ nguyên 100% nét vẽ tinh xảo của char2d.js (tóc anime Bo, mũ len trắng Cleo, biểu cảm, váy xếp ly)
-// đồng thời tự xoay góc nhìn 360° (front → 3/4 → side → back) theo đúng vị trí Camera 3D + đổ bóng tiếp đất thật!
+// chars/actor25d.js — Cầu nối Nhân vật 2.5D (char2d.js) trong Thế giới 3D Three.js
+// Nâng cấp:
+// 1. Nổi bật điện ảnh trong mọi bối cảnh 3D (viền tách nền tối mềm + doubleRim ấm/lạnh + tăng tương phản + bóng đổ 2 lớp)
+// 2. Chống cắt xuyên bối cảnh 3D tuyệt đối (khóa đáy giày chuẩn y = groundY, tự leo bậc thềm, tự né vật cản 3D & chống Z-fighting)
 import * as THREE from 'three';
 
 function normalizeAngle(a) {
@@ -10,19 +11,63 @@ function normalizeAngle(a) {
 }
 
 /**
- * Tạo một Diễn viên 2.5D đứng trong không gian 3D Three.js:
- * - `personFn`: hàm `person` import từ `char2d.js`
- * - `doubleRimFn`: hàm `doubleRim` import từ `char2d.js` (tùy chọn để có viền sáng điện ảnh)
- * - `spec`: preset nhân vật chuẩn (`BO`, `CLEO`, `CLEO_BERRY`, `CLEO_SKY`, `CLEO_MATCHA`, `CLEO_LAVENDER`...)
- * - `worldHeight`: chiều cao nhân vật trong thế giới 3D (mặc định `1.78m` cho Bo, `1.68m` cho Cleo)
+ * Đẩy tọa độ (x, z) ra ngoài mọi vật cản 3D (tường, cột, ghế, bụi cây, xe) để nhân vật KHÔNG BAO GIỜ bị cắt xuyên bối cảnh.
+ */
+function resolveObstacles3D(x, z, obstacles = [], radius = 0.48) {
+  let rx = x;
+  let rz = z;
+  for (const ob of obstacles) {
+    if (ob.type === 'circle') {
+      const dx = rx - ob.x;
+      const dz = rz - ob.z;
+      const minD = ob.r + radius;
+      const d = Math.hypot(dx, dz);
+      if (d < minD) {
+        const nx = d > 0.001 ? dx / d : 0;
+        const nz = d > 0.001 ? dz / d : 1;
+        rx = ob.x + nx * minD;
+        rz = ob.z + nz * minD;
+      }
+    } else {
+      // AABB box obstacle: { minX, maxX, minZ, maxZ }
+      const cx = Math.max(ob.minX, Math.min(ob.maxX, rx));
+      const cz = Math.max(ob.minZ, Math.min(ob.maxZ, rz));
+      const dx = rx - cx;
+      const dz = rz - cz;
+      const d = Math.hypot(dx, dz);
+      if (d < radius) {
+        if (d > 0.001) {
+          rx = cx + (dx / d) * radius;
+          rz = cz + (dz / d) * radius;
+        } else {
+          // Đẩy ra phía gần nhất (ưu tiên đẩy về +Z phía trước)
+          const dFront = Math.abs(ob.maxZ - rz);
+          const dBack = Math.abs(rz - ob.minZ);
+          const dLeft = Math.abs(rx - ob.minX);
+          const dRight = Math.abs(ob.maxX - rx);
+          const m = Math.min(dFront, dBack, dLeft, dRight);
+          if (m === dFront) rz = ob.maxZ + radius;
+          else if (m === dBack) rz = ob.minZ - radius;
+          else if (m === dLeft) rx = ob.minX - radius;
+          else rx = ob.maxX + radius;
+        }
+      }
+    }
+  }
+  return { x: rx, z: rz };
+}
+
+/**
+ * Tạo Diễn viên 2.5D nổi bật trong không gian 3D Three.js.
  */
 function createActor25D(personFn, spec, {
   doubleRimFn = null,
-  worldHeight = 1.78,
+  worldHeight = 1.80,
   canvasW = 512,
   canvasH = 768,
-  charH = 128,
-  shadowRadius = 0.42,
+  charH = 126,
+  shadowRadius = 0.46,
+  sunAngle = -0.55,
 } = {}) {
   const group = new THREE.Group();
   group.name = spec?.name || 'Actor25D';
@@ -32,7 +77,6 @@ function createActor25D(personFn, spec, {
   canvas.height = canvasH;
   const ctx = canvas.getContext('2d');
 
-  // Layer trung gian cho doubleRim nếu có
   const layerCanvas = document.createElement('canvas');
   layerCanvas.width = canvasW;
   layerCanvas.height = canvasH;
@@ -44,49 +88,83 @@ function createActor25D(personFn, spec, {
   tex.magFilter = THREE.LinearFilter;
 
   const aspect = canvasW / canvasH;
-  // Nhân vật chiếm ~82% chiều cao canvas (từ chân đáy lên đỉnh đầu/mũ)
-  const planeH = worldHeight / 0.78;
+  const planeH = worldHeight / 0.76;
   const planeW = planeH * aspect;
 
   const mat = new THREE.MeshBasicMaterial({
     map: tex,
     transparent: true,
-    alphaTest: 0.03,
+    alphaTest: 0.04,
     side: THREE.DoubleSide,
     depthWrite: true,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    polygonOffsetUnits: -2,
   });
 
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(planeW, planeH), mat);
-  // Đặt đáy giày nhân vật (drawY = canvasH * 0.93) chạm khít hoàn toàn mặt sàn y = 0 (không cắt giày)
-  plane.position.y = planeH * 0.435;
+  // Khóa chính xác đế giày (drawY = 0.875 + shoe ~0.025 = 0.90) chạm khít mặt sàn y = 0 (KHÔNG lún giày!)
+  plane.position.y = planeH * 0.455;
   group.add(plane);
 
-  // Bóng tiếp đất mềm 3D nằm sát mặt sàn ngay dưới chân nhân vật
-  const shCanvas = document.createElement('canvas');
-  shCanvas.width = 128;
-  shCanvas.height = 128;
-  const shCtx = shCanvas.getContext('2d');
-  if (shCtx) {
-    const sg = shCtx.createRadialGradient(64, 64, 6, 64, 64, 60);
-    sg.addColorStop(0, 'rgba(15, 22, 32, 0.42)');
-    sg.addColorStop(0.55, 'rgba(15, 22, 32, 0.22)');
-    sg.addColorStop(1, 'rgba(15, 22, 32, 0)');
-    shCtx.fillStyle = sg;
-    shCtx.fillRect(0, 0, 128, 128);
+  // 1. Bóng tiếp đất AO đậm ngay dưới hai bàn chân
+  const aoCanvas = document.createElement('canvas');
+  aoCanvas.width = 128;
+  aoCanvas.height = 128;
+  const aoCtx = aoCanvas.getContext('2d');
+  if (aoCtx) {
+    const sg = aoCtx.createRadialGradient(64, 64, 6, 64, 64, 60);
+    sg.addColorStop(0, 'rgba(10, 16, 28, 0.72)');
+    sg.addColorStop(0.55, 'rgba(10, 16, 28, 0.42)');
+    sg.addColorStop(1, 'rgba(10, 16, 28, 0)');
+    aoCtx.fillStyle = sg;
+    aoCtx.fillRect(0, 0, 128, 128);
   }
-  const shTex = new THREE.CanvasTexture(shCanvas);
+  const aoTex = new THREE.CanvasTexture(aoCanvas);
   const shadowMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(shadowRadius * 2.4, shadowRadius * 1.9),
-    new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false })
+    new THREE.PlaneGeometry(shadowRadius * 2.6, shadowRadius * 1.9),
+    new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })
   );
   shadowMesh.rotation.x = -Math.PI * 0.5;
-  shadowMesh.position.y = 0.015;
+  shadowMesh.position.y = 0.028;
+  shadowMesh.renderOrder = 2;
   group.add(shadowMesh);
+
+  // 2. Bóng đổ dài nghiêng theo hướng nắng trên mặt đất 3D (giúp nhân vật nổi khối & bám chặt bối cảnh)
+  const castCanvas = document.createElement('canvas');
+  castCanvas.width = 128;
+  castCanvas.height = 256;
+  const castCtx = castCanvas.getContext('2d');
+  if (castCtx) {
+    const cg = castCtx.createLinearGradient(64, 240, 64, 16);
+    cg.addColorStop(0, 'rgba(12, 20, 36, 0.46)');
+    cg.addColorStop(0.65, 'rgba(12, 20, 36, 0.22)');
+    cg.addColorStop(1, 'rgba(12, 20, 36, 0)');
+    castCtx.fillStyle = cg;
+    castCtx.beginPath();
+    castCtx.ellipse(64, 130, 38, 114, 0, 0, Math.PI * 2);
+    castCtx.fill();
+  }
+  const castTex = new THREE.CanvasTexture(castCanvas);
+  const castShadowMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(shadowRadius * 2.0, worldHeight * 0.96),
+    new THREE.MeshBasicMaterial({ map: castTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })
+  );
+  castShadowMesh.rotation.x = -Math.PI * 0.5;
+  castShadowMesh.rotation.z = sunAngle;
+  castShadowMesh.position.set(
+    -Math.sin(sunAngle) * worldHeight * 0.34,
+    0.024,
+    -Math.cos(sunAngle) * worldHeight * 0.34
+  );
+  castShadowMesh.renderOrder = 1;
+  group.add(castShadowMesh);
 
   return {
     group,
     plane,
     shadowMesh,
+    castShadowMesh,
     spec,
     personFn,
     doubleRimFn,
@@ -98,42 +176,54 @@ function createActor25D(personFn, spec, {
     charH,
     dispose() {
       tex.dispose();
-      shTex.dispose();
+      aoTex.dispose();
+      castTex.dispose();
       mat.dispose();
       plane.geometry.dispose();
       shadowMesh.material.dispose();
       shadowMesh.geometry.dispose();
+      castShadowMesh.material.dispose();
+      castShadowMesh.geometry.dispose();
     },
   };
 }
 
 /**
- * Cập nhật vị trí 3D, hướng quay mặt & diễn xuất 2.5D cho Actor theo đúng góc Camera 3D hiện tại!
- * - `x, y, z`: tọa độ mặt sàn trong thế giới 3D
- * - `facingYaw`: hướng nhân vật đang nhìn trong thế giới 3D (`0` = nhìn +Z về trước, `Math.PI/2` = nhìn +X sang phải, `Math.PI` = nhìn -Z vào trong)
- * - `camera`: `stage.camera` để tự tính `turn` (-1..1) và `back` (true/false) chuẩn 360° khi camera bay vòng quanh!
- * - `pose`: toàn bộ tham số pose của `char2d.js` (`expr`, `legPose`, `armNear`, `armFar`, `armL`, `armR`, `blink`, `mouthOpen`, `look`, `prop`...)
+ * Cập nhật vị trí 3D, tự leo bậc/né vật cản chống cắt xuyên bối cảnh, và vẽ nhân vật 2.5D nổi bật tách nền!
  */
 function updateActor25D(actor, camera, {
   x = 0,
-  y = 0,
+  y = undefined,
   z = 0,
   facingYaw = 0,
   pose = {},
+  setMeta = null,
+  collisionRadius = 0.52,
   autoTurn = true,
   rim = true,
+  popContrast = true,
 } = {}) {
-  actor.group.position.set(x, y, z);
+  // 1. Tự né vật cản 3D nếu truyền setMeta (tường, cột, ghế, bụi hoa, xe)
+  let fx = x;
+  let fz = z;
+  if (setMeta?.obstacles?.length) {
+    const safe = resolveObstacles3D(fx, fz, setMeta.obstacles, collisionRadius);
+    fx = safe.x;
+    fz = safe.z;
+  }
 
-  // Tính góc ngang từ nhân vật tới camera 3D
-  const dx = camera.position.x - x;
-  const dz = camera.position.z - z;
+  // 2. Tự khóa độ cao mặt sàn theo địa hình 3D (sân, bậc tam cấp, vỉa hè)
+  const fy = y !== undefined ? y : (setMeta?.groundY ? setMeta.groundY(fx, fz) : 0);
+  actor.group.position.set(fx, fy, fz);
+
+  const dx = camera.position.x - fx;
+  const dz = camera.position.z - fz;
   const camAngle = Math.atan2(dx, dz);
 
-  // Luôn xoay tấm 2.5D đối diện camera theo trục Y (upright cylindrical billboard — không bao giờ bị méo mỏng như tờ giấy!)
+  // Xoay mặt 2.5D luôn hướng thẳng về camera (không bao giờ bị bẹt mỏng hay cắt chéo vào tường)
   actor.plane.rotation.y = camAngle;
 
-  // Tự tính góc xoay 2.5D (`turn`, `back`) dựa trên chênh lệch giữa hướng mặt nhân vật & góc nhìn camera
+  // Tự tính góc xoay 2.5D (`turn`, `back`) theo đúng góc nhìn 3D của camera
   let computedTurn = pose.turn ?? 0;
   let computedBack = pose.back ?? false;
   if (autoTurn && pose.turn === undefined && pose.back === undefined) {
@@ -156,7 +246,7 @@ function updateActor25D(actor, camera, {
   layerCtx.clearRect(0, 0, layerCanvas.width, layerCanvas.height);
 
   const drawX = canvas.width * 0.5;
-  const drawY = canvas.height * 0.93;
+  const drawY = canvas.height * 0.875;
 
   personFn(layerCtx, { ...spec, H: charH }, {
     x: drawX,
@@ -166,16 +256,32 @@ function updateActor25D(actor, camera, {
     ...pose,
   });
 
+  // Lớp 1: Viền bóng tách nền tối siêu mảnh (giúp nhân vật áo trắng/kem cực kỳ nổi bật trên nền sáng!)
+  ctx.save();
+  ctx.shadowColor = 'rgba(14, 20, 34, 0.56)';
+  ctx.shadowBlur = 7;
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 2;
+  ctx.drawImage(layerCanvas, 0, 0);
+  ctx.restore();
+
+  // Lớp 2: Rim ánh sáng điện ảnh ấm/lạnh ôm viền nhân vật
   if (rim && doubleRimFn) {
     doubleRimFn(ctx, layerCanvas, {
-      w: 3.4,
-      off: 2,
-      warm: 'rgba(255, 244, 232, 0.42)',
-      cool: 'rgba(210, 234, 255, 0.28)',
+      w: 3.8,
+      off: 2.2,
+      warm: 'rgba(255, 245, 212, 0.72)',
+      cool: 'rgba(162, 216, 255, 0.48)',
     });
   }
+
+  // Lớp 3: Nhân vật sắc nét với độ tương phản & độ tươi nhẹ giúp tách hẳn khỏi hậu cảnh 3D
+  ctx.save();
+  if (popContrast) ctx.filter = 'contrast(1.06) saturate(1.10)';
   ctx.drawImage(layerCanvas, 0, 0);
+  ctx.restore();
+
   actor.tex.needsUpdate = true;
 }
 
-export { createActor25D, updateActor25D };
+export { createActor25D, updateActor25D, resolveObstacles3D };

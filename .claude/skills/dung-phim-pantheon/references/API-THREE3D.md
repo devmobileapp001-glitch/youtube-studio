@@ -20,7 +20,9 @@
 ## 2. Nhân vật 2.5D trong Thế giới 3D (`chars/actor25d.js` + `char2d.js`)
 - `createActor25D(person, spec, { doubleRimFn: doubleRim, worldHeight: 1.78, canvasW: 512, canvasH: 768, charH: 128 })`
   - Đặt `actor.group` vào `stage.scene` (`stage.scene.add(actor.group)`).
-- `updateActor25D(actor, stage.camera, { x, y, z, facingYaw, pose, autoTurn: true, rim: true })`
+- `updateActor25D(actor, stage.camera, { x, y, z, facingYaw, pose, setMeta, collisionRadius: 0.52, autoTurn: true, rim: true, popContrast: true })`
+  - `setMeta`: truyền thẳng object trả về từ `buildSchoolCampus3D` / `buildSuburbanStreet3D`… để nhân vật **tự leo bậc thềm theo `groundY(x, z)`** và **tự né mọi vật cản 3D (`obstacles` + `resolveObstacles3D`)** — đảm bảo 0% cắt xuyên tường/cột/bậc/ghế khi di chuyển!
+  - Tự vẽ **viền bóng tách nền + doubleRim ấm/lạnh + tăng tương phản nhẹ + bóng tiếp đất AO & bóng đổ hướng nắng** giúp nhân vật nổi bật rõ nét kể cả trên nền sáng.
   - `facingYaw`: hướng mặt nhân vật trong thế giới 3D (`0`: nhìn `+Z`, `Math.PI/2`: nhìn `+X`, `Math.PI`: nhìn `-Z`).
   - Tự tính `turn` (`-1..+1`) & `back` (`true/false`) theo góc nhìn thật của `stage.camera` khi máy quay bay vòng 360°!
   - `pose`: truyền thẳng toàn bộ pose chuẩn `char2d.js` (`expr`, `legPose`, `walkPose(phi)`, `walkArms(phi)`, `sitPose`, `armNear`, `armFar`, `blink`, `mouthOpen`, `look`, `prop`...).

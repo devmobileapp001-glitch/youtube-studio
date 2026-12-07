@@ -498,7 +498,33 @@ function buildSchoolCampus3D(scene, { title = 'OAKDALE HIGH SCHOOL', glowWindows
 
   enableShadows(g);
   scene.add(g);
-  return { group: g };
+
+  // Dữ liệu địa hình & vật cản 3D để Actor 2.5D tự leo bậc thềm & KHÔNG BAO GIỜ cắt xuyên tường/cột/ghế/bụi cây
+  const obstacles = [
+    { minX: -11.4, maxX: 11.4, minZ: -9.0, maxZ: 0.1 },   // Thân tòa nhà chính
+    { minX: -3.5, maxX: 3.5, minZ: -0.9, maxZ: 1.45 },    // Sảnh cửa chính + 2 trụ cột
+    { type: 'circle', x: -4.2, z: 0.8, r: 0.95 },         // Bụi hoa trái 1
+    { type: 'circle', x: 4.2, z: 0.8, r: 0.95 },          // Bụi hoa phải 1
+    { type: 'circle', x: -7.8, z: 0.8, r: 0.95 },         // Bụi hoa trái 2
+    { type: 'circle', x: 7.8, z: 0.8, r: 0.95 },          // Bụi hoa phải 2
+    { minX: -7.5, maxX: -5.3, minZ: 4.7, maxZ: 5.7 },     // Ghế gỗ trái
+    { minX: 5.3, maxX: 7.5, minZ: 4.7, maxZ: 5.7 },       // Ghế gỗ phải
+    { type: 'circle', x: -9.8, z: 6.8, r: 0.45 },         // Cột đèn trái
+    { type: 'circle', x: 9.8, z: 6.8, r: 0.45 },          // Cột đèn phải
+  ];
+  const groundY = (x, z) => {
+    // 3 bậc tam cấp trước cửa trường
+    if (Math.abs(x) <= 3.3 && z >= 1.3 && z <= 3.25) {
+      if (z < 1.95) return 0.56;
+      if (z < 2.55) return 0.39;
+      return 0.22;
+    }
+    // Sân gạch lát plaza
+    if (Math.abs(x) <= 18 && z >= -1 && z <= 19) return 0.14;
+    return 0;
+  };
+
+  return { group: g, obstacles, groundY };
 }
 
 /**
@@ -606,7 +632,7 @@ function buildMountainValley3D(scene) {
 
   enableShadows(g);
   scene.add(g);
-  return { group: g };
+  return { group: g, obstacles: [], groundY: () => 0 };
 }
 
 export {
