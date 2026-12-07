@@ -3,10 +3,10 @@ name: dung-phim-pantheon
 description: Dựng phim hoạt hình cho kênh PantheonIF với chuẩn mới **Bối cảnh 3D thật bằng Three.js bo cạnh siêu chi tiết (0 khối góc vuông thô) + Nhân vật 2.5D chuẩn `char2d.js`** (`three3d.js`, `cam3d.js`, `createActor25D`, Remotion), đồng thời hỗ trợ đầy đủ bộ 2D/2.5D (`char2d.js`, `cam2d.js`). Tối ưu tiết kiệm token và cổng kiểm duyệt 7/7 để mọi AI (Claude, Codex, Antigravity) dựng chính xác, không lỗi, không lệch thiết kế.
 ---
 
-# Dựng Phim 2D PantheonIF (Single Source of Truth)
+# Dựng Phim 3D Three.js + Nhân Vật 2.5D PantheonIF (Single Source of Truth)
 
 > **Quy tắc tiết kiệm token (BẮT BUỘC cho Claude / Codex / mọi AI):**
-> 1. Đọc **DUY NHẤT** file này + [API-NHANH.md](references/API-NHANH.md) trước khi viết code (~3.5k token).
+> 1. **MẶC ĐỊNH MỌI VIDEO MỚI DÙNG BỐI CẢNH 3D THREE.JS + NHÂN VẬT 2.5D:** Đọc file này + [API-THREE3D.md](references/API-THREE3D.md) (và tra nhanh nhân vật/động tác ở [API-NHANH.md](references/API-NHANH.md) khi cần, tổng ~3.5k token). Chỉ mở thêm 1 skill con `threejs-*` khi thực sự cần hiệu ứng nâng cao (shader, postprocessing, lighting đặc biệt).
 > 2. **KHÔNG** đọc các file phân tích lịch sử (`phan-tich-*.md`, `archive-kit-cu.md`) hoặc đọc hết từng file JS trong `env/` trừ khi thực sự cần sửa nội bộ component.
 > 3. Chỉ tra thêm file chuyên sâu theo bảng định tuyến ở cuối khi cần.
 
@@ -14,7 +14,7 @@ description: Dựng phim hoạt hình cho kênh PantheonIF với chuẩn mới *
 
 ## 1. Quy trình 5 bước (Không lỗi · Không lệch Skill)
 
-1. **Tra API & chọn component sẵn có:** Mở [API-NHANH.md](references/API-NHANH.md) → chọn sẵn nhân vật (`BO`, `CLEO`, `DIVERSE_CAST`), bối cảnh (`env/*.js`, `component-25d`), máy quay (`cam2d.js`) và động tác (`anim8`, `pickDir8`, `drawSeated`). **Cấm tự vẽ chắp vá bên ngoài** nếu component đã có.
+1. **Tra API & chọn component 3D sẵn có (MẶC ĐỊNH 3D THREE.JS):** Mở [API-THREE3D.md](references/API-THREE3D.md) → dựng bối cảnh 3D thật bằng `createStage3D` + `buildSchoolCampus3D` / `buildSuburbanStreet3D` / `buildCityDowntown3D` / `buildMountainValley3D` (hoặc lắp ghép từ `roundedBoxGeo`, `pitchedRoofGeo`, `makeBrickMat`, `makeShingleMat`, `makePlazaMat`, `makeGrassMat`, `makeWoodMat` — **CẤM `BoxGeometry` góc vuông thô**). Đưa nhân vật 2.5D chuẩn (`BO`, `CLEO`, `CLEO_BERRY`, `CLEO_SKY`, `CLEO_MATCHA`, `CLEO_LAVENDER`, `DIVERSE_CAST`) vào thế giới 3D bằng `createActor25D` + `updateActor25D(..., { setMeta })` và quay bằng `cam3d.js`. *(Chỉ dùng bộ 2D thuần `env/*.js` + `cam2d.js` khi người dùng yêu cầu riêng video 2D.)*
 2. **Dựng cảnh theo luật Show, Don't Tell (4–5 nhịp) & Quay phim Điện ảnh (Hạn chế cắt cảnh cứng):**
    - Mọi sự cố/hành động cụ thể phải dựng đủ chuỗi: *Thiết lập (`1.0–1.5s`) → Chạm vật/người (`0.8–1.4s`) → Tác động vật lý đổi trạng thái bối cảnh (`0.6–1.2s`) → Phản ứng 2 người (`1.2–1.8s`) → Quần chúng (`1.0–1.5s`)*.
    - **Ưu tiên Move Camera điện ảnh thay cho cắt cảnh cứng (`cam2d.js`):**
@@ -25,7 +25,8 @@ description: Dựng phim hoạt hình cho kênh PantheonIF với chuẩn mới *
    - Thuần code Canvas/Remotion: **CẤM Google Flow/Veo**, **CẤM dùng ảnh tĩnh (PNG/JPEG)** cho hiệu ứng/hiện tượng (lửa, sáng, gió, phép thuật, siêu năng lực, sấm sét…).
 3. **Chạy script kiểm tra tĩnh trước khi render:**
    ```bash
-   node channels/pantheonif/bo-cong-cu/nhan-vat-2d/check-scene.mjs <file-scene>
+   node channels/pantheonif/bo-cong-cu/three3d/check-scene-3d.mjs <file-scene>   # cho scene 3D Three.js (mặc định)
+   node channels/pantheonif/bo-cong-cu/nhan-vat-2d/check-scene.mjs <file-scene>  # cho scene 2D/2.5D
    ```
    Sửa hết mọi `[ERROR]` (import sai tên, ảnh tĩnh VFX, trượt chân, ngồi sai hàm, ghi đè chuẩn `BO`) trước khi xuất ảnh.
 4. **Cổng kiểm duyệt từng phân cảnh (Gatekeeper 7/7 — BẮT BUỘC xuất still kiểm tra):**
