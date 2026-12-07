@@ -107,55 +107,55 @@ function createActor25D(personFn, spec, {
   plane.position.y = planeH * 0.415;
   group.add(plane);
 
-  // 1. Bóng tiếp đất AO đậm ngay dưới hai bàn chân
+  // 1. Bóng tiếp đất AO gọn sắc nét ôm sát 2 bàn chân (chuẩn Video Mẫu u4/mẫu 1)
   const aoCanvas = document.createElement('canvas');
   aoCanvas.width = 128;
   aoCanvas.height = 128;
   const aoCtx = aoCanvas.getContext('2d');
   if (aoCtx) {
-    const sg = aoCtx.createRadialGradient(64, 64, 6, 64, 64, 60);
-    sg.addColorStop(0, 'rgba(10, 16, 28, 0.52)');
-    sg.addColorStop(0.55, 'rgba(10, 16, 28, 0.28)');
-    sg.addColorStop(1, 'rgba(10, 16, 28, 0)');
+    const sg = aoCtx.createRadialGradient(64, 64, 8, 64, 64, 54);
+    sg.addColorStop(0, 'rgba(14, 20, 34, 0.44)');
+    sg.addColorStop(0.58, 'rgba(14, 20, 34, 0.22)');
+    sg.addColorStop(1, 'rgba(14, 20, 34, 0)');
     aoCtx.fillStyle = sg;
     aoCtx.fillRect(0, 0, 128, 128);
   }
   const aoTex = new THREE.CanvasTexture(aoCanvas);
   const shadowMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(shadowRadius * 2.6, shadowRadius * 1.9),
+    new THREE.PlaneGeometry(shadowRadius * 1.95, shadowRadius * 1.25),
     new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })
   );
   shadowMesh.rotation.x = -Math.PI * 0.5;
-  shadowMesh.position.y = 0.028;
+  shadowMesh.position.y = 0.026;
   shadowMesh.renderOrder = 2;
   group.add(shadowMesh);
 
-  // 2. Bóng đổ dài nghiêng theo hướng nắng trên mặt đất 3D (giúp nhân vật nổi khối & bám chặt bối cảnh)
+  // 2. Bóng đổ nghiêng dịu nhẹ theo hướng nắng (mềm như ánh sáng tự nhiên trong u4/u5)
   const castCanvas = document.createElement('canvas');
   castCanvas.width = 128;
   castCanvas.height = 256;
   const castCtx = castCanvas.getContext('2d');
   if (castCtx) {
     const cg = castCtx.createLinearGradient(64, 240, 64, 16);
-    cg.addColorStop(0, 'rgba(12, 20, 36, 0.30)');
-    cg.addColorStop(0.65, 'rgba(12, 20, 36, 0.14)');
-    cg.addColorStop(1, 'rgba(12, 20, 36, 0)');
+    cg.addColorStop(0, 'rgba(18, 26, 42, 0.22)');
+    cg.addColorStop(0.65, 'rgba(18, 26, 42, 0.08)');
+    cg.addColorStop(1, 'rgba(18, 26, 42, 0)');
     castCtx.fillStyle = cg;
     castCtx.beginPath();
-    castCtx.ellipse(64, 130, 38, 114, 0, 0, Math.PI * 2);
+    castCtx.ellipse(64, 130, 32, 108, 0, 0, Math.PI * 2);
     castCtx.fill();
   }
   const castTex = new THREE.CanvasTexture(castCanvas);
   const castShadowMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(shadowRadius * 2.0, worldHeight * 0.96),
+    new THREE.PlaneGeometry(shadowRadius * 1.6, worldHeight * 0.82),
     new THREE.MeshBasicMaterial({ map: castTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })
   );
   castShadowMesh.rotation.x = -Math.PI * 0.5;
   castShadowMesh.rotation.z = sunAngle;
   castShadowMesh.position.set(
-    -Math.sin(sunAngle) * worldHeight * 0.34,
-    0.024,
-    -Math.cos(sunAngle) * worldHeight * 0.34
+    -Math.sin(sunAngle) * worldHeight * 0.30,
+    0.022,
+    -Math.cos(sunAngle) * worldHeight * 0.30
   );
   castShadowMesh.renderOrder = 1;
   group.add(castShadowMesh);
@@ -256,47 +256,53 @@ function updateActor25D(actor, camera, {
     ...pose,
   });
 
-  // Lớp 1: Viền mực tách nền thanh mảnh tự nhiên (vừa đủ tách chủ thể, không gắt)
-  ctx.save();
-  const outlineCanvas = document.createElement('canvas');
-  outlineCanvas.width = canvas.width;
-  outlineCanvas.height = canvas.height;
-  const oCtx = outlineCanvas.getContext('2d');
-  if (oCtx) {
-    oCtx.drawImage(layerCanvas, 0, 0);
-    oCtx.globalCompositeOperation = 'source-in';
-    oCtx.fillStyle = 'rgba(22, 18, 34, 0.58)';
-    oCtx.fillRect(0, 0, canvas.width, canvas.height);
-    const r = 2.0;
-    for (let i = 0; i < 12; i++) {
-      const a = (i / 12) * Math.PI * 2;
-      ctx.drawImage(outlineCanvas, Math.cos(a) * r, Math.sin(a) * r);
-    }
-  }
-  ctx.restore();
+  // BÍ QUYẾT TẠO KHỐI 3D CHUẨN VIDEO MẪU (mẫu 1, u3, u4, u5):
+  // 1. Tạo khối sáng-tối 3D nội khối (Directional Key-Light + Core Shadow) trực tiếp trên thân nhân vật (`source-atop`)
+  layerCtx.save();
+  layerCtx.globalCompositeOperation = 'source-atop';
+  const formGrad = layerCtx.createLinearGradient(canvas.width * 0.28, canvas.height * 0.18, canvas.width * 0.76, canvas.height * 0.85);
+  formGrad.addColorStop(0, 'rgba(255, 248, 224, 0.16)');   // Mặt đón sáng ấm
+  formGrad.addColorStop(0.52, 'rgba(255, 255, 255, 0)');
+  formGrad.addColorStop(1, 'rgba(24, 28, 52, 0.22)');      // Bóng khối 3D phía khuất sáng
+  layerCtx.fillStyle = formGrad;
+  layerCtx.fillRect(0, 0, canvas.width, canvas.height);
+  layerCtx.restore();
 
-  // Lớp 2: Bóng tách lớp nhẹ phía sau
-  ctx.save();
-  ctx.shadowColor = 'rgba(12, 18, 32, 0.26)';
-  ctx.shadowBlur = 8;
-  ctx.shadowOffsetX = 2;
-  ctx.shadowOffsetY = 3;
-  ctx.drawImage(layerCanvas, 0, 0);
-  ctx.restore();
-
-  // Lớp 3: Rim nắng ấm nhẹ nhàng ở mép đón sáng
-  if (rim && doubleRimFn) {
-    doubleRimFn(ctx, layerCanvas, {
-      w: 1.8,
-      off: 2.0,
-      warm: 'rgba(255, 242, 204, 0.48)',
-      cool: 'rgba(148, 202, 255, 0.18)',
-    });
+  // 2. Viền sáng RIM LIGHT 1 PHÍA SẮC NÉT chuẩn Video Mẫu (#fff4d6 trên mép đón nắng + đỉnh đầu/vai — KHÔNG viền đen bẩn!)
+  const rimCanvas = document.createElement('canvas');
+  rimCanvas.width = canvas.width;
+  rimCanvas.height = canvas.height;
+  const rCtx = rimCanvas.getContext('2d');
+  if (rCtx) {
+    rCtx.drawImage(layerCanvas, 0, 0);
+    rCtx.globalCompositeOperation = 'source-in';
+    rCtx.fillStyle = '#fff3d1';
+    rCtx.fillRect(0, 0, canvas.width, canvas.height);
+    // Đặt lệch về phía nguồn sáng (trái-trên) tạo lưỡi liềm rim 3D sắc nét giống hệt u3/u4/mẫu 1
+    ctx.save();
+    ctx.drawImage(rimCanvas, -4.5, -2.5);
+    ctx.drawImage(rimCanvas, -2.5, -1.5);
+    ctx.restore();
   }
 
-  // Lớp 4: Nhân vật sắc nét, độ tươi cân bằng tự nhiên
+  // 3. Viền tối siêu mảnh phía khuất sáng (tăng chiều sâu 3D ở cạnh đối diện rim sáng)
+  const backRim = document.createElement('canvas');
+  backRim.width = canvas.width;
+  backRim.height = canvas.height;
+  const bCtx = backRim.getContext('2d');
+  if (bCtx) {
+    bCtx.drawImage(layerCanvas, 0, 0);
+    bCtx.globalCompositeOperation = 'source-in';
+    bCtx.fillStyle = 'rgba(28, 30, 48, 0.34)';
+    bCtx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.save();
+    ctx.drawImage(backRim, 2.2, 1.5);
+    ctx.restore();
+  }
+
+  // 4. Vẽ nhân vật sắc nét, màu tươi sạch lên trên cùng
   ctx.save();
-  if (popContrast) ctx.filter = 'contrast(1.05) saturate(1.09) brightness(1.02)';
+  if (popContrast) ctx.filter = 'contrast(1.06) saturate(1.12)';
   ctx.drawImage(layerCanvas, 0, 0);
   ctx.restore();
 

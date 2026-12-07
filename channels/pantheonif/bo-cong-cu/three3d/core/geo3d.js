@@ -69,30 +69,31 @@ function cachedTex(key, w, h, repeatX, repeatY, drawFn) {
 }
 
 /**
- * Texture tường gạch nung thật có mạch vữa và sắc độ từng viên gạch.
+ * Texture tường gạch nung êm dịu chuẩn Video Mẫu (mạch vữa thấp tương phản, KHÔNG gây rối mắt nền sau nhân vật).
  */
 function makeBrickMat(baseHex = '#9e4c3f', repeatX = 4, repeatY = 2) {
-  const tex = cachedTex(`brick_${baseHex}_${repeatX}_${repeatY}`, 512, 512, repeatX, repeatY, (ctx, w, h) => {
-    ctx.fillStyle = '#d7cfc4'; // vữa xi măng
+  const tex = cachedTex(`brick_soft_${baseHex}_${repeatX}_${repeatY}`, 512, 512, repeatX, repeatY, (ctx, w, h) => {
+    const base = new THREE.Color(baseHex);
+    const mortar = base.clone().offsetHSL(0, -0.14, 0.12);
+    ctx.fillStyle = `#${mortar.getHexString()}`;
     ctx.fillRect(0, 0, w, h);
     const rows = 8;
     const cols = 4;
     const bh = h / rows;
     const bw = w / cols;
-    const base = new THREE.Color(baseHex);
     for (let r = 0; r < rows; r++) {
       const off = (r % 2) * bw * 0.5;
       for (let c = -1; c <= cols; c++) {
-        const lum = ((r * 7 + c * 13) % 5 - 2) * 0.025;
-        const col = base.clone().offsetHSL(0, 0, lum);
+        const lum = ((r * 7 + c * 13) % 5 - 2) * 0.014;
+        const col = base.clone().offsetHSL(0, -0.05, lum);
         ctx.fillStyle = `#${col.getHexString()}`;
         ctx.beginPath();
-        ctx.roundRect(c * bw + off + 4, r * bh + 4, bw - 8, bh - 8, 6);
+        ctx.roundRect(c * bw + off + 3, r * bh + 3, bw - 6, bh - 6, 8);
         ctx.fill();
       }
     }
   });
-  return makeMat('#ffffff', { map: tex, roughness: 0.84 });
+  return makeMat('#ffffff', { map: tex, roughness: 0.88 });
 }
 
 /**
@@ -125,27 +126,28 @@ function makeShingleMat(baseHex = '#5d4037', repeatX = 4, repeatY = 3) {
 }
 
 /**
- * Texture sân gạch lát có ron mềm & biến thiên màu đá tự nhiên.
+ * Texture sân gạch lát pastel mềm (ron mảnh ít nhiễu giúp nhân vật 2.5D bật rõ).
  */
-function makePlazaMat(baseHex = '#c8ccd2', repeatX = 6, repeatY = 4) {
-  const tex = cachedTex(`plaza_${baseHex}_${repeatX}_${repeatY}`, 512, 512, repeatX, repeatY, (ctx, w, h) => {
-    ctx.fillStyle = '#9aa0a8';
+function makePlazaMat(baseHex = '#9aa6b4', repeatX = 6, repeatY = 4) {
+  const tex = cachedTex(`plaza_soft_${baseHex}_${repeatX}_${repeatY}`, 512, 512, repeatX, repeatY, (ctx, w, h) => {
+    const base = new THREE.Color(baseHex);
+    const grout = base.clone().offsetHSL(0, 0, -0.06);
+    ctx.fillStyle = `#${grout.getHexString()}`;
     ctx.fillRect(0, 0, w, h);
     const n = 4;
     const s = w / n;
-    const base = new THREE.Color(baseHex);
     for (let r = 0; r < n; r++) {
       for (let c = 0; c < n; c++) {
-        const lum = ((r * 3 + c * 7) % 5 - 2) * 0.018;
+        const lum = ((r * 3 + c * 7) % 5 - 2) * 0.008;
         const col = base.clone().offsetHSL(0, 0, lum);
         ctx.fillStyle = `#${col.getHexString()}`;
         ctx.beginPath();
-        ctx.roundRect(c * s + 4, r * s + 4, s - 8, s - 8, 10);
+        ctx.roundRect(c * s + 3, r * s + 3, s - 6, s - 6, 12);
         ctx.fill();
       }
     }
   });
-  return makeMat('#ffffff', { map: tex, roughness: 0.86 });
+  return makeMat('#ffffff', { map: tex, roughness: 0.90 });
 }
 
 /**
