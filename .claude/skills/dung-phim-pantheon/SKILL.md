@@ -1,6 +1,6 @@
 ---
 name: dung-phim-pantheon
-description: Dựng phim hoạt hình 2D trông như 3D cho kênh PantheonIF bằng bộ nhân vật & bối cảnh 2D chuẩn (`char2d.js`, `cam2d.js`, `component-25d`, Remotion). Đã tối ưu tiết kiệm token và cổng kiểm duyệt 7/7 để mọi AI (Claude, Codex, Antigravity) dựng chính xác, không lỗi, không lệch thiết kế. Dùng khi dựng, sửa, tạo shot hoặc render video PantheonIF.
+description: Dựng phim hoạt hình 2D-như-3D (`char2d.js`, `cam2d.js`, `component-25d`) VÀ dựng bối cảnh + nhân vật 3D thật bằng Three.js (`three3d.js`, `cam3d.js`, Remotion) cho kênh PantheonIF. Đã tối ưu tiết kiệm token và cổng kiểm duyệt 7/7 để mọi AI (Claude, Codex, Antigravity) dựng chính xác, không lỗi, không lệch thiết kế. Dùng khi dựng, sửa, tạo shot hoặc render video PantheonIF (2D/2.5D hoặc 3D Three.js).
 ---
 
 # Dựng Phim 2D PantheonIF (Single Source of Truth)
@@ -95,7 +95,8 @@ Mọi phân cảnh **PHẢI PASS 7/7** trên ảnh kiểm tra tĩnh trước khi
 
 | Khi cần tra | Mở file |
 |---|---|
-| Danh sách hàm, tham số, preset, 33 bối cảnh | [API-NHANH.md](references/API-NHANH.md) *(đọc đầu tiên)* |
+| Danh sách hàm 2D/2.5D, preset, 33 bối cảnh | [API-NHANH.md](references/API-NHANH.md) *(đọc đầu tiên khi dựng 2D/2.5D)* |
+| **Bộ dựng bối cảnh & nhân vật 3D thật bằng Three.js (`three3d.js`)** | [API-THREE3D.md](references/API-THREE3D.md) *(đọc đầu tiên khi dựng 3D Three.js)* |
 | Bảng chi tiết 8 góc `DIR8`, công thức `(Δx, Δz)`, váy co giãn `drawSkirt` | [quy-tac-dung-va-kiem-tra.md](references/quy-tac-dung-va-kiem-tra.md) |
 | Phối cảnh 5 lớp 2D-như-3D, `cam2d.js`, đạo cụ 3D | [boi-canh-va-dao-cu-2d.md](references/boi-canh-va-dao-cu-2d.md) |
 | Đạo diễn tương tác 4–5 nhịp, quần chúng 3 tầng, nhịp cắt | [dao-dien-tuong-tac-va-nhip-cat.md](references/dao-dien-tuong-tac-va-nhip-cat.md) |
