@@ -56,7 +56,13 @@ description: Dựng phim hoạt hình cho kênh PantheonIF với chuẩn mới *
 
 Mọi phân cảnh **PHẢI PASS 7/7** trên ảnh kiểm tra tĩnh trước khi đi tiếp:
 
-1. **Bối cảnh 2.5D/3D giàu chi tiết:** Bắt buộc dùng component chuẩn (`env/*.js`, `component-25d/*`, `box3D`, `table3D`, `chair3D`, `pillar3D`, `windowGlass`, `castGroundShadow`, `cameraDOF`). **Cấm** vẽ khối vuông phẳng một màu hay để khoảng trống rỗng vô lý.
+1. **Bối cảnh 3D siêu chi tiết, chuẩn xác & CẤM khoảng trống lớn (ƯU TIÊN SỐ 1 — FAIL = DỰNG LẠI NGAY):**
+   - **TUYỆT ĐỐI CẤM** vẽ khối đơn giản qua loa (`new THREE.BoxGeometry` trơn, 1 hình hộp đại diện cho nhà/bàn/ghế/xe) và **TUYỆT ĐỐI CẤM** để khoảng trống lớn đơn điệu (> 20% khung hình chỉ là nền cỏ phẳng, sân gạch trống hay tường trơn).
+   - **Bắt buộc lấp đầy đủ 3 lớp không gian (Tiền cảnh · Trung cảnh · Hậu cảnh):**
+     - *Tiền cảnh:* bụi hoa, tán cây, cột đèn, hàng rào, ghế gỗ, lan can, bồn cây, đạo cụ gần.
+     - *Trung cảnh:* công trình chính có đủ chi tiết kiến trúc thật (gờ chỉ, mái ngói đua mái, ống khói, cửa sổ có khung/bậu/nan kính, cửa chính có khung gỗ + tay nắm + bậc tam cấp, biển hiệu, giá xe đạp, thùng rác, xe bo cong, vạch đường).
+     - *Hậu cảnh:* dãy nhà lân cận, hàng rào bao khuôn viên, hàng cây tầng sâu, đường phố hoặc đồi núi/chân trời phía xa — **không bao giờ để nhà/trường đứng trơ trọi giữa mặt phẳng trống**.
+   - Mỗi vật thể chính phải cấu thành từ nhiều chi tiết bo cạnh (`roundedBoxGeo`, `pitchedRoofGeo`) + texture PBR dịu + bóng đổ thật.
 2. **Quần chúng đông, đa dạng & đúng tâm điểm:** Đủ mật độ 3 tầng chiều sâu (công cộng `8–18+`, phố/quán `5–10`, lớp/phòng `4–8`), trộn ngẫu nhiên đứng + ngồi + cầm đạo cụ (điện thoại, sách/vở, ly nước…). Có `eventTime` → cả đám đông quay mặt/mắt chuẩn về đúng `targetX` với độ trễ pha tự nhiên (`crowdAct`).
 3. **Chuyển động & góc quay 8 hướng chuẩn (`DIR8` × `ACTIONS_8`) — CẤM slow-motion/trượt & Bánh xe lăn thật:** Dùng `pickDir8(dx, dz, { action })` + `anim8` + `walkPose`/`walkArms` theo quãng đường thực: đi bộ bắt buộc đạt tốc độ thực **`1.15–1.35 m/s`** (chạy `2.4–3.2 m/s`); **CẤM** kéo giãn quãng đường ngắn ra quá nhiều giây (`distance / duration < 0.9 m/s` gây lỗi di chuyển kiểu slow-motion/trượt lơ lửng), luôn tách riêng chặng đi và chặng đứng. Đi ngang X (`|Δx| ≥ 2|Δz|`) dùng `right`/`left`; tiến/lùi chéo Z dùng `frontRight`/`frontLeft` hoặc `backRight`/`backLeft` + `worldToScreen`; đổi hướng có bước đệm (`turnState`/`turnCycle`). **Ô tô di chuyển** bắt buộc truyền `wheelSpin = (x / 0.34) * dir` cho bánh xe lăn thật và dùng góc `front`/`rear` khi máy quay nhìn dọc trục xe đi bám sau nhân vật.
 4. **Hướng nhìn chuẩn 180° — KHÔNG cắt xuyên vật thể — Ngồi chuẩn 100%:**

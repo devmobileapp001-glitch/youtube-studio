@@ -52,6 +52,9 @@ for (const f of files) {
   if (/requestAnimationFrame\s*\(/.test(src)) {
     console.warn(`[WARN] ${f}: Phát hiện requestAnimationFrame — với Remotion hãy render deterministically theo frame/fps!`);
   }
+  if (/new\s+THREE\.BoxGeometry\s*\(/.test(src)) {
+    console.warn(`[WARN] ${f}: Phát hiện THREE.BoxGeometry góc vuông thô — hãy dùng roundedBoxGeo() từ three3d.js để bo cạnh chi tiết!`);
+  }
 }
 
 if (errors > 0) {

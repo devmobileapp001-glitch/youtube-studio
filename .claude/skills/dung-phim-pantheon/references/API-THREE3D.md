@@ -1,7 +1,7 @@
 # API Nhanh 3D — Bối Cảnh 3D Three.js Siêu Chi Tiết + Nhân Vật 2.5D (`three3d.js`)
 
-> **Kiến trúc CHUẨN PantheonIF (chốt 07/12/2026):**
-> - **Bối cảnh:** Dựng **3D thật bằng Three.js**, **TUYỆT ĐỐI KHÔNG vẽ khối hộp góc vuông thô (`BoxGeometry`)** — mọi tường, mái, cửa, ghế, bậc thềm, xe phải dùng `roundedBoxGeo` / `pitchedRoofGeo` bo cạnh mềm kèm texture PBR thủ tục (`makeBrickMat`, `makeShingleMat`, `makePlazaMat`, `makeGrassMat`, `makeWoodMat`).
+> **Kiến trúc CHUẨN PantheonIF (chốt 07/12/2026 — ƯU TIÊN SỐ 1: BỐI CẢNH SIÊU CHI TIẾT & KHÔNG KHOẢNG TRỐNG LỚN):**
+> - **Bối cảnh:** Dựng **3D thật bằng Three.js**, **TUYỆT ĐỐI KHÔNG vẽ khối đơn giản qua loa (`BoxGeometry`)** và **KHÔNG để khoảng trống lớn đơn điệu** (cỏ phẳng/sân trống/tường trơn > 20% khung). Mọi vật thể đều dùng `roundedBoxGeo` / `pitchedRoofGeo` bo cạnh mềm + texture PBR dịu (`makeBrickMat`, `makeShingleMat`, `makePlazaMat`, `makeGrassMat`, `makeWoodMat`) và bắt buộc lấp đầy đủ **3 lớp Tiền cảnh (bụi hoa, ghế, đèn, hàng rào, tán cây) · Trung cảnh (kiến trúc chi tiết nhiều lớp, đạo cụ, xe, quần chúng) · Hậu cảnh (nhà lân cận, tường rào, hàng cây xa, đồi núi/chân trời)**.
 > - **Nhân vật:** Giữ nguyên **Nhân vật 2.5D chuẩn từ `char2d.js`** (`BO`, `CLEO`, `CLEO_BERRY`, `CLEO_SKY`, `CLEO_MATCHA`, `CLEO_LAVENDER`, `DIVERSE_CAST`) đưa vào không gian 3D qua `createActor25D` + `updateActor25D` — tự xoay mượt đủ 360° theo góc Camera 3D, đúng chiều sâu Z, che khuất thật sau vật thể 3D và có bóng tiếp đất mềm!
 > - **Kiểm tra tĩnh:** `node channels/pantheonif/bo-cong-cu/three3d/check-scene-3d.mjs <file-scene.tsx>`
 
