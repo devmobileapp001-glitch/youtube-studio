@@ -111,6 +111,7 @@ Mọi phân cảnh **PHẢI PASS 7/7** trên ảnh kiểm tra tĩnh trước khi
 |---|---|
 | Danh sách hàm 2D/2.5D, preset, 33 bối cảnh | [API-NHANH.md](references/API-NHANH.md) *(đọc đầu tiên khi dựng 2D/2.5D)* |
 | **Bộ dựng bối cảnh & nhân vật 3D thật bằng Three.js (`three3d.js`)** | [API-THREE3D.md](references/API-THREE3D.md) *(đọc đầu tiên khi dựng 3D Three.js)* |
+| **Nhánh chuyên Bối cảnh 2.5D Siêu Chi Tiết bằng Three.js (Diorama 5 tầng Z)** | [dung-phim-25d-threejs](../dung-phim-25d-threejs/SKILL.md) *(dùng khi muốn bối cảnh 2.5D Three.js dày đặc tiểu cảnh, chi tiết hơn cả 3D thông thường)* |
 | **Kỹ thuật Three.js chuyên sâu (13 skill `cloudai-x/threejs-skills`)** | Chỉ mở đúng skill con khi cần: `threejs-geometry`, `threejs-materials`, `threejs-textures`, `threejs-lighting`, `threejs-postprocessing`, `threejs-shaders`, `threejs-animation`, `threejs-loaders`, `threejs-asset-pipeline`, `threejs-performance`, `threejs-fundamentals`, `threejs-interaction`, `threejs-react-three-fiber` |
 | Bảng chi tiết 8 góc `DIR8`, công thức `(Δx, Δz)`, váy co giãn `drawSkirt` | [quy-tac-dung-va-kiem-tra.md](references/quy-tac-dung-va-kiem-tra.md) |
 | Phối cảnh 5 lớp 2D-như-3D, `cam2d.js`, đạo cụ 3D | [boi-canh-va-dao-cu-2d.md](references/boi-canh-va-dao-cu-2d.md) |

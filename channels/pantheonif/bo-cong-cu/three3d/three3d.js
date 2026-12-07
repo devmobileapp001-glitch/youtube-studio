@@ -74,3 +74,15 @@ export {
   buildCityDowntown3D,
   buildMountainValley3D,
 } from './env/sets3d.js';
+
+// Nhánh Bối cảnh 2.5D Diorama Siêu Chi Tiết (5 tầng chiều sâu Z + tiểu cảnh sống động)
+export {
+  buildFenceSection3D,
+  buildBulletinBoard3D,
+  buildVendingMachine3D,
+  buildTrashBin3D,
+  buildBikeRack3D,
+  buildDetailedWindow25D,
+  buildFloatingMotes3D,
+  buildDioramaSchool25D,
+} from './env/diorama25d.js';
