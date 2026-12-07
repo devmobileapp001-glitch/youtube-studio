@@ -114,8 +114,8 @@ function createActor25D(personFn, spec, {
   const aoCtx = aoCanvas.getContext('2d');
   if (aoCtx) {
     const sg = aoCtx.createRadialGradient(64, 64, 6, 64, 64, 60);
-    sg.addColorStop(0, 'rgba(10, 16, 28, 0.72)');
-    sg.addColorStop(0.55, 'rgba(10, 16, 28, 0.42)');
+    sg.addColorStop(0, 'rgba(10, 16, 28, 0.52)');
+    sg.addColorStop(0.55, 'rgba(10, 16, 28, 0.28)');
     sg.addColorStop(1, 'rgba(10, 16, 28, 0)');
     aoCtx.fillStyle = sg;
     aoCtx.fillRect(0, 0, 128, 128);
@@ -137,8 +137,8 @@ function createActor25D(personFn, spec, {
   const castCtx = castCanvas.getContext('2d');
   if (castCtx) {
     const cg = castCtx.createLinearGradient(64, 240, 64, 16);
-    cg.addColorStop(0, 'rgba(12, 20, 36, 0.46)');
-    cg.addColorStop(0.65, 'rgba(12, 20, 36, 0.22)');
+    cg.addColorStop(0, 'rgba(12, 20, 36, 0.30)');
+    cg.addColorStop(0.65, 'rgba(12, 20, 36, 0.14)');
     cg.addColorStop(1, 'rgba(12, 20, 36, 0)');
     castCtx.fillStyle = cg;
     castCtx.beginPath();
@@ -256,7 +256,7 @@ function updateActor25D(actor, camera, {
     ...pose,
   });
 
-  // Lớp 1: Viền mực tách nền sắc nét kiểu Anime/Pixar (8 hướng, KHÔNG nhòe mờ — tách bật khỏi mọi nền sáng/tối!)
+  // Lớp 1: Viền mực tách nền thanh mảnh tự nhiên (vừa đủ tách chủ thể, không gắt)
   ctx.save();
   const outlineCanvas = document.createElement('canvas');
   outlineCanvas.width = canvas.width;
@@ -265,9 +265,9 @@ function updateActor25D(actor, camera, {
   if (oCtx) {
     oCtx.drawImage(layerCanvas, 0, 0);
     oCtx.globalCompositeOperation = 'source-in';
-    oCtx.fillStyle = 'rgba(22, 18, 34, 0.86)';
+    oCtx.fillStyle = 'rgba(22, 18, 34, 0.58)';
     oCtx.fillRect(0, 0, canvas.width, canvas.height);
-    const r = 3.2;
+    const r = 2.0;
     for (let i = 0; i < 12; i++) {
       const a = (i / 12) * Math.PI * 2;
       ctx.drawImage(outlineCanvas, Math.cos(a) * r, Math.sin(a) * r);
@@ -275,28 +275,28 @@ function updateActor25D(actor, camera, {
   }
   ctx.restore();
 
-  // Lớp 2: Bóng đổ mềm nhẹ phía sau tạo độ nổi 3D tách lớp khỏi tường/bậc đá
+  // Lớp 2: Bóng tách lớp nhẹ phía sau
   ctx.save();
-  ctx.shadowColor = 'rgba(12, 18, 32, 0.45)';
-  ctx.shadowBlur = 12;
-  ctx.shadowOffsetX = 3;
-  ctx.shadowOffsetY = 4;
+  ctx.shadowColor = 'rgba(12, 18, 32, 0.26)';
+  ctx.shadowBlur = 8;
+  ctx.shadowOffsetX = 2;
+  ctx.shadowOffsetY = 3;
   ctx.drawImage(layerCanvas, 0, 0);
   ctx.restore();
 
-  // Lớp 3: Rim nắng ấm mảnh chỉ ở mép đón sáng (không làm bạc viền trên nền sáng)
+  // Lớp 3: Rim nắng ấm nhẹ nhàng ở mép đón sáng
   if (rim && doubleRimFn) {
     doubleRimFn(ctx, layerCanvas, {
-      w: 2.2,
-      off: 2.4,
-      warm: 'rgba(255, 240, 195, 0.68)',
-      cool: 'rgba(140, 198, 255, 0.25)',
+      w: 1.8,
+      off: 2.0,
+      warm: 'rgba(255, 242, 204, 0.48)',
+      cool: 'rgba(148, 202, 255, 0.18)',
     });
   }
 
-  // Lớp 4: Nhân vật sắc nét, rực rỡ hơn hậu cảnh 3D (Figure-Ground Pop!)
+  // Lớp 4: Nhân vật sắc nét, độ tươi cân bằng tự nhiên
   ctx.save();
-  if (popContrast) ctx.filter = 'contrast(1.09) saturate(1.18) brightness(1.04)';
+  if (popContrast) ctx.filter = 'contrast(1.05) saturate(1.09) brightness(1.02)';
   ctx.drawImage(layerCanvas, 0, 0);
   ctx.restore();
 
