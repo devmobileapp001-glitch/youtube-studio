@@ -372,7 +372,7 @@ function buildSchoolCampus3D(scene, { title = 'OAKDALE HIGH SCHOOL', glowWindows
   lawn.receiveShadow = true;
   g.add(lawn);
 
-  const plaza = new THREE.Mesh(roundedBoxGeo(36, 0.14, 20, 0.35, 0.06), makePlazaMat('#c9cfd6', 8, 5));
+  const plaza = new THREE.Mesh(roundedBoxGeo(36, 0.14, 20, 0.35, 0.06), makePlazaMat('#9aa6b4', 8, 5));
   plaza.position.set(0, 0.07, 9);
   plaza.receiveShadow = true;
   g.add(plaza);
@@ -513,14 +513,14 @@ function buildSchoolCampus3D(scene, { title = 'OAKDALE HIGH SCHOOL', glowWindows
     { type: 'circle', x: 9.8, z: 6.8, r: 0.45 },          // Cột đèn phải
   ];
   const groundY = (x, z) => {
-    // 3 bậc tam cấp trước cửa trường
+    // 3 bậc tam cấp trước cửa trường (tính đúng cả bevel đỉnh bậc)
     if (Math.abs(x) <= 3.3 && z >= 1.3 && z <= 3.25) {
-      if (z < 1.95) return 0.56;
-      if (z < 2.55) return 0.39;
-      return 0.22;
+      if (z < 1.95) return 0.60;
+      if (z < 2.55) return 0.43;
+      return 0.26;
     }
-    // Sân gạch lát plaza
-    if (Math.abs(x) <= 18 && z >= -1 && z <= 19) return 0.14;
+    // Sân gạch lát plaza (top thực tế = 0.07 + 0.07 + bevel 0.06 = 0.20)
+    if (Math.abs(x) <= 18 && z >= -1 && z <= 19) return 0.205;
     return 0;
   };
 

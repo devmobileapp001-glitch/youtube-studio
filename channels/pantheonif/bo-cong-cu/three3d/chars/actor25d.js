@@ -103,8 +103,8 @@ function createActor25D(personFn, spec, {
   });
 
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(planeW, planeH), mat);
-  // Khóa chính xác đế giày (drawY = 0.875 + shoe ~0.025 = 0.90) chạm khít mặt sàn y = 0 (KHÔNG lún giày!)
-  plane.position.y = planeH * 0.455;
+  // Khóa chính xác đế giày (drawY = 0.875) chạm khít tâm bóng tiếp đất AO tại y = 0 (không hở chân, không cắt giày!)
+  plane.position.y = planeH * 0.415;
   group.add(plane);
 
   // 1. Bóng tiếp đất AO đậm ngay dưới hai bàn chân
@@ -256,28 +256,47 @@ function updateActor25D(actor, camera, {
     ...pose,
   });
 
-  // Lớp 1: Viền bóng tách nền tối siêu mảnh (giúp nhân vật áo trắng/kem cực kỳ nổi bật trên nền sáng!)
+  // Lớp 1: Viền mực tách nền sắc nét kiểu Anime/Pixar (8 hướng, KHÔNG nhòe mờ — tách bật khỏi mọi nền sáng/tối!)
   ctx.save();
-  ctx.shadowColor = 'rgba(14, 20, 34, 0.56)';
-  ctx.shadowBlur = 7;
-  ctx.shadowOffsetX = 0;
-  ctx.shadowOffsetY = 2;
+  const outlineCanvas = document.createElement('canvas');
+  outlineCanvas.width = canvas.width;
+  outlineCanvas.height = canvas.height;
+  const oCtx = outlineCanvas.getContext('2d');
+  if (oCtx) {
+    oCtx.drawImage(layerCanvas, 0, 0);
+    oCtx.globalCompositeOperation = 'source-in';
+    oCtx.fillStyle = 'rgba(22, 18, 34, 0.86)';
+    oCtx.fillRect(0, 0, canvas.width, canvas.height);
+    const r = 3.2;
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      ctx.drawImage(outlineCanvas, Math.cos(a) * r, Math.sin(a) * r);
+    }
+  }
+  ctx.restore();
+
+  // Lớp 2: Bóng đổ mềm nhẹ phía sau tạo độ nổi 3D tách lớp khỏi tường/bậc đá
+  ctx.save();
+  ctx.shadowColor = 'rgba(12, 18, 32, 0.45)';
+  ctx.shadowBlur = 12;
+  ctx.shadowOffsetX = 3;
+  ctx.shadowOffsetY = 4;
   ctx.drawImage(layerCanvas, 0, 0);
   ctx.restore();
 
-  // Lớp 2: Rim ánh sáng điện ảnh ấm/lạnh ôm viền nhân vật
+  // Lớp 3: Rim nắng ấm mảnh chỉ ở mép đón sáng (không làm bạc viền trên nền sáng)
   if (rim && doubleRimFn) {
     doubleRimFn(ctx, layerCanvas, {
-      w: 3.8,
-      off: 2.2,
-      warm: 'rgba(255, 245, 212, 0.72)',
-      cool: 'rgba(162, 216, 255, 0.48)',
+      w: 2.2,
+      off: 2.4,
+      warm: 'rgba(255, 240, 195, 0.68)',
+      cool: 'rgba(140, 198, 255, 0.25)',
     });
   }
 
-  // Lớp 3: Nhân vật sắc nét với độ tương phản & độ tươi nhẹ giúp tách hẳn khỏi hậu cảnh 3D
+  // Lớp 4: Nhân vật sắc nét, rực rỡ hơn hậu cảnh 3D (Figure-Ground Pop!)
   ctx.save();
-  if (popContrast) ctx.filter = 'contrast(1.06) saturate(1.10)';
+  if (popContrast) ctx.filter = 'contrast(1.09) saturate(1.18) brightness(1.04)';
   ctx.drawImage(layerCanvas, 0, 0);
   ctx.restore();
 
