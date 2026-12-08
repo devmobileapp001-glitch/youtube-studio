@@ -6,7 +6,7 @@ Mọi thứ cần để làm một video PantheonIF đều nằm trong thư mụ
 
 | Thư mục | Nội dung | Dùng khi |
 |---|---|---|
-| `skill/kich-ban-pantheon/` | Skill viết kịch bản phong cách riêng "Every power comes with fine print": `SKILL.md`, `references/phong-cach.md` (giọng kể, 6 dấu hiệu, dàn nhân vật, câu cửa miệng), `dan-bai.md` (9 nhịp), `checklist.md` (thang 20 điểm), `vi-du.md` | gõ `/kich-ban-pantheon <ý tưởng>` |
+| `skill/kich-ban-pantheon/` | Skill viết kịch bản phong cách riêng "Every power comes with fine print": `SKILL.md`, [Quy tắc kịch bản drama cao](../QUY-TAC-KICH-BAN-DRAMA.md) (**bắt buộc từ 02/12/2026**), `references/phong-cach.md`, `dan-bai.md` (9 nhịp), `checklist.md` (thang 20 điểm), `vi-du.md` | gõ `/kich-ban-pantheon <ý tưởng>` |
 | [Component Canvas 2.5D](component-25d/index.mjs) · [Skill](skill/pantheon-component-25d/SKILL.md) | 12 góc bối cảnh 3D, vật liệu nội thất, dàn phụ và dữ liệu mẫu. | Dùng `$pantheon-component-25d` để lắp tài sản vào cảnh mới. |
 | [Bộ nhân vật & bối cảnh 2D chuẩn mới](nhan-vat-2d/char2d.js) · [Tài liệu](nhan-vat-2d/README.md) | Chuẩn nhân vật 2D đã duyệt (Bo, Cleo, Max, Tanner, dàn phụ, áo ngắn tay `shortSleeve` + `withShortSleeve`) và helper bối cảnh 2.5D (`env/scene2d.js`: `wallBanded`, `doorwayLight`, `floorReflection`, `rugPerspective`, `plantPot`, `wallArt`, `buntingFlags`, `shakerCabinet`, `chainLinkFence`, `cableCord`, `crowdDots`, `spotlightBeams`, `bleachers`, `shelfPerspective`, `attemptBadge`). | Import trực tiếp từ `nhan-vat-2d/char2d.js` khi dựng mọi phim PantheonIF mới. |
 | `skill/channel-pantheonif/` | Skill mở hồ sơ kênh và Studio | gõ `/channel-pantheonif [việc]` |

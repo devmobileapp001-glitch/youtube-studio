@@ -10,66 +10,71 @@ description: "[LOẠI 2 · 2.5D VẼ TAY + KHỐI NỔI 3D THREE.JS] Dựng phim
 > - **Loại 2 — `dung-phim-25d-threejs` (file này):** **2.5D Vẽ Tay Bán Tả Thực + Khối Nổi 3D (Three.js Bas-Relief)** (`relief25d.js` + `diorama25d.js` + `actor25d.js`). *Từ khóa: "dựng phim 2.5D Three.js", "vẽ tay + khối nổi 3D", "2.5D siêu chi tiết", "Three.js".*
 > - **Loại 3 — [dung-phim-blender-3d](../dung-phim-blender-3d/SKILL.md):** **3D Blender EEVEE** (`blender_kit.py` + `render_sprites.mjs` + `mux_video.py`). *Từ khóa: "dựng phim 3D Blender", "3D thật".*
 >
-> **Tiêu chuẩn cốt lõi của Loại 2 (Vẽ Tay + Khối Nổi 3D):**
-> - **Đẹp & chi tiết như phim hoạt hình vẽ tay (Makoto Shinkai):** Tường gạch từng viên, cửa sổ rèm vải nhìn xuyên lớp học, cửa kính hành lang, bụi cây 5 tầng sắc độ, bầu trời mây hoàng hôn, tia nắng xiên (god-rays) vẽ bằng `CanvasTexture` độ phân giải cao (`2048×1024`, `SRGBColorSpace`, `anisotropy: 8`).
-> - **Nổi khối 3D thật có ánh sáng & bóng đổ:** Các chi tiết nhô ra phía trước (bậc tam cấp, trụ cột tròn có chân đế & đầu cột, mái đua sảnh, bảng tin mái ngói, máy bán nước phát sáng, ghế gỗ, thùng rác, giá xe đạp, đèn đường) dựng bằng khối 3D bo tròn (`roundedBoxGeo`, `CylinderGeometry`) nhận & đổ bóng `PCFShadowMap` từ `DirectionalLight` lên mặt tiền vẽ tay và sân đá!
-> - **Nhân vật 2.5D chuẩn `char2d.js`:** `BO`, `CLEO`, 5 bản Cleo mũ len trắng, `DIVERSE_CAST` qua `createActor25D` + `updateActor25D` — tự xoay theo camera 3D, rim sáng 1 phía `#fff3d1` chuẩn `Video Mẫu`, bóng tiếp đất mềm.
-> - **Tốc độ siêu nhanh:** Dựng mới 1 bối cảnh ~2–4 phút; render 1080p 30fps chỉ ~2 phút cho mỗi 1 phút phim.
+> **Tiêu chuẩn cốt lõi của Loại 2 (Vẽ Tay Bán Tả Thực + Khối Nổi Trục Z Mịn — ĐÃ CHỐT 08/12/2026):**
+> - **Siêu chi tiết như thật & sáng sủa (KHÔNG viền cạnh gắt, KHÔNG bóng đen 3D nặng):**
+>   - **Ánh sáng dịu sáng kiểu hoạt hình:** `HemisphereLight(0xffffff, 0xe8dfd5, 1.35)` + `DirectionalLight(0xfff6e8, 0.55)`, tắt bóng đổ đen gắt (`shadowMap.enabled = false`), dùng AO mềm vẽ trực tiếp ở góc trần/sàn.
+>   - **Mọi đồ nội thất & kiến trúc PHẢI có trục Z thật** (tủ bếp, máy hút mùi, tủ lạnh, tủ đồ hành lang, bàn ghế, quầy café, khung bảng đen, mái hiên, cột trụ — dựng bằng `roundedBoxGeo` bo cạnh mượt, **KHÔNG** dán 2D phẳng lên tường và **KHÔNG** vẽ `EdgesGeometry` viền đen gắt ở các góc cạnh).
+>   - **Vật liệu tả thực (`CanvasTexture`):** bắt buộc phủ vân gỗ (`woodTex`), đá cẩm thạch (`marbleTex`), gạch thẻ backsplash, vải dệt sofa (`fabricTex`), thảm hoa văn (`rugTex`), tường gạch từng viên (`drawBrickWall2D`), sàn gỗ/gạch bóng phản sáng.
+>   - **Mật độ tiểu cảnh đời thực (CẤM tường/bàn trống trơn):**
+>     - *Nhà ở/Bếp:* rèm vải 2 bên cửa sổ, tranh phong cảnh treo tường, đồng hồ, dầm gỗ trần, đèn chùm đồng, kệ sách đầy sách, chậu cây xanh, bàn ăn có ghế/bát đĩa/ly/lọ hoa, bếp có máy pha cà phê/ấm siêu tốc/giá dao/thớt/giỏ hoa quả/lọ gia vị/tủ lạnh có khay nước & giấy note nam châm.
+>     - *Lớp học:* bảng xanh có sơ đồ minh họa, đồng hồ, bảng ghim tờ rơi, Bảng Tuần Hoàn/bản đồ, tủ sách, chậu cây, rèm cửa, mỗi bàn học có sách vở + hộp bút + ghế tựa lưng.
+>     - *Hành lang:* cờ trường, bảng tin, tủ đồ có chân đế/khe gió/bảng số/tay nắm, bình chữa cháy, chậu cây, cửa kính thoát hiểm.
+>     - *Phòng nội thất bọc kín 4 tường + trần (`encloseRichRoom`)* và *ngoài trời dùng vòm trời 360° (`buildSkyDome2D`)* để camera quay ngược/orbit không bao giờ lộ mép trống.
+> - **Nhân vật 2.5D chuẩn `char2d.js` + Quần chúng đa dạng 0% trùng lặp:**
+>   - `BO`, `CLEO_BERRY`, `MAX`, `TANNER` qua `createActor25D` + `updateActor25D` (2× Supersampled HD `1024×1536`, 4 lát Z-extrude).
+>   - **CẤM nhân bản nhân vật chính làm quần chúng:** mọi nhân vật phụ/học sinh nền bắt buộc xoay vòng tuần tự qua 14 mẫu `STUDENTS` + `OKAFOR`/`PRINCIPAL`/`PARENTS` trong `drama2d/actors.mjs` (`STUDENTS[idx % STUDENTS.length]`).
+> - **Thư viện sẵn dùng & Render siêu tốc:**
+>   - Bộ 17 bối cảnh chuẩn siêu chi tiết: `channels/pantheonif/bo-cong-cu/three3d/env/drama-sets-25d.js` (`buildDramaSet25D`).
+>   - Cầu nối chạy thẳng `story.mjs`: `channels/pantheonif/bo-cong-cu/three3d/drama25d-engine.mjs` (`createDramaFilm25D`).
+>   - Render 1080p 30fps đa luồng cực nhanh: `node bo-cong-cu/three3d/render-three3d.mjs <scene.mjs> <dialogue.json> segment <outDir> <start> <end> --workers 4` (~10–15 phút/tập 15 phút).
 
 ---
 
-## 1. Kiến Trúc 6 Tầng Z Chuẩn (Vẽ Tay + Khối Nổi 3D)
+## 1. Cách Dựng Bối Cảnh Chuẩn 2.5D Siêu Chi Tiết (Nội Thất & Ngoài Trời)
 
-Mọi phân cảnh Loại 2 **BẮT BUỘC** bố trí đủ 6 tầng chiều sâu Z (tạo parallax mượt khi camera di chuyển):
+Mọi bối cảnh Loại 2 **BẮT BUỘC** tuân thủ 6 nguyên tắc kiến trúc + chi tiết sau:
 
-1. **Tầng 1 — Bầu trời & Đồi xa (`Z = -34`):** `makePlane2D` (2048×1024) vẽ bầu trời chuyển sắc (hoàng hôn / sáng sớm / đêm sao), mây nhiều tầng có viền nắng, dãy đồi & mái nhà xa mờ sương khí quyển.
-2. **Tầng 2 — Rặng cây & Đường dây điện hậu cảnh (`Z = -18`):** `makePlane2D` vẽ rặng cây `drawPaintedFoliage`, cột điện + dây điện chùng kiểu anime tạo lớp trung cảnh tách hẳn khỏi bầu trời.
-3. **Tầng 3 — Mặt tiền kiến trúc vẽ tay bán tả thực (`Z = -6.5`, `lit: true, receiveShadow: true`):**
-   - Dùng `makePlane2D(..., { lit: true, receiveShadow: true })` (2048×1024) để **nhận bóng đổ thật** từ mái đua và trụ cột 3D phía trước.
-   - Kết hợp `drawBrickWall2D` (tường gạch biến thiên sắc độ + nắng xiên + AO dưới mái & chân tường), `drawRealWindow2D` (cửa sổ nhìn xuyên phòng + đèn ấm + rèm vải + bồn hoa), `drawGlassDoors2D` (cửa kính nhìn xuyên hành lang + tấm đồng chân cửa), `drawPaintedFoliage` (bụi cây & hoa nhiều tầng lá — **CẤM vẽ bụi cây bằng hình tròn xanh phẳng**).
-   - Mặt sân / mặt sàn: `makePlane2D(..., { transparent: false, receiveShadow: true, lit: true })` xoay nằm ngang (`rotation.x = -Math.PI * 0.5`) dùng `drawFlagstoneFloor2D` (đá lát + bóng tòa nhà + vệt nắng + lá rụng).
-4. **Tầng 4 — Khối nổi 3D thật (Bas-Relief & Props 3D, `Z = -6.0 .. -0.6`):**
-   - Bật `renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;` + `HemisphereLight` + `DirectionalLight` nắng xiên đổ bóng mềm (`shadow.mapSize = 2048`, `shadow.bias = -0.0005`).
-   - Gắn kiến trúc nổi 3D sát mặt tiền: `buildReliefPortico3D` (3 bậc tam cấp bo cạnh, 2 trụ cột tròn có chân đế & đầu cột khớp khít dưới mái đua 3D).
-   - Đặt tiểu cảnh 3D thật rải theo chiều sâu sân: `buildBulletinBoard3D`, `buildVendingMachine3D`, `buildBench3D`, `buildTrashBin3D`, `buildBikeRack3D`, `buildLampPost3D`.
-   - **LUẬT CHỐNG TRÙNG HÌNH (BẮT BUỘC):** Bất kỳ chi tiết nào đã dựng bằng khối 3D nổi phía trước (cột trụ, bảng tin, máy bán nước, ghế, đèn...) thì **TUYỆT ĐỐI KHÔNG vẽ lại bản 2D** lên tấm tường phía sau — chừa mảng tường gạch sạch phía sau để bóng đổ 3D hắt lên sắc nét!
-5. **Tầng 5 — Diễn viên 2.5D Nổi Khối HD (`Z = -3.0 .. +3.0`):**
-   - Đặt qua `createActor25D(person, CHAR, { doubleRimFn: doubleRim, worldHeight })` + `updateActor25D(actor, camera, { x, z, facingYaw, action, t, lookAt, pose })` mỗi frame.
-   - **Chuẩn thiết kế nhân vật đã khóa:** Độ nét **2× Supersampled HD (`1024×1536`, `charH = 252`, Mipmap + Anisotropy 16)**, 4 lát cắt Z-extrude tạo mép dày 3D + đổ bóng thật `PCFShadowMap`, động học khớp xương chuẩn theo góc quay camera (`action`: `idle`/`walk`/`run`/`talk`/`wave`/`point` + `lookAt: [tx, ty, tz]` 3D), bàn tay giải phẫu tự biến đổi theo góc nhìn (`drawAnatomicalHand`: `'relax'` mặc định / `'gesture'` / `'open'` / `'point'`), vai xuôi mềm, bóng cằm & bóng mái tóc, tròng mắt anime đa tầng sắc độ và cổ chân thuôn gọn.
-   - Giữ chân nhân vật chạm chuẩn mặt sàn (`groundY`) và né các khối 3D phía trước.
-6. **Tầng 6 — Ánh sáng không khí & Tiền cảnh mờ DOF (`Z = +4.2 .. +6.6`):**
-   - Tia nắng xiên cộng sáng: `buildGodRaysPlane2D` (`AdditiveBlending`, `depthWrite: false`).
-   - Hạt bụi nắng / cánh hoa trôi: `buildFloatingMotes3D`.
-   - Tán lá tiền cảnh làm mờ ống kính: `buildForegroundBokehPlane2D` (`blur(6px)`) đóng khung 2 góc trên.
-
----
-
-## 2. Hàm Sẵn Có Trong `three3d.js`
-
-Import trực tiếp từ `channels/pantheonif/bo-cong-cu/three3d/three3d.js`:
-
-- **Vẽ tay 2D bán tả thực (`env/relief25d.js`):**
-  - `makePlane2D(w, h, cw, ch, drawFn, { transparent, lit, receiveShadow, blending, depthWrite })`
-  - `drawPaintedFoliage(ctx, cx, cy, rx, ry, seed, { flowers, palette })`
-  - `drawBrickWall2D(ctx, x, y, w, h, { seed, brickW, brickH, baseRgb })`
-  - `drawRealWindow2D(ctx, wx, wy, ww, wh, { flowers, frameCol })`
-  - `drawGlassDoors2D(ctx, dX, dY, dW, dH, { frameCol })`
-  - `drawFlagstoneFloor2D(ctx, cw, ch, { seed, tileSize, leafCount })`
-  - `buildReliefPortico3D({ x, z, steps, colOffset, colHeight, canopyW, canopyD, stoneCol })`
-  - `buildGodRaysPlane2D({ w, h, x, y, z, alpha })`
-  - `buildForegroundBokehPlane2D({ w, h, x, y, z, blurPx, seed })`
-- **Tiểu cảnh 3D nổi khối (`env/diorama25d.js` & `env/sets3d.js`):**
-  - `buildBulletinBoard3D`, `buildVendingMachine3D`, `buildBench3D`, `buildTrashBin3D`, `buildBikeRack3D`, `buildLampPost3D`, `buildFloatingMotes3D`, `buildFenceSection3D`, `buildCar3D`.
-- **Diễn viên 2.5D & Camera (`actor25d.js`, `cam3d.js`):**
-  - `createActor25D`, `updateActor25D`, `resolveObstacles3D`.
-  - **Luật Camera cho Style 2:** Giữ biên độ lia/xoay ngang trong khoảng **±12° đến ±28°** (ví dụ `cam3DOrbit` góc nhẹ, `cam3DPushIn`, `cam3DPullBack`, `cam3DTrackPath`, `cam3DEstablishTiltReveal`) để parallax 6 tầng Z và độ nổi khối 3D cực đã mắt mà không bao giờ xoay ngang 90° làm lộ mép mỏng của tấm vẽ 2D.
+1. **Bầu trời 360° & Hậu cảnh nhiều lớp (Ngoài trời):**
+   - Dùng **vòm trời trụ 360°** `buildSkyDome2D(mood, seed)` (`CylinderGeometry(..., BackSide)`) vẽ bầu trời chuyển sắc hoàng hôn/sáng/đêm sao + mây nhiều lớp + dãy đồi xa — **CẤM** dùng tấm phẳng hẹp để tránh lộ mép trời khi camera lia/orbit.
+   - Tầng trung cảnh `buildMidgroundLayer` (`Z = -19`): rặng cây 5 tầng `drawPaintedFoliage` hoặc đường chân trời thành phố có cửa sổ sáng đèn.
+2. **Phòng nội thất bọc kín 4 tường + trần (`encloseRichRoom`):**
+   - Mọi phòng kín (`house`, `classroom`, `hallway`, `cafe`, `cafeteria`, `gym`, `boRoom`, `basement`, `garage`…) **BẮT BUỘC** bọc kín 4 tường + trần, khớp đúng `zCenter` với sàn để mọi góc quay ngược (`rel` / `ots` / `orbit`) không bao giờ hở trời.
+   - Tường vẽ bằng `drawPlasterRoomBase` (`2048×1024`, `lit: false`): lớp sơn vữa chuyển sắc, lam gỗ ốp chân tường có khối lõm, phào trần/chân tường và **AO mềm vẽ sẵn** ở mép trần & sàn.
+3. **Vật liệu tả thực & Ánh sáng dịu sáng (KHÔNG bóng đen gắt, KHÔNG viền góc cạnh thô):**
+   - Ánh sáng chuẩn: `HemisphereLight(0xffffff, 0xe8dfd5, 1.35)` + `DirectionalLight(0xfff6e8, 0.55)`, `renderer.shadowMap.enabled = false`, `renderer.toneMapping = THREE.NoToneMapping`, `outputColorSpace = THREE.SRGBColorSpace`.
+   - Phủ `CanvasTexture` tả thực lên mọi bề mặt: vân gỗ (`woodTex`), đá cẩm thạch (`marbleTex`), gạch thẻ backsplash, vải dệt sofa (`fabricTex`), thảm hoa văn (`rugTex`), sàn gỗ/gạch bóng (`buildRichFloor`), tường gạch từng viên (`drawBrickWall2D`).
+   - **CẤM** vẽ viền cạnh thô `EdgesGeometry` lên khối nội thất — dùng `roundedBoxGeo` bo cạnh mượt (`r ≈ 0.08 × minDim`).
+4. **Mọi đồ nội thất & kiến trúc PHẢI có trục Z thật + Mật độ tiểu cảnh đời thực:**
+   - **CẤM** vẽ phẳng tủ bếp, tủ đồ, bàn ghế dán lên tường. Mọi tủ, quầy, bàn, ghế, tủ lạnh, máy hút mùi, khung bảng đen, cột hiên, máy bán nước đều phải có độ sâu trục Z (`boxZ`/`cylZ`) đặt sát tường hoặc trên sàn.
+   - **CẤM** để tường hoặc mặt bàn trống trơn — bắt buộc trang bị đầy đủ tiểu cảnh đời thực (`buildUltraKitchen3D`, `buildBookcase3D`, `buildPottedPlant3D`, `buildDiningChair3D`, `buildChandelier3D`, `drawWindowWithCurtains`, `drawFramedArt`, sách vở/hộp bút trên từng bàn học, bảng tuần hoàn/cờ trường/tờ rơi bảng tin).
+   - **Luật chống trùng hình:** Chi tiết đã dựng khối Z phía trước thì không vẽ lặp bản 2D phía sau.
+5. **Diễn viên 2.5D Nổi Khối HD & Quần Chúng Đa Dạng 0% Trùng Lặp:**
+   - Khởi tạo đúng thứ tự tham số: `createActor25D(CHAR.person, personPreset, { doubleRimFn: CHAR.doubleRim, worldHeight })` + `updateActor25D(actor, camera, { x, y, z, facingYaw, action, t, lookAt, pose })`.
+   - **Chuẩn thiết kế nhân vật đã khóa:** `BO`, `CLEO_BERRY` (kèm biến thể `outfit: 'sister'` áo biker), `MAX`, `TANNER` (kèm `outfit: 'apron'` tạp dề hồng), `OKAFOR`, `PRINCIPAL`, `PARENTS` — độ nét **2× Supersampled HD (`1024×1536`, Mipmap + Anisotropy 16)**, 4 lát Z-extrude, động học khớp xương chuẩn góc quay (`computeCameraAwareKinematics` với `action`: `idle`/`walk`/`run`/`talk`/`wave`/`point` + `lookAt` 3D), **bàn tay giải phẫu đa góc quay** (`drawAnatomicalHand`: `'relax'` mặc định / `'gesture'` / `'open'` / `'point'`), vai xuôi mềm, bóng cằm & bóng mái tóc, tròng mắt anime đa tầng sắc độ và cổ chân thuôn gọn.
+   - **LUẬT CHỐNG TRÙNG QUẦN CHÚNG (BẮT BUỘC):** Tuyệt đối **KHÔNG** dùng `BO`/`CLEO`/`MAX`/`TANNER` làm nhân vật nền. Mọi quần chúng/học sinh phụ phải lấy từ `a.style` (nếu có) hoặc xoay vòng tuần tự qua 14 mẫu `STUDENTS` (`STUDENTS[idx % STUDENTS.length]`) từ `bo-cong-cu/drama2d/actors.mjs` — bảo đảm **0% trùng lặp** trong cùng một khung hình.
+   - Chân nhân vật chạm chuẩn sàn `y = Math.max(0, a.floor ?? 0)` (không tụt sàn khi ngồi), luôn kiểm `Number.isFinite(...)` cho `x, y, z, facingYaw, eye, target` để tránh lỗi `NaN`.
+6. **Ánh sáng không khí (`Z` tiền cảnh):**
+   - Tia nắng xiên cộng sáng `buildGodRaysPlane2D` (`alpha: 0.15–0.18`) + bụi nắng trôi `buildFloatingMotes3D(root, { ... })`.
 
 ---
 
-## 3. Quy Trình Kiểm Tra & Render
-1. Kiểm tra tĩnh: `node channels/pantheonif/bo-cong-cu/three3d/check-scene-3d.mjs <file-scene.tsx>` *(cấm `THREE.BoxGeometry`, ưu tiên `roundedBoxGeo` cho mọi khối 3D nổi)*.
-2. Xuất 2 ảnh tĩnh (toàn cảnh + trung cảnh) kiểm tra **Gatekeeper**:
-   - Đủ 6 tầng Z, mặt tiền vẽ tay sắc nét + bóng đổ 3D rõ từ mái đua/cột/tiểu cảnh.
-   - **0% trùng hình** (không có bản vẽ 2D ló sau khối 3D), **0% xuyên vật cản**, chân nhân vật chạm sân chuẩn.
-   - Luôn đổi tên file PNG mới (`-v2.png`, `-v3.png`...) mỗi lần sửa để tránh cache ảnh.
-3. Render Remotion WebGL: `npx remotion render <CompId> out.mp4 --gl=angle`.
+## 2. Thư Viện & Hàm Sẵn Có
+
+- **17 Bối cảnh siêu chi tiết dùng ngay (`bo-cong-cu/three3d/env/drama-sets-25d.js`):**
+  - `buildDramaSet25D(setName, { night })` — hỗ trợ đủ 17 bối cảnh: `house`, `classroom`, `hallway`, `houseExterior`, `street`, `field`, `backyard`, `court`, `rooftop`, `cafe`, `cafeteria`, `gym`, `auditorium`, `boRoom`, `homeHallway`, `basement`, `garage`.
+- **Cầu nối chạy thẳng `story.mjs` (`bo-cong-cu/three3d/drama25d-engine.mjs`):**
+  - `createDramaFilm25D({ glCanvas, hudCanvas, dialogue, shots, cameras, fps })` — tự động ánh xạ tọa độ `drama2d (x, y, z)` → `Three.js (x, y, -z)`, hỗ trợ camera `rel`/`ots`/`orbit`/`dolly`/`approach`, split-screen WebGL, đạo cụ 3D động (`waterJug`, `barbell`, `rigY`, `bike`, `moto`, `landline`, `ghost`, `aura`, `rain`), HUD & phụ đề.
+- **Công cụ vẽ tay & tiểu cảnh (`bo-cong-cu/three3d/three3d.js`):**
+  - `makePlane2D`, `drawPaintedFoliage`, `drawBrickWall2D`, `drawRealWindow2D`, `drawGlassDoors2D`, `drawFlagstoneFloor2D`, `buildGodRaysPlane2D`, `buildVendingMachine3D`, `buildBench3D`, `buildTrashBin3D`, `buildBikeRack3D`, `buildLampPost3D`, `buildFenceSection3D`, `buildCar3D`, `buildFloatingMotes3D`.
+  - **Luật Camera cho Style 2:** Giữ biên độ orbit trong **±12° đến ±24°** để parallax đẹp mà không lộ mép phẳng.
+
+---
+
+## 3. Quy Trình Kiểm Tra & Render Siêu Tốc
+1. **Kiểm tra tĩnh:** `node bo-cong-cu/three3d/check-scene-3d.mjs <file-scene>` *(cấm `THREE.BoxGeometry`, chỉ dùng `roundedBoxGeo`)*.
+2. **Xuất & soi ảnh tĩnh Gatekeeper (luôn đổi tên thư mục mới để tránh cache):**
+   `node bo-cong-cu/three3d/render-three3d.mjs <scene.mjs> <dialogue-timed.json> stills /tmp/<ten-moi> <t1> <t2> ...`
+   - Kiểm tra: bối cảnh siêu chi tiết có trục Z thật, không viền góc cạnh gắt, không bóng đen 3D nặng, phòng kín 4 tường + trần, **0% trùng lặp nhân vật quần chúng**, chân chạm sàn chuẩn.
+3. **Render full 1080p 30fps đa luồng (Chromium ANGLE Metal + FFmpeg pipe):**
+   `caffeinate -i node bo-cong-cu/three3d/render-three3d.mjs <scene.mjs> <dialogue-timed.json> segment /tmp/<out> <startSec> <endSec> --workers 4`
+   - Ghép các đoạn + âm thanh chuẩn −14 LUFS & chapters bằng `ffmpeg -f concat ... -c:v copy -c:a copy -movflags +faststart`.

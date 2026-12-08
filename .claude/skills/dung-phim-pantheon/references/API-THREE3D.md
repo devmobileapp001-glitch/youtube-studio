@@ -17,15 +17,16 @@
 
 ---
 
-## 2. Nhân vật 2.5D trong Thế giới 3D (`chars/actor25d.js` + `char2d.js`)
-- `createActor25D(person, spec, { doubleRimFn: doubleRim, worldHeight: 1.78, canvasW: 512, canvasH: 768, charH: 128 })`
+## 2. Nhân vật 2.5D Nổi Khối HD & Động Học Khớp Xương Theo Góc Camera (`chars/actor25d.js` + `char2d.js`)
+- `createActor25D(person, spec, { doubleRimFn: doubleRim, worldHeight: 1.90, canvasW: 1024, canvasH: 1536, charH: 252, thickness: 0.055, slices: 4 })`
+  - **2× Supersampled HD (`1024×1536`, Mipmap + Anisotropy 16)** + **4 lát cắt Z-extrude** tạo độ dày 3D thật + bóng tiếp đất AO.
   - Đặt `actor.group` vào `stage.scene` (`stage.scene.add(actor.group)`).
-- `updateActor25D(actor, stage.camera, { x, y, z, facingYaw, pose, setMeta, collisionRadius: 0.52, autoTurn: true, rim: true, popContrast: true })`
-  - `setMeta`: truyền thẳng object trả về từ `buildSchoolCampus3D` / `buildSuburbanStreet3D`… để nhân vật **tự leo bậc thềm theo `groundY(x, z)`** và **tự né mọi vật cản 3D (`obstacles` + `resolveObstacles3D`)** — đảm bảo 0% cắt xuyên tường/cột/bậc/ghế khi di chuyển!
-  - Tự vẽ **viền bóng tách nền + doubleRim ấm/lạnh + tăng tương phản nhẹ + bóng tiếp đất AO & bóng đổ hướng nắng** giúp nhân vật nổi bật rõ nét kể cả trên nền sáng.
+- `updateActor25D(actor, stage.camera, { x, y, z, facingYaw, action, t, lookAt, pose, setMeta, collisionRadius: 0.52, autoTurn: true, popContrast: true })`
+  - `action`: `'idle' | 'walk' | 'run' | 'talk' | 'wave' | 'point'` — tự động tính động học khớp xương theo phối cảnh góc quay (`computeCameraAwareKinematics`), tự tách tay giải phẫu `armR`/`armL` và tự chọn bàn tay đa góc quay (`drawAnatomicalHand`: `'relax'` mặc định / `'gesture'` / `'open'` / `'point'`).
+  - `lookAt: [tx, ty, tz]`: tự xoay đầu (`headTurn`) và liếc mắt (`look`, `down`) hướng thẳng về mục tiêu 3D từ mọi góc orbit camera.
+  - `setMeta`: truyền object từ bộ bối cảnh để nhân vật **tự leo bậc thềm theo `groundY(x, z)`** và **tự né vật cản 3D (`obstacles` + `resolveObstacles3D`)**.
   - `facingYaw`: hướng mặt nhân vật trong thế giới 3D (`0`: nhìn `+Z`, `Math.PI/2`: nhìn `+X`, `Math.PI`: nhìn `-Z`).
-  - Tự tính `turn` (`-1..+1`) & `back` (`true/false`) theo góc nhìn thật của `stage.camera` khi máy quay bay vòng 360°!
-  - `pose`: truyền thẳng toàn bộ pose chuẩn `char2d.js` (`expr`, `legPose`, `walkPose(phi)`, `walkArms(phi)`, `sitPose`, `armNear`, `armFar`, `blink`, `mouthOpen`, `look`, `prop`...).
+  - `pose`: ghi đè bất kỳ thuộc tính chuẩn `char2d.js` nào (`expr`, `legPose`, `armRMode`, `armLMode`, `blink`, `mouthOpen`, `prop`...).
 
 ---
 
@@ -43,13 +44,10 @@
 
 ---
 
-## 4. Bối cảnh & Đạo cụ 3D siêu chi tiết (`env/sets3d.js` — 0 góc vuông thô)
-- **4 Bối cảnh lớn hoàn chỉnh:**
-  - `buildSuburbanStreet3D(scene, { glowWindows })` — Khu phố ngoại ô 3D (nhà mái ngói dốc, cỏ textured, vỉa hè bo cạnh, bụi hoa, cây, đèn đường cổ điển, xe bo tròn).
-  - `buildSchoolCampus3D(scene, { title, glowWindows })` — Trường `OAKDALE HIGH SCHOOL` (tường gạch textured bo cạnh, mái ngói, đồng hồ tròn, 2 trụ cột, cửa kính đôi có khung gỗ & tay nắm đồng, bậc tam cấp bo, ghế gỗ sân trường, bụi hoa, đèn đường, cây xanh).
-  - `buildCityDowntown3D(scene, { glowWindows })` — Đại lộ thành phố 3D (cao ốc bo cạnh mềm, cửa sổ phát sáng, vạch qua đường, cây, đèn, xe).
-  - `buildMountainValley3D(scene)` — Thung lũng núi chóp tuyết 3D + rừng thông.
-- **Đạo cụ rời:** `buildHouse3D`, `buildTree3D`, `buildBush3D`, `buildBench3D`, `buildLampPost3D`, `buildCar3D`, `buildWindow3D`.
+## 4. Bối cảnh 2.5D Vẽ Tay + Khối Nổi 3D (`env/relief25d.js`, `env/drama-sets-25d.js`, `env/sets3d.js`)
+- **Bộ hàm Style 2 Bas-Relief (`env/relief25d.js`):** `makePlane2D`, `drawPaintedFoliage`, `drawBrickWall2D`, `drawRealWindow2D`, `drawGlassDoors2D`, `drawFlagstoneFloor2D`, `buildReliefPortico3D`, `buildGodRaysPlane2D`, `buildForegroundBokehPlane2D`.
+- **17 Bối cảnh siêu chi tiết dùng ngay (`env/drama-sets-25d.js`):** `buildDramaSet25D(setName, { night })` (`house`, `classroom`, `hallway`, `houseExterior`, `street`, `field`, `backyard`, `court`, `rooftop`, `cafe`, `cafeteria`, `gym`, `auditorium`, `boRoom`, `homeHallway`, `basement`, `garage`) + cầu nối `drama25d-engine.mjs` (`createDramaFilm25D`) + render đa luồng `render-three3d.mjs`.
+- **Tiểu cảnh & Đạo cụ 3D rời (`env/diorama25d.js`, `env/sets3d.js`):** `buildBulletinBoard3D`, `buildVendingMachine3D`, `buildBench3D`, `buildTrashBin3D`, `buildBikeRack3D`, `buildLampPost3D`, `buildFenceSection3D`, `buildCar3D`, `buildFloatingMotes3D`, `buildHouse3D`, `buildTree3D`, `buildBush3D`.
 
 ---
 
