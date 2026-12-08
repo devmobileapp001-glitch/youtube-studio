@@ -26,6 +26,13 @@ Với mỗi khẳng định `[CHECK]` và mọi con số, tên, mốc thời gia
 | Clickbait | Tiêu đề, thumbnail có hứa điều video không giao không? |
 | Nhãn synthetic | Có cần bật nhãn altered/synthetic content không? |
 
+## 3. Kiểm duyệt hình ảnh & Gatekeeper (cho kênh hoạt hình PantheonIF)
+
+Khi kiểm duyệt ảnh tĩnh (`stills`) hoặc bản dựng video của PantheonIF, đối chiếu bắt buộc với `.claude/skills/dung-phim-pantheon/references/quy-tac-dung-va-kiem-tra.md` (Mục 7 & Mục 9) và `.claude/skills/dung-phim-25d-threejs/SKILL.md`:
+- **Bối cảnh chuẩn Video Mẫu 1→6 (7/7):** màu lì dịu (`VIDEO_MAU_PALETTES`, cấm xanh neon / sàn kẻ ô đen đậm), có trục Z thật không viền góc gắt, sương khí quyển tách nền + cận cảnh DOF + vignette dịu, bóng phản chiếu sàn mờ đúng chiều dưới giày (`0.08–0.14`), 0% trùng hình 2D/3D, 0% trùng lặp quần chúng.
+- **Nhân vật HD 1024×1536:** bàn tay đa góc quay linh hoạt (`drawAnatomicalHand`, cấm nắm đấm cứng mặc định), khớp xương đúng góc camera (vẫy tay không che mặt, không trượt chân, không cắt xuyên vật cản), vai xuôi mềm, cổ chân thuôn, mắt anime đa tầng & bóng cằm/mái tóc.
+- **Hạn chế tối đa cảnh nhân vật đứng yên 1 chỗ (chặn FIX nếu vi phạm):** Không để nhân vật đứng đơ cố định tại 1 chỗ quá `2.5–3.0 giây` liên tiếp; bắt buộc có bước dịch vị trí, đổi cử chỉ tay/thân, tương tác đạo cụ, đổi hướng nhìn hoặc kết hợp di chuyển camera mượt.
+
 ## Đầu ra `videos/<slug>/review.md`
 
 ```

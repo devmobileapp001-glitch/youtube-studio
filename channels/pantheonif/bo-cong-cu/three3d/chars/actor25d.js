@@ -215,6 +215,8 @@ function createActor25D(personFn, spec, {
   shadowRadius = 0.44,
   thickness = 0.055,
   slices = 4,
+  reflection = true,
+  reflectionOpacity = 0.09,
 } = {}) {
   const group = new THREE.Group();
   group.name = spec?.name || 'Actor25D';
@@ -329,11 +331,52 @@ function createActor25D(personFn, spec, {
   shadowMesh.renderOrder = 2;
   group.add(shadowMesh);
 
+  // 4. Phản chiếu sàn mờ nhẹ chuẩn Video Mẫu (như sàn gym u5 & sân bay mẫu 2: rõ ở đế giày, tan dần xuống dưới!)
+  let reflectionMesh = null;
+  let reflAlphaTex = null;
+  if (reflection) {
+    const reflAlphaCanvas = document.createElement('canvas');
+    reflAlphaCanvas.width = 64;
+    reflAlphaCanvas.height = 128;
+    const raCtx = reflAlphaCanvas.getContext('2d');
+    if (raCtx) {
+      // Trên canvas gốc: chân nằm ở dưới (y ≈ 112/128), đầu ở trên (y ≈ 16/128).
+      // Giữ mặt phẳng không lật ngược + dịch tâm để bàn chân khớp ngay y=0 và chân/áo phản chiếu mượt về phía camera (+Z)!
+      const rg = raCtx.createLinearGradient(0, 128, 0, 0);
+      rg.addColorStop(0, 'rgba(255,255,255,0)');
+      rg.addColorStop(0.14, 'rgba(255,255,255,1)');
+      rg.addColorStop(0.48, 'rgba(255,255,255,0.28)');
+      rg.addColorStop(0.85, 'rgba(255,255,255,0)');
+      raCtx.fillStyle = rg;
+      raCtx.fillRect(0, 0, 64, 128);
+    }
+    reflAlphaTex = new THREE.CanvasTexture(reflAlphaCanvas);
+    const reflGeo = new THREE.PlaneGeometry(planeW, planeH * 0.68);
+    // Dịch mép chân (đáy plane) lên đúng gốc (0, 0) để khi xoay -PI/2, bóng phản chiếu kéo nhẹ về phía trước (+Z) từ gót giày
+    reflGeo.translate(0, planeH * 0.255, 0);
+    const reflMat = new THREE.MeshBasicMaterial({
+      map: tex,
+      alphaMap: reflAlphaTex,
+      transparent: true,
+      opacity: reflectionOpacity,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -3,
+      side: THREE.DoubleSide,
+    });
+    reflectionMesh = new THREE.Mesh(reflGeo, reflMat);
+    reflectionMesh.rotation.x = Math.PI * 0.5;
+    reflectionMesh.position.y = 0.012;
+    reflectionMesh.renderOrder = 1;
+    group.add(reflectionMesh);
+  }
+
   return {
     group,
     plane: puppetGroup,
     frontMesh,
     shadowMesh,
+    reflectionMesh,
     spec,
     personFn,
     doubleRimFn,
@@ -357,6 +400,11 @@ function createActor25D(personFn, spec, {
       planeGeo.dispose();
       shadowMesh.material.dispose();
       shadowMesh.geometry.dispose();
+      if (reflectionMesh) {
+        reflectionMesh.material.dispose();
+        reflectionMesh.geometry.dispose();
+      }
+      if (reflAlphaTex) reflAlphaTex.dispose();
     },
   };
 }
@@ -403,6 +451,10 @@ function updateActor25D(actor, camera, {
   const relYaw = normalizeAngle(facingYaw - camAngle);
   const clampedTilt = clamp(Math.sin(relYaw) * reliefTilt, -reliefTilt, reliefTilt);
   actor.plane.rotation.y = camAngle + clampedTilt;
+  // Đồng bộ góc xoay bóng phản chiếu trên sàn theo hướng camera để bóng phản chiếu luôn hướng tự nhiên về ống kính
+  if (actor.reflectionMesh) {
+    actor.reflectionMesh.rotation.z = -camAngle;
+  }
 
   // Tự tính góc xoay 2.5D (`turn`, `back`) chuẩn theo góc nhìn camera 3D
   let computedTurn = pose.turn ?? 0;

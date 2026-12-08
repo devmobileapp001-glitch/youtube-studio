@@ -1,10 +1,59 @@
-// relief25d.js — Bộ công cụ dựng bối cảnh Style 2: 2.5D Vẽ Tay Bán Tả Thực + Khối Nổi 3D (Bas-Relief)
-// Kết hợp các tấm CanvasTexture vẽ tay chi tiết kiểu Makoto Shinkai (gạch, kính xuyên phòng, lá nhiều tầng, god-rays)
-// với các khối kiến trúc & tiểu cảnh 3D thật (PCFShadowMap) nhô ra phía trước để có chiều sâu 3D thật mà vẫn render siêu nhanh.
+// relief25d.js — Bộ công cụ dựng bối cảnh Style 2 Chuẩn Video Mẫu (mẫu 1, mẫu 2, u3, u4, u5, u6)
+// Công thức thẩm mỹ đã phân tích từ 36 frame Video Mẫu:
+// 1. Bảng màu lì dịu (Low-Saturation Matte) + phủ sương khí quyển (Atmospheric Light Veil) để nhân vật nổi bật tự nhiên
+// 2. Kiến trúc sạch gọn không viền đen gắt, gạch/đá biến thiên sắc độ tinh tế (kiểu Westbrook High u3 / Gym & Kitchen u5)
+// 3. Phản xạ sàn dịu nhẹ + vệt nắng xiên rộng mềm (alpha 0.10–0.22) + độ sâu ống kính (DOF haze)
 
 import * as THREE from 'three';
 import { makeMat } from '../core/stage3d.js';
 import { roundedBoxGeo } from '../core/geo3d.js';
+
+export const VIDEO_MAU_PALETTES = {
+  day: {
+    skyTop: '#8aaed0',
+    skyMid: '#bdd2e2',
+    skyBot: '#e8e4da',
+    brickBase: [148, 96, 86],
+    brickMortar: '#825852',
+    foliage: ['#384c3d', '#4b634b', '#627c5c', '#829b73', '#a7bc90'],
+    hazeCol: 'rgba(224, 232, 240, 0.24)',
+    rayCol: [255, 246, 224],
+  },
+  sunset: {
+    skyTop: '#6b6789',
+    skyMid: '#be8a88',
+    skyBot: '#efd0a8',
+    brickBase: [152, 94, 84],
+    brickMortar: '#7e534d',
+    foliage: ['#35493b', '#486049', '#5e7758', '#7d946c', '#a9b88b'],
+    hazeCol: 'rgba(246, 214, 184, 0.22)',
+    rayCol: [255, 232, 186],
+  },
+  night: {
+    skyTop: '#161b30',
+    skyMid: '#242c4c',
+    skyBot: '#384166',
+    brickBase: [78, 66, 82],
+    brickMortar: '#473d52',
+    foliage: ['#1c2832', '#263842', '#324a54', '#435e68', '#5b7882'],
+    hazeCol: 'rgba(64, 84, 130, 0.24)',
+    rayCol: [184, 210, 255],
+  },
+  indoorWarm: {
+    wallTop: '#d8cfc4',
+    wallBot: '#c6bab0',
+    trimCol: '#ece5dc',
+    hazeCol: 'rgba(248, 234, 216, 0.16)',
+    rayCol: [255, 238, 204],
+  },
+  indoorCool: {
+    wallTop: '#cbd4de',
+    wallBot: '#b6c1ce',
+    trimCol: '#e5ebf0',
+    hazeCol: 'rgba(216, 228, 242, 0.18)',
+    rayCol: [232, 242, 255],
+  },
+};
 
 export function seededRng(seed = 101) {
   let s = seed % 2147483647;
@@ -76,13 +125,13 @@ export function makePlane2D(w, h, cw, ch, drawFn, opts = {}) {
 }
 
 /**
- * Vẽ tán cây / bụi hoa bán tả thực 5 tầng sắc độ lá (bóng sâu → thân tối → thân giữa → nắng xiên → rim sáng + hoa).
+ * Vẽ tán cây / bụi hoa lì dịu chuẩn Video Mẫu (tông xanh rêu/ô-liu matte dịu mắt, không xanh neon gắt).
  */
 export function drawPaintedFoliage(ctx, cx, cy, rx, ry, seed = 11, opts = {}) {
   const {
     flowers = false,
-    palette = ['#244732', '#356643', '#4f8551', '#7eb067', '#b5d685'],
-    flowerCols = ['#ffd4dc', '#fff0b8', '#f5a8be'],
+    palette = VIDEO_MAU_PALETTES.sunset.foliage,
+    flowerCols = ['#ebd0d4', '#f2e6c8', '#dfc0ca'],
   } = opts;
   const rnd = seededRng(seed);
 
@@ -141,18 +190,19 @@ export function drawPaintedFoliage(ctx, cx, cy, rx, ry, seed = 11, opts = {}) {
 }
 
 /**
- * Vẽ mảng tường gạch bán tả thực: từng viên gạch biến thiên sắc độ + cạnh bắt sáng + nắng xiên hoàng hôn + AO mái & chân tường.
+ * Vẽ mảng tường gạch lì dịu chuẩn Video Mẫu (như Westbrook High trong u3.mp4):
+ * Biến thiên sắc độ tinh tế (±12 thay vì gắt), mạch vữa mảnh dịu, phủ sương ánh sáng nhẹ & AO mềm.
  */
 export function drawBrickWall2D(ctx, x, y, w, h, opts = {}) {
   const {
     seed = 777,
     brickW = 54,
     brickH = 22,
-    mortarCol = '#8a5248',
-    baseRgb = [166, 88, 74],
-    radius = [14, 14, 0, 0],
-    eaveShadowH = 76,
-    baseAoH = 58,
+    mortarCol = '#855852',
+    baseRgb = [152, 94, 84],
+    radius = [12, 12, 0, 0],
+    eaveShadowH = 72,
+    baseAoH = 52,
   } = opts;
   const rnd = seededRng(seed);
 
@@ -168,39 +218,37 @@ export function drawBrickWall2D(ctx, x, y, w, h, opts = {}) {
     const by = y + row * brickH;
     const off = (row % 2) * (brickW * 0.5);
     for (let bx = x - brickW; bx < x + w + brickW; bx += brickW) {
-      const v = (rnd() - 0.5) * 26;
-      const r = Math.min(230, Math.max(80, Math.round(baseRgb[0] + v)));
-      const g = Math.min(180, Math.max(50, Math.round(baseRgb[1] + v * 0.55)));
-      const b = Math.min(170, Math.max(45, Math.round(baseRgb[2] + v * 0.45)));
+      const v = (rnd() - 0.5) * 14;
+      const r = Math.min(210, Math.max(85, Math.round(baseRgb[0] + v)));
+      const g = Math.min(160, Math.max(55, Math.round(baseRgb[1] + v * 0.6)));
+      const b = Math.min(155, Math.max(50, Math.round(baseRgb[2] + v * 0.5)));
       ctx.fillStyle = `rgb(${r},${g},${b})`;
-      ctx.fillRect(bx + off + 2, by + 2, brickW - 3, brickH - 3);
-      ctx.fillStyle = 'rgba(255, 224, 196, 0.12)';
-      ctx.fillRect(bx + off + 2, by + 2, brickW - 3, 2);
+      ctx.fillRect(bx + off + 1.5, by + 1.5, brickW - 2.5, brickH - 2.5);
+      ctx.fillStyle = 'rgba(255, 236, 218, 0.07)';
+      ctx.fillRect(bx + off + 1.5, by + 1.5, brickW - 2.5, 1.5);
     }
   }
 
-  // Nắng hoàng hôn tạt chéo
+  // Phủ ánh sáng khí quyển mềm từ trên-trái xuống dưới-phải (Video Mẫu matte light wash)
   const sunWash = ctx.createLinearGradient(x, y, x + w, y + h);
-  sunWash.addColorStop(0, 'rgba(255, 214, 158, 0.24)');
-  sunWash.addColorStop(0.55, 'rgba(255, 196, 145, 0.04)');
-  sunWash.addColorStop(1, 'rgba(38, 24, 42, 0.34)');
+  sunWash.addColorStop(0, 'rgba(255, 228, 194, 0.22)');
+  sunWash.addColorStop(0.5, 'rgba(245, 224, 210, 0.06)');
+  sunWash.addColorStop(1, 'rgba(52, 42, 64, 0.22)');
   ctx.fillStyle = sunWash;
   ctx.fillRect(x, y, w, h);
 
-  // Bóng AO dưới mái
   if (eaveShadowH > 0) {
     const eaveG = ctx.createLinearGradient(0, y, 0, y + eaveShadowH);
-    eaveG.addColorStop(0, 'rgba(28, 16, 26, 0.48)');
-    eaveG.addColorStop(1, 'rgba(28, 16, 26, 0)');
+    eaveG.addColorStop(0, 'rgba(34, 24, 40, 0.34)');
+    eaveG.addColorStop(1, 'rgba(34, 24, 40, 0)');
     ctx.fillStyle = eaveG;
     ctx.fillRect(x, y, w, eaveShadowH);
   }
 
-  // Bóng AO chân tường
   if (baseAoH > 0) {
     const aoG = ctx.createLinearGradient(0, y + h - baseAoH, 0, y + h);
-    aoG.addColorStop(0, 'rgba(28, 18, 26, 0)');
-    aoG.addColorStop(1, 'rgba(28, 18, 26, 0.36)');
+    aoG.addColorStop(0, 'rgba(34, 26, 42, 0)');
+    aoG.addColorStop(1, 'rgba(34, 26, 42, 0.26)');
     ctx.fillStyle = aoG;
     ctx.fillRect(x, y + h - baseAoH, w, baseAoH);
   }
@@ -376,53 +424,86 @@ export function drawGlassDoors2D(ctx, dX, dY, dW, dH, opts = {}) {
 }
 
 /**
- * Vẽ mặt sân đá lát bán tả thực (viên đá biến thiên sắc độ + bóng đổ tòa nhà + vệt nắng ấm + lá rụng có bóng).
+ * Vẽ mặt sân đá lát lì dịu chuẩn Video Mẫu (khe ron siêu mảnh không gắt kiểu bàn cờ + phản quang ánh nắng dịu + lá thu trầm).
  */
 export function drawFlagstoneFloor2D(ctx, cw, ch, opts = {}) {
-  const { seed = 999, tileSize = 64, leafCount = 48 } = opts;
+  const { seed = 999, tileSize = 64, leafCount = 34 } = opts;
   const rnd = seededRng(seed);
 
-  ctx.fillStyle = '#7a8494';
+  // Nền khe ron rất dịu gần màu đá (chuẩn sàn sân bay mẫu 2 / sàn siêu thị u5 — KHÔNG kẻ lưới đen đậm!)
+  ctx.fillStyle = '#aeb3bc';
   ctx.fillRect(0, 0, cw, ch);
 
   for (let y = 0; y < ch; y += tileSize) {
     for (let x = 0; x < cw; x += tileSize) {
-      const v = (rnd() - 0.5) * 18;
-      ctx.fillStyle = `rgb(${Math.round(158 + v)},${Math.round(166 + v)},${Math.round(178 + v)})`;
+      const v = (rnd() - 0.5) * 9;
+      ctx.fillStyle = `rgb(${Math.round(184 + v)},${Math.round(186 + v)},${Math.round(192 + v)})`;
       ctx.beginPath();
-      ctx.roundRect(x + 2, y + 2, tileSize - 4, tileSize - 4, 6);
+      ctx.roundRect(x + 1.5, y + 1.5, tileSize - 3, tileSize - 3, 4);
       ctx.fill();
-      ctx.fillStyle = 'rgba(255, 248, 236, 0.14)';
-      ctx.fillRect(x + 3, y + 3, tileSize - 6, 3);
+      ctx.fillStyle = 'rgba(255, 250, 242, 0.10)';
+      ctx.fillRect(x + 2, y + 2, tileSize - 4, 2);
     }
   }
 
-  const bShadow = ctx.createLinearGradient(0, 0, 0, ch * 0.45);
-  bShadow.addColorStop(0, 'rgba(38, 34, 52, 0.34)');
-  bShadow.addColorStop(1, 'rgba(38, 34, 52, 0)');
+  // Bóng đổ mềm dịu của tòa nhà phía sau
+  const bShadow = ctx.createLinearGradient(0, 0, 0, ch * 0.42);
+  bShadow.addColorStop(0, 'rgba(54, 48, 68, 0.24)');
+  bShadow.addColorStop(1, 'rgba(54, 48, 68, 0)');
   ctx.fillStyle = bShadow;
-  ctx.fillRect(0, 0, cw, ch * 0.45);
+  ctx.fillRect(0, 0, cw, ch * 0.42);
 
-  const sunPool = ctx.createRadialGradient(cw * 0.36, ch * 0.52, 40, cw * 0.36, ch * 0.52, cw * 0.5);
-  sunPool.addColorStop(0, 'rgba(255, 224, 162, 0.34)');
+  // Phản quang sàn ấm mềm (kiểu phản chiếu ánh nắng trên sàn mẫu 2 & u5)
+  const sunPool = ctx.createRadialGradient(cw * 0.42, ch * 0.50, 40, cw * 0.42, ch * 0.50, cw * 0.55);
+  sunPool.addColorStop(0, 'rgba(255, 232, 192, 0.30)');
+  sunPool.addColorStop(0.6, 'rgba(255, 224, 184, 0.10)');
   sunPool.addColorStop(1, 'rgba(255, 200, 140, 0)');
   ctx.fillStyle = sunPool;
   ctx.fillRect(0, 0, cw, ch);
 
-  const lCols = ['#d97834', '#e8a84a', '#c2553a'];
+  // Lá rụng màu trầm dịu (không cam chói)
+  const lCols = ['#c27c4c', '#d4a262', '#a85e4b'];
   for (let i = 0; i < leafCount; i++) {
     const lx = rnd() * cw;
     const ly = rnd() * ch;
     const rot = rnd() * Math.PI;
-    ctx.fillStyle = 'rgba(24, 18, 28, 0.25)';
+    ctx.fillStyle = 'rgba(34, 28, 42, 0.16)';
     ctx.beginPath();
-    ctx.ellipse(lx + 3, ly + 3, 9, 5, rot, 0, Math.PI * 2);
+    ctx.ellipse(lx + 2, ly + 2, 8, 4.5, rot, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = lCols[i % 3];
     ctx.beginPath();
-    ctx.ellipse(lx, ly, 9, 5, rot, 0, Math.PI * 2);
+    ctx.ellipse(lx, ly, 8, 4.5, rot, 0, Math.PI * 2);
     ctx.fill();
   }
+}
+
+/**
+ * Tấm sương khí quyển mềm (Atmospheric Light Veil) đặt giữa bối cảnh nền và nhân vật —
+ * BÍ QUYẾT SỐ 1 của Video Mẫu (mẫu 2, u3, u5, u6) giúp hậu cảnh dịu sâu và nhân vật tự bật nổi!
+ */
+export function buildAtmosphericHazePlane2D(opts = {}) {
+  const { w = 36, h = 16, x = 0, y = 6.2, z = -3.8, mood = 'sunset', alpha = 0.22 } = opts;
+  const pal = VIDEO_MAU_PALETTES[mood] || VIDEO_MAU_PALETTES.sunset;
+  const [r, g, b] = pal.rayCol || [255, 232, 186];
+  const plane = makePlane2D(
+    w,
+    h,
+    512,
+    256,
+    (ctx, cw, ch) => {
+      ctx.clearRect(0, 0, cw, ch);
+      const hg = ctx.createLinearGradient(0, 0, 0, ch);
+      hg.addColorStop(0, `rgba(${r},${g},${b},${(alpha * 0.55).toFixed(2)})`);
+      hg.addColorStop(0.55, `rgba(${r},${g},${b},${alpha.toFixed(2)})`);
+      hg.addColorStop(1, `rgba(${r},${g},${b},0)`);
+      ctx.fillStyle = hg;
+      ctx.fillRect(0, 0, cw, ch);
+    },
+    { depthWrite: false }
+  );
+  plane.mesh.position.set(x, y, z);
+  return plane;
 }
 
 /**
@@ -543,4 +624,27 @@ export function buildForegroundBokehPlane2D(opts = {}) {
   );
   plane.mesh.position.set(x, y, z);
   return plane;
+}
+
+/**
+ * Tự động tăng lớp sương tách nền (Close-up Depth Focus) khi camera tiến gần nhân vật (< farDist),
+ * giả lập độ sâu trường ảnh (DOF) chuẩn Video Mẫu (u5 / mẫu 2) không tốn thêm render pass!
+ */
+export function updateCloseUpFocus(camera, targetPos, {
+  hazePlane = null,
+  farDist = 11.5,
+  nearDist = 5.2,
+  baseOpacity = 0.72,
+  closeupOpacity = 1.0,
+} = {}) {
+  const dx = camera.position.x - targetPos[0];
+  const dy = camera.position.y - targetPos[1];
+  const dz = camera.position.z - targetPos[2];
+  const dist = Math.hypot(dx, dy, dz);
+  const u = Math.max(0, Math.min(1, (farDist - dist) / Math.max(0.1, farDist - nearDist)));
+  const smooth = u * u * (3 - 2 * u);
+  if (hazePlane?.mat) {
+    hazePlane.mat.opacity = baseOpacity + (closeupOpacity - baseOpacity) * smooth;
+  }
+  return smooth;
 }

@@ -88,8 +88,9 @@ export {
   buildDioramaSchool25D,
 } from './env/diorama25d.js';
 
-// Style 2 CHÍNH THỨC: 2.5D Vẽ Tay Bán Tả Thực + Khối Nổi 3D (Bas-Relief Three.js)
+// Style 2 CHÍNH THỨC: 2.5D Vẽ Tay Bán Tả Thực + Khối Nổi 3D (Chuẩn Video Mẫu 1→6)
 export {
+  VIDEO_MAU_PALETTES,
   seededRng,
   makePlane2D,
   drawPaintedFoliage,
@@ -98,6 +99,8 @@ export {
   drawGlassDoors2D,
   drawFlagstoneFloor2D,
   buildReliefPortico3D,
+  buildAtmosphericHazePlane2D,
+  updateCloseUpFocus,
   buildGodRaysPlane2D,
   buildForegroundBokehPlane2D,
 } from './env/relief25d.js';

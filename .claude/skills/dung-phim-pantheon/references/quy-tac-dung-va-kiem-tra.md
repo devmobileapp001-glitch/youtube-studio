@@ -169,3 +169,25 @@ Trước khi chốt một phân cảnh hay chuyển sang cảnh kế tiếp, **b
 8. **Quần chúng & vật cản tiền cảnh:** Rải quần chúng theo 3 tầng chiều sâu trong đúng khu vực hợp lý (cấm xếp 1 hàng ngang, cấm đè nhà/lều/cổng/cột đèn/xe cộ hay đứng tràn ra bãi tuyết ngoài hàng rào); ẩn cây/vật cản tiền cảnh quá sát ống kính (`depth < 1.85`) để không che nửa khung hình.
 9. **Phụ đề in cứng (burn-in sub) tối đa 2 dòng & nền hộp cân đối:** Tự động chia tối đa 2 dòng cân bằng theo `measureText` thực tế (tự co nhẹ cỡ chữ nếu câu quá dài), chiều rộng hộp co giãn ôm đúng chữ, tâm dọc từng dòng đặt tại `boxY + padY + lineH * (i + 0.5)` khớp `textBaseline = 'middle'`.
 10. **Âm thanh sạch không rè & chuẩn xuất `1.25×`:** Cấm trộn white noise thô (`raw`) hoặc méo `tanh` gắt vào lửa/tuyết/vải — dùng bộ lọc mượt 2 lượt (`smooth`); giữ `ambient_bed` ở mức sạch (`0.012–0.026`); chỉ đặt SFX bước chân cho dàn chính (bỏ `guest*`); master qua `highpass=45 / lowpass=14500 / loudnorm=-14.5 LUFS`. Khi xuất `1.25×`, render trực tiếp ở `SPEED=1.25` (30fps thật) và đồng bộ âm thanh bằng `atempo=1.25` (giữ cao độ) + quy đổi mốc chương & file `.srt`.
+
+---
+
+## 9. Cổng Kiểm Duyệt Chuẩn Video Mẫu 1→6 & Nhân Vật HD (Chốt 08/12/2026)
+
+Mọi phân cảnh dựng bằng **Style 2 (`dung-phim-25d-threejs`)** hoặc nâng cấp 2.5D đều **BẮT BUỘC PASS 100%** bảng kiểm dưới đây trước khi render hàng loạt:
+
+### A. Kiểm duyệt Bối Cảnh 2D Trông Như 3D (7/7 Kỹ Thuật Video Mẫu 1→6)
+- [ ] **1. Bảng màu lì dịu (`VIDEO_MAU_PALETTES`):** Tường gạch, tán lá, mặt sàn, tủ kệ dùng độ bão hòa thấp & biến thiên sắc độ tinh tế (`±10..14`). **FAIL ngay** nếu thấy xanh lá neon, tường gạch cam chói, hoặc sàn kẻ lưới ô vuông đen đậm kiểu bàn cờ.
+- [ ] **2. Phối cảnh sâu + Khối trục Z thật (`roundedBoxGeo`):** Mọi đồ nội thất & kiến trúc nhô ra đều có trục Z thật và đường phối cảnh hội tụ sâu; **CẤM** `BoxGeometry` thô, **CẤM** `EdgesGeometry` viền đen gắt và **CẤM** trùng hình 2D phía sau khối 3D.
+- [ ] **3. Tách sáng–tối 2 mặt (12–18%) + Bóng khe AO mềm:** Có bóng AO dịu tại chân tường, mép trần, chân tủ, gầm bàn; tắt bóng đen 3D gắt nặng nề.
+- [ ] **4. Sương khí quyển tách nền (`buildAtmosphericHazePlane2D`) & Cận cảnh DOF (`updateCloseUpFocus` + Vignette 4 góc):** Giữa hậu cảnh và nhân vật có lớp sương sáng mỏng (`alpha 0.16–0.24`) tự tăng nhẹ khi zoom cận cảnh, giúp nhân vật tự bật nổi.
+- [ ] **5. Phản chiếu sàn mờ nhẹ (`reflection: true`, `opacity 0.08–0.14`):** Bóng phản chiếu dưới đế giày hướng chuẩn về camera (`rotation.z = -camAngle`), không ngược đầu xuống chân, kết hợp bóng tiếp đất AO gọn sát giày.
+- [ ] **6. Tiền cảnh che lấp tạo parallax + Ánh sáng thể tích (`buildGodRaysPlane2D`):** Có vệt nắng xiên mềm / hắt sáng giữa các tầng Z và lớp tiền cảnh đóng khung khi cảnh rộng.
+- [ ] **7. Biển hiệu đời thực gọn gàng & 0% trùng lặp quần chúng:** Phòng nội thất bọc kín 4 tường + trần (`encloseRichRoom`), ngoài trời dùng vòm trời 360° (`buildSkyDome2D`), quần chúng xoay vòng 14 mẫu `STUDENTS` không nhân bản nhân vật chính.
+
+### B. Kiểm duyệt Thiết Kế Nhân Vật HD 1024×1536 & Khớp Xương
+- [ ] **Độ nét HD 1024×1536:** `createActor25D` dùng `canvasW: 1024, canvasH: 1536, charH: 252`, `Mipmap + Anisotropy 16`, 4 lát Z-extrude — soi cận cảnh không rỗ hạt, không răng cưa.
+- [ ] **Bàn tay giải phẫu đa góc quay (`drawAnatomicalHand`):** **FAIL ngay** nếu nhân vật đứng/đi bình thường mà nắm đấm vuông cứng. Đứng/đi bắt buộc dùng `'relax'` (nghiêng cạnh dọc đùi ở chính diện, cong cạnh ở góc ngang), nói dùng `'gesture'`, vẫy dùng `'open'`, chỉ dùng `'point'`.
+- [ ] **Động học khớp xương theo góc quay (`computeCameraAwareKinematics`):** Tay trái/phải giải phẫu (`armR`/`armL`) đúng bên khi camera orbit, động tác vẫy tay không che mặt, sải chân co giãn đúng phối cảnh `profileFactor`, xoay đầu & ánh mắt (`lookAt`) chuẩn 3D.
+- [ ] **Chi tiết giải phẫu cận cảnh:** Vai xuôi mềm (~13° không hộp 90°), cổ chân thuôn gọn (`0.098 → 0.072`), có bóng cằm đổ lên cổ, bóng mái tóc hắt trán và tròng mắt anime đa tầng sắc độ.
+- [ ] **Hạn chế tối đa cảnh quay nhân vật đứng yên 1 chỗ (BẮT BUỘC):** **FAIL ngay** nếu nhân vật đứng đơ cố định tại 1 vị trí quá `2.5–3.0 giây` liên tiếp (kể cả khi đang thoại hoặc chạy voice-over). Bắt buộc phải có chuyển động chủ động: bước dịch vị trí (`walk`), đổi cử chỉ tay/thân (`talk`/`wave`/`point`), tương tác đạo cụ, xoay đầu/đổi hướng nhìn (`lookAt`) hoặc kết hợp chuyển động máy quay mượt (`cam3DPushIn`/`cam3DOrbit`/`cam3DTrackPath`) để khung hình luôn sống động.

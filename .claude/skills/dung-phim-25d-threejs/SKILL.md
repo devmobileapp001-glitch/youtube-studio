@@ -30,7 +30,15 @@ description: "[LOẠI 2 · 2.5D VẼ TAY + KHỐI NỔI 3D THREE.JS] Dựng phim
 
 ---
 
-## 1. Cách Dựng Bối Cảnh Chuẩn 2.5D Siêu Chi Tiết (Nội Thất & Ngoài Trời)
+## 1. Cách Dựng Bối Cảnh Chuẩn Video Mẫu 1→6 (Nội Thất & Ngoài Trời)
+
+> **6 BÍ QUYẾT BỐI CẢNH ĐÚC KẾT TỪ 36 FRAME `Video Mẫu` (`mẫu 1`, `mẫu 2`, `u3`, `u4`, `u5`, `u6`):**
+> - **Bảng màu lì dịu (Low-Saturation Matte — `VIDEO_MAU_PALETTES`):** Tường gạch, tán lá, sàn đá, tủ nội thất dùng độ bão hòa thấp & biến thiên sắc độ tinh tế (`±10..14`), **CẤM** màu chói/xanh neon/kẻ lưới sàn đen đậm kiểu bàn cờ.
+> - **Phủ sương khí quyển mềm (`buildAtmosphericHazePlane2D`):** Đặt 1 lớp sương sáng mỏng (`alpha 0.16–0.24`) giữa bối cảnh nền và diễn viên để hậu cảnh dịu sâu và nhân vật ở tiền cảnh tự bật nổi.
+> - **Mảng kiến trúc phẳng sạch không viền đen:** Bo cạnh mượt (`roundedBoxGeo`), chuyển sắc gradient mềm, **CẤM** viền `EdgesGeometry` đen gắt hay bóng đổ đen nặng.
+> - **Phối cảnh sâu hút mắt + Phản quang sàn nhẹ (8–14%):** Kệ, hành lang, sàn gỗ/gạch, cửa sổ rèm sáo hội tụ về điểm tụ sâu, mặt sàn có vệt phản sáng ánh nắng dịu (`drawFlagstoneFloor2D` / `buildRichFloor`).
+> - **Biển hiệu đời thực gọn gàng (Diegetic Signage):** Chữ sans-serif sạch hòa vào kiến trúc (`OAKDALE HIGH`, bảng tin, biển kệ, đồng hồ).
+> - **Hậu cảnh mờ nhẹ khi cận cảnh:** Khi zoom cận cảnh nhân vật, hậu cảnh dịu nhẹ + vignette mềm để tập trung 100% vào diễn xuất.
 
 Mọi bối cảnh Loại 2 **BẮT BUỘC** tuân thủ 6 nguyên tắc kiến trúc + chi tiết sau:
 
@@ -70,11 +78,12 @@ Mọi bối cảnh Loại 2 **BẮT BUỘC** tuân thủ 6 nguyên tắc kiến 
 
 ---
 
-## 3. Quy Trình Kiểm Tra & Render Siêu Tốc
+## 3. Quy Trình Kiểm Tra & Render Siêu Tốc (Gatekeeper Chuẩn Video Mẫu 7/7)
 1. **Kiểm tra tĩnh:** `node bo-cong-cu/three3d/check-scene-3d.mjs <file-scene>` *(cấm `THREE.BoxGeometry`, chỉ dùng `roundedBoxGeo`)*.
-2. **Xuất & soi ảnh tĩnh Gatekeeper (luôn đổi tên thư mục mới để tránh cache):**
+2. **Xuất & soi ảnh tĩnh Gatekeeper (luôn đổi tên file/thư mục mới để tránh cache):**
    `node bo-cong-cu/three3d/render-three3d.mjs <scene.mjs> <dialogue-timed.json> stills /tmp/<ten-moi> <t1> <t2> ...`
-   - Kiểm tra: bối cảnh siêu chi tiết có trục Z thật, không viền góc cạnh gắt, không bóng đen 3D nặng, phòng kín 4 tường + trần, **0% trùng lặp nhân vật quần chúng**, chân chạm sàn chuẩn.
+   - **Bối cảnh 7/7 Video Mẫu:** bảng màu lì dịu (`VIDEO_MAU_PALETTES`), không kẻ lưới sàn đen đậm, có trục Z thật & không viền góc cạnh gắt, có lớp sương khí quyển `buildAtmosphericHazePlane2D` + `updateCloseUpFocus` + vignette 4 góc, bóng phản chiếu sàn mờ nhẹ (`reflection: true`, `opacity 0.08–0.14`) đúng chiều giày, phòng kín 4 tường + trần, **0% trùng hình 2D/3D** và **0% trùng lặp quần chúng**.
+   - **Nhân vật HD 1024×1536 & Diễn xuất sống động:** bàn tay giải phẫu đa góc quay (`drawAnatomicalHand`, không nắm đấm cứng khi đứng/đi), khớp xương đúng góc quay (`action` + `lookAt` 3D, vẫy tay không che mặt), vai xuôi mềm, cổ chân thuôn gọn, bóng cằm/mái tóc & tròng mắt anime đa tầng. **Hạn chế tối đa cảnh nhân vật đứng yên 1 chỗ** (không đứng đơ quá `2.5–3s` — phải có bước dịch, đổi cử chỉ/tư thế, tương tác đạo cụ hoặc di chuyển camera liên tục).
 3. **Render full 1080p 30fps đa luồng (Chromium ANGLE Metal + FFmpeg pipe):**
    `caffeinate -i node bo-cong-cu/three3d/render-three3d.mjs <scene.mjs> <dialogue-timed.json> segment /tmp/<out> <startSec> <endSec> --workers 4`
    - Ghép các đoạn + âm thanh chuẩn −14 LUFS & chapters bằng `ffmpeg -f concat ... -c:v copy -c:a copy -movflags +faststart`.
