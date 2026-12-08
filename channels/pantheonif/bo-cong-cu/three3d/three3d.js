@@ -75,7 +75,7 @@ export {
   buildMountainValley3D,
 } from './env/sets3d.js';
 
-// Nhánh Bối cảnh 2.5D Diorama Siêu Chi Tiết (5 tầng chiều sâu Z + tiểu cảnh sống động)
+// Nhánh Bối cảnh 2.5D Diorama & Tiểu cảnh 3D nổi khối (tiểu cảnh lắp ghép cho mọi bối cảnh)
 export {
   buildFenceSection3D,
   buildBulletinBoard3D,
@@ -86,3 +86,17 @@ export {
   buildFloatingMotes3D,
   buildDioramaSchool25D,
 } from './env/diorama25d.js';
+
+// Style 2 CHÍNH THỨC: 2.5D Vẽ Tay Bán Tả Thực + Khối Nổi 3D (Bas-Relief Three.js)
+export {
+  seededRng,
+  makePlane2D,
+  drawPaintedFoliage,
+  drawBrickWall2D,
+  drawRealWindow2D,
+  drawGlassDoors2D,
+  drawFlagstoneFloor2D,
+  buildReliefPortico3D,
+  buildGodRaysPlane2D,
+  buildForegroundBokehPlane2D,
+} from './env/relief25d.js';

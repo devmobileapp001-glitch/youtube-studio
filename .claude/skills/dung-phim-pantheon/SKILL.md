@@ -7,7 +7,7 @@ description: "[LOẠI 1 · 2D CANVAS] Dựng phim hoạt hình 2D thuần Canvas
 
 > **BẢNG CHỌN ĐÚNG 1 TRONG 3 THỂ LOẠI DỰNG PHIM PANTHEONIF (KHÔNG TRỘN LẪN):**
 > - **Loại 1 — `dung-phim-pantheon` (file này):** **2D Canvas thuần** (`char2d.js` + `cam2d.js` + `env/*.js`). *Từ khóa gọi: "dựng phim 2D", "2D Canvas".*
-> - **Loại 2 — [dung-phim-25d-threejs](../dung-phim-25d-threejs/SKILL.md):** **Bối cảnh 2.5D Three.js Siêu Chi Tiết** (Diorama 5 tầng Z + `three3d.js` + `createActor25D`). *Từ khóa gọi: "dựng phim 2.5D Three.js", "2.5D siêu chi tiết".*
+> - **Loại 2 — [dung-phim-25d-threejs](../dung-phim-25d-threejs/SKILL.md):** **2.5D Vẽ Tay Bán Tả Thực + Khối Nổi 3D (Three.js Bas-Relief)** (`relief25d.js` + `diorama25d.js` + `actor25d.js`). *Từ khóa gọi: "dựng phim 2.5D Three.js", "vẽ tay + khối nổi 3D", "2.5D siêu chi tiết".*
 > - **Loại 3 — [dung-phim-blender-3d](../dung-phim-blender-3d/SKILL.md):** **Bối cảnh 3D Blender EEVEE** (`blender_kit.py` + `render_sprites.mjs` + `mux_video.py`). *Từ khóa gọi: "dựng phim 3D Blender", "3D thật".*
 >
 > **Quy tắc tiết kiệm token (BẮT BUỘC cho Loại 1 · 2D Canvas):**
