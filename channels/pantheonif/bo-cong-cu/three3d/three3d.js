@@ -34,10 +34,11 @@ export {
   cam3DEstablishTiltReveal,
 } from './cam3d.js';
 
-// Cầu nối CHÍNH THỨC: Nhân vật 2.5D (char2d.js) đặt trong bối cảnh 3D Three.js, tự xoay 360° theo Camera 3D
+// Cầu nối CHÍNH THỨC: Nhân vật 2.5D Tách Lớp Nổi Khối HD + Động học khớp xương theo góc quay Camera 3D
 export {
   createActor25D,
   updateActor25D,
+  computeCameraAwareKinematics,
   resolveObstacles3D,
 } from './chars/actor25d.js';
 

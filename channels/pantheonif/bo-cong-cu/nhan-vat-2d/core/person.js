@@ -1,5 +1,5 @@
 import { W, H, mkC, LIGHT, crescent, castOn, rr, ell, traceTaper, taperFn, shadeHex, mixHex, clamp01, ease, mix } from './canvas.js';
-import { FIST_SILH, FIST_LINES, FIST_INDEX, FIST_WRIST_CX, openHand } from '../parts/hands.js';
+import { FIST_SILH, FIST_LINES, FIST_INDEX, FIST_WRIST_CX, drawAnatomicalHand } from '../parts/hands.js';
 import { resolveTurn, legGeom, drawLeg } from '../parts/legs.js';
 import { DARK_HEAD, headBall, face, sweat, longHairBack, wavyHairBack, wavyHairFront, longHairFront, afro, bobHair, bunHair, partedHair, puffsHair, beanieHat, cuteBeanie, knitBeanieHat, headPhones, neckPhones, drawBackViewHair, animeHairBack, animeHairFront } from '../parts/head.js';
 import { torsoDetails, CLEO_CARDIGAN } from '../parts/outfits.js';
@@ -100,11 +100,13 @@ function personBody(c, S, P) {
       }
       k.quadraticCurveTo(cx + .46 * tw, midY, cx + tw / 2, bot);
     } else {
-      k.lineTo(cx - tw * .47, upper);
-      k.quadraticCurveTo(cx - tw * .5, top, cx - tw * .2, top - .01 * H);
-      k.lineTo(cx + tw * .2, top - .01 * H);
-      k.quadraticCurveTo(cx + tw * .5, top, cx + tw * .47, upper);
-      k.lineTo(cx + tw / 2, bot);
+      // Vai xuôi tự nhiên ~13° + eo thuôn nhẹ (bỏ dáng vai hộp 90° cứng)
+      const waistY = mix(upper, bot, .56);
+      k.quadraticCurveTo(cx - tw * .47, waistY, cx - tw * .49, upper);
+      k.quadraticCurveTo(cx - tw * .49, top + .05 * H, cx - tw * .22, top - .025 * H);
+      k.lineTo(cx + tw * .22, top - .025 * H);
+      k.quadraticCurveTo(cx + tw * .49, top + .05 * H, cx + tw * .49, upper);
+      k.quadraticCurveTo(cx + tw * .47, waistY, cx + tw / 2, bot);
     }
     k.closePath();
   };
@@ -125,7 +127,7 @@ function personBody(c, S, P) {
           ? mix(tw / 2 + .014 * H, isFar ? tw * .40 : tw * .34, ease(absT))
           : mix(tw / 2 + .014 * H, isFar ? tw * .28 : .02 * H, ease(absT)))
       : (isFar ? tw * .28 : .02 * H);
-    const sx = cx + sd * sxOff, sy = top + (swS + (S.softArm ? 0 : .024 * H)) * .49, L1 = .5 * H, L2 = .46 * H;   // góc ngang: vai gần ở trục giữa thân, vai xa ở mép trước
+    const sx = cx + sd * sxOff, sy = top + (swS + (S.softArm ? .02 * H : .065 * H)) * .49, L1 = .5 * H, L2 = .46 * H;   // khớp vai đặt khớp đường vai xuôi tự nhiên
     const upper = A[0], forearm = A[1], sideU = A[2], sideF = A[3];
     const rest = clamp01(1 - Math.abs(upper - .03) / .3 - Math.abs(forearm + 1.56) / .4);
     if (!hasTurn) {
@@ -371,28 +373,35 @@ function personBody(c, S, P) {
   const hand = (a, farSide, point = false, darkAmt = farSide ? 1 : 0) => {
     const dx = a.h[0] - a.e[0], dy = a.h[1] - a.e[1];
     const length = Math.hypot(dx, dy) || 1, scale = handSize * H;
-    const isOpen = point === 'open';
-    const inset = isOpen ? 0.015 * H : wristInset;
+    const mode = point === true ? 'point' : (point || 'relax');
+    const isFist = mode === 'fist';
+    const inset = isFist ? wristInset : 0.015 * H;
     c.save();
     c.translate(a.h[0] - dx / length * inset, a.h[1] - dy / length * inset);
     c.rotate(Math.atan2(dx, -dy));
     // Hai tay cùng cỡ theo preset; ở chính diện và sau lưng thẳng hai bàn tay đối xứng tự nhiên quanh trục thân.
     const handAxis = symArmZone ? (back ? a.sd : -a.sd) : f;
-    const thumbFlip = isOpen && (dx * handAxis > 0.2 * length) ? -1 : 1;
+    const thumbFlip = !isFist && (dx * handAxis > 0.2 * length) ? -1 : 1;
     c.scale(scale * handAxis * thumbFlip, scale);
     const defaultSkin = S.shortSleeve ? (S.armSkin ?? (S.headPalette?.[2] === '#d8d3df' ? '#f4ecea' : '#1d1c2b')) : '#121016';
     const nearHandCol = S.handStyle?.near ?? defaultSkin, farHandCol = S.handStyle?.far ?? (S.shortSleeve ? shadeHex(defaultSkin, -.08) : '#241b2c');
     const fillCol = farSide && darkAmt > 0 ? mixHex(nearHandCol, farHandCol, darkAmt) : nearHandCol;
+    const creaseCol = fillCol === '#121016' || fillCol === '#1d1c2b' || fillCol === '#241b2c'
+      ? 'rgba(215, 200, 232, 0.34)'
+      : 'rgba(65, 42, 48, 0.24)';
     c.fillStyle = fillCol;
-    if (isOpen) {
-      openHand(c, 0, 0, 1, 0, fillCol, 1, S.handRim);
+    if (mode === 'open' || mode === 'gesture' || mode === 'point' || mode === 'relax') {
+      drawAnatomicalHand(c, mode, {
+        fillCol,
+        rim: S.handRim,
+        crease: creaseCol,
+        absT: hasTurn ? absT : 0.85,
+        back,
+        isFar: farSide,
+      });
     } else {
       c.translate(-FIST_WRIST_CX, 0);
       c.fill(FIST_SILH);
-      if (point === true || point === 'point') {
-        const index = FIST_INDEX;
-        c.beginPath(); c.roundRect(index.x, index.y, index.w, index.h, index.r); c.fill();
-      }
       if (S.handRim && (!farSide || darkAmt < .4)) {
         c.strokeStyle = S.handRim; c.lineWidth = .06; c.lineCap = 'round';
         c.beginPath(); c.arc(.12, -.12, .72, -1.1, .5); c.stroke();
@@ -530,6 +539,15 @@ function personBody(c, S, P) {
     c.restore();
   }
   torsoDetails(c, S, cx, top, hip, tw, H, back, hasTurn ? turn : f);
+  // Bóng đổ mềm của cằm & đầu hắt xuống cổ áo tạo độ sâu tách lớp 3D đầu–thân
+  c.save();
+  const neckShG = c.createRadialGradient(neckX, top + .01 * H, .03 * H, neckX, top + .05 * H, .30 * H);
+  neckShG.addColorStop(0, 'rgba(20, 14, 34, .26)');
+  neckShG.addColorStop(.62, 'rgba(20, 14, 34, .10)');
+  neckShG.addColorStop(1, 'rgba(20, 14, 34, 0)');
+  c.fillStyle = neckShG;
+  c.fillRect(cx - tw * .6, top - .05 * H, tw * 1.2, .38 * H);
+  c.restore();
   if (pinkOffShoulder) {
     // Giữ hình thân. Đổi màu toàn bộ phần phía trên mép ngang của áo hồng.
     const left = cx - tw, right = cx + tw;

@@ -93,17 +93,17 @@ function drawLeg(c, S, P, L, dark) {
     outline.closePath();
   };
   const hw = S.thighW ?? .155;
-  segment(L.hip, L.knee, thigh, hw, .1);
-  segment(L.knee, L.ankle, shin, .1, .085);
-  // Cùng chiều với hai đoạn chân để vùng nối hông, gối và cổ chân đặc liền khi ngồi/gập đùi.
+  segment(L.hip, L.knee, thigh, hw, .098);
+  segment(L.knee, L.ankle, shin, .098, .072);
+  // Cùng chiều với hai đoạn chân để vùng nối hông, gối và cổ chân đặc liền & thuôn cổ chân thanh thoát
   outline.moveTo(L.hip[0] + hw * H, L.hip[1]);
   outline.arc(...L.hip, hw * H, 0, -Math.PI * 2, true);
   outline.closePath();
-  outline.moveTo(L.knee[0] + .1 * H, L.knee[1]);
-  outline.arc(...L.knee, .1 * H, 0, -Math.PI * 2, true);
+  outline.moveTo(L.knee[0] + .098 * H, L.knee[1]);
+  outline.arc(...L.knee, .098 * H, 0, -Math.PI * 2, true);
   outline.closePath();
-  outline.moveTo(L.ankle[0] - .085 * H, L.ankle[1]);
-  outline.arc(...L.ankle, .085 * H, Math.PI, 0, true);
+  outline.moveTo(L.ankle[0] - .072 * H, L.ankle[1]);
+  outline.arc(...L.ankle, .072 * H, Math.PI, 0, true);
   outline.closePath();
 
   const nearPal = S.legShade?.near, farPal = S.legShade?.far;

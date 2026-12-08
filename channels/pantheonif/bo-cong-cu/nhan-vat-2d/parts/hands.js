@@ -46,17 +46,207 @@ function relaxHand(c, x, y, Hh, sd, col = GL) {
   c.beginPath(); c.ellipse(-.112 * H, .08 * H, .036 * H, .07 * H, .25, 0, Math.PI * 2); c.fill();
   c.restore();
 }
-function openHand(c, x, y, sc, ang, col, f = 1, rim = null) {
-  // Cổ tay thẳng nối liền miệng tay áo + bàn tay mũm mĩm kiểu u3.mp4 (không gờ cong)
-  c.save(); c.translate(x, y); c.rotate(ang); c.scale(sc * f * 1.12, sc * 1.12);
-  c.fillStyle = col;
-  const p = new Path2D('M -.23,.18 L -.34,-.18 C -.38,-.30 -.37,-.38 -.36,-.44 L -.36,-.76 C -.36,-.92 -.22,-.92 -.21,-.76 L -.19,-.46 L -.17,-.86 C -.17,-1.04 -.01,-1.04 .00,-.86 L .01,-.46 L .03,-.88 C .03,-1.06 .19,-1.06 .20,-.88 L .20,-.44 L .23,-.76 C .24,-.92 .38,-.90 .37,-.74 L .36,-.20 L .52,-.44 C .62,-.56 .76,-.44 .66,-.28 L .38,.06 L .24,.18 Z');
-  c.fill(p);
-  if (rim) {
-    c.strokeStyle = rim; c.lineWidth = .06; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-.36, -.36); c.lineTo(-.36, -.74); c.stroke();
+/**
+ * Vẽ bàn tay chi tiết chuẩn giải phẫu tự thích ứng theo ĐÚNG góc quay camera (`absT`: 0=chính diện .. 1=nghiêng ngang, `back`: nhìn sau lưng).
+ * Tọa độ chuẩn: (0, 0) là tâm cổ tay, hướng -Y là hướng đầu ngón tay, +X là phía ngón cái (trong đùi khi chính diện / phía trước khi nhìn ngang).
+ */
+function drawAnatomicalHand(c, mode = 'relax', {
+  fillCol = '#f4ecea',
+  rim = null,
+  crease = 'rgba(65, 42, 48, 0.24)',
+  absT = 0,
+  back = false,
+  isFar = false,
+} = {}) {
+  c.save();
+  // Làm mảnh độ rộng bàn tay tự nhiên theo góc phối cảnh (không bị xòe bè như miếng giấy ở góc nghiêng!)
+  const t = Math.max(0, Math.min(1, absT));
+  const palmShade = fillCol === '#121016' || fillCol === '#1d1c2b' || fillCol === '#241b2c'
+    ? 'rgba(255, 255, 255, 0.08)'
+    : 'rgba(95, 58, 52, 0.11)';
+
+  if (mode === 'open') {
+    // Bàn tay mở 5 ngón (vẫy tay / đón nhận) — tự co phối cảnh mượt khi nhìn nghiêng
+    const sx = 1.12 * (1 - 0.18 * t);
+    c.scale(sx, 1.12);
+    c.fillStyle = fillCol;
+    const p = new Path2D(
+      'M -.20,.16 L -.29,-.16 C -.32,-.26 -.33,-.34 -.33,-.42 ' +
+      'L -.34,-.73 C -.34,-.85 -.23,-.86 -.22,-.73 L -.20,-.46 ' +
+      'L -.18,-.88 C -.18,-1.01 -.05,-1.01 -.04,-.88 L -.02,-.46 ' +
+      'L .01,-.94 C .01,-1.08 .14,-1.08 .15,-.94 L .15,-.44 ' +
+      'L .19,-.82 C .20,-.95 .32,-.94 .31,-.80 L .29,-.26 ' +
+      'L .46,-.48 C .55,-.58 .66,-.48 .58,-.33 L .33,.04 L .20,.16 Z'
+    );
+    c.fill(p);
+    // Đổ khối lòng bàn tay (khi nhìn mặt trước) hoặc khớp đốt lưng bàn tay (khi nhìn từ phía sau)
+    if (!back) {
+      c.fillStyle = palmShade;
+      c.beginPath(); c.ellipse(.06, -.22, .16, .18, -.2, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = crease; c.lineWidth = .040; c.lineCap = 'round';
+      // Đường chỉ tay cong nhẹ + kẽ ngón
+      c.beginPath(); c.moveTo(-.16, -.24); c.quadraticCurveTo(.04, -.30, .20, -.18); c.stroke();
+      for (const [x1, y1, x2, y2] of [[-.20, -.46, -.20, -.36], [-.02, -.46, -.02, -.34], [.15, -.44, .15, -.34]]) {
+        c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+      }
+    } else {
+      // Mặt mu bàn tay: 3 chấm/gờ khớp đốt nhẹ
+      c.strokeStyle = crease; c.lineWidth = .036; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(-.22, -.38); c.quadraticCurveTo(0, -.43, .22, -.36); c.stroke();
+    }
+    if (rim) {
+      c.strokeStyle = rim; c.lineWidth = .05; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(-.33, -.32); c.lineTo(-.33, -.71); c.stroke();
+    }
+  } else if (mode === 'gesture') {
+    // Bàn tay mở diễn cảm khi trò chuyện: co phối cảnh 3D mượt giữa góc chính diện (mở thoáng) và góc ngang (xếp tầng ngón tay)
+    const sx = 1.12 * (1 - 0.24 * t);
+    c.scale(sx, 1.12);
+    c.fillStyle = fillCol;
+    const p = new Path2D(
+      'M -.19,.16 L -.27,-.16 C -.30,-.32 -.29,-.48 -.26,-.64 ' +
+      'C -.25,-.76 -.15,-.77 -.14,-.65 L -.13,-.48 ' +
+      'L -.11,-.79 C -.11,-.92 .00,-.92 .01,-.79 L .02,-.46 ' +
+      'L .05,-.94 C .05,-1.08 .17,-1.08 .18,-.94 L .18,-.44 ' +
+      'L .22,-.86 C .23,-.99 .34,-.97 .33,-.83 L .30,-.26 ' +
+      'L .45,-.42 C .54,-.50 .62,-.39 .54,-.26 L .32,.04 L .19,.16 Z'
+    );
+    c.fill(p);
+    if (!back) {
+      c.fillStyle = palmShade;
+      c.beginPath(); c.ellipse(.06, -.20, .14, .17, -.18, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = crease; c.lineWidth = .038; c.lineCap = 'round';
+      for (const [x1, y1, x2, y2] of [[-.13, -.48, -.14, -.64], [.02, -.46, .02, -.72], [.18, -.44, .18, -.70]]) {
+        c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+      }
+    }
+    if (rim) {
+      c.strokeStyle = rim; c.lineWidth = .048; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(-.28, -.26); c.lineTo(-.27, -.62); c.stroke();
+    }
+  } else if (mode === 'point') {
+    // Bàn tay chỉ ngón trỏ thanh thoát, tự thích ứng góc quay
+    const sx = 1.12 * (1 - 0.16 * t);
+    c.scale(sx, 1.12);
+    c.fillStyle = fillCol;
+    const p = new Path2D(
+      'M -.19,.16 L -.27,-.18 C -.30,-.34 -.29,-.52 -.23,-.62 ' +
+      'C -.17,-.68 -.08,-.68 -.04,-.64 C .02,-.70 .10,-.70 .14,-.62 ' +
+      'L .16,-1.18 C .16,-1.32 .28,-1.32 .29,-1.18 L .30,-.28 ' +
+      'L .43,-.44 C .51,-.52 .59,-.42 .51,-.29 L .31,.04 L .19,.16 Z'
+    );
+    c.fill(p);
+    c.strokeStyle = crease; c.lineWidth = .040; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(-.13, -.64); c.lineTo(-.12, -.42); c.moveTo(.01, -.64); c.lineTo(.02, -.42); c.stroke();
+    if (rim) {
+      c.strokeStyle = rim; c.lineWidth = .048; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(.17, -.66); c.lineTo(.17, -1.16); c.stroke();
+    }
+  } else {
+    // MẶC ĐỊNH 'relax': Bàn tay thả lỏng tự nhiên CHUẨN TỪNG GÓC QUAY!
+    if (t < 0.34) {
+      // GÓC CHÍNH DIỆN / SAU LƯNG (t ≈ 0): Bàn tay buông nghiêng cạnh tự nhiên dọc đùi (KHÔNG xòe bè mặt phẳng vào ống kính!)
+      // Ngón cái nằm gọn phía trong (+X), ngón trỏ vươn phía trước, các ngón còn lại khum nhẹ xếp tầng mềm mại
+      c.scale(1.06, 1.10);
+      c.fillStyle = fillCol;
+      const pFront = new Path2D(
+        'M -.17,.16 L -.21,-.18 C -.23,-.36 -.22,-.60 -.17,-.82 ' +
+        'C -.15,-.92 -.05,-.94 -.03,-.82 L -.02,-.62 ' +
+        'L .00,-.90 C .01,-1.00 .11,-1.00 .12,-.88 L .13,-.56 ' +
+        'C .15,-.74 .22,-.76 .24,-.64 L .24,-.34 ' +
+        'C .31,-.42 .37,-.38 .35,-.24 C .32,-.10 .25,.04 .18,.16 Z'
+      );
+      c.fill(pFront);
+      // Đổ bóng khối nhẹ + đường tách 2-3 đốt ngón khum tự nhiên (mặt lưng mịn hơn khi quay lưng)
+      c.strokeStyle = crease; c.lineWidth = .036; c.lineCap = 'round';
+      if (!back) {
+        c.beginPath();
+        c.moveTo(-.02, -.56); c.lineTo(-.03, -.80);
+        c.moveTo(.12, -.52); c.lineTo(.12, -.76);
+        c.stroke();
+      } else {
+        c.beginPath(); c.moveTo(-.14, -.44); c.quadraticCurveTo(.04, -.48, .18, -.42); c.stroke();
+      }
+      if (rim) {
+        c.strokeStyle = rim; c.lineWidth = .045; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(-.21, -.24); c.quadraticCurveTo(-.22, -.52, -.16, -.78); c.stroke();
+      }
+    } else if (t > 0.76) {
+      // GÓC NGHIÊNG NGANG (Side Profile, t ≈ 1): Dáng bàn tay cong tự nhiên nhìn từ cạnh — ngón cái vươn nhẹ về trước (+X), ngón trỏ cong xuống, các ngón sau xếp lớp nhẹ
+      c.scale(1.05, 1.10);
+      c.fillStyle = fillCol;
+      const pSide = new Path2D(
+        'M -.16,.16 L -.22,-.16 C -.25,-.36 -.24,-.58 -.18,-.78 ' +
+        'C -.14,-.88 -.06,-.90 -.02,-.82 ' +
+        'C .02,-.94 .12,-.98 .18,-.88 C .22,-.78 .21,-.56 .19,-.42 ' +
+        'C .26,-.50 .35,-.48 .37,-.38 C .39,-.26 .31,-.10 .22,.04 L .16,.16 Z'
+      );
+      c.fill(pSide);
+      // Nét tách ngón cái & 2 ngón xếp tầng phía sau tạo cảm giác 3D chuẩn giải phẫu góc ngang
+      c.strokeStyle = crease; c.lineWidth = .036; c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(.18, -.42); c.quadraticCurveTo(.12, -.28, .15, -.16);
+      c.moveTo(-.02, -.80); c.quadraticCurveTo(-.04, -.62, -.02, -.48);
+      c.stroke();
+      if (rim) {
+        c.strokeStyle = rim; c.lineWidth = .046; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(-.22, -.22); c.quadraticCurveTo(-.25, -.50, -.18, -.76); c.stroke();
+      }
+    } else {
+      // GÓC 3/4 (0.34 .. 0.76): Chuyển tiếp mượt — thấy rõ 4 ngón thon hơi khum + ngón cái đặt tự nhiên phía trước
+      c.scale(1.08, 1.10);
+      c.fillStyle = fillCol;
+      const p34 = new Path2D(
+        'M -.18,.16 L -.25,-.18 C -.28,-.34 -.27,-.54 -.24,-.72 ' +
+        'C -.23,-.84 -.13,-.85 -.12,-.73 L -.11,-.52 ' +
+        'L -.10,-.86 C -.10,-.98 .01,-.98 .02,-.86 L .03,-.52 ' +
+        'L .05,-.90 C .05,-1.02 .16,-1.02 .17,-.90 L .17,-.50 ' +
+        'L .19,-.80 C .20,-.91 .29,-.89 .28,-.76 L .27,-.30 ' +
+        'C .35,-.38 .41,-.40 .43,-.32 C .45,-.24 .37,-.10 .28,.02 L .18,.16 Z'
+      );
+      c.fill(p34);
+      if (!back) {
+        c.fillStyle = palmShade;
+        c.beginPath(); c.ellipse(.04, -.24, .12, .16, -.12, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = crease; c.lineWidth = .036; c.lineCap = 'round';
+        for (const [x1, y1, x2, y2] of [[-.11, -.52, -.12, -.72], [.03, -.52, .03, -.76], [.17, -.50, .17, -.72]]) {
+          c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+        }
+      } else {
+        c.strokeStyle = crease; c.lineWidth = .034; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(-.18, -.42); c.quadraticCurveTo(.02, -.47, .20, -.40); c.stroke();
+      }
+      if (rim) {
+        c.strokeStyle = rim; c.lineWidth = .046; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(-.25, -.26); c.quadraticCurveTo(-.27, -.48, -.23, -.70); c.stroke();
+      }
+    }
   }
   c.restore();
 }
 
-export { FIST_SILH, FIST_LINES, FIST_INDEX, FIST_WRIST_CX, glove, GL, GLINE, capsule, fist, holdHand, relaxHand, openHand };
+function openHand(c, x, y, sc, ang, col, f = 1, rim = null, crease = 'rgba(40,28,48,0.22)') {
+  c.save(); c.translate(x, y); c.rotate(ang); c.scale(sc * f, sc);
+  drawAnatomicalHand(c, 'open', { fillCol: col, rim, crease, absT: 0, back: false });
+  c.restore();
+}
+
+function relaxedHand(c, x, y, sc, ang, col, f = 1, rim = null, crease = 'rgba(40,28,48,0.22)') {
+  c.save(); c.translate(x, y); c.rotate(ang); c.scale(sc * f, sc);
+  drawAnatomicalHand(c, 'relax', { fillCol: col, rim, crease, absT: 0.5, back: false });
+  c.restore();
+}
+
+function gestureHand(c, x, y, sc, ang, col, f = 1, rim = null, crease = 'rgba(40,28,48,0.22)') {
+  c.save(); c.translate(x, y); c.rotate(ang); c.scale(sc * f, sc);
+  drawAnatomicalHand(c, 'gesture', { fillCol: col, rim, crease, absT: 0.5, back: false });
+  c.restore();
+}
+
+function pointHand(c, x, y, sc, ang, col, f = 1, rim = null, crease = 'rgba(40,28,48,0.22)') {
+  c.save(); c.translate(x, y); c.rotate(ang); c.scale(sc * f, sc);
+  drawAnatomicalHand(c, 'point', { fillCol: col, rim, crease, absT: 0.5, back: false });
+  c.restore();
+}
+
+export { FIST_SILH, FIST_LINES, FIST_INDEX, FIST_WRIST_CX, glove, GL, GLINE, capsule, fist, holdHand, relaxHand, openHand, relaxedHand, gestureHand, pointHand, drawAnatomicalHand };

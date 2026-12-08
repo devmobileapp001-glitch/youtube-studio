@@ -33,8 +33,9 @@ Mọi phân cảnh Loại 2 **BẮT BUỘC** bố trí đủ 6 tầng chiều s�
    - Gắn kiến trúc nổi 3D sát mặt tiền: `buildReliefPortico3D` (3 bậc tam cấp bo cạnh, 2 trụ cột tròn có chân đế & đầu cột khớp khít dưới mái đua 3D).
    - Đặt tiểu cảnh 3D thật rải theo chiều sâu sân: `buildBulletinBoard3D`, `buildVendingMachine3D`, `buildBench3D`, `buildTrashBin3D`, `buildBikeRack3D`, `buildLampPost3D`.
    - **LUẬT CHỐNG TRÙNG HÌNH (BẮT BUỘC):** Bất kỳ chi tiết nào đã dựng bằng khối 3D nổi phía trước (cột trụ, bảng tin, máy bán nước, ghế, đèn...) thì **TUYỆT ĐỐI KHÔNG vẽ lại bản 2D** lên tấm tường phía sau — chừa mảng tường gạch sạch phía sau để bóng đổ 3D hắt lên sắc nét!
-5. **Tầng 5 — Diễn viên 2.5D (`Z = -3.0 .. +3.0`):**
-   - Đặt qua `createActor25D(person, CHAR, { doubleRimFn: doubleRim, worldHeight })` + `updateActor25D(...)` mỗi frame.
+5. **Tầng 5 — Diễn viên 2.5D Nổi Khối HD (`Z = -3.0 .. +3.0`):**
+   - Đặt qua `createActor25D(person, CHAR, { doubleRimFn: doubleRim, worldHeight })` + `updateActor25D(actor, camera, { x, z, facingYaw, action, t, lookAt, pose })` mỗi frame.
+   - **Chuẩn thiết kế nhân vật đã khóa:** Độ nét **2× Supersampled HD (`1024×1536`, `charH = 252`, Mipmap + Anisotropy 16)**, 4 lát cắt Z-extrude tạo mép dày 3D + đổ bóng thật `PCFShadowMap`, động học khớp xương chuẩn theo góc quay camera (`action`: `idle`/`walk`/`run`/`talk`/`wave`/`point` + `lookAt: [tx, ty, tz]` 3D), bàn tay giải phẫu tự biến đổi theo góc nhìn (`drawAnatomicalHand`: `'relax'` mặc định / `'gesture'` / `'open'` / `'point'`), vai xuôi mềm, bóng cằm & bóng mái tóc, tròng mắt anime đa tầng sắc độ và cổ chân thuôn gọn.
    - Giữ chân nhân vật chạm chuẩn mặt sàn (`groundY`) và né các khối 3D phía trước.
 6. **Tầng 6 — Ánh sáng không khí & Tiền cảnh mờ DOF (`Z = +4.2 .. +6.6`):**
    - Tia nắng xiên cộng sáng: `buildGodRaysPlane2D` (`AdditiveBlending`, `depthWrite: false`).

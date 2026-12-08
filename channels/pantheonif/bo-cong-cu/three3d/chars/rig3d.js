@@ -142,64 +142,89 @@ function buildHair3D(spec, headR) {
   const style = spec.hair || 'short';
 
   if (style === 'anime') {
-    // Tóc anime dấu phẩy xanh đêm chuẩn Bo (nghiêng chỏm về sau để lộ trọn khuôn mặt + trán)
-    const cap = new THREE.Mesh(new THREE.SphereGeometry(headR * 1.06, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.54), hairMat);
-    cap.position.set(0, headR * 0.04, -headR * 0.05);
-    cap.rotation.x = -0.34;
+    // Tóc anime xanh dương nhiều lớp chuẩn Bo (chỏm phồng + mái dấu phẩy rủ rõ trên trán + gai tóc 2 bên)
+    const hiMat = makeMat(spec.hairHiCol || '#4f86d6', { roughness: 0.38, metalness: 0.08 });
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(headR * 1.11, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
+    cap.position.set(0, headR * 0.07, -headR * 0.06);
+    cap.rotation.x = -0.26;
     g.add(cap);
 
-    // Chỏm phồng sau gáy
-    const backMass = new THREE.Mesh(new THREE.SphereGeometry(headR * 0.96, 18, 14), hairMat);
-    backMass.scale.set(1.02, 0.98, 0.72);
-    backMass.position.set(0, -headR * 0.04, -headR * 0.38);
+    // Chỏm phồng sau gáy & đỉnh đầu tạo dáng anime bồng bềnh
+    const backMass = new THREE.Mesh(new THREE.SphereGeometry(headR * 1.02, 18, 14), hairMat);
+    backMass.scale.set(1.06, 1.04, 0.80);
+    backMass.position.set(0, 0.0, -headR * 0.36);
     g.add(backMass);
 
-    // Mái dấu phẩy rẽ ngôi chữ M cao thoáng trên trán (không che mắt)
+    // Mái dấu phẩy nhiều lớp rủ nổi rõ ra phía trước trán (tạo điểm nhấn thương hiệu Bo!)
     const bangs = [
-      [-0.24, 0.56, 0.76, 0.14, 0.24, 0.12, 0.34],
-      [0.04, 0.58, 0.78, 0.15, 0.26, 0.13, -0.22],
-      [0.34, 0.52, 0.72, 0.13, 0.22, 0.12, -0.45],
-      [-0.50, 0.44, 0.64, 0.12, 0.24, 0.12, 0.42],
+      [-0.46, 0.42, 0.82, 0.16, 0.42, 0.12, 0.46, false],
+      [-0.18, 0.50, 0.90, 0.17, 0.44, 0.13, 0.24, true],
+      [0.14, 0.50, 0.90, 0.18, 0.46, 0.13, -0.22, false],
+      [0.44, 0.44, 0.82, 0.16, 0.40, 0.12, -0.44, true],
+      [0.64, 0.28, 0.66, 0.14, 0.36, 0.11, -0.58, false],
+      [-0.64, 0.28, 0.66, 0.14, 0.36, 0.11, 0.58, false],
     ];
-    for (const [bx, by, bz, sx, sy, sz, rz] of bangs) {
-      const lock = new THREE.Mesh(new THREE.ConeGeometry(headR * sx, headR * sy * 1.6, 10), hairMat);
+    for (const [bx, by, bz, sx, sy, sz, rz, useHi] of bangs) {
+      const lock = new THREE.Mesh(new THREE.ConeGeometry(headR * sx, headR * sy * 1.65, 10), useHi ? hiMat : hairMat);
       lock.position.set(headR * bx, headR * by, headR * bz);
-      lock.rotation.set(0.28, 0, Math.PI + rz);
+      lock.rotation.set(0.18, 0, Math.PI + rz);
       lock.scale.set(1, 1, sz / sx);
       g.add(lock);
     }
-    // 2 lọn mai cạnh tai
+    // Chỏm gai đỉnh đầu (ahoge + lớp tóc vểnh)
+    for (const [tx, ty, tz, rz] of [[-0.25, 1.06, -0.05, 0.42], [0.22, 1.08, -0.08, -0.38], [0.0, 1.12, -0.22, 0.12]]) {
+      const tuft = new THREE.Mesh(new THREE.ConeGeometry(headR * 0.16, headR * 0.46, 10), hiMat);
+      tuft.position.set(headR * tx, headR * ty, headR * tz);
+      tuft.rotation.set(-0.25, 0, rz);
+      g.add(tuft);
+    }
+    // 2 lọn mai ôm má cạnh tai
     for (const s of [-1, 1]) {
-      const sideLock = new THREE.Mesh(new THREE.CapsuleGeometry(headR * 0.10, headR * 0.34, 6, 10), hairMat);
-      sideLock.position.set(s * headR * 0.96, -headR * 0.02, headR * 0.12);
-      sideLock.rotation.z = s * 0.14;
+      const sideLock = new THREE.Mesh(new THREE.ConeGeometry(headR * 0.14, headR * 0.62, 10), hairMat);
+      sideLock.position.set(s * headR * 0.96, -headR * 0.04, headR * 0.24);
+      sideLock.rotation.set(0.10, 0, Math.PI - s * 0.18);
       g.add(sideLock);
     }
   } else if (style === 'wavy') {
-    // Tóc sóng dài nâu chuẩn Cleo (chỏm nghiêng ra sau để lộ khuôn mặt & mắt rõ nét)
-    const cap = new THREE.Mesh(new THREE.SphereGeometry(headR * 1.07, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.54), hairMat);
-    cap.position.set(0, headR * 0.06, -headR * 0.05);
-    cap.rotation.x = -0.36;
+    // Tóc sóng dài nâu hạt dẻ bồng bềnh chuẩn Cleo (mái rẽ ôm má + sóng tóc nhiều tầng mềm mại)
+    const hiMat = makeMat(spec.hairHiCol || '#8c5540', { roughness: 0.42, metalness: 0.04 });
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(headR * 1.10, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.56), hairMat);
+    cap.position.set(0, headR * 0.06, -headR * 0.06);
+    cap.rotation.x = -0.32;
     g.add(cap);
 
-    // Mái rẽ chữ V ôm 2 bên thái dương (lộ trán + chân mày)
+    // Mái rẽ chữ V mềm ôm 2 bên thái dương + má
     for (const s of [-1, 1]) {
-      const bang = new THREE.Mesh(new THREE.CapsuleGeometry(headR * 0.15, headR * 0.48, 8, 12), hairMat);
-      bang.position.set(s * headR * 0.74, headR * 0.38, headR * 0.48);
-      bang.rotation.set(-0.18, s * 0.38, s * 0.46);
+      const bang = new THREE.Mesh(new THREE.CapsuleGeometry(headR * 0.16, headR * 0.56, 8, 12), hairMat);
+      bang.position.set(s * headR * 0.72, headR * 0.30, headR * 0.54);
+      bang.rotation.set(-0.12, s * 0.34, s * 0.44);
       g.add(bang);
+
+      // Lọn tóc xoăn gợn sóng thả 2 bên vai trước
+      const cheekWave1 = new THREE.Mesh(new THREE.SphereGeometry(headR * 0.26, 14, 12), hairMat);
+      cheekWave1.scale.set(0.85, 1.35, 0.85);
+      cheekWave1.position.set(s * headR * 0.88, -headR * 0.32, headR * 0.14);
+      g.add(cheekWave1);
+
+      const cheekWave2 = new THREE.Mesh(new THREE.SphereGeometry(headR * 0.24, 14, 12), hiMat);
+      cheekWave2.scale.set(0.90, 1.35, 0.82);
+      cheekWave2.position.set(s * headR * 0.94, -headR * 0.82, headR * 0.06);
+      g.add(cheekWave2);
+
+      const cheekWave3 = new THREE.Mesh(new THREE.ConeGeometry(headR * 0.22, headR * 0.58, 12), hairMat);
+      cheekWave3.position.set(s * headR * 0.86, -headR * 1.30, headR * 0.0);
+      cheekWave3.rotation.z = Math.PI - s * 0.12;
+      g.add(cheekWave3);
     }
 
-    // Dải sóng tóc rủ dài phía sau & 2 bên vai
+    // Dải sóng tóc dày rủ dài phía sau lưng
     const waves = [
-      [-0.78, -0.55, -0.18, 0.22, 1.35],
-      [0.78, -0.55, -0.18, 0.22, 1.35],
-      [-0.44, -0.66, -0.68, 0.26, 1.55],
-      [0.0, -0.70, -0.76, 0.28, 1.62],
-      [0.44, -0.66, -0.68, 0.26, 1.55],
+      [-0.56, -0.66, -0.58, 0.32, 1.55, false],
+      [0.0, -0.72, -0.68, 0.36, 1.66, true],
+      [0.56, -0.66, -0.58, 0.32, 1.55, false],
     ];
-    for (const [wx, wy, wz, rad, len] of waves) {
-      const strand = new THREE.Mesh(new THREE.CapsuleGeometry(headR * rad, headR * len, 8, 14), hairMat);
+    for (const [wx, wy, wz, rad, len, useHi] of waves) {
+      const strand = new THREE.Mesh(new THREE.CapsuleGeometry(headR * rad, headR * len, 10, 14), useHi ? hiMat : hairMat);
       strand.position.set(headR * wx, headR * wy, headR * wz);
       strand.rotation.x = 0.08;
       g.add(strand);
@@ -239,6 +264,25 @@ function buildHair3D(spec, headR) {
     cap.position.set(0, headR * 0.04, -headR * 0.05);
     cap.rotation.x = -0.34;
     g.add(cap);
+  }
+
+  // Mũ lưỡi trai 3D (khi spec.hat === 'cap', ví dụ Tanner)
+  if (spec.hat === 'cap') {
+    const capGroup = new THREE.Group();
+    const capMat = makeMat(spec.hatCol || '#d9483b', { roughness: 0.72 });
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(headR * 1.04, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.48), capMat);
+    dome.scale.set(1.02, 0.88, 1.04);
+    capGroup.add(dome);
+    const brim = new THREE.Mesh(new THREE.CylinderGeometry(headR * 0.92, headR * 0.96, headR * 0.09, 20, 1, false, -Math.PI * 0.42, Math.PI * 0.84), capMat);
+    brim.position.set(0, headR * 0.04, headR * 0.36);
+    brim.rotation.x = 0.08;
+    capGroup.add(brim);
+    const topBtn = new THREE.Mesh(new THREE.SphereGeometry(headR * 0.08, 10, 8), capMat);
+    topBtn.position.y = headR * 0.92;
+    capGroup.add(topBtn);
+    capGroup.position.set(0, headR * 0.24, -headR * 0.02);
+    capGroup.rotation.x = -0.14;
+    g.add(capGroup);
   }
 
   // Mũ len pom-pom trắng 3D (khi spec.hat === 'beanie')
@@ -290,9 +334,9 @@ function createCharacter3D(spec) {
   const pantsMat = makeMat(spec.pants || '#2b2d3b', { roughness: 0.68 });
   const shoeMat = makeMat(spec.shoe || '#f3ecdf', { roughness: 0.5 });
 
-  // Khớp hông (tâm xoay di chuyển & độ cao đứng)
+  // Khớp hông (tâm xoay di chuyển & độ cao đứng chuẩn chạm sàn y = 0)
   const hips = new THREE.Group();
-  hips.position.y = 0.78;
+  hips.position.y = 0.80;
   root.add(hips);
 
   // Thân trên (Torso)
@@ -381,10 +425,11 @@ function createCharacter3D(spec) {
     head.add(ear);
   }
 
-  // Tấm mặt cong ôm sát mặt trước (+Z) của khối cầu đầu (phi = PI/2 hướng thẳng +Z, không méo UV)
-  const faceCanvas = makeCanvasTex(256, 256, (ctx, w, h) => {
+  // Tấm mặt cong ôm sát mặt trước (+Z) của khối cầu đầu (512×512 siêu nét kể cả cận cảnh)
+  const faceCanvas = makeCanvasTex(512, 512, (ctx, w, h) => {
     drawFace2D(ctx, w, h, { ink: spec.faceInk || '#2d2124', lash: !!spec.lash });
   });
+  faceCanvas.tex.anisotropy = 8;
   const faceMat = new THREE.MeshBasicMaterial({ map: faceCanvas.tex, transparent: true, depthWrite: false });
   const faceGeo = new THREE.SphereGeometry(headR * 1.012, 24, 18, Math.PI * 0.25, Math.PI * 0.50, Math.PI * 0.26, Math.PI * 0.52);
   const faceMesh = new THREE.Mesh(faceGeo, faceMat);
@@ -395,30 +440,36 @@ function createCharacter3D(spec) {
   const hair3D = buildHair3D(spec, headR);
   head.add(hair3D);
 
-  // Hai cánh tay có khớp vai + khớp khuỷu + bàn tay
+  // Hai cánh tay có khớp vai + khớp khuỷu liền mạch (không hở khe) + bàn tay
   const buildArm = (side) => {
     const shoulder = new THREE.Group();
-    shoulder.position.set(side * (torsoW + 0.06), torsoH * 0.86, 0);
+    shoulder.position.set(side * (torsoW + 0.045), torsoH * 0.85, 0);
     torso.add(shoulder);
 
-    const upper = new THREE.Mesh(new THREE.CapsuleGeometry(0.058, 0.19, 8, 12), sleeveMat);
-    upper.position.y = -0.12;
+    const shoulderCap = new THREE.Mesh(new THREE.SphereGeometry(0.064, 12, 10), sleeveMat);
+    shoulder.add(shoulderCap);
+
+    const upper = new THREE.Mesh(new THREE.CapsuleGeometry(0.056, 0.18, 8, 12), sleeveMat);
+    upper.position.y = -0.11;
     shoulder.add(upper);
 
     const elbow = new THREE.Group();
-    elbow.position.y = -0.24;
+    elbow.position.y = -0.22;
     shoulder.add(elbow);
 
-    const fore = new THREE.Mesh(new THREE.CapsuleGeometry(0.052, 0.18, 8, 12), sleeveMat);
-    fore.position.y = -0.11;
+    const elbowCap = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), sleeveMat);
+    elbow.add(elbowCap);
+
+    const fore = new THREE.Mesh(new THREE.CapsuleGeometry(0.052, 0.17, 8, 12), sleeveMat);
+    fore.position.y = -0.10;
     elbow.add(fore);
 
     const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.056, 0.04, 12), cuffMat);
-    cuff.position.y = -0.21;
+    cuff.position.y = -0.20;
     elbow.add(cuff);
 
-    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.062, 12, 10), skinMat);
-    hand.position.y = -0.26;
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.058, 12, 10), skinMat);
+    hand.position.y = -0.25;
     elbow.add(hand);
 
     return { shoulder, elbow, hand };
@@ -426,19 +477,22 @@ function createCharacter3D(spec) {
   const armL = buildArm(-1);
   const armR = buildArm(1);
 
-  // Hai chân có khớp hông + khớp gối + giày
+  // Hai chân có khớp hông + khớp gối liền mạch + giày
   const buildLeg = (side) => {
     const hip = new THREE.Group();
-    hip.position.set(side * 0.11, -0.02, 0);
+    hip.position.set(side * 0.105, -0.02, 0);
     hips.add(hip);
 
-    const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.26, 8, 12), pantsMat);
+    const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.070, 0.27, 8, 12), pantsMat);
     thigh.position.y = -0.16;
     hip.add(thigh);
 
     const knee = new THREE.Group();
-    knee.position.y = -0.34;
+    knee.position.y = -0.33;
     hip.add(knee);
+
+    const kneeCap = new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 8), pantsMat);
+    knee.add(kneeCap);
 
     const shin = new THREE.Mesh(new THREE.CapsuleGeometry(0.064, 0.28, 8, 12), pantsMat);
     shin.position.y = -0.17;
@@ -453,6 +507,15 @@ function createCharacter3D(spec) {
   };
   const legL = buildLeg(-1);
   const legR = buildLeg(1);
+
+  // Đĩa bóng tiếp đất mềm dưới chân (AO contact shadow chống cảm giác nhân vật lơ lửng)
+  const aoShadow = new THREE.Mesh(
+    new THREE.CircleGeometry(0.34, 24),
+    new THREE.MeshBasicMaterial({ color: '#181424', transparent: true, opacity: 0.26, depthWrite: false })
+  );
+  aoShadow.rotation.x = -Math.PI * 0.5;
+  aoShadow.position.y = 0.008;
+  root.add(aoShadow);
 
   root.scale.setScalar(scale);
   enableShadows(root, true, true);
@@ -472,7 +535,7 @@ function createCharacter3D(spec) {
       const key = `${expr}|${blink}|${mouthOpen}|${lookX}|${lookY}`;
       if (key === lastFace.key) return;
       lastFace.key = key;
-      drawFace2D(faceCanvas.ctx, 256, 256, {
+      drawFace2D(faceCanvas.ctx, 512, 512, {
         ink: spec.faceInk || '#2d2124',
         lash: !!spec.lash,
         expr,
@@ -482,6 +545,10 @@ function createCharacter3D(spec) {
         lookY,
       });
       faceCanvas.tex.needsUpdate = true;
+    },
+    dispose() {
+      faceCanvas.tex.dispose();
+      faceMat.dispose();
     },
   };
 }
@@ -510,7 +577,7 @@ function poseChar3D(char, {
   root.rotation.y = rotY;
 
   // Reset nhẹ các khớp
-  parts.hips.position.y = 0.78;
+  parts.hips.position.y = 0.80;
   parts.torso.rotation.set(0, 0, 0);
   parts.head.rotation.set(headPitch, headYaw, 0);
   parts.armL.shoulder.rotation.set(0.06, 0, 0.14);
@@ -524,13 +591,13 @@ function poseChar3D(char, {
 
   if (action === 'idle') {
     // Nhịp thở rất nhẹ (KHÔNG lắc lư thân vô nghĩa)
-    parts.hips.position.y = 0.78 + Math.sin(t * 2.2) * 0.008;
+    parts.hips.position.y = 0.80 + Math.sin(t * 2.2) * 0.008;
   } else if (action === 'walk' || action === 'run') {
     const isRun = action === 'run';
     const freq = isRun ? strideFreq * 1.65 : strideFreq;
     const amp = isRun ? 0.78 : 0.48;
     const s = Math.sin(t * freq);
-    parts.hips.position.y = 0.78 + Math.abs(Math.cos(t * freq)) * (isRun ? 0.055 : 0.028);
+    parts.hips.position.y = 0.80 + Math.abs(Math.cos(t * freq)) * (isRun ? 0.055 : 0.028);
     parts.torso.rotation.x = isRun ? 0.16 : 0.05;
     parts.legL.hip.rotation.x = s * amp;
     parts.legR.hip.rotation.x = -s * amp;
@@ -551,8 +618,8 @@ function poseChar3D(char, {
     parts.armL.elbow.rotation.x = -0.55;
     parts.armR.elbow.rotation.x = -0.55;
   } else if (action === 'wave') {
-    parts.armR.shoulder.rotation.set(-0.2, 0, -2.55);
-    parts.armR.elbow.rotation.set(-0.35, 0, Math.sin(t * 9.5) * 0.35);
+    parts.armR.shoulder.rotation.set(-0.15, 0, 2.38);
+    parts.armR.elbow.rotation.set(-0.22, 0, Math.sin(t * 9.5) * 0.35);
     parts.head.rotation.z = Math.sin(t * 3.0) * 0.06;
   } else if (action === 'talk') {
     parts.armR.shoulder.rotation.set(-0.55 + Math.sin(t * 4.5) * 0.14, 0, -0.25);

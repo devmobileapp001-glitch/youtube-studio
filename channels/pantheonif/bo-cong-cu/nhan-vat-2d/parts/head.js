@@ -19,7 +19,15 @@ function headBall(c, x, y, R, palette = DARK_HEAD) {
   rimG.addColorStop(1, 'rgba(255,255,255,0)');
   c.strokeStyle = rimG;
   c.beginPath(); c.arc(x, y, R - lw * .45, Math.PI * .86, Math.PI * 1.72); c.stroke();
-  if (!isLight) {
+  if (isLight) {
+    // Bóng mái tóc hắt mềm phía trán trên + ánh hồng cằm nhẹ giúp gương mặt có chiều sâu anime
+    const bangSh = c.createLinearGradient(x, y - R, x, y - R * .15);
+    bangSh.addColorStop(0, 'rgba(42, 30, 56, .18)');
+    bangSh.addColorStop(.55, 'rgba(42, 30, 56, .06)');
+    bangSh.addColorStop(1, 'rgba(42, 30, 56, 0)');
+    c.fillStyle = bangSh;
+    c.fillRect(x - R, y - R, R * 2, R * .9);
+  } else {
     c.strokeStyle = 'rgba(150,180,245,.15)';
     c.lineWidth = Math.max(1, R * .026);
     c.beginPath(); c.arc(x, y, R - lw * .4, Math.PI * .06, Math.PI * .46); c.stroke();
@@ -70,13 +78,38 @@ function face(c, x, y, R, o) {   // mặt trắng trượt trên cầu: o.look (
       const sideGlance = isJealous ? (yaw >= 0 ? .06 : -.06) * R * sq : 0;
       const px = ex + yaw * R * .05 * sq + sideGlance;
       const py = ey + (isSmirk || isBored ? R * .025 : (o.down || 0) * R * .06);
-      c.fillStyle = '#151422';
-      ell(c, px, py, R * .085 * pupilScale * sq, R * .12 * pupilScale); c.fill();
+      // Tròng mắt có chiều sâu sắc độ (iris gradient + con ngươi đậm + ánh phản quang đáy mắt kiểu anime)
+      const irisRx = R * .092 * pupilScale * sq, irisRy = R * .128 * pupilScale;
+      const irisG = c.createLinearGradient(px, py - irisRy, px, py + irisRy);
+      if (o.lash) {
+        irisG.addColorStop(0, '#231418');
+        irisG.addColorStop(.55, '#4b2a26');
+        irisG.addColorStop(1, '#7a483a');
+      } else if (o.ink) {
+        irisG.addColorStop(0, '#12182b');
+        irisG.addColorStop(.55, '#253d6e');
+        irisG.addColorStop(1, '#466ca8');
+      } else {
+        irisG.addColorStop(0, '#12131f');
+        irisG.addColorStop(1, '#2a2c44');
+      }
+      c.fillStyle = irisG;
+      ell(c, px, py, irisRx, irisRy); c.fill();
+      // Con ngươi đậm ở tâm + ánh sáng phản xạ mảnh ở đáy tròng mắt
+      c.fillStyle = '#0e0d18';
+      ell(c, px, py - R * .005 * pupilScale, irisRx * .54, irisRy * .54); c.fill();
+      if (o.ink) {
+        c.fillStyle = o.lash ? 'rgba(255,222,198,.34)' : 'rgba(182,220,255,.32)';
+        ell(c, px, py + irisRy * .48, irisRx * .55, irisRy * .22); c.fill();
+      }
+      // Bóng mí trên mảnh đổ vào tròng mắt
+      c.fillStyle = 'rgba(20,16,32,.18)';
+      c.fillRect(ex - R * .16, ey - eyeRy, R * .32, eyeRy * .28);
       // Main + secondary eye catchlight for lifelike eyes
-      c.fillStyle = 'rgba(255,255,255,.95)';
-      ell(c, px - R * .03 * pupilScale, py - R * .05 * pupilScale, R * .030 * pupilScale, R * .036 * pupilScale); c.fill();
-      c.fillStyle = 'rgba(255,255,255,.55)';
-      ell(c, px + R * .028 * pupilScale, py + R * .042 * pupilScale, R * .014 * pupilScale, R * .016 * pupilScale); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.96)';
+      ell(c, px - R * .032 * pupilScale, py - R * .052 * pupilScale, R * .032 * pupilScale, R * .038 * pupilScale); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.62)';
+      ell(c, px + R * .030 * pupilScale, py + R * .044 * pupilScale, R * .015 * pupilScale, R * .017 * pupilScale); c.fill();
       // Sad glistening lower tear sheen
       if (isSad || isScared) {
         c.fillStyle = 'rgba(210,238,255,.65)';
