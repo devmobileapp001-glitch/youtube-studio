@@ -1,13 +1,18 @@
 ---
 name: dung-phim-25d-threejs
-description: Nhánh chuyên dựng phim bối cảnh 2.5D SIÊU CHI TIẾT bằng Three.js (Diorama 5 tầng chiều sâu Z — chi tiết hơn hẳn 3D khối đơn giản) kết hợp Nhân vật 2.5D chuẩn `char2d.js` (rim sáng 1 phía & tạo khối chuẩn Video Mẫu). Dùng khi dựng video mới cần bối cảnh cực kỳ sống động, giàu tiểu cảnh, 0 khối góc vuông thô, 0 khoảng trống lớn và có chiều sâu điện ảnh thật.
+description: "[LOẠI 2 · 2.5D THREE.JS SIÊU CHI TIẾT] Dựng phim bối cảnh 2.5D Diorama bằng Three.js (5 tầng chiều sâu Z dày đặc tiểu cảnh, 0 khối góc vuông, 0 khoảng trống lớn) kết hợp Nhân vật 2.5D chuẩn `char2d.js` (rim sáng 1 phía & tạo khối chuẩn Video Mẫu). KHÔNG dùng Blender. Dùng khi người dùng gọi 'dựng phim 2.5D Three.js', 'dựng 2.5D siêu chi tiết' hoặc 'dựng bằng Three.js'."
 ---
 
-# Dựng Phim Bối Cảnh 2.5D Siêu Chi Tiết Bằng Three.js (`dung-phim-25d-threejs`)
+# [LOẠI 2 · 2.5D THREE.JS] Dựng Phim Bối Cảnh 2.5D Siêu Chi Tiết (`dung-phim-25d-threejs`)
 
-> **Đây là nhánh nâng cấp tách riêng từ `dung-phim-pantheon` chuyên cho Bối cảnh 2.5D Diorama bằng Three.js:**
-> - **Mục tiêu chất lượng:** Chi tiết bối cảnh **vượt trội hơn cả 3D khối thông thường** nhờ kết hợp **kiến trúc bo cạnh 3D (`roundedBoxGeo`/`pitchedRoofGeo`) + họa tiết CanvasTexture độ phân giải cao (rèm cửa sổ, poster bảng tin, máy bán nước, gạch vữa dịu) + 5 tầng chiều sâu Z dày đặc tiểu cảnh**.
-> - **Nhân vật:** Giữ nguyên **Nhân vật 2.5D chuẩn `char2d.js`** (`BO`, `CLEO`, 5 bản Cleo mũ len trắng, `DIVERSE_CAST`) qua `createActor25D` + `updateActor25D(..., { setMeta })` — tự xoay 360° theo góc camera, rim sáng 1 phía `#fff3d1` + nội khối chuẩn `Video Mẫu`, bóng tiếp đất gọn và **0% cắt xuyên vật cản**.
+> **BẢNG CHỌN ĐÚNG 1 TRONG 3 THỂ LOẠI DỰNG PHIM PANTHEONIF (KHÔNG TRỘN LẪN):**
+> - **Loại 1 — [dung-phim-pantheon](../dung-phim-pantheon/SKILL.md):** **2D Canvas thuần** (`char2d.js` + `cam2d.js` + `env/*.js`). *Từ khóa gọi: "dựng phim 2D", "2D Canvas".*
+> - **Loại 2 — `dung-phim-25d-threejs` (file này):** **Bối cảnh 2.5D Three.js Siêu Chi Tiết** (Diorama 5 tầng Z + `three3d.js` + `createActor25D`). *Từ khóa gọi: "dựng phim 2.5D Three.js", "2.5D siêu chi tiết", "Three.js".*
+> - **Loại 3 — [dung-phim-blender-3d](../dung-phim-blender-3d/SKILL.md):** **Bối cảnh 3D Blender EEVEE** (`blender_kit.py` + `render_sprites.mjs` + `mux_video.py`). *Từ khóa gọi: "dựng phim 3D Blender", "3D thật".*
+>
+> **Tiêu chuẩn riêng của Loại 2 (2.5D Three.js):**
+> - **Bối cảnh 2.5D Diorama siêu chi tiết:** Kết hợp **kiến trúc bo cạnh 3D (`roundedBoxGeo`/`pitchedRoofGeo`) + họa tiết CanvasTexture độ phân giải cao (rèm cửa sổ, poster bảng tin, máy bán nước, gạch vữa dịu) + 5 tầng chiều sâu Z dày đặc tiểu cảnh**.
+> - **Nhân vật 2.5D chuẩn `char2d.js`:** `BO`, `CLEO`, 5 bản Cleo mũ len trắng, `DIVERSE_CAST` qua `createActor25D` + `updateActor25D(..., { setMeta })` — tự xoay 360° theo góc camera, rim sáng 1 phía `#fff3d1` + nội khối chuẩn `Video Mẫu`, bóng tiếp đất gọn và **0% cắt xuyên vật cản**.
 > - **Tiết kiệm token:** Đọc file này + [API-THREE3D.md](../dung-phim-pantheon/references/API-THREE3D.md). Chỉ mở thêm đúng 1 skill con `threejs-*` khi cần hiệu ứng nâng cao (`threejs-postprocessing`, `threejs-lighting`, `threejs-shaders`). Tra nhanh hàm qua `.venv-graphify/bin/graphify query "<từ khóa>"`.
 
 ---

@@ -1,20 +1,25 @@
 ---
 name: dung-phim-pantheon
-description: Dựng phim hoạt hình cho kênh PantheonIF với chuẩn mới **Bối cảnh 3D thật bằng Three.js bo cạnh siêu chi tiết (0 khối góc vuông thô) + Nhân vật 2.5D chuẩn `char2d.js`** (`three3d.js`, `cam3d.js`, `createActor25D`, Remotion), đồng thời hỗ trợ đầy đủ bộ 2D/2.5D (`char2d.js`, `cam2d.js`). Tối ưu tiết kiệm token và cổng kiểm duyệt 7/7 để mọi AI (Claude, Codex, Antigravity) dựng chính xác, không lỗi, không lệch thiết kế.
+description: "[LOẠI 1 · 2D CANVAS] Dựng phim hoạt hình 2D thuần Canvas/Remotion cho kênh PantheonIF (`char2d.js`, `cam2d.js` 18 kiểu move + 8 chuyển cảnh, 33 bối cảnh `env/*.js`, `component-25d`). KHÔNG dùng Three.js, KHÔNG dùng Blender. Dùng khi người dùng gọi 'dựng phim 2D', 'dựng 2D Canvas' hoặc cần dựng nhanh, nhẹ."
 ---
 
-# Dựng Phim 3D Three.js + Nhân Vật 2.5D PantheonIF (Single Source of Truth)
+# [LOẠI 1 · 2D CANVAS] Dựng Phim 2D PantheonIF (`dung-phim-pantheon`)
 
-> **Quy tắc tiết kiệm token (BẮT BUỘC cho Claude / Codex / mọi AI):**
-> 1. **MẶC ĐỊNH MỌI VIDEO MỚI DÙNG BỐI CẢNH 3D THREE.JS + NHÂN VẬT 2.5D:** Đọc file này + [API-THREE3D.md](references/API-THREE3D.md) (và tra nhanh nhân vật/động tác ở [API-NHANH.md](references/API-NHANH.md) khi cần, tổng ~3.5k token). Chỉ mở thêm 1 skill con `threejs-*` khi thực sự cần hiệu ứng nâng cao (shader, postprocessing, lighting đặc biệt).
+> **BẢNG CHỌN ĐÚNG 1 TRONG 3 THỂ LOẠI DỰNG PHIM PANTHEONIF (KHÔNG TRỘN LẪN):**
+> - **Loại 1 — `dung-phim-pantheon` (file này):** **2D Canvas thuần** (`char2d.js` + `cam2d.js` + `env/*.js`). *Từ khóa gọi: "dựng phim 2D", "2D Canvas".*
+> - **Loại 2 — [dung-phim-25d-threejs](../dung-phim-25d-threejs/SKILL.md):** **Bối cảnh 2.5D Three.js Siêu Chi Tiết** (Diorama 5 tầng Z + `three3d.js` + `createActor25D`). *Từ khóa gọi: "dựng phim 2.5D Three.js", "2.5D siêu chi tiết".*
+> - **Loại 3 — [dung-phim-blender-3d](../dung-phim-blender-3d/SKILL.md):** **Bối cảnh 3D Blender EEVEE** (`blender_kit.py` + `render_sprites.mjs` + `mux_video.py`). *Từ khóa gọi: "dựng phim 3D Blender", "3D thật".*
+>
+> **Quy tắc tiết kiệm token (BẮT BUỘC cho Loại 1 · 2D Canvas):**
+> 1. Đọc **DUY NHẤT** file này + [API-NHANH.md](references/API-NHANH.md) (~3.5k token). **KHÔNG** dùng Three.js hay Blender trong thể loại này.
 > 2. **KHÔNG** đọc các file phân tích lịch sử (`phan-tich-*.md`, `archive-kit-cu.md`) hoặc đọc hết từng file JS trong `env/` trừ khi thực sự cần sửa nội bộ component.
-> 3. **Tra cứu nhanh qua Graphify (tiết kiệm tối đa token):** Khi cần tìm nhanh hàm 3D/2D, skill con `threejs-*` hoặc liên kết giữa tài liệu và code mà không mở nguyên file dài, chạy `.venv-graphify/bin/graphify query "<từ khóa>"` (chỉ mục đã lập tại `graphify-out/`). Chỉ tra thêm file chuyên sâu theo bảng định tuyến ở cuối khi cần.
+> 3. **Tra cứu nhanh qua Graphify:** chạy `.venv-graphify/bin/graphify query "<từ khóa>"` khi cần tìm nhanh component mà không mở nguyên file dài.
 
 ---
 
-## 1. Quy trình 5 bước (Không lỗi · Không lệch Skill)
+## 1. Quy trình 5 bước (Loại 1 · 2D Canvas Thuần)
 
-1. **Tra API & chọn component 3D sẵn có (MẶC ĐỊNH 3D THREE.JS):** Mở [API-THREE3D.md](references/API-THREE3D.md) → dựng bối cảnh 3D thật bằng `createStage3D` + `buildSchoolCampus3D` / `buildSuburbanStreet3D` / `buildCityDowntown3D` / `buildMountainValley3D` (hoặc lắp ghép từ `roundedBoxGeo`, `pitchedRoofGeo`, `makeBrickMat`, `makeShingleMat`, `makePlazaMat`, `makeGrassMat`, `makeWoodMat` — **CẤM `BoxGeometry` góc vuông thô**). Đưa nhân vật 2.5D chuẩn (`BO`, `CLEO`, `CLEO_BERRY`, `CLEO_SKY`, `CLEO_MATCHA`, `CLEO_LAVENDER`, `DIVERSE_CAST`) vào thế giới 3D bằng `createActor25D` + `updateActor25D(..., { setMeta })` và quay bằng `cam3d.js`. *(Chỉ dùng bộ 2D thuần `env/*.js` + `cam2d.js` khi người dùng yêu cầu riêng video 2D.)*
+1. **Tra API & chọn component 2D sẵn có:** Mở [API-NHANH.md](references/API-NHANH.md) → chọn sẵn nhân vật (`BO`, `CLEO`, 5 bản Cleo mũ len trắng, `DIVERSE_CAST`), 33 bối cảnh (`env/*.js`, `component-25d`), máy quay (`cam2d.js` — 18 kiểu move + 8 chuyển cảnh) và động tác (`anim8`, `pickDir8`, `drawSeated`). **Cấm tự vẽ chắp vá bên ngoài** nếu component đã có.
 2. **Dựng cảnh theo luật Show, Don't Tell (4–5 nhịp) & Quay phim Điện ảnh (Hạn chế cắt cảnh cứng):**
    - Mọi sự cố/hành động cụ thể phải dựng đủ chuỗi: *Thiết lập (`1.0–1.5s`) → Chạm vật/người (`0.8–1.4s`) → Tác động vật lý đổi trạng thái bối cảnh (`0.6–1.2s`) → Phản ứng 2 người (`1.2–1.8s`) → Quần chúng (`1.0–1.5s`)*.
    - **Ưu tiên Move Camera điện ảnh thay cho cắt cảnh cứng (`cam2d.js`):**

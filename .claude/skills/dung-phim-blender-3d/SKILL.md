@@ -1,9 +1,14 @@
 ---
 name: dung-phim-blender-3d
-description: Dựng phim hoạt hình PantheonIF kết hợp bối cảnh 3D thật bằng Blender 5.3+ EEVEE và nhân vật 2.5D chuẩn char2d.js (không dùng Three.js). Tối ưu mạnh tốc độ render (nhanh gấp 3-5x) và tiết kiệm 70-80% token nhờ bộ thư viện scripts dùng chung (blender_kit.py, render_sprites.mjs, mux_video.py).
+description: "[LOẠI 3 · 3D BLENDER EEVEE] Dựng phim hoạt hình PantheonIF kết hợp bối cảnh 3D thật bằng Blender 5.3+ EEVEE và nhân vật 2.5D chuẩn char2d.js (KHÔNG dùng Three.js, KHÔNG dùng Canvas 2D dựng cảnh). Tối ưu tốc độ render 3-5x và tiết kiệm 70-80% token nhờ blender_kit.py, render_sprites.mjs, mux_video.py. Dùng khi người dùng gọi 'dựng phim 3D Blender', 'dựng 3D thật' hoặc 'Blender'."
 ---
 
-# Dựng Phim 3D Blender + Nhân Vật 2.5D PantheonIF (Nhanh & Tiết Kiệm Token)
+# [LOẠI 3 · 3D BLENDER] Dựng Phim 3D Blender + Nhân Vật 2.5D (`dung-phim-blender-3d`)
+
+> **BẢNG CHỌN ĐÚNG 1 TRONG 3 THỂ LOẠI DỰNG PHIM PANTHEONIF (KHÔNG TRỘN LẪN):**
+> - **Loại 1 — [dung-phim-pantheon](../dung-phim-pantheon/SKILL.md):** **2D Canvas thuần** (`char2d.js` + `cam2d.js` + `env/*.js`). *Từ khóa gọi: "dựng phim 2D", "2D Canvas".*
+> - **Loại 2 — [dung-phim-25d-threejs](../dung-phim-25d-threejs/SKILL.md):** **Bối cảnh 2.5D Three.js Siêu Chi Tiết** (Diorama 5 tầng Z + `three3d.js` + `createActor25D`). *Từ khóa gọi: "dựng phim 2.5D Three.js", "2.5D siêu chi tiết", "Three.js".*
+> - **Loại 3 — `dung-phim-blender-3d` (file này):** **Bối cảnh 3D Blender EEVEE** (`blender_kit.py` + `render_sprites.mjs` + `mux_video.py`). *Từ khóa gọi: "dựng phim 3D Blender", "3D thật", "Blender".*
 
 ## 1. Quy tắc tiết kiệm token (BẮT BUỘC)
 - **Chỉ đọc tối đa 2 file hướng dẫn:** file `SKILL.md` này và [QUY-CHUAN-NHANH.md](references/QUY-CHUAN-NHANH.md).
