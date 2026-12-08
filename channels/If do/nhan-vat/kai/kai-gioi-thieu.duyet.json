@@ -1,0 +1,450 @@
+{
+ "film": "kai-gioi-thieu.js",
+ "date": "2026-12-08",
+ "pass": true,
+ "issues": [
+  {
+   "lv": "canh",
+   "msg": "cắt nhảy giữa shot 8 → 9: cùng cỡ cảnh + góc, lệch < 30° — đổi cỡ cảnh hoặc góc máy"
+  },
+  {
+   "lv": "canh",
+   "msg": "0.5s bối cảnh thưa: 65% khung là trời/đất trơn"
+  },
+  {
+   "lv": "canh",
+   "msg": "1.2s bối cảnh thưa: 62% khung là trời/đất trơn"
+  },
+  {
+   "lv": "canh",
+   "msg": "1.5s bối cảnh thưa: 61% khung là trời/đất trơn"
+  },
+  {
+   "lv": "canh",
+   "msg": "2.5s bối cảnh thưa: 68% khung là trời/đất trơn"
+  },
+  {
+   "lv": "canh",
+   "msg": "3s bối cảnh thưa: 66% khung là trời/đất trơn"
+  },
+  {
+   "lv": "canh",
+   "msg": "3.5s bối cảnh thưa: 64% khung là trời/đất trơn"
+  },
+  {
+   "lv": "canh",
+   "msg": "5.4s bối cảnh thưa: 55% khung là trời/đất trơn"
+  },
+  {
+   "lv": "canh",
+   "msg": "5.5s bối cảnh thưa: 55% khung là trời/đất trơn"
+  },
+  {
+   "lv": "canh",
+   "msg": "6.5s bối cảnh thưa: 63% khung là trời/đất trơn"
+  },
+  {
+   "lv": "canh",
+   "msg": "7.5s bối cảnh thưa: 56% khung là trời/đất trơn"
+  },
+  {
+   "lv": "canh",
+   "msg": "8.5s bối cảnh thưa: 71% khung là trời/đất trơn"
+  },
+  {
+   "lv": "canh",
+   "msg": "9.7s bối cảnh thưa: 55% khung là trời/đất trơn"
+  },
+  {
+   "lv": "canh",
+   "msg": "12.5s bối cảnh thưa: 65% khung là trời/đất trơn"
+  },
+  {
+   "lv": "canh",
+   "msg": "13s bối cảnh thưa: 65% khung là trời/đất trơn"
+  },
+  {
+   "lv": "canh",
+   "msg": "13.5s bối cảnh thưa: 64% khung là trời/đất trơn"
+  },
+  {
+   "lv": "canh",
+   "msg": "14.5s bối cảnh thưa: 61% khung là trời/đất trơn"
+  },
+  {
+   "lv": "canh",
+   "msg": "15s bối cảnh thưa: 60% khung là trời/đất trơn"
+  },
+  {
+   "lv": "canh",
+   "msg": "15.5s bối cảnh thưa: 58% khung là trời/đất trơn"
+  }
+ ],
+ "camera": [
+  {
+   "t0": 0,
+   "dur": 2.4000000000000004,
+   "move": 3.714657597622874,
+   "rot": 7.615075823134013,
+   "size": "toàn thân (full)",
+   "angle": "ngang tầm",
+   "sizes": [
+    "toàn thân (full)"
+   ],
+   "angles": [
+    "ngang tầm"
+   ],
+   "dir": [
+    -0.1932603788547386,
+    0.05168591527510446,
+    -0.9797851765193724
+   ],
+   "still": false
+  },
+  {
+   "t0": 2.4,
+   "dur": 1.2,
+   "move": 0.32705761316872417,
+   "rot": 3.2108958309046063,
+   "size": "không mặt",
+   "angle": "ngang tầm",
+   "sizes": [
+    "không mặt"
+   ],
+   "angles": [
+    "ngang tầm"
+   ],
+   "dir": [
+    -0.5173169100575703,
+    -0.01989680423298349,
+    -0.8555625820182893
+   ],
+   "still": false
+  },
+  {
+   "t0": 3.6,
+   "dur": 1.2,
+   "move": 0.31730159544205977,
+   "rot": 2.893069534045546,
+   "size": "cận vừa (MCU)",
+   "angle": "ngang tầm",
+   "sizes": [
+    "cận vừa (MCU)"
+   ],
+   "angles": [
+    "ngang tầm"
+   ],
+   "dir": [
+    0.683420191811169,
+    -0.09648285060863555,
+    -0.7236213795647672
+   ],
+   "still": false
+  },
+  {
+   "t0": 4.8,
+   "dur": 1.2000000000000004,
+   "move": 0.6286061224932751,
+   "rot": 15.852728464463397,
+   "size": "trung (medium)",
+   "angle": "ngang tầm",
+   "sizes": [
+    "trung (medium)"
+   ],
+   "angles": [
+    "ngang tầm"
+   ],
+   "dir": [
+    -0.36483095740251825,
+    -0.1587638124081174,
+    -0.917437967598029
+   ],
+   "still": false
+  },
+  {
+   "t0": 6,
+   "dur": 3.0000000000000004,
+   "move": 23.846687082437413,
+   "rot": 348.7694701344364,
+   "size": "toàn thân (full)",
+   "angle": "ngang tầm",
+   "sizes": [
+    "toàn thân (full)"
+   ],
+   "angles": [
+    "ngang tầm"
+   ],
+   "dir": [
+    0.16904625723582065,
+    -0.22292175852102053,
+    -0.9600673166463155
+   ],
+   "still": false
+  },
+  {
+   "t0": 9,
+   "dur": 1.4000000000000006,
+   "move": 0.4090121628583543,
+   "rot": 10.878372349462751,
+   "size": "trung (medium)",
+   "angle": "cao (high)",
+   "sizes": [
+    "trung (medium)"
+   ],
+   "angles": [
+    "cao (high)"
+   ],
+   "dir": [
+    -0.5120268642012813,
+    -0.5785815230038401,
+    -0.6348794464894573
+   ],
+   "still": false
+  },
+  {
+   "t0": 10.4,
+   "dur": 1.5999999999999999,
+   "move": 0.17193856404895358,
+   "rot": 1.986229895328082,
+   "size": "cận (close)",
+   "angle": "ngang tầm",
+   "sizes": [
+    "cận (close)"
+   ],
+   "angles": [
+    "ngang tầm"
+   ],
+   "dir": [
+    -0.11966478519217481,
+    0.024447767675891203,
+    -0.9925132975636026
+   ],
+   "still": false
+  },
+  {
+   "t0": 12,
+   "dur": 2.0000000000000004,
+   "move": 0.5368674988247634,
+   "rot": 5.168502136231268,
+   "size": "trung (medium)",
+   "angle": "ngang tầm",
+   "sizes": [
+    "trung (medium)"
+   ],
+   "angles": [
+    "ngang tầm"
+   ],
+   "dir": [
+    0.5734654943798061,
+    0.12177026621184257,
+    -0.8101292051410205
+   ],
+   "still": false
+  },
+  {
+   "t0": 14,
+   "dur": 2.0000000000000004,
+   "move": 0.33708249242526206,
+   "rot": 6.017095486907589,
+   "size": "trung (medium)",
+   "angle": "ngang tầm",
+   "sizes": [
+    "trung (medium)",
+    "cận vừa (MCU)"
+   ],
+   "angles": [
+    "ngang tầm"
+   ],
+   "dir": [
+    0.5919656678776628,
+    -0.05270618003365668,
+    -0.8042379664256174
+   ],
+   "still": false
+  },
+  {
+   "t0": 16,
+   "dur": 3.0000000000000004,
+   "move": 3.210107457971615,
+   "rot": 19.89287584266549,
+   "size": "toàn thân (full)",
+   "angle": "cao (high)",
+   "sizes": [
+    "toàn thân (full)"
+   ],
+   "angles": [
+    "cao (high)"
+   ],
+   "dir": [
+    -0.37444444183941883,
+    -0.33488385248265656,
+    -0.8646641922283704
+   ],
+   "still": false
+  }
+ ],
+ "scene": [
+  {
+   "t": 0.5,
+   "empty": 0.649636488340192,
+   "chars": 0.016155692729766805,
+   "envCount": 38
+  },
+  {
+   "t": 1.2,
+   "empty": 0.6213443072702332,
+   "chars": 0.020384087791495198,
+   "envCount": 37
+  },
+  {
+   "t": 1.5,
+   "empty": 0.6082064471879287,
+   "chars": 0.029146090534979425,
+   "envCount": 42
+  },
+  {
+   "t": 2.5,
+   "empty": 0.6769032921810699,
+   "chars": 0.11943072702331961,
+   "envCount": 24
+  },
+  {
+   "t": 3,
+   "empty": 0.6628326474622771,
+   "chars": 0.13093621399176955,
+   "envCount": 25
+  },
+  {
+   "t": 3.5,
+   "empty": 0.6374108367626886,
+   "chars": 0.1462448559670782,
+   "envCount": 23
+  },
+  {
+   "t": 4.2,
+   "empty": 0.5256858710562414,
+   "chars": 0.19943072702331963,
+   "envCount": 24
+  },
+  {
+   "t": 4.5,
+   "empty": 0.5140775034293553,
+   "chars": 0.2200891632373114,
+   "envCount": 22
+  },
+  {
+   "t": 5.4,
+   "empty": 0.5547119341563786,
+   "chars": 0.12556584362139916,
+   "envCount": 28
+  },
+  {
+   "t": 5.5,
+   "empty": 0.5511454046639231,
+   "chars": 0.12477709190672154,
+   "envCount": 28
+  },
+  {
+   "t": 6.5,
+   "empty": 0.627914951989026,
+   "chars": 0.04558641975308642,
+   "envCount": 24
+  },
+  {
+   "t": 7.5,
+   "empty": 0.5565706447187929,
+   "chars": 0.05224965706447188,
+   "envCount": 37
+  },
+  {
+   "t": 8.5,
+   "empty": 0.7066255144032921,
+   "chars": 0.04455075445816187,
+   "envCount": 23
+  },
+  {
+   "t": 9.5,
+   "empty": 0.540843621399177,
+   "chars": 0.11141289437585734,
+   "envCount": 33
+  },
+  {
+   "t": 9.7,
+   "empty": 0.5528257887517147,
+   "chars": 0.11414609053497943,
+   "envCount": 30
+  },
+  {
+   "t": 10.5,
+   "empty": 0.3638957475994513,
+   "chars": 0.2787139917695473,
+   "envCount": 27
+  },
+  {
+   "t": 11.2,
+   "empty": 0.34881687242798354,
+   "chars": 0.314238683127572,
+   "envCount": 27
+  },
+  {
+   "t": 11.5,
+   "empty": 0.33609053497942387,
+   "chars": 0.34160150891632374,
+   "envCount": 28
+  },
+  {
+   "t": 12.5,
+   "empty": 0.6456310013717421,
+   "chars": 0.07621742112482853,
+   "envCount": 29
+  },
+  {
+   "t": 13,
+   "empty": 0.6523148148148148,
+   "chars": 0.08410493827160494,
+   "envCount": 28
+  },
+  {
+   "t": 13.5,
+   "empty": 0.6438100137174211,
+   "chars": 0.09106995884773662,
+   "envCount": 26
+  },
+  {
+   "t": 14.5,
+   "empty": 0.6055658436213992,
+   "chars": 0.11771947873799726,
+   "envCount": 23
+  },
+  {
+   "t": 15,
+   "empty": 0.5957373113854595,
+   "chars": 0.12320987654320988,
+   "envCount": 24
+  },
+  {
+   "t": 15.5,
+   "empty": 0.5836454046639232,
+   "chars": 0.12958847736625514,
+   "envCount": 24
+  },
+  {
+   "t": 16.5,
+   "empty": 0.5243964334705076,
+   "chars": 0.027023319615912207,
+   "envCount": 47
+  },
+  {
+   "t": 17.5,
+   "empty": 0.5243689986282579,
+   "chars": 0.022493141289437586,
+   "envCount": 45
+  },
+  {
+   "t": 18.5,
+   "empty": 0.5292283950617284,
+   "chars": 0.016227709190672155,
+   "envCount": 42
+  }
+ ]
+}

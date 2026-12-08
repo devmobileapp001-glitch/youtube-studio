@@ -82,3 +82,35 @@ Nguồn: `channels/pantheonif/research/kich-ban-doi-thu/2026-11-25-phan-tich-cac
 - 2026-11-25: Codex CLI báo "Your workspace is out of credits" khi tạo ảnh → không mua thêm; ghép thumbnail từ ảnh đã có (make_thumbs_v3.py).
 - 2026-11-25: Thumbnail kiểu ẩn dụ/câu đố (T4: IT STARTED HERE, SAME CAUSE?, WHAT ENDS JAN 10?) bị người dùng chê "khó hiểu quá" → thumbnail phải hiểu ngay trong 1 giây: chủ thể to, chữ nói thẳng chủ đề, nhãn rõ vật.
 - 2026-11-25: Gói đóng gói (agent dong-goi) trôi khỏi ý tưởng gốc (vd 7 Signs thành "Why Are Gold, Bitcoin…") → người dùng chê. Tiêu đề/thumbnail phải bám đúng ý tưởng và tên video người dùng đã chọn (series dự báo 2027, domino, đếm ngược).
+
+## 2026-12-04 — PantheonIF crush-clothes-vanished v3 → v4
+- Kiểm tra va chạm từng bỏ qua quần chúng (`guest*`) và không kiểm hai người đứng chồng nhau. Sau khi bật hai kiểm tra này, phát hiện thêm 1.260 lỗi: người đi xuyên lều/bàn/cột cổng, Bo và Cleo đi xuyên nhau.
+- Gán một tư thế tay cố định cho cả cảnh làm nhân vật giơ tay suốt. Đã thay bằng chu kỳ cử chỉ, mặc định tay buông xuôi hoặc đặt trên đùi (`liveArms` trong film3/actors.mjs).
+- Chân nối thẳng vào hai điểm hông cách xa nhau làm lộ khe hở dưới gấu áo. Đã vẽ thêm phần hông và đũng phía sau chân và thân (`pelvis()`).
+- Cảnh cận vẽ tay riêng lệch chuẩn component. Cảnh tiếp xúc tay phải dùng tay của rig và khóa cùng điểm nắm.
+
+### 2026-12-05 — PantheonIF 2D: 10 quy tắc chống tái lỗi từ `crush-clothes-vanished-0c` (v4→v11)
+- Cấm tự chế `p._legs` (`gaitLegs`/`seated`) hay hack `pelvis()` bằng `destination-over`; luôn dùng `person()` + `anim8()` + `sitPose()` chuẩn `char2d.js` để hông–chân–thân khớp 100%, không trượt chân, không xuyên ghế.
+- Ngồi ghế/sofa đặt `z` đúng giữa mặt đệm, góc `seatDir` 3/4 so với camera; lớp mền/chăn phủ đặt `z` hẳn phía trước người ngồi để không bao giờ xuyên mền.
+- Hiệu ứng khuôn mặt (`flush`, `nosebleed`, `emote`) phải bọc trong phép biến đổi đầu/thân (`yOff`, `bodyRot`, `shift`, `hipX`, `torsoRot`), theo đúng `faceYaw`/`down` của `head.js` và clip tròn đầu `R * .97`.
+- Làm mờ thân mất quần áo (`bareVeil`/`blur`) đẩy lên sát vai/cổ (`-0.06H`), blur 2 pass dày (`max(12, 0.21H)`) giữ mặt sắc nét.
+- Nối cảnh liền mạch tọa độ đầu–cuối (không giật ngược lại trên cầu), bỏ quay lại nhìn thừa, luôn có chuyển động sống động toàn cục (`liveSway`, `headDrift`, `headNod`, dao động tay vi mô).
+- Phụ đề tối đa 2 dòng cân bằng với hộp nền căn giữa theo `measureText`; âm thanh bỏ white noise thô/tanh gắt/bước chân quần chúng để sạch rè; xuất `1.25×` render trực tiếp `SPEED=1.25` + `atempo=1.25` giữ cao độ + quy đổi chương & `.srt`.
+- Đã cập nhật vào `.claude/skills/dung-phim-pantheon/SKILL.md`, `.claude/skills/dung-phim-pantheon/references/quy-tac-dung-va-kiem-tra.md` và `channels/pantheonif/bo-cong-cu/nhan-vat-2d/QUY-TAC-DUNG-VA-KIEM-TRA.md`.
+
+## 2026-12-05 · Kịch bản ghi thời lượng nhưng thiếu lời (PantheonIF)
+- 4 kịch bản "11:30" chỉ có ~490–590 từ lời nói (~3,5 phút giọng đọc). Phát hiện khi tạo giọng edge-tts: 53 câu = 199 giây.
+- Luật mới khi viết/duyệt kịch bản: **đếm số từ lời nói** (VO + thoại) ngay lúc duyệt. Mục tiêu ≈ 125–135 từ/phút thời lượng (9–10 phút ≈ 1.150–1.300 từ), chừa 4–8 giây hành động không lời mỗi nhịp. Không để >25% thời lượng không có lời.
+
+## 2026-12-07 · PantheonIF drama2d: hội trường (auditorium)
+- Không đặt nhân vật/quần chúng đứng trong vùng dãy ghế: hàng ghế z = 1.6–8.42 (`AUD.rowZ`), hai khối ghế |x| ≥ 1.57. Chỗ đứng hợp lệ: lối đi giữa |x| < 1.4, và sàn trước sân khấu z 8.45–10 nhưng bậc thang chiếm |x| < 0.9, z 8.6–10.
+- Khán giả ngồi: dùng bóng người có sẵn của set. Quần chúng thật ngồi `seat` khi máy quay đặt phía sau khán phòng bị vẽ đè lên lưng ghế (hàng < 8 nằm trong ảnh nền, không sắp lớp được). Chỉ dùng ghế thật khi máy quay nhìn từ sân khấu xuống.
+- Kiểm va chạm báo 0 lỗi vẫn không bắt được lỗi này: phải xem ảnh khung rộng.
+
+## 2026-12-08 · Dựng phim Three.js: kiểm duyệt dàn cảnh (rút từ file mẫu dung-phim-toon-threejs)
+- Shot qua vai chỉ đúng khi hai nhân vật **đã quay vào nhau**. Nếu cả hai nhìn ra phía máy thì chỉ thấy lưng.
+- Shot đối trong đối thoại: dùng qua vai ngược lại, **cùng phía trục 180°**. Đừng đặt máy "trước mặt" một người khi người kia đứng đối diện, vì máy sẽ xuyên đầu người kia.
+- Khi người đang xoay, đừng cho động tác tay quanh đầu (vẫy, gãi): tay sẽ che mặt. Làm xong động tác tay rồi mới xoay.
+- Góc thấp giữa bãi trống chỉ ra trời. Muốn dùng góc thấp phải có vật cao phía sau.
+- Bối cảnh dọc 9:16 cần đủ 3 lớp: tiền cảnh sát máy, trung cảnh 1–3 m sau nhân vật, hậu cảnh. Mặt đất cần chi tiết (cỏ, đá lát, vũng nước). Mốc: shot đã duyệt có ~49% trời và đất trơn, 15–17 khối bối cảnh.
+- Mẫu u7: mọi con số trong lời dẫn được vẽ thành nét phấn **trong không gian 3D**, vẽ dần khớp lời; cắt trung bình 1,53 s/shot; khoảng 20% cận chi tiết.

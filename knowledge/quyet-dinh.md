@@ -211,3 +211,40 @@ Người dùng duyệt preset `BO` với đầu thu còn 85%, cổ ngắn, tay �
 ## 2026-11-30 · Tuesday Glitch: quy trình dựng dark essay mới
 - Hình chỉ gồm clip Muse ngắn + ảnh tĩnh do Muse tạo, minh hoạ/làm dẫn chứng cho từng câu thoại. Bỏ mọi thẻ (tài liệu, chữ lớn, so sánh số, trích dẫn) và chữ hiển thị. Áp dụng từ video Dancing Plague 1518 (dark essay ảnh thật, 8–10 phút).
 - 2026-12-01 · Tuesday Glitch: quy trình dark essay nhịp nhanh (mẫu Dancing Plague) đóng gói thành skill `/dung-phim-dark-essay` theo yêu cầu "để không tốn quá nhiều token".
+
+## 2026-12-01 · Toàn studio: chốt giọng Microsoft Edge TTS miễn phí (`edge-tts`)
+- Người dùng chốt dùng **Microsoft Edge TTS miễn phí (`edge-tts`)** làm chuẩn giọng đọc cho **tất cả các kênh** (After AI, Himi Music, Tuesday Glitch, PantheonIF) kèm nhạc nền nhiều lớp, âm thanh môi trường theo bối cảnh và ducking mượt.
+- Thư viện dùng chung: `scripts/audio/tts_edge.py` và `scripts/audio/ambience.py` (chạy bằng `~/.venvs/kokoro/bin/python`, đã cài `edge-tts 7.4.2`).
+- Bộ giọng `en-US` chuẩn: `vo` = `en-US-AndrewNeural` (+10%), `bo` = `en-US-BrianNeural` (+8%, +2Hz), `cleo` = `en-US-EmmaNeural` (+8%, +2Hz), `max` = `en-US-RogerNeural` (+6%, -2Hz), `june` = `en-US-AnaNeural` (+6%), `mom` = `en-US-JennyNeural` (+2%, -2Hz), `tanner` = `en-US-ChristopherNeural` (+4%).
+
+## 2026-12-03 · Ngách vàng: định dạng motion graphic
+- Người dùng muốn làm video phân tích, giải thích về vàng, dạng motion graphic với con số, biểu đồ, hình ảnh. Giả định tiếng Việt và là kênh riêng (chờ xác nhận, chưa có tên). Hồ sơ: `channels/vang-bac/kenh.md`.
+
+- 2026-12-03 · Vàng bạc video 1: người dùng chọn góc A, kết theo góc C.
+
+- 2026-12-03 · Vàng bạc video 1: người dùng chọn đưa câu gợi ý 3 và 2 vào làm góc nhìn.
+
+## 2026-12-03 — Vàng bạc, video 1
+- Người dùng duyệt kịch bản v2 và yêu cầu dựng thử 30 giây motion graphic.
+- Video vàng 1: người dùng yêu cầu thêm sticker stickman / hình minh họa cho sống động; dùng Codex tạo ảnh, Muse tạo clip ngắn khi cần.
+- Video vàng 1: người dùng duyệt phong cách bản thử v2 (sticker stickman + clip Muse) và yêu cầu dựng cả video.
+- Video vàng 1: người dùng muốn mở rộng kịch bản lên ít nhất 7-8 phút.
+- Video vàng 1: người dùng duyệt kịch bản bản dài v3 (7:50) và yêu cầu dựng video (2026-12-03).
+- Video vàng: giữ giọng edge-tts vi-VN-NamMinhNeural (+8%); người dùng chê Neno chậm, không đổi giọng (2026-12-03).
+- Vàng video 2: người dùng yêu cầu lên kịch bản video tiếp theo; Claude chọn đề tài "Vì sao vàng SJC đắt hơn vàng thế giới" (chờ người dùng xác nhận) (2026-12-03).
+- Vàng video 2: người dùng chọn góc nhìn C ("đừng tin một con số chênh lệch nếu không biết nó tính thế nào") (2026-12-03).
+- Vàng video 2: người dùng duyệt kịch bản v2 và yêu cầu dựng video (2026-12-03). Giọng: Nam Minh (mặc định kênh).
+- Vàng video 3: người dùng yêu cầu đề tài nhận định giá vàng thời gian tới theo chính trị, kinh tế, dòng tiền thế giới (2026-12-03).
+- Vàng video 3: người dùng chọn góc nhìn A (2026-12-03).
+- Vàng video 3: người dùng duyệt kịch bản v2 và yêu cầu dựng video (2026-12-03).
+- Video vàng (cả 3): người dùng yêu cầu dùng đơn vị 1 chỉ / 1 cây vàng và tiền Việt; đã sửa kịch bản, giọng, hình và xuất lại (2026-12-03).
+- Kênh vàng: người dùng xác định nội dung là phân tích giá vàng và bạc; đề xuất tên Que Soi Vàng Bạc, avatar C (2026-12-03, chờ chốt).
+- Kênh vàng bạc: người dùng muốn mô tả kênh chủ yếu là phân tích giá vàng/bạc mỗi ngày, nguy cơ tăng giảm (2026-12-03).
+- Video vàng (cả 3): người dùng yêu cầu bỏ nhãn "Hình minh họa AI" trên hình; vẫn bật nhãn nội dung tổng hợp khi đăng (2026-12-04).
+- Kênh vàng bạc: người dùng muốn chèn xen kẽ hình/video thật làm minh chứng; chốt làm skill /tu-lieu-that trước, dựng lại các video sau. Chỉ dùng nguồn có giấy phép (Pexels, Wikimedia CC0/PD), không cào footage báo/YouTube (2026-12-07).
+
+- 2026-12-07 · **QUYẾT ĐỊNH (người dùng chốt):** secret-school-boss-crush chọn **Twist A** (anh trai Cleo là nạn nhân của Bo/The Wolf, kết lửng 'Come alone'), tiêu đề **What If You Were Secretly the School Boss but Acted Weak for Your Crush?**; người dùng sẽ gõ góc nhìn riêng trước khi viết.
+- 2026-12-08 · Kênh vàng bạc: đã dựng bản có tư liệu thật cho 2 video evergreen (chênh lệch mua bán v5, SJC–thế giới v4). Video nhận định giữ nguyên vì số liệu đã cũ, chờ cập nhật sau họp Fed rồi mới dựng lại (đề xuất của Claude, chưa được người dùng chốt).
+- 2026-12-08 · Video vàng bạc: người dùng không muốn chữ "Cảnh/Ảnh minh họa" trên hình. Gỡ hết; ghi chú minh họa chỉ để trong mô tả.
+- 2026-12-08 · Người dùng yêu cầu xoá toàn bộ video vàng bạc đã xuất: 33 file MP4 (Downloads + các thư mục out/) chuyển vào Thùng rác (~/.Trash/video-vang-bac-2026-12-08/). Giữ kịch bản, mã dựng, clip Muse, giọng đọc, phụ đề, thumbnail.
+- 2026-12-08 · **QUYẾT ĐỊNH (người dùng chốt):** tỷ lệ nhân vật Three.js u8 **v8** là chuẩn (đầu HR 0,315 = v6 nhỏ 10%, thân v6, tay chân to hơn v4, vai liền, viền hậu kỳ không chồng chéo, vỗ tay không xuyên). Đóng gói thành skill `/dung-phim-toon-threejs`.

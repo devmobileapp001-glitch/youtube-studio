@@ -62,9 +62,13 @@ Trước khi sửa gì trong Studio, kiểm tra tên kênh đang mở đúng kê
 - `/thumbnail-pantheon <slug> [option] [ý tưởng]`: tạo thumbnail PantheonIF. Option A "Cartoon 2.5D bóng" (chốt 30/11/2026, mẫu Cleo Mafia v8–v11: Bo đầu tròn đen, Cleo đầu tròn trắng, chữ to viền đen, Codex vẽ, ra JPG và Downloads) (`.claude/skills/thumbnail-pantheon/`)
 - `/dung-phim-sticker <slug>`: dựng video sticker 2D với 1 nhân vật sticker đồng bộ qua Muse (khoá character sheet, clip Muse + ảnh nền có nhân vật dán lên xen kẽ), mẫu "What If Christmas Was Banned?" (`.claude/skills/dung-phim-sticker/`)
 - `/dung-phim-dark-essay <slug|chủ đề>`: dựng dark essay nhịp nhanh cho Tuesday Glitch (chỉ clip + ảnh Muse, không thẻ/chữ, giọng Neno nhanh, cắt ~2,8 giây), mẫu Dancing Plague 1518 (`.claude/skills/dung-phim-dark-essay/`)
+- `/tu-lieu-that <video>`: tìm/tải và chèn xen kẽ hình-video tư liệu THẬT có giấy phép rõ (Pexels, Wikimedia Commons CC0/PD) làm minh chứng cho video kênh vàng bạc Que Soi Vàng Bạc; cấm footage báo/YouTube, không gắn nhãn chữ lên hình (ghi "chỉ minh họa" trong mô tả) (`.claude/skills/tu-lieu-that/`)
 - `/dung-phim-3d <chủ đề|slug>`: dựng phim 3D phong cách "Infinite Superpowers" đã chốt (engine sp3d trong `~/cartoon-shorts`, chuẩn = pilot Power Test v14) (`.claude/skills/dung-phim-3d/`)
+- `/dung-phim-toon-threejs <slug|ý tưởng>`: dựng phim toon 3D dọc 9:16 bằng Three.js phong cách u8 (đầu cầu + mặt 2D, **tỷ lệ v8 chốt 08/12/2026**, tay chân ống liền, viền mực hậu kỳ không chồng chéo, phụ đề từng chữ); phim = 1 file JS, `render.mjs check` dò va chạm bằng số trước khi render (`channels/If do/dung-phim-toon-threejs/`, lối tắt `.claude/skills/dung-phim-toon-threejs`)
 
 ## Quy trình sản xuất 1 video và các điểm dừng
+
+Khi viết kịch bản hoặc dựng video, dùng `rg` và đọc đúng đoạn nếu đã biết tên file, mục hoặc hàm đủ cụ thể. Khi cần tìm nguồn chưa rõ hoặc liên kết giữa nhiều file, dùng `.venv-graphify/bin/graphify query` từ thư mục gốc. Đối chiếu kết quả với hồ sơ kênh và skill đang áp dụng. Với bản thảo hoặc cảnh của một video cụ thể, đọc trực tiếp trong thư mục video nếu chỉ mục thiếu dữ liệu. Xem cách cập nhật chỉ mục trong `knowledge/graphify.md`.
 
 1. `chien-luoc` → brief. **DỪNG: người dùng điền góc nhìn riêng, 3–5 ý chính, twist.**
 2. `bien-kich` → kịch bản. Với chuỗi "I Argued With AI", agent chỉ tạo câu hỏi; **DỪNG: người dùng hỏi AI thật và dán câu trả lời.**
@@ -110,6 +114,13 @@ Quy tắc:
 6. Số liệu, tên người, sự kiện trong kịch bản phải được kiểm chứng. RPM và mức cạnh tranh trong knowledge là **ước tính**; nói rõ như vậy khi dùng.
 7. Giọng kênh: hài hước, đầy hy vọng, có hành động cụ thể. Không hù dọa kiểu "AI sẽ cướp việc của bạn".
 8. Thuế, pháp lý: đưa thông tin chung và khuyên hỏi kế toán, không khẳng định thay chuyên gia.
+9. **Quy tắc SEO kịch bản & xuất bản cho MỌI kênh (áp dụng từ 01/12/2026):**
+   - **Lời thoại & Phụ đề:** đưa **từ khóa chính** vào kịch bản một cách tự nhiên, **ưu tiên 30 giây mở đầu**; luôn kiểm tra/sửa lỗi phụ đề tự động (hoặc tải file `.srt` chuẩn) để YouTube nhận diện đúng nội dung.
+   - **Tiêu đề & Mô tả:** đặt từ khóa chính vào tiêu đề và phần đầu mô tả kèm cụm từ liên quan tự nhiên; **cấm nhồi nhét từ khóa**.
+   - **Chương (Chapters):** chia chương và đặt tên **theo nhu cầu tìm kiếm** của khán giả.
+   - **Shorts & Tag:** thêm từ khóa vào chữ hiển thị trên khung hình nếu làm Shorts; loại bỏ các thẻ tag không liên quan.
+   - **Trước khi bấm Xuất bản:** phải kiểm đủ 8 mục trên (kịch bản, tiêu đề, đầu mô tả, phụ đề, cụm từ liên quan, tên chương, chữ hiển thị Shorts, sạch tag).
+10. **Lưu ý cái kết kịch bản:** Ưu tiên/cho phép dạng **cái kết không có hậu (bittersweet / chưa trọn vẹn / cái giá phải trả) hoặc kết lửng để gây tò mò**, kích thích người xem bình luận tranh luận và hóng phần tiếp theo (không ép phải luôn kết thúc có hậu).
 
 ## Đọc dữ liệu YouTube bằng Safari
 
