@@ -251,6 +251,32 @@ export function holdPhone(S, person, ph, { arm = 0, up = 1, show = 0.85 } = {}) 
   });
 }
 
+// đặt đồ cầm tay (ly nước, cốc cà phê, cốc ca cao, xô bắp rang, chìa khoá...) ĐÚNG VÀO LÒNG BÀN TAY (không lệch cổ tay).
+// upright = true giữ vật thẳng đứng theo trục Y thế giới (ly/cốc không bị nghiêng đổ); 4 ngón tay quặp ôm thân cốc.
+export function holdProp(S, person, obj, { arm = 0, up = 1, show = 0.01, upright = true, pose = 'phone', lift = 0.0, rotY = 0 } = {}) {
+  const { THREE } = S; obj.visible = up >= show; if (!obj.visible) return;
+  const a = person.arms[arm];
+  const sd = arm ? -1 : 1;                                                     // +1 tay phải (arm 0), -1 tay trái (arm 1)
+  a.ctl.pose = pose;
+  a.ctl.palm = new THREE.Vector3(sd * 0.85, 0.15, -0.45).normalize();          // lòng bàn tay ôm ngang thân ly/cốc
+  a.ctl.finger = new THREE.Vector3(sd * 0.25, -0.1, 0.95).normalize();         // 4 ngón quặp ra trước ôm vòng thân ly
+  a.ctl.orientW = 0.85;
+  (S.post ??= []).push(() => {
+    const h = a.hand.root; h.updateMatrixWorld(true);
+    const sc = person.root.scale.x * (S.PROP?.hand || 1.12);
+    // tâm lòng bàn tay & giữa vòng ngón quặp (không đặt ở cổ tay y=0)
+    const localPos = new THREE.Vector3(-sd * 0.015 * sc, -0.095 * sc, 0.062 * sc);
+    const wp = localPos.applyMatrix4(h.matrixWorld);
+    obj.position.set(wp.x, wp.y + lift, wp.z);
+    if (upright) {
+      obj.rotation.set(0, person.root.rotation.y + rotY, 0);
+    } else {
+      const qWorld = new THREE.Quaternion(); h.getWorldQuaternion(qWorld);
+      obj.quaternion.copy(qWorld);
+    }
+  });
+}
+
 // THIÊN THẠCH CHI TIẾT THỰC TẾ (K-42 & mảnh vỡ lớn):
 // Dùng SphereGeometry(r, 96, 64) có chỉ số đỉnh liên tục (không nứt mặt, UV cầu liền mạch),
 // điêu khắc đá thiên thạch bất đối xứng + 30 hố va chạm lõm sâu có gờ sáng + vân đá bazan-regolith 1024×1024 + khe dung nham mảnh.
