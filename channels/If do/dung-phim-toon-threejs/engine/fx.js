@@ -111,6 +111,21 @@ export function overlay(html, css) {
   const d = document.createElement('div'); d.innerHTML = html; Object.assign(d.style, { position: 'absolute', pointerEvents: 'none', ...css });
   document.getElementById('wrap').appendChild(d); return d;
 }
+// Thẻ HUD trạng thái gọn góc màn hình (ER / 50kW / AQI / Orbital Fleet...)
+export function hudCard({ top = '6%', left = null, right = null, col = '#8ef6ff' } = {}) {
+  const css = { top, zIndex: 14, padding: '10px 14px', borderRadius: '8px', background: 'rgba(10,16,28,.82)', border: `3px solid ${col}`, color: '#fff', fontFamily: '"Arial Black",Helvetica,sans-serif', fontSize: '15px', lineHeight: '1.35', letterSpacing: '0.6px', whiteSpace: 'pre-line', boxShadow: '0 6px 18px rgba(0,0,0,.45)', opacity: '0' };
+  if (left) css.left = left; if (right) css.right = right;
+  const el = overlay('', css);
+  return { el, show(on, text = '') { el.style.opacity = on ? '1' : '0'; if (text) el.textContent = text; } };
+}
+// Bảng câu hỏi / End Card toàn màn hình (SIGN OR NOPE · PART 3...)
+export function titleCard(title, sub = '') {
+  const el = overlay(`<div style="text-align:center;padding:28px 36px;border-radius:14px;background:rgba(10,14,24,.88);border:4px solid #ffd27a;box-shadow:0 14px 40px rgba(0,0,0,.65)">
+    <div style="font:900 44px 'Arial Black',sans-serif;color:#ffd27a;letter-spacing:2px;-webkit-text-stroke:2px #101420">${title}</div>
+    <div style="margin-top:12px;font:800 18px 'Arial Black',sans-serif;color:#ffffff;letter-spacing:1.2px">${sub}</div></div>`,
+    { inset: '0', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 18, opacity: '0' });
+  return { el, show(a = 0) { el.style.opacity = String(Math.max(0, Math.min(1, a))); } };
+}
 export function hudStyle() {
   const st = document.createElement('style'); st.textContent = `
   .eta{font-family:"Arial Black",Helvetica,sans-serif;color:#fff;text-align:right;line-height:1;letter-spacing:1px}
