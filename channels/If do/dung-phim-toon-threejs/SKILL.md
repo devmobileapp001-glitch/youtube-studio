@@ -128,6 +128,11 @@ Engine nằm trong `engine/`. Phim mẫu đã duyệt nằm trong `films/`:
     - Trong `setup()`: `const M = banDo(S)` (engine/layout.js) sau khi dựng bối cảnh: `M.trong(x,z,r)` chỗ đứng có trống không, `M.choTrong(x,z,r)` chỗ trống gần nhất, `M.matTren(x,z)` cao mặt bàn/ghế/bậc để đặt tay, ngồi; `M.dayRa(p)` đẩy đích tay/chân IK ra khỏi vật (lên mặt trên); `M.vatGan(x,z,R)` quanh đó có gì.
     - Đường đi: mọi điểm trên đường (không chỉ điểm đầu/cuối) phải `M.trong` với r ≈ 0,35 m; tay vươn/chống/cầm: đích qua `M.dayRa`; chân bước lên bậc/hiên phải là vật walkable.
     - Bộ kiểm duyệt dò cả khuỷu, cẳng tay, ống chân (không chỉ bàn tay, gối) xuyên vật.
+18. **CẤM kịch bản "đứng một chỗ nói chuyện giải thích" — Show, Don't Tell bắt buộc** (người dùng chấn chỉnh 10/12/2026):
+    - **CẤM kéo dài thời lượng video** (như từ 6 phút lên 12 phút) bằng cách chèn thêm các cảnh nhân vật đứng yên trong phòng/vỉa hè mở miệng kể lể hoặc giải thích cho nhau nghe.
+    - **Mọi cảnh dài ≥ 15 s PHẢI có hành động vật lý nhìn thấy được trên hình:** đi/chạy (`walkStep`), rượt đuổi, né đòn, chiến đấu, tương tác đạo cụ, phương tiện di chuyển, va chạm/cháy nổ, hoặc cắt sang sự kiện 3D đang diễn ra trực tiếp ở hiện trường.
+    - **Tỷ lệ bắt buộc cho phim 10–15 phút:** ≥ 65% thời lượng là cảnh hành động / diễn biến trực tiếp có chuyển động mạnh; ≤ 35% là đối thoại ngắn gọn — và ngay trong đối thoại ngắn, nhân vật vẫn phải thao tác/di chuyển (không đứng im buông 2 tay quá 2 s), còn lúc VO giải thích phải cắt sang hình ảnh diễn biến thật (không để mặt nhân vật đứng đơ nghe VO).
+    - **Bắt buộc duyệt Action Beat Sheet trước khi dựng:** mỗi cảnh phải ghi rõ `[Hành động diễn ra trên hình]` + `[Di chuyển nhân vật/vật thể]`. Cảnh nào chỉ là "nhân vật đứng nói chuyện" bị loại ngay từ khâu kịch bản.
 
 ## Quy trình
 
