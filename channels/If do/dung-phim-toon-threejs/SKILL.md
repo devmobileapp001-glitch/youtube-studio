@@ -133,6 +133,8 @@ Engine nằm trong `engine/`. Phim mẫu đã duyệt nằm trong `films/`:
     - **Mọi cảnh dài ≥ 15 s PHẢI có hành động vật lý nhìn thấy được trên hình:** đi/chạy (`walkStep`), rượt đuổi, né đòn, chiến đấu, tương tác đạo cụ, phương tiện di chuyển, va chạm/cháy nổ, hoặc cắt sang sự kiện 3D đang diễn ra trực tiếp ở hiện trường.
     - **Tỷ lệ bắt buộc cho phim 10–15 phút:** ≥ 65% thời lượng là cảnh hành động / diễn biến trực tiếp có chuyển động mạnh; ≤ 35% là đối thoại ngắn gọn — và ngay trong đối thoại ngắn, nhân vật vẫn phải thao tác/di chuyển (không đứng im buông 2 tay quá 2 s), còn lúc VO giải thích phải cắt sang hình ảnh diễn biến thật (không để mặt nhân vật đứng đơ nghe VO).
     - **Bắt buộc duyệt Action Beat Sheet trước khi dựng:** mỗi cảnh phải ghi rõ `[Hành động diễn ra trên hình]` + `[Di chuyển nhân vật/vật thể]`. Cảnh nào chỉ là "nhân vật đứng nói chuyện" bị loại ngay từ khâu kịch bản.
+19. **BẮT BUỘC tạo ảnh thiết kế concept trước cho mọi thứ khó hình dung bằng code** (người dùng yêu cầu 10/12/2026):
+    - Trước khi dựng Three.js bất kỳ nhân vật Boss, lính mới, trạng thái biến hình (tóc dựng, hào quang), phi thuyền/đĩa bay hay cảnh tượng quy mô vũ trụ nào (như Pháp Tướng lớn gấp 10 lần Trái Đất) → **PHẢI tạo ảnh thiết kế nhiều góc độ / ảnh hình dung cảnh tượng** bằng Codex / image-generator, lưu vào `assets/ref-<ten>.jpg`, **mở soi ảnh thật trước**, rồi mới dùng Codex dựng mô hình Three.js bám sát chính xác tỷ lệ, màu sắc và chi tiết theo ảnh mẫu đó để không bao giờ bị sai hình khối hay sơ sài.
 
 ## Quy trình
 
