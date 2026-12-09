@@ -233,3 +233,22 @@ tóm tắt: Tập 2 "The Silent Invasion" (~14–15 phút, 14 cảnh s01–s14).
 - **Hiện tượng cộng hưởng tần số (Resonance, ví dụ ly thủy tinh vỡ khi đúng tần số riêng):** Khoa học có thật; áp dụng `72 Hz` lên giáp quang học người ngoài hành tinh là yếu tố hư cấu trong mạch truyện.
 - **Ảnh hưởng của xung EMP lên thiết bị điện tử/bệnh viện:** Có cơ sở vật lý thật (EMP mạnh có thể gây hỏng mạch điện tử không được che chắn Faraday).
 - **Chỉ số AQI 412 (Hazardous):** Theo thang EPA Mỹ, AQI > 301 thuộc mức Nguy hại (Hazardous) — dùng hợp lý cho bối cảnh ô nhiễm sau trận chiến mở sang Tập 3.
+
+
+---
+
+## 3. BẢN MỞ RỘNG CHIỀU SÂU v2 — 22 CẢNH (~12:30, 120 CÂU THOẠI `L01–L120`, 12 BIỂU ĐỒ PHẤN TRẮNG)
+
+> Nâng cấp từ bản v1 (05:52, 13 cảnh) lên bản **v2 dài ≥ 12 phút (22 cảnh, ~12:35)** bằng cách bổ sung **9 cảnh chiều sâu tâm lý, giải mã khoa học, lộ nguyên hình Alien thật (`alienTrueForm`) và không chiến đĩa bay (`warship` / `drone` mẫu Codex)** xen đúng mạch truyện:
+
+| Vị trí chèn | Cảnh mới | Thời lượng | Chiều sâu / Hiệu ứng mới |
+|---|---|---:|---|
+| Sau `s02` | `s02b-bua-sang-mom.js` | ~42 s | **Gia đình & Mỏ neo cảm xúc:** Mom đi ca đêm Westbrook ER về mệt rã rời, trao Kai bữa sáng, nhắc chiếc đồng hồ `11:59` & 14 bệnh nhân máy thở. June dán hợp đồng bánh kếp lên tủ lạnh. (L56–L62) |
+| Sau `s03` | `s03b-ran-nut-niem-tin.js` | ~46 s | **Hoang tưởng vs. Niềm tin:** Sau vụ suýt đánh thầy Okafor, Max hỏi "Làm sao biết tao là người thật?". Kai miễn cưỡng quét Bio-Scanner qua Max & Cleo. **`CHALK #9` (TRUST COLLAPSE)** — Cleo nhắc nếu tự nghi ngờ bạn thân thì địch thắng mà không cần bắn 1 phát. (L63–L70) |
+| Sau `s04` | `s04b-giai-ma-hive-link.js` | ~48 s | **Khoa học cài cắm cao trào:** TS. Reyes & Cleo phân tích mảnh lõi tím từ hầm ga trong đài thiên văn. **`CHALK #10` (HIVE-LINK NETWORK)** — phát hiện 12 đĩa bay nối chung 1 dây thần kinh trung tâm từ ăng-ten Tàu Mẹ! (L71–L77) |
+| Sau `s05` | `s05b-lo-nguyen-hinh.js` | ~44 s | **Lộ nguyên hình Alien thật (`alienTrueForm`):** Sau khi sóng 72 Hz làm vỡ vỏ quang học ở siêu thị, tên thu ngân chạy vào ngõ/hành lang sau siêu thị và **hiện nguyên hình Alien Scout thật** (đầu thuôn, mắt ngang xanh, giáp sinh học gân sáng), phát tín hiệu lên quỹ đạo rồi biến mất! (L78–L83) |
+| Sau `s06` | `s06b-loi-thu-nhan.js` | ~42 s | **Khoảnh khắc lắng sâu (Bếp nhà Kai):** Sau khi hất văng kẻ giao hàng giả dạng, June ôm chặt Kai hỏi có đau không; Kai thú nhận nỗi dằn vặt vì đã ký Hợp đồng Tập 1 kéo chiến tranh về tận nhà. Cleo an ủi: *"Mày chỉ từ chối để cả thế giới chết."* (L84–L90) |
+| Sau `s07` | `s07b-ban-do-12-tau.js` | ~48 s | **Toàn cảnh chiến thuật:** Đài thiên văn — 12 chấm đĩa bay khóa tọa độ trên bản đồ Westbrook. **`CHALK #11` (ORBITAL TRIANGULATION · 3:00 COUNTDOWN)** — Reyes cảnh báo EMP toàn thành phố sẽ làm bệnh viện Westbrook ER cạn pin dự phòng chỉ trong 4 phút! (L91–L97) |
+| Sau `s08` | `s08b-cuoc-chay-thap.js` | ~46 s | **Màn chuộc lỗi của Tanner:** Trên đường/mái tháp 50.000W, bầy **Recon Drone** mới truy đuổi Cleo & Max; Tanner liều mình chắn trước, đập bay 1 drone để bảo vệ bộ phát 72 Hz của Max! (L98–L104) |
+| Sau `s11` | `s11b-pha-vong-phong-thu.js` | ~46 s | **Không chiến vòng 2:** Kai bay lách giữa 3 đĩa bay hộ tống mẫu mới (`warship` đa tầng), né loạt tia plasma, **`CHALK #12` (45° VECTOR MIRROR SHIELD)** giải thích phản xạ năng lượng góc tới = góc phản xạ, rồi lao thẳng lên đỉnh ăng-ten Tàu Mẹ! (L105–L111) |
+| Sau `s12` | `s13a-er-sang-hom-sau.js` | ~42 s | **Chứng nhân ở bệnh viện:** Sáng hôm sau trong phòng ER, Mom thở phào nhìn màn hình 14 bệnh nhân vẫn xanh 100%, nhưng khi bà mở rèm nhìn ra ngoài, bầu trời đã biến thành màu xám vàng độc hại của khói xả 12 chiến hạm — nối mượt sang `s13-san-truoc-smog.js` (`AQI 412 · PART 3`). (L112–L120) |

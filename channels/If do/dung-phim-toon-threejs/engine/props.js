@@ -395,52 +395,5 @@ export function asteroid(S, { r = 16, seed = 1, hot = 1 } = {}) {
   };
 }
 
-// TÀU CHIẾN NGOÀI HÀNH TINH HÌNH VÒNG CUNG (Tập 2 — 12 chiến hạm & Tàu Mẹ)
-export function warship(S, { scale = 1, mother = false } = {}) {
-  const { THREE, toon, mesh } = S, g = new THREE.Group();
-  const hullM = toon(mother ? 0x1e2230 : 0x2a3040);
-  const trimM = toon(0x4c5870);
-  const coreM = new THREE.MeshBasicMaterial({ color: mother ? 0xc050ff : 0x60d8ff, fog: false });
-  // thân vòng cung chính + cánh cắt góc cạnh
-  const arc = mesh(new THREE.TorusGeometry(6.5, 1.35, 12, 32, Math.PI * 1.45), hullM, 0.04);
-  arc.rotation.x = Math.PI / 2; arc.rotation.z = -Math.PI * 0.22; g.add(arc);
-  const spine = mesh(rb(S, 5.2, 1.6, 8.5, 0.4, 2), hullM, 0.04); spine.position.set(0, 0.3, -1.2); g.add(spine);
-  const bridge = mesh(rb(S, 2.8, 1.2, 4.2, 0.3, 2), trimM, 0.03); bridge.position.set(0, 1.4, -1.6); g.add(bridge);
-  // ăng-ten lõi trung tâm (đích Kai áp tay truyền xung EMP ở s12)
-  const ant = mesh(new THREE.CylinderGeometry(0.18, 0.45, 3.6, 10), trimM, 0.02); ant.position.set(0, 3.4, -1.6); g.add(ant);
-  // lõi năng lượng phát sáng dưới bụng (markFx không viền mực)
-  const core = new THREE.Mesh(new THREE.SphereGeometry(mother ? 2.4 : 1.4, 18, 14), coreM);
-  core.position.set(0, -1.1, 0); markFx(core); g.add(core);
-  const glowS = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(S, mother ? 'rgba(200,90,255,1)' : 'rgba(90,220,255,1)'), color: mother ? 0xb050ff : 0x60e0ff, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false }));
-  glowS.position.set(0, -1.2, 0); glowS.scale.setScalar(mother ? 18 : 10); markFx(glowS); g.add(glowS);
-  g.scale.setScalar(scale);
-  g.traverse(o => { o.userData.noCollide = true; o.userData.label = 'tàu chiến'; });
-  S.scene.add(g);
-  return {
-    g, core, glowS,
-    setPower(p, t = 0) {
-      const k = p * (0.85 + 0.15 * Math.sin(t * 14));
-      core.visible = p > 0.02; glowS.visible = p > 0.02;
-      glowS.material.opacity = k;
-      core.scale.setScalar(0.8 + 0.35 * k);
-    },
-  };
-}
-
-// DRONE TRUY KÍCH NGOÀI HÀNH TINH (Tập 2 — thân đen góc cạnh + mắt quét đỏ)
-export function drone(S, { scale = 1 } = {}) {
-  const { THREE, toon, mesh } = S, g = new THREE.Group();
-  const body = mesh(new THREE.OctahedronGeometry(0.45, 1), toon(0x1c202a), 0.01); body.scale.set(1.3, 0.65, 1.4); g.add(body);
-  [-1, 1].forEach(sd => {
-    const fin = mesh(rb(S, 0.55, 0.08, 0.32, 0.02, 2), toon(0x3a4254), 0.008);
-    fin.position.set(sd * 0.65, 0.04, -0.05); fin.rotation.z = sd * 0.25; g.add(fin);
-  });
-  const eye = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), new THREE.MeshBasicMaterial({ color: 0xff2838, fog: false }));
-  eye.position.set(0, -0.04, 0.55); markFx(eye); g.add(eye);
-  const eg = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(S, 'rgba(255,50,60,1)'), color: 0xff3040, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false }));
-  eg.position.set(0, -0.04, 0.6); eg.scale.setScalar(0.95); markFx(eg); g.add(eg);
-  g.scale.setScalar(scale);
-  g.traverse(o => { o.userData.noCollide = true; o.userData.label = 'drone'; });
-  S.scene.add(g);
-  return { g, eye, eg, setPower(p) { eye.visible = p > 0.05; eg.visible = p > 0.05; eg.material.opacity = p; } };
-}
+// CHIẾN HẠM / ĐĨA BAY, RECON DRONE & ALIEN TRUE FORM — re-export từ engine/alien-assets.js (dựng chi tiết theo bảng nhiều góc độ Codex)
+export { warship, drone, alienTrueForm } from './alien-assets.js';
