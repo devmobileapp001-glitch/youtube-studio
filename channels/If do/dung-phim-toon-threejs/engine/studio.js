@@ -87,6 +87,26 @@ function drawFace(g, S, p) {
     } else {
       const op = Math.max(0, Math.min(1, p.open ?? 1));
       if (op < 0.15) thick([P(s * ex - 0.08, ey), P(s * ex + 0.08, ey)], 0.04 * R);
+      else if (p.cool) {
+        // mắt lạnh lùng: tròng to nhưng mí trên phẳng, nặng, sụp che 1/3 tròng (nửa khép) · đuôi mắt hơi xếch nhọn · 1 đốm sáng nhỏ · mi dưới chỉ 1 nét ngắn ở đuôi
+        const w = 0.125, h = 0.122 * op, hl = (p.lid ?? 0.3) + 0.25 * (p.squint || 0), yc = ey + 0.02;
+        const top = P(0, yc)[1], lidY = top - h * R * (1 - 2 * hl);                  // mí trên phẳng: cao độ cắt
+        const xi = cx - s * w * R, xo = cx + s * w * R;
+        const shape = () => { g.beginPath(); g.moveTo(xi, lidY + 0.012 * R); g.quadraticCurveTo(cx, lidY - 0.012 * R, xo + s * 0.01 * R, lidY - 0.02 * R);
+          g.quadraticCurveTo(cx + s * w * R * 0.9, top + h * R * 0.95, cx, top + h * R); g.quadraticCurveTo(xi - s * 0.01 * R, top + h * R * 0.8, xi, lidY + 0.012 * R); g.closePath(); };
+        g.save(); shape(); g.fillStyle = '#f6f7fb'; g.fill(); g.clip();
+        const ix = cx + lx * 0.04 * R, iy = top + ly * 0.03 * R + 0.01 * R, ir = 0.088 * R;
+        const gr = g.createLinearGradient(ix, iy - ir, ix, iy + ir); gr.addColorStop(0, p.irisDark || '#0b4f66'); gr.addColorStop(0.55, p.iris || '#21c7da'); gr.addColorStop(1, p.irisLight || '#a8fbff');
+        g.fillStyle = gr; g.beginPath(); g.arc(ix, iy, ir, 0, 7); g.fill();
+        g.fillStyle = '#0d1a22'; g.beginPath(); g.ellipse(ix, iy + 0.005 * R, ir * 0.36, ir * 0.5, 0, 0, 7); g.fill();
+        g.fillStyle = 'rgba(0,0,0,0.28)'; g.fillRect(xi - R, lidY - R, 2 * R, R + 0.03 * R);                     // bóng mí đổ xuống tròng
+        g.fillStyle = '#fff'; g.beginPath(); g.ellipse(ix - s * ir * 0.3, lidY + 0.035 * R, ir * 0.17, ir * 0.12, 0, 0, 7); g.fill();
+        g.restore();
+        g.strokeStyle = INK; g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 0.05 * R;        // mí trên dày, đuôi nhọn vuốt ra
+        g.beginPath(); g.moveTo(xi, lidY + 0.012 * R); g.quadraticCurveTo(cx, lidY - 0.012 * R, xo + s * 0.01 * R, lidY - 0.02 * R); g.stroke();
+        g.fillStyle = INK; g.beginPath(); g.moveTo(xo - s * 0.03 * R, lidY - 0.035 * R); g.lineTo(xo + s * 0.055 * R, lidY - 0.045 * R); g.lineTo(xo - s * 0.01 * R, lidY + 0.02 * R); g.fill();
+        g.lineWidth = 0.016 * R; g.beginPath(); g.moveTo(cx + s * w * R * 0.35, top + h * R * 0.98); g.quadraticCurveTo(cx + s * w * R * 0.85, top + h * R * 0.8, xo, top + h * R * 0.35); g.stroke();
+      }
       else if (p.cute) {
         // mắt to tròn kiểu anime cute: lòng trắng bầu dục đứng, tròng lớn chuyển sắc gần kín mắt, đồng tử, 3 đốm sáng, mi trên dày cong + 2 sợi mi vểnh ở đuôi
         const w = 0.118, h = 0.148 * op * (1 - 0.35 * (p.squint || 0)), yc = ey;
@@ -135,7 +155,8 @@ function drawFace(g, S, p) {
       }
     }
     const bh = ey - 0.2 - (p.brow || 0), tl = p.browTilt || 0;
-    if (p.sharp) { const bt = 0.05 + (p.browIn || 0); g.fillStyle = INK; g.beginPath(); g.moveTo(...P(s * (ex - 0.13), bh + 0.02 + bt)); g.quadraticCurveTo(...P(s * ex, bh - 0.045), ...P(s * (ex + 0.15), bh - 0.01 - tl * 0.05)); g.quadraticCurveTo(...P(s * ex, bh - 0.005), ...P(s * (ex - 0.13), bh + 0.045 + bt)); g.fill(); }
+    if (p.cool) { const by = bh + 0.05 + (p.brow ? 0 : 0); g.fillStyle = INK; g.beginPath(); g.moveTo(...P(s * (ex - 0.12), by + 0.025 + (p.browIn || 0))); g.lineTo(...P(s * (ex + 0.15), by - 0.012 - tl * 0.05)); g.lineTo(...P(s * (ex + 0.13), by + 0.012 - tl * 0.05)); g.lineTo(...P(s * (ex - 0.12), by + 0.055 + (p.browIn || 0))); g.fill(); }
+    else if (p.sharp) { const bt = 0.05 + (p.browIn || 0); g.fillStyle = INK; g.beginPath(); g.moveTo(...P(s * (ex - 0.13), bh + 0.02 + bt)); g.quadraticCurveTo(...P(s * ex, bh - 0.045), ...P(s * (ex + 0.15), bh - 0.01 - tl * 0.05)); g.quadraticCurveTo(...P(s * ex, bh - 0.005), ...P(s * (ex - 0.13), bh + 0.045 + bt)); g.fill(); }
     else thick([P(s * (ex - 0.09), bh + s * tl * 0.06), P(s * (ex + 0.09), bh - s * tl * 0.06)], 0.04 * R);
   }
   const my = 0.34, mo = p.mouthOpen || 0, oo = p.mouthO || 0, sm = p.smile ?? 0.4;

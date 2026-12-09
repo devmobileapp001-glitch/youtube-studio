@@ -8,7 +8,7 @@ import { frameOf, at, cameraTrack } from '/youtube-studio/channels/If do/dung-ph
 export const KAI = {
   shirt: 0x2b3040, cuff: 0x22c3d2, pants: 0x1c2130, sock: 0x22c3d2, shoe: 0xf2f2f5,
   hair: 0xe9efff, hairGlow: 0.32, style: 'anime2mai', tail: { len: 1.25, tie: 0x22c3d2 }, headK: 0.9, face: true, scarf: 0xd8342f, zipper: 0x9aa3b5,
-  faceStyle: { cute: true, iris: '#22c7da', irisDark: '#0b4f66', irisLight: '#b8fdff', blush: false },
+  faceStyle: { cool: true, iris: '#22c7da', irisDark: '#0b4f66', irisLight: '#b8fdff', blush: false },
 };
 
 export default {
@@ -62,7 +62,7 @@ export default {
     // ---- mặt ----
     const eyeOpen = t > 10.4 && t < 11.0 ? ss(10.4, 11.0, t) : blink(t, [2.6, 5.6, 9.2, 15.2]);
     const smirk = ss(13.0, 13.4, t) * (1 - ss(16.0, 16.4, t));
-    kai.setFace({ open: eyeOpen, smile: 0.25 + 0.6 * smirk, browTilt: hero * 0.6, look: t < 6 ? [0.2, 0] : t > 14 ? [0, 0] : [-0.1, 0.05], squint: 0.15 * hero });
+    kai.setFace({ open: eyeOpen, smile: 0.05 + 0.55 * smirk, browTilt: hero * 0.6, look: t < 6 ? [0.2, 0] : t > 14 ? [0, 0] : [-0.1, 0.05], squint: 0.15 * hero });
     kai.head.rotation.y = 0.15 * Math.sin(t * 0.5) * (1 - hero);
     kai.head.rotation.x = -0.06 * hero;
     // ---- máy quay (16:9) ----

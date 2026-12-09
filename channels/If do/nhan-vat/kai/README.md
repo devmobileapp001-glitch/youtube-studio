@@ -45,3 +45,8 @@ Không mượn thiết kế nhân vật anime có sẵn (không bịt mắt, kh�
 - Mắt cute: bầu dục đứng, tròng xanh ngọc lớn chuyển sắc, 3 đốm sáng, mi trên dày + 2 sợi mi vểnh (`faceStyle.cute`)
 - Phông xa vẽ bằng Codex: `bo-canh/lang-hoang-hon.png` (đồi, làng xa, cầu đá, cối xay gió, trời hoàng hôn) bọc 360° quanh cảnh
 - Video: `kai-gioi-thieu-v5.mp4`
+
+## Bản 6: mắt lạnh lùng (09/12/2026)
+- Người dùng chê mắt cute (bản 5) quá nữ tính → đổi sang `faceStyle.cool`: tròng to xanh ngọc nhưng mí trên phẳng, nặng, sụp che khoảng 1/3 tròng, có bóng mí đổ xuống; đuôi mắt nhọn hơi xếch; 1 đốm sáng nhỏ; mày thẳng, thấp, sát mắt; miệng gần như thẳng (chỉ nhếch khi `smirk`)
+- Tham số: `lid` (0–0,5, mặc định 0,3) độ sụp mí; `squint`, `browIn`
+- Video: `kai-gioi-thieu-v6.mp4`

@@ -1373,3 +1373,4 @@ Mỗi file dữ liệu mới được thêm 1 dòng ở đây. Tìm ở đây tr
 - 2026-12-09 · `channels/If do/nhan-vat/kai/bo-canh/lang-hoang-hon.png` — phông xa làng hoàng hôn 21:9 tạo bằng Codex (dùng với `world.backdrop()`)
 - 2026-12-09 · `channels/If do/nhan-vat/kai/kai-gioi-thieu-v5.mp4` — KAI bản 5: mắt to tròn cute, phông Codex
 - 2026-12-09 · `channels/If do/dung-phim-toon-threejs/tools/codex-anh.sh` — công cụ tạo ảnh bối cảnh bằng Codex (backdrop/concept/texture), hướng dẫn ở SKILL.md bước 2b
+- 2026-12-09 · `channels/If do/nhan-vat/kai/kai-gioi-thieu-v6.mp4` — KAI bản 6: mắt lạnh lùng nửa khép (faceStyle.cool)

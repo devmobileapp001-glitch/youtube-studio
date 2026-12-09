@@ -130,3 +130,4 @@ cameraTrack(S, t, [                                   // mỗi phần tử = 1 s
 - `await paintTex(S, url, [rx, ry])`: texture từ ảnh (sRGB, lặp)
 - `setup` có thể `async`
 - Render: `JOBS=n` số luồng (mặc định 2), `PROF=1` in thời gian vẽ/chụp mỗi khung
+- `faceStyle: { cool: true, lid: 0.3 }`: mắt lạnh lùng nửa khép (mí trên phẳng che 1/3 tròng, mày thẳng sát mắt) — kiểu mắt chốt cho KAI 09/12/2026
