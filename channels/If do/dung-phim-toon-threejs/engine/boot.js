@@ -1,9 +1,10 @@
 // boot.js — nạp file phim (?film=/đường/dẫn/phim.js), dựng S, gắn window.renderFrame / __check / __stats
 import * as THREE from 'three';
 import { createStudio } from './studio.js';
+import { banDo } from './layout.js';
 const q = new URLSearchParams(location.search);
 const film = (await import(q.get('film'))).default;
-const S = createStudio(film.studio || {});
+const S = createStudio({ ...(film.studio || {}), ...(q.get('ss') ? { ss: Number(q.get('ss')) } : {}) });   // SS=2 node render.mjs … : ghi đè siêu lấy mẫu (09/12: ss 3→2 nhanh ~1,6×, mắt thường không thấy khác)
 const wrapEl = document.getElementById('wrap'); wrapEl.style.width = S.W + 'px'; wrapEl.style.height = S.H + 'px';
 S.film = film;
 const subEl = document.getElementById('sub');
@@ -15,6 +16,7 @@ function step(frame) {
   const t = frame / fps;
   film.frame(S, t, st);
   S.people.forEach(p => { if (p.root.visible === false) return; p.tick?.(t, p.wind ?? 1); p.update(); });
+  if (S.post?.length) { S.scene.updateMatrixWorld(true); S.post.forEach(f => f(t)); S.post = []; }   // việc cần tay/chân ĐÃ giải IK (holdPhone, đồ cầm tay)
   const s = (film.subs || []).find(([a, b]) => t >= a && t < b);
   subEl.textContent = s ? s[2] : '';
   S.scene.updateMatrixWorld(true);
@@ -56,6 +58,9 @@ function samples(p) {
   p.legs.forEach((g, i) => { const e = g.foot.getWorldPosition(new THREE.Vector3()); out.push([`chân${i}`, e, true]);
     out.push([`gối${i}`, p.body.localToWorld(g.K.clone())]); });
   p.arms.forEach((a, i) => out.push([`tay${i}`, new THREE.Vector3(0, -0.07 * P.hand, 0).applyMatrix4(a.hand.root.matrixWorld)]));
+  // 09/12 (luật 17): dò cả khuỷu, cẳng tay, ống chân — không chỉ bàn tay/gối, để tay chân không cắt vào bàn ghế, tường, xe
+  p.arms.forEach((a, i) => { if (!a.K || !a.E) return; out.push([`khuỷu${i}`, p.body.localToWorld(a.K.clone())], [`cẳng tay${i}`, p.body.localToWorld(a.K.clone().lerp(a.E, 0.5))]); });
+  p.legs.forEach((g, i) => { if (!g.K || !g.E) return; out.push([`ống chân${i}`, p.body.localToWorld(g.K.clone().lerp(g.E, 0.5))]); });
   return out;
 }
 
@@ -102,7 +107,7 @@ window.__check = (frame) => {
       const hit = ray.intersectObjects(S.scene.children, true).find(h => h.object.isMesh && h.object.visible && !h.object.userData.ground
         && h.object.material.side !== THREE.BackSide && !h.object.material.transparent && personOf(h.object) !== p.root.userData.person);
       if (hit && hit.distance < d - P.HR * sc * 1.05) { const op = personOf(hit.object);
-        add(op ? 'loi' : 'canh', `P${pi} mặt bị ${op ? 'P' + S.people.findIndex(x => x.root.userData.person === op) : nameOf(hit.object)} che`); }
+        add(op && !p.opts.extra ? 'loi' : 'canh', `P${pi} mặt bị ${op ? 'P' + S.people.findIndex(x => x.root.userData.person === op) : nameOf(hit.object)} che`); }
     }
     // 4b) mặt quay đi: nhân vật chính trong cỡ trung/cận mà mặt hướng ra xa máy (> 100°) → thấy gáy thay vì mặt
     if (major && onScreen && Math.abs(hA.y - hB.y) / 2 > 0.12) {
@@ -143,6 +148,21 @@ window.__check = (frame) => {
     if (a.z < 1 && Math.abs(b.x) < 1 && Math.abs(b.y) < 1.1) { const h = Math.abs(a.y - b.y) / 2; if (h > headFrac) { headFrac = h; camRel = (cam.position.y - top.y) / p.root.scale.x; } } });
   return { t, issues: out, cam: { p: cam.position.toArray(), d: dir.toArray(), fov: cam.fov, headFrac, camRel } };
 };
+// BẢN ĐỒ BỐI CẢNH (luật 17): bảng toạ độ vật + sơ đồ nhìn từ trên (PNG) + vị trí người lúc t
+window.__bando = (fr = 0) => { step(fr); const M = banDo(S), bang = M.bang();
+  const ppl = S.people.map((p, i) => { const w = p.root.getWorldPosition(new THREE.Vector3()); return { i, main: !!p.opts?.main, x: +w.x.toFixed(2), z: +w.z.toFixed(2), rot: +p.root.rotation.y.toFixed(2) }; });
+  const xs = [...bang.flatMap(g => g.x), ...ppl.map(p => p.x)].map(v => Math.max(-30, Math.min(30, v))), zs = [...bang.flatMap(g => g.z), ...ppl.map(p => p.z)].map(v => Math.max(-30, Math.min(30, v)));
+  const x0 = Math.min(...xs) - 1, x1 = Math.max(...xs) + 1, z0 = Math.min(...zs) - 1, z1 = Math.max(...zs) + 1, k = Math.min(1600 / (x1 - x0), 1600 / (z1 - z0));
+  const cv = document.createElement('canvas'); cv.width = Math.ceil((x1 - x0) * k) + 40; cv.height = Math.ceil((z1 - z0) * k) + 40; const g = cv.getContext('2d');
+  const X = x => 20 + (x - x0) * k, Z = z => 20 + (z - z0) * k;
+  g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.font = '11px sans-serif';
+  for (let x = Math.ceil(x0); x <= x1; x++) { g.strokeStyle = x % 5 ? '#eee' : '#bbb'; g.beginPath(); g.moveTo(X(x), 0); g.lineTo(X(x), cv.height); g.stroke(); if (!(x % 5)) { g.fillStyle = '#888'; g.fillText('x' + x, X(x) + 2, 12); } }
+  for (let z = Math.ceil(z0); z <= z1; z++) { g.strokeStyle = z % 5 ? '#eee' : '#bbb'; g.beginPath(); g.moveTo(0, Z(z)); g.lineTo(cv.width, Z(z)); g.stroke(); if (!(z % 5)) { g.fillStyle = '#888'; g.fillText('z' + z, 2, Z(z) - 2); } }
+  M.items.forEach(it => { g.fillStyle = it.walk ? 'rgba(80,170,90,.25)' : `rgba(60,70,90,${Math.min(0.5, 0.12 + it.box.max.y * 0.05)})`; g.fillRect(X(it.box.min.x), Z(it.box.min.z), (it.box.max.x - it.box.min.x) * k, (it.box.max.z - it.box.min.z) * k); });
+  bang.forEach(b => { g.strokeStyle = b.walk ? '#3a8a4a' : '#334'; g.strokeRect(X(b.x[0]), Z(b.z[0]), (b.x[1] - b.x[0]) * k, (b.z[1] - b.z[0]) * k); g.fillStyle = '#123'; g.fillText(`${b.name} h${b.y[1]}`, X(b.x[0]) + 2, Z(b.z[0]) + 11); });
+  ppl.forEach(p => { g.fillStyle = p.main ? '#e03a2a' : '#e8a030'; g.beginPath(); g.arc(X(p.x), Z(p.z), Math.max(4, 0.2 * k), 0, 7); g.fill();
+    g.strokeStyle = '#000'; g.beginPath(); g.moveTo(X(p.x), Z(p.z)); g.lineTo(X(p.x + Math.sin(p.rot) * 0.6), Z(p.z + Math.cos(p.rot) * 0.6)); g.stroke(); g.fillStyle = '#000'; g.fillText('P' + p.i, X(p.x) + 6, Z(p.z) - 6); });
+  return { bang, ppl, png: cv.toDataURL('image/png') }; };
 window.__meta = { W: S.W, H: S.H, duration: film.duration || 5, fps, title: film.title || '', single: !!film.single, people: S.people.length, important: S.important.map(i => i.name) };
 window.renderFrame(0);
 window.__ready = true;

@@ -131,3 +131,72 @@ cameraTrack(S, t, [                                   // mỗi phần tử = 1 s
 - `setup` có thể `async`
 - Render: `JOBS=n` số luồng (mặc định 2), `PROF=1` in thời gian vẽ/chụp mỗi khung
 - `faceStyle: { cool: true, lid: 0.3 }`: mắt lạnh lùng nửa khép (mí trên phẳng che 1/3 tròng, mày thẳng sát mắt) — kiểu mắt chốt cho KAI 09/12/2026
+
+## Bổ sung 09/12/2026: quần chúng
+- `S.person({ extra: true })`: quần chúng (học sinh đi ngang, người qua đường). Mặt bị người khác che chỉ là cảnh báo (nhân vật chính bị che vẫn là lỗi). Va chạm/xuyên vật vẫn kiểm như thường.
+- Phông Codex (`backdrop`) có lớp ID riêng (2): kiểm duyệt tính là bối cảnh vẽ chi tiết; shot nhìn trời/toàn cảnh xa có phông > 30% khung không bị báo "bối cảnh trống/quá đơn giản".
+- `backdrop(S, url, { fadeTop: 0.15, rot: Math.PI / 2 })`: `fadeTop` hoà mép trên ảnh vào màu trời và tự đặt `scene.background` (hết vạch mép phông khi máy ngửa lên). Với `copies: 2`, chỗ nối gương nằm ở u = 0 và 0,5; `rot: π/2` đưa 2 chỗ nối sang ±x, tâm ảnh ra −z (hướng máy hay nhìn). Đặt mặt đất tròn bán kính ≈ radius − 0,5 ở cao độ `eyeY` để đất nối liền chân phông (không lộ dải trống)
+
+## Bổ sung 09/12/2026: engine/walk.js + engine/fx.js (dùng chung, đừng viết lại)
+```js
+import { walkStep, backpack } from '/youtube-studio/channels/If do/dung-phim-toon-threejs/engine/walk.js';
+import { meteor, beam, shield, particles, overlay, hudStyle, subsFrom, glowTex } from '/youtube-studio/channels/If do/dung-phim-toon-threejs/engine/fx.js';
+```
+- `walkStep(S, p, t, { x0, z0, ang, speed = 0.95, t0, t1, L, D = 1.1, arms = true, face = true })` → `{ dist, walkW, ph, headBob }`.
+  - Đi liên tục khi không có `t1`; dừng mượt ở `t1` sau quãng `L`.
+  - `face: false` khi cảnh tự xoay người sau lúc dừng.
+  - Đặt đầu xong thì cộng `headBob[0]` vào `head.rotation.x` và `headBob[1]` vào `.z`.
+- `backpack(S, p, màu, màu quai)`: cặp sách gắn lưng.
+- `meteor(S, { r, sparks })` rồi `.set(pos, dir, len, màu, a, size, t)`: đầu sáng đi trước theo `dir`.
+- `beam(S)` rồi `.set(from, to, a, t, tâm, tHit)`.
+- `shield(S)` rồi `.set(pos, normal, a, t)`.
+- `particles(S, n, { color, size })` rồi `.set(i => [x, y, z, sáng])`.
+- `overlay(html, css)`: lớp DOM được chụp cùng khung (ETA, thẻ hợp đồng, tiêu đề).
+- `subsFrom([[t0, dur, câu], ...])`: phụ đề 2–3 chữ/nhịp từ câu VO.
+
+## Bổ sung 09/12/2026 chiều: bối cảnh dùng chung + ngồi ghế
+- `sitPose(S, p, seatY, { lean, knee, spread, u, bob })` (engine/walk.js): gọi MỖI KHUNG sau mọi lệnh đặt `body.position.y`. Mông đặt đúng mặt ghế, chân IK chạm sàn. Ghế cho nhân vật v8 thấp (mặt ghế 0,36 m, bàn 0,8 m) vì chân ngắn.
+- Tay đặt lên bàn khi ngồi: y khung thân = `deskY / scale − body.position.y + 0,06`, z ≥ 0,42 (mép bàn cách tâm ghế 0,33).
+- `lopHoc(S, { view, board })` (sets/lop-hoc.js): lớp 10 × 9 m, bảng đen, giếng trời kính (`R.skylight.crack(u)`), `R.seats[hàng][cột]` 3 × 4.
+- `baiPheLieu(S, { backdrop })` (sets/bai-phe-lieu.js): bãi phế liệu, vùng diễn trống bán kính 4 m, `R.crashPile`.
+- `phoNha(S, { backdrop, sunset })` (sets/pho-nha.js): phố ngoại ô Mỹ, nhà Kai có hiên + gara mái bằng đứng được; gán `film.groundAt = (x, z) => R.groundAt(x, z)`.
+- Sau khi `walkStep` kết thúc mà còn đổi `body.position.y` (nhún, gồng): đặt `legs[i].ctl.foot = null`, nếu không chân lún đất.
+- Hạt cộng sáng (`particles`) chìm mất trên nền trời sáng (hoàng hôn, ban ngày) → pháo hoa/tia lửa dùng `InstancedMesh` khối màu đặc `MeshBasicMaterial` (xem s07-pho-nha.js).
+- `S.mesh()` trả về Group: đổi vật liệu qua `obj.userData.body.material`.
+
+## Bổ sung 09/12/2026 tối: va chạm bùng nổ, bánh xe lăn, render nhanh
+- `impactBurst(S, { scale, sparks, debris, smoke, floor, life })` (fx.js): lõi lóe + 2 vòng sóng xung kích + tia lửa vệt khối đặc + mảnh vỡ + khói + đèn chớp. Mỗi khung gọi `b.set(pos, normal, t, t0, power)`. Va chạm nhiều lần liên tiếp thì dùng 4 bộ luân phiên (xem s07 `booms`). Mọi va chạm vào khiên phải dùng hàm này, không chỉ lóe sáng nhẹ (người dùng đòi "bung bùng nổ hơn").
+- Bánh xe (props.js): trục quay theo z cục bộ (thân xe dài theo x). Xe chạy thì gọi `rollWheels(xe, quãngĐườngĐãĐi)` mỗi khung, nếu không bánh đứng im trong khi xe trượt.
+- Tốc độ render: nút cổ chai là GPU (siêu lấy mẫu + shader viền ~88 ms/khung ở SS 2); khâu chụp CDP chỉ ~8 ms phụ trội (đo lại 09/12, 1 luồng). `SS=2 node render.mjs … video` nhanh ~1,6× so với ss 3 (SSIM 0,98, viền giữ nguyên) → mặc định dùng SS=2 cho bản cuối, `SS=1` cho bản nháp xem nhanh (~2,4×). Tăng JOBS > 2 không nhanh hơn. JPEG (mặc định mới `CAP=jpeg`) chỉ nhanh hơn PNG ~10%.
+
+## Bản đồ bối cảnh (luật 17, 09/12/2026)
+- `import { banDo } from '…/engine/layout.js'`; trong `setup()` sau khi dựng bối cảnh: `const M = banDo(S, { ignore: ['tên vật bỏ qua'] })`. Vật động (xe chạy, đồ bay) gắn `userData.dynamic = true` để không vào bản đồ.
+- `M.trong(x, z, r=0.35)` · `M.vuong(x, z, r)` (tên vật vướng) · `M.choTrong(x, z, r)` → [x, z] · `M.matTren(x, z)` → y mặt trên · `M.dayRa(Vector3, pad)` → điểm đã đẩy ra khỏi vật · `M.vatGan(x, z, R)` · `M.bang()`.
+- `node render.mjs <phim.js> bando [giây]` → `<phim>.bando.md|png|json`. Bản đồ dùng chung: `engine/sets/ban-do/`.
+- Ví dụ đã kiểm (lop-hoc): (1; −1,5) vướng "bàn học" → `choTrong` = (1; −2,2); `matTren` = 0,75; đích tay (1; 0,7; −1,5) → `dayRa` = (1; 0,79; −1,5).
+
+## Render nhanh: sửa đoạn (A) + nháp (D) — 09/12/2026
+- `NHAP=1 node render.mjs phim.js video x-nhap.mp4` : 960×540, 15 fps, SS 1, x264 veryfast → ~4,7× nhanh hơn (s04: 30 s so với 142 s).
+- `node render.mjs phim.js sua video.mp4 t0 t1` : render lại [keyframe ≤ t0, keyframe ≥ t1), tách bản gốc bằng segment muxer tại 2 keyframe, nối đầu cũ + đoạn mới + đuôi cũ (-c copy), kiểm số khung = bản gốc rồi mới thay (bản cũ → `.truoc-sua.mp4`). Phải cùng SS/NHAP với bản gốc (đọc `<video>.render.json`).
+- Video render từ 09/12 có keyframe mỗi 1 s (`-g fps`) → đoạn sửa chỉ rộng hơn chỗ sửa tối đa ~1 s mỗi bên. Bản cũ hơn chỉ có keyframe ở chỗ cắt cảnh.
+- Không dùng concat `inpoint/outpoint` để cắt video đã nén (lệch 2 khung do B-frame); `-skip_frame nokey` liệt kê cả I-frame không phải IDR → dùng cờ `K` của packet.
+
+## Shader viền tối ưu (09/12/2026 tối)
+- Đo 1 luồng s07 (SS 2): vẽ cảnh + chụp ~36 ms, lượt ID ~1 ms, **shader viền ~55 ms** (cũ: mỗi điểm ảnh ~73 lần đọc chỉ để biết vùng phẳng).
+- outline.js: `rtEdge` (ID khác ở 4 lân cận, hoặc đạo hàm bậc 2 của 1/độ sâu > 0,0006 — mặt phẳng nghiêng = 0) → `rtTile` (max ô 4×4) → `rtTileD` (nới ceil(R/4) ô, R = bán kính nét lớn nhất) → shader viền thoát sớm ở ô không gần mép.
+- Kết quả: 94→61 (s07), 94→65 (s05), 106→67 ms/khung (s04); cả cảnh s04 142→94 s. So với cách cũ: lệch >40/255 ở ~4–12 điểm ảnh/khung (cũ-với-cũ do nén: ~1,4).
+- Biến đo: `PM=old` (cách cũ), `PM=tiles` (tô đỏ ô chạy shader đầy đủ), `PM=noink`, `PM=colonly`. Vòm/khối cong lớn che màn hình làm nhiều ô đỏ → cảnh đó lợi ít hơn.
+
+## impactBurst v2 + lớp hiệu ứng không viền (09/12/2026 tối)
+- `impactBurst(S, { scale, sparks, debris, smoke, floor, sparkCol, debrisCol, smokeCol, life, fire=14, puffs, dust, embers=24, star=true, dustCol })` → `{ group, set(pos, normal, t, t0, power) }`. `floor: null` = trên không (không bụi, mảnh không nảy). Ví dụ bãi phế liệu: `{ scale:1.5, sparks:90, debris:30, smoke:10, debrisCol:0x6a4a34, smokeCol:0x5e5048, dustCol:0xc9a77c }`.
+- `markFx(obj)` (fx.js): đánh dấu vật hiệu ứng tự tạo. outline.js: vật `userData.fx` (hoặc cha có) bị ẩn khỏi lượt cảnh + ID, sau lượt viền thì chép rtOut → rtColor (giữ độ sâu) và vẽ riêng hiệu ứng, thu nhỏ từ rtColor. Không dùng chung depthTexture giữa rtColor và rtOut (shader viền đọc tDepth → vòng phản hồi, cảnh ra đen).
+
+## Biểu cảm thêm (09/12 tối, cho s08–s16)
+- `setFace({ grit: 0..1 })` nghiến răng (gồng/đau) · `tears: 0..1` (≥0,35 chảy thành dòng) · `sweat: 0..1` (+ `sweatY` cho giọt trượt) · miệng mếu = `smile` âm (vd −0,6).
+- `phoNha(S, { mode })`: 'sunset' | 'day' | 'morning' | 'night' | 'blackout' | 'orange'; trả `R.bd` (mesh phông) để đổi `R.bd.material.color` theo thời gian.
+
+## Nâng cấp cầm điện thoại, thiên thạch thực tế & bối cảnh bếp (09/12/2026)
+- `POSES.phone` (`engine/limbs.js`): tư thế 4 ngón quặp ôm lưng điện thoại, ngón cái áp cạnh viền.
+- `phone(S, { caseCol, screen, rec })` + `holdPhone(S, person, ph, { arm, up, show })` (`engine/props.js`): điện thoại bo góc viền kim loại + cụm 3 ống kính + giao diện màn hình; gắn chặt theo ma trận world của `hand.root` (lòng bàn tay) sau IK (`S.post`), đúng chiều cho cả tay phải (`arm=0`) và tay trái (`arm=1`).
+- `asteroid(S, { r, seed, hot })` (`engine/props.js`) → `{ g, rock, shock, setHot(dir, intensity, t) }`: thiên thạch lưới cầu liên tục `96×64` chạm khắc 30 hố va chạm lõm có gờ sáng + vân đá bazan-regolith `1024×512` + `bumpMap` + khe dung nham mảnh + quầng nhiệt đẩy lùi sau đuôi (không che mờ mặt đá).
+- `bepNha(S)` (`engine/sets/bep-nha.js`): bếp nhà Kai mất điện có nến nhấp nháy (`R.flicker(t)`), cửa sổ đêm và đĩa bánh mì (`R.toast`).

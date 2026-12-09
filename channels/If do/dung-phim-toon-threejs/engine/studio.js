@@ -170,7 +170,19 @@ function drawFace(g, S, p) {
     g.save(); g.clip(); g.fillStyle = '#e26e78'; const [x, y] = P(0, my + 0.07 + 0.08 * mo);
     g.beginPath(); g.ellipse(x, y, 0.1 * R, 0.06 * R, 0, 0, 7); g.fill(); g.restore();
     g.strokeStyle = INK; g.lineWidth = 0.03 * R; g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.closePath(); g.stroke();
-  } else thick(arc(0, my, 0.11, 0.07 * sm), 0.038 * R);
+  } else if (p.grit > 0.3) {   // nghiến răng: khe răng trắng chữ nhật bo + vạch răng (gồng, đau, tức)
+    const [x, y] = P(0, my + 0.02), w = 0.13 * R, h = 0.055 * R * (0.7 + 0.5 * p.grit);
+    g.fillStyle = '#fbfbf6'; g.strokeStyle = INK; g.lineWidth = 0.03 * R; g.beginPath(); g.roundRect(x - w, y - h, 2 * w, 2 * h, h * 0.6); g.fill(); g.stroke();
+    g.lineWidth = 0.014 * R; g.beginPath(); g.moveTo(x - w, y); g.lineTo(x + w, y); for (let k = -2; k <= 2; k++) { g.moveTo(x + k * w * 0.38, y - h); g.lineTo(x + k * w * 0.38, y + h); } g.stroke();
+  } else thick(arc(0, my, 0.11, 0.07 * sm), 0.038 * R);   // smile < 0 = miệng mếu/buồn
+  // 09/12: nước mắt (tears 0..1: ngấn → chảy thành dòng), mồ hôi (sweat 0..1: giọt ở thái dương)
+  if (p.tears > 0.05) for (const s of [-1, 1]) { const [x, y] = P(s * ex, ey + 0.1), L = 0.28 * R * Math.min(1, p.tears * 1.3);
+    g.fillStyle = 'rgba(120,200,255,.85)'; g.strokeStyle = 'rgba(40,110,190,.9)'; g.lineWidth = 0.012 * R;
+    g.beginPath(); g.ellipse(x, y, 0.1 * R, 0.025 * R, 0, 0, 7); g.fill();
+    if (p.tears > 0.35) { g.beginPath(); g.moveTo(x - 0.022 * R, y); g.quadraticCurveTo(x - 0.03 * R, y + L * 0.6, x, y + L); g.quadraticCurveTo(x + 0.03 * R, y + L * 0.6, x + 0.022 * R, y); g.closePath(); g.fill(); g.stroke(); } }
+  if (p.sweat > 0.05) { const [x, y] = P(0.62, -0.32 + 0.1 * ((p.sweatY || 0) % 1)), k = 0.06 * R * (0.6 + 0.4 * p.sweat);
+    g.fillStyle = 'rgba(160,220,255,.95)'; g.strokeStyle = INK; g.lineWidth = 0.016 * R;
+    g.beginPath(); g.moveTo(x, y - k * 1.6); g.quadraticCurveTo(x + k, y, x, y + k); g.quadraticCurveTo(x - k, y, x, y - k * 1.6); g.fill(); g.stroke(); }
 }
 
 
@@ -372,7 +384,7 @@ function person(o) {
   else { const cap = mesh(new THREE.SphereGeometry(HR * 1.05, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.5), hm, 0.025);
   cap.position.y = HR * 0.95; cap.rotation.x = -0.78; hairG.add(cap); }
   if (style === 'long') { const b = mesh(new THREE.CylinderGeometry(HR * 1.02, HR * 1.1, HR * 1.5, 28, 1, true, Math.PI * 0.6, Math.PI * 0.8), hm, 0.02);
-    b.position.set(0, HR * 0.38, 0); b.rotation.y = Math.PI; hairG.add(b); b.userData.body.material = toon(hair, { side: THREE.DoubleSide }); }
+    b.position.set(0, HR * 0.38, 0); hairG.add(b);   /* 09/12: bỏ rotation.y = π (cung 0,6π–1,4π vốn đã ở sau gáy; xoay π làm tóc trùm mặt) */ b.userData.body.material = toon(hair, { side: THREE.DoubleSide }); }
   if (style === 'spiky') for (let i = 0; i < 6; i++) { const sp = mesh(new THREE.ConeGeometry(0.09 * hk, 0.26 * hk, 8), hm, 0.018);
     const a = -0.9 + i * 0.36; sp.position.set(Math.sin(a) * 0.2 * hk, HR * 1.93, (-0.08 + Math.cos(a * 2) * 0.05) * hk); sp.rotation.z = -a * 0.6; hairG.add(sp); }
   if (style === 'pigtail') [-1, 1].forEach(s => { const pt = mesh(new THREE.SphereGeometry(0.16 * hk, 16, 12), hm, 0.02);

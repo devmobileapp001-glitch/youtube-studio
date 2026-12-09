@@ -264,9 +264,16 @@ export async function paintTex(S, url, repeat) {
 // Phông nền xa vẽ sẵn: vòng trụ quanh cảnh (không ánh sáng, không sương, không va chạm, không viền mực).
 // arc: góc phủ (rad, 2π = kín vòng cho shot xoay 360); copies: số lần lặp ảnh quanh vòng (lặp gương → không thấy đường nối)
 // horizon: tỉ lệ cao của đường chân trời trong ảnh (0 = đáy); eyeY: đặt chân trời ở độ cao này (≈ tầm mắt máy quay)
-export async function backdrop(S, url, { radius = 55, arc = Math.PI * 2, copies = 3, horizon = 0.4, eyeY = 1.6, rot = 0, tint = 0xffffff } = {}) {
+export async function backdrop(S, url, { radius = 55, arc = Math.PI * 2, copies = 3, horizon = 0.4, eyeY = 1.6, rot = 0, tint = 0xffffff, fadeTop = 0 } = {}) {
   const { THREE, scene } = S;
-  const tex = await paintTex(S, url);
+  let tex = await paintTex(S, url);
+  if (fadeTop > 0) {   // hoà mép trên vào màu trời (lấy trung bình 2% hàng trên cùng) → không lộ vạch giữa phông và nền; đặt luôn scene.background
+    const img = tex.image, c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+    const d = g.getImageData(0, 0, c.width, Math.max(2, Math.round(c.height * 0.02))).data; let r = 0, gg = 0, b = 0, n = d.length / 4;
+    for (let i = 0; i < d.length; i += 4) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; } r = Math.round(r / n); gg = Math.round(gg / n); b = Math.round(b / n);
+    const gr = g.createLinearGradient(0, 0, 0, c.height * fadeTop); gr.addColorStop(0, `rgba(${r},${gg},${b},1)`); gr.addColorStop(1, `rgba(${r},${gg},${b},0)`); g.fillStyle = gr; g.fillRect(0, 0, c.width, c.height * fadeTop);
+    tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; scene.background = new THREE.Color(`rgb(${r},${gg},${b})`);
+  }
   tex.wrapS = THREE.MirroredRepeatWrapping; tex.repeat.set(copies, 1);
   const aspect = tex.image.width / tex.image.height, h = radius * arc / copies / aspect;
   const geo = new THREE.CylinderGeometry(radius, radius, h, 96, 1, true, Math.PI - arc / 2 + rot, arc);
@@ -274,6 +281,6 @@ export async function backdrop(S, url, { radius = 55, arc = Math.PI * 2, copies 
   m.position.y = eyeY - h * (horizon - 0.5);
   m.material.side = THREE.DoubleSide;   // (BackSide bị outline.js ẩn như vỏ viền cũ)
   geo.scale(-1, 1, 1);                  // lật để ảnh không bị ngược khi nhìn từ trong
-  m.userData.noCollide = true; m.userData.ground = true;   // ground: lớp ID = nền → không vẽ viền mực quanh phông
+  m.userData.noCollide = true; m.userData.backdrop = true;   // lớp ID riêng (2): kiểm duyệt tính là bối cảnh vẽ, không phải nền trống
   m.renderOrder = -1; scene.add(m); return m;
 }

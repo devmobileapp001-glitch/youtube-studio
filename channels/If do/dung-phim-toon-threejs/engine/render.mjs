@@ -29,7 +29,9 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(p).pipe(res);
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
-const url = `http://127.0.0.1:${server.address().port}${enc(HERE)}/index.html?film=${encodeURIComponent(enc(film))}${process.env.DBG ? '&dbg=1' : ''}`;
+// SIÊU LẤY MẪU: mặc định 2 (09/12: nhanh ~1,7× so với 3, không thấy khác); NHAP=1 → 1. SS=… để ghi đè.
+const NHAP = !!process.env.NHAP, SSV = Number(process.env.SS || (NHAP ? 1 : 2));
+const url = `http://127.0.0.1:${server.address().port}${enc(HERE)}/index.html?film=${encodeURIComponent(enc(film))}${process.env.DBG ? '&dbg=1' : ''}&ss=${SSV}${process.env.PM ? '&pm=' + process.env.PM : ''}`;
 
 const browser = await chromium.launch({ headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 });
@@ -110,7 +112,16 @@ function printIssues(list) {
   return L.length;
 }
 
-if (mode === 'stills') {
+if (mode === 'bando') {                                                        // BẢN ĐỒ BỐI CẢNH (luật 17): node render.mjs phim.js bando [giây]
+  const t = Number(out || 0), r = await page.evaluate(f => window.__bando(f), Math.round(t * FPS)), base = film.replace(/\.js$/, '');
+  fs.writeFileSync(base + '.bando.png', Buffer.from(r.png.split(',')[1], 'base64'));
+  fs.writeFileSync(base + '.bando.json', JSON.stringify({ t, vat: r.bang, nguoi: r.ppl }, null, 1));
+  const md = [`# Bản đồ bối cảnh · ${path.basename(film)} · t=${t}s`, '', 'Toạ độ thế giới (m). x trái–phải, z sâu (+z về phía máy mặc định), y cao. "đứng lên được" = walkable.', '', `![sơ đồ](${path.basename(base)}.bando.png)`, '',
+    '| Vật | mảnh | x từ → đến | z từ → đến | cao (y) | đứng lên được |', '|---|---|---|---|---|---|',
+    ...r.bang.sort((a, b) => a.z[0] - b.z[0] || a.x[0] - b.x[0]).map(b => `| ${b.name} | ${b.n} | ${b.x[0]} → ${b.x[1]} | ${b.z[0]} → ${b.z[1]} | ${b.y[0]} → ${b.y[1]} | ${b.walk ? 'có' : ''} |`),
+    '', '## Người lúc t', '| P | chính | x | z | hướng (rad) |', '|---|---|---|---|---|', ...r.ppl.map(p => `| P${p.i} | ${p.main ? 'có' : ''} | ${p.x} | ${p.z} | ${p.rot} |`)];
+  fs.writeFileSync(base + '.bando.md', md.join('\n') + '\n'); console.log('ghi', base + '.bando.{md,png,json}', `(${r.bang.length} vật, ${r.ppl.length} người)`);
+} else if (mode === 'stills') {
   fs.mkdirSync(out, { recursive: true });
   for (const t of rest.map(Number)) {
     await page.evaluate(f => window.renderFrame(f), Math.round(t * FPS));
@@ -138,7 +149,8 @@ if (mode === 'stills') {
   scene.forEach(s => {
     if (s.empty > 0.72) sIss.push({ lv: 'loi', msg: `${s.t}s bối cảnh trống: ${Math.round(s.empty * 100)}% khung là trời/đất trơn` });
     else if (s.empty > 0.55) sIss.push({ lv: 'canh', msg: `${s.t}s bối cảnh thưa: ${Math.round(s.empty * 100)}% khung là trời/đất trơn` });
-    if (s.envCount < 4 && s.chars < 0.25) sIss.push({ lv: 'loi', msg: `${s.t}s bối cảnh quá đơn giản: chỉ ${s.envCount} khối bối cảnh thấy được (cần ≥ 8)` });
+    if ((s.painted || 0) > 0.3) {}   // phông Codex chiếm phần lớn khung (shot trời/toàn cảnh xa): đủ chi tiết, bỏ luật đếm khối
+    else if (s.envCount < 4 && s.chars < 0.25) sIss.push({ lv: 'loi', msg: `${s.t}s bối cảnh quá đơn giản: chỉ ${s.envCount} khối bối cảnh thấy được (cần ≥ 8)` });
     else if (s.envCount < 8 && s.chars < 0.25) sIss.push({ lv: 'canh', msg: `${s.t}s ít chi tiết: ${s.envCount} khối bối cảnh (nên ≥ 8: nhà, cây, đạo cụ tiền/trung/hậu cảnh)` });
   });
   const cols = Math.min(6, ts.length), sheet = base + '-duyet.jpg';
@@ -171,7 +183,7 @@ ${a.camera.shots.map((s, i) => `| ${i + 1} | ${s.t0.toFixed(1)}s | ${s.dur.toFix
 ## Bối cảnh (đo trên khung thật)
 | giây | trống (trời/đất) | nhân vật | số khối bối cảnh |
 |---|---|---|---|
-${scene.map(s => `| ${s.t} | ${Math.round(s.empty * 100)}% | ${Math.round(s.chars * 100)}% | ${s.envCount} |`).join('\n')}
+${scene.map(s => `| ${s.t} | ${Math.round(s.empty * 100)}% | ${Math.round(s.chars * 100)}% | ${s.envCount}${s.painted ? ` (+phông ${Math.round(s.painted * 100)}%)` : ''} |`).join('\n')}
 
 ## Duyệt mắt (người/Claude tick sau khi xem ảnh tổng)
 - [ ] Bối cảnh có tiền – trung – hậu cảnh, hợp câu chuyện
@@ -190,16 +202,42 @@ ${scene.map(s => `| ${s.t} | ${Math.round(s.empty * 100)}% | ${Math.round(s.char
     const a = await audit(3); const nL = printIssues([...a.issues, ...a.camera.issues]);
     if (nL) { console.error('\n⛔ Còn LỖI kiểm duyệt → không render. Sửa rồi chạy lại, hoặc FORCE=1 (ghi lý do vào báo cáo).'); await browser.close(); server.close(); process.exit(3); }
   }
-  const dur = Number(rest[0] || meta.duration), n = Math.round(dur * FPS);
-  // RENDER SONG SONG: chia phim thành JOBS đoạn liền nhau, mỗi đoạn 1 trang trình duyệt + 1 ffmpeg riêng → ghép lại không nén lại (-c copy).
+  // ---- KHOẢNG KHUNG CẦN RENDER ----
+  // video <out.mp4> [giây]      : cả phim (hoặc giây đầu)
+  // sua <video.mp4> <t0> <t1>   : (A, 09/12) CHỈ render lại đoạn t0–t1 (nới ra keyframe gần nhất) rồi ghép vào video cũ, không nén lại phần còn lại.
+  // NHAP=1                      : (D, 09/12) bản nháp duyệt nhanh: 960×540, 15 khung/s, SS=1, nén nhanh → ~4–5× nhanh hơn.
+  const STEP = NHAP ? 2 : 1, OFPS = FPS / STEP, SCALE = NHAP ? 1 : 2, totalOut = Math.round(meta.duration * OFPS);
+  const side = f => f.replace(/\.mp4$/i, '') + '.render.json';
+  let O0 = 0, O1 = Math.round(Number(rest[0] || meta.duration) * OFPS), A = 0, Bk = null;
+  if (mode === 'sua') {
+    if (!out || !fs.existsSync(out) || rest.length < 2) { console.error('dùng: render.mjs <phim.js> sua <video.mp4 đã render> <t0> <t1>'); process.exit(2); }
+    const info = fs.existsSync(side(out)) ? JSON.parse(fs.readFileSync(side(out), 'utf8')) : null;
+    if (info && (info.ss !== SSV || !!info.nhap !== NHAP)) { console.error(`⛔ video gốc render với SS=${info.ss}${info.nhap ? ' NHAP=1' : ''} → chạy lại sửa với cùng thông số (SS=${info.ss}${info.nhap ? ' NHAP=1' : ''}).`); process.exit(2); }
+    if (!info) console.log('△ video gốc không có .render.json (render trước 09/12) → giả định SS=' + SSV + '; nếu bản gốc dựng ss 3 thì đoạn sửa mịn khác rất nhẹ.');
+    // keyframe = gói có cờ K (IDR) — chỉ cắt được ở đây khi ghép không nén lại
+    const kf = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v', '-show_entries', 'packet=pts_time,flags', '-of', 'csv=p=0', out]).stdout.toString().trim().split('\n').filter(l => l.includes('K')).map(x => parseFloat(x)).filter(x => !isNaN(x));
+    const t0s = Number(rest[0]), t1s = Number(rest[1]);
+    A = Math.max(0, ...kf.filter(k => k <= t0s + 1e-6)); Bk = kf.find(k => k >= t1s - 1e-6) ?? null;
+    O0 = Math.round(A * OFPS); O1 = Bk === null ? totalOut : Math.round(Bk * OFPS);
+    console.log(`sửa ${t0s}–${t1s} s → render ${A.toFixed(2)}–${(Bk ?? meta.duration).toFixed(2)} s (${O1 - O0}/${totalOut} khung, keyframe gần nhất)`);
+  }
+  const n = O1 - O0;
+  // RENDER SONG SONG: chia đoạn thành JOBS phần liền nhau, mỗi phần 1 trang trình duyệt + 1 ffmpeg riêng → ghép lại không nén lại (-c copy).
   // Phim phải tất định theo t (frame(S, t) không phụ thuộc khung trước) — engine đã đảm bảo (rnd có hạt, tick theo t).
+  // CHỤP KHUNG: jpeg q95 mặc định (png chỉ chậm hơn ~10%). CAP=png để lấy lại bản cũ.
+  // CHỤP KHUNG: jpeg q95 qua CDP (CAP=png để dùng PNG).
+  // 09/12 ĐÃ THỬ hướng B (đọc điểm ảnh WebGL / trang tự nén JPEG + lớp chữ ghép riêng): CHẬM HƠN 3–7× → đã gỡ. Đo 1 luồng: chụp CDP chỉ ~8 ms
+  // phụ trội, còn lại là chờ GPU vẽ xong (~88 ms/khung ở SS 2) → nút cổ chai thật là GPU (siêu lấy mẫu + shader viền), không phải khâu chụp.
+  const CAP = process.env.CAP || 'jpeg';
   const JOBS = Math.max(1, Math.min(Number(process.env.JOBS || 2), Math.ceil(n / 30)));
   const tmp = fs.mkdtempSync(path.join(path.dirname(path.resolve(out)), '.render-'));
-  const encArgs = ['-c:v', 'libx264', '-crf', '13', '-preset', 'slow', '-tune', 'animation', '-pix_fmt', 'yuv420p'];
+  // keyframe mỗi 1 s (-g) → lần "sua" sau chỉ phải render lại đoạn nhỏ quanh chỗ sửa
+  const encArgs = NHAP ? ['-c:v', 'libx264', '-crf', '24', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-g', String(OFPS)]
+    : ['-c:v', 'libx264', '-crf', '13', '-preset', 'slow', '-tune', 'animation', '-pix_fmt', 'yuv420p', '-g', String(FPS)];
   const done = new Array(JOBS).fill(0), prof = { draw: 0, shot: 0 };
-  const progress = () => process.stdout.write(`\r${done.reduce((x, y) => x + y, 0)}/${n} khung · ${JOBS} luồng`);
+  const progress = () => process.stdout.write(`\r${done.reduce((x, y) => x + y, 0)}/${n} khung · ${JOBS} luồng${NHAP ? ' · NHÁP' : ''}`);
   async function worker(j) {
-    const f0 = Math.floor(n * j / JOBS), f1 = Math.floor(n * (j + 1) / JOBS);
+    const f0 = O0 + Math.floor(n * j / JOBS), f1 = O0 + Math.floor(n * (j + 1) / JOBS);
     let pg = page;
     if (j > 0) {
       pg = await browser.newPage({ viewport: { width: meta.W, height: meta.H }, deviceScaleFactor: 2 });
@@ -208,10 +246,10 @@ ${scene.map(s => `| ${s.t} | ${Math.round(s.empty * 100)}% | ${Math.round(s.char
       await pg.waitForFunction(() => window.__ready === true, null, { timeout: 60000 });
     }
     const cdp = await pg.context().newCDPSession(pg), seg = path.join(tmp, `seg${String(j).padStart(2, '0')}.mp4`);
-    const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-vcodec', 'png', '-r', String(FPS), '-i', '-', ...encArgs, seg], { stdio: ['pipe', 'ignore', 'inherit'] });
+    const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-vcodec', CAP === 'png' ? 'png' : 'mjpeg', '-r', String(OFPS), '-i', '-', ...encArgs, seg], { stdio: ['pipe', 'ignore', 'inherit'] });
     for (let f = f0; f < f1; f++) {
-      let q0 = Date.now(); await pg.evaluate(fr => { window.renderFrame(fr); const c = document.querySelector('canvas'); (c.getContext('webgl2') || c.getContext('webgl'))?.finish?.(); }, f); prof.draw += Date.now() - q0;
-      q0 = Date.now(); const buf = Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true, clip: { x: 0, y: 0, width: meta.W, height: meta.H, scale: 2 } })).data, 'base64'); prof.shot += Date.now() - q0;
+      let q0 = Date.now(); await pg.evaluate(fr => { window.renderFrame(fr); const c = document.querySelector('canvas'); (c.getContext('webgl2') || c.getContext('webgl'))?.finish?.(); }, f * STEP); prof.draw += Date.now() - q0;
+      q0 = Date.now(); const buf = Buffer.from((await cdp.send('Page.captureScreenshot', { format: CAP, ...(CAP === 'jpeg' ? { quality: Number(process.env.Q || 95) } : {}), optimizeForSpeed: true, clip: { x: 0, y: 0, width: meta.W, height: meta.H, scale: SCALE } })).data, 'base64'); prof.shot += Date.now() - q0;
       if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
       done[j]++; if (done[j] % 15 === 0) progress();
     }
@@ -221,9 +259,27 @@ ${scene.map(s => `| ${s.t} | ${Math.round(s.empty * 100)}% | ${Math.round(s.char
   }
   const segs = await Promise.all([...Array(JOBS).keys()].map(worker));
   if (process.env.PROF) console.log(`\nđo: vẽ ${(prof.draw / n).toFixed(0)} ms/khung · chụp ${(prof.shot / n).toFixed(0)} ms/khung (cộng dồn các luồng)`);
-  fs.writeFileSync(path.join(tmp, 'list.txt'), segs.map(f => `file '${f.replace(/'/g, "'\\''")}'`).join('\n'));
-  const cat = spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(tmp, 'list.txt'), '-c', 'copy', '-movflags', '+faststart', out], { stdio: 'inherit' });
-  if (cat.status !== 0) { console.error('ghép đoạn lỗi, giữ lại các đoạn trong', tmp); process.exit(1); }
+  const q = f => `file '${f.replace(/'/g, "'\\''")}'`;
+  const concat = (list, dst) => { fs.writeFileSync(path.join(tmp, 'list.txt'), list.join('\n'));
+    const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(tmp, 'list.txt'), '-c', 'copy', '-movflags', '+faststart', dst], { stdio: 'inherit' });
+    if (r.status !== 0) { console.error('ghép đoạn lỗi, giữ lại các đoạn trong', tmp); process.exit(1); } };
+  const frames = f => parseFloat(spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f]).stdout.toString().trim());
+  if (mode === 'sua') {
+    const mid = path.join(tmp, 'moi.mp4'), res = path.join(tmp, 'ket-qua.mp4'), src = path.resolve(out);
+    concat(segs.map(q), mid);
+    // tách bản gốc đúng tại 2 keyframe (segment muxer giữ nguyên gói, không lệch khung như inpoint/outpoint), rồi nối: đầu cũ + đoạn mới + đuôi cũ
+    const cuts = [O0 > 0 ? A : null, Bk].filter(x => x !== null).map(x => (x - 0.5 / FPS).toFixed(4));
+    if (cuts.length) spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', src, '-map', '0:v', '-c', 'copy', '-f', 'segment', '-segment_times', cuts.join(','), '-reset_timestamps', '1', path.join(tmp, 'goc%d.mp4')], { stdio: 'inherit' });
+    const head = O0 > 0 ? [q(path.join(tmp, 'goc0.mp4'))] : [], tail = Bk !== null ? [q(path.join(tmp, `goc${O0 > 0 ? 2 : 1}.mp4`))] : [];
+    concat([...head, q(mid), ...tail], res);
+    const nb = frames(res), nOld = frames(src);
+    if (!(nb > 0) || nb !== nOld) { console.error(`⛔ số khung sau ghép ${nb} ≠ bản gốc ${nOld} → không thay video. Giữ ${tmp}`); await browser.close(); server.close(); process.exitCode = 1; await new Promise(r => setTimeout(r, 200)); process.exit(1); }
+    fs.renameSync(src, src.replace(/\.mp4$/i, '') + '.truoc-sua.mp4'); fs.renameSync(res, src);
+    console.log(`\nđã thay đoạn ${A.toFixed(2)}–${(Bk ?? meta.duration).toFixed(2)} s trong ${path.basename(src)} (bản cũ: .truoc-sua.mp4)`);
+  } else {
+    concat(segs.map(q), out);
+  }
+  if (mode !== 'sua' || !fs.existsSync(side(out))) fs.writeFileSync(side(out), JSON.stringify({ film: path.basename(film), ss: SSV, nhap: NHAP, fps: OFPS, frames: totalOut, date: new Date().toISOString().slice(0, 10) }, null, 1));
   fs.rmSync(tmp, { recursive: true, force: true });
 }
 await browser.close(); server.close();
