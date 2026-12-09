@@ -28,6 +28,11 @@ Mẫu chuẩn: `channels/pantheonif/videos/crush-mafia/thumb/out/thumbnail-cleo-
 4. Hoàn thiện kiểu **2.5D bóng**: viền sáng quanh nhân vật, màu bão hoà, vẫn nổi khi nền tối.
 5. Chữ trên ảnh **bổ sung** cho title, không lặp lại title.
 
+### Bài học CTR 08/12/2026 (2 video ≥1k hiển thị, <50 view)
+- KHÔNG dùng chia đôi 50/50 với hai nhân vật ngang nhau cho chuyện tình cảm, và KHÔNG để nhân vật chính hoảng sợ: đó là kiểu flop của ngách.
+- Dùng **một nhân vật chính to 40–45% khung, mặt tự tin hoặc tỉnh bơ**; bí mật hay sức mạnh hiện **to, rõ** phía sau (limo, đàn em cúi chào…); nhân vật phụ nhỏ và hoảng; chữ 2 từ dễ hiểu (NOT BROKE, JUST ACTING). Mẫu: `transfer-student-likes-you/thumb/out/transfer-notbroke-v3.jpg`, `secret-school-boss-crush/thumb/out/boss-acting-v3.jpg`.
+- Tiêu đề dưới 60 ký tự, nói ra xung đột hoặc bí mật ("Broke Crush Was Secretly Rich"), không chỉ nêu tình huống chung chung.
+
 ### Bố cục đã duyệt
 | Kiểu | Mẫu | Mô tả |
 |---|---|---|
@@ -54,3 +59,17 @@ Mẫu chuẩn: `channels/pantheonif/videos/crush-mafia/thumb/out/thumbnail-cleo-
 - Cleo gợi cảm ở mức **mặc đủ, cổ chữ V nhẹ, không nội y, không góc máy soi cơ thể**. Bo mặc varsity nên trông như học sinh. Hở hơn mức này dễ bị giới hạn độ tuổi.
 - **Súng** chỉ là đạo cụ hoạt hình, cầm bên hông hoặc vác vai, không chĩa vào người xem hay Bo, không bắn, không máu. Thumbnail có nhiều súng dễ bị hạn chế quảng cáo, nên dùng để A/B test chứ không làm bản duy nhất.
 - Không tiền mặt, không máu, không logo hay nhân vật của kênh khác. Học công thức của One Small If nhưng **không vẽ hoodie xanh chanh hay tai nghe trắng** của họ.
+
+### Yếu tố "wow" (người dùng chê v3 "chưa đủ wow", 08/12/2026)
+Mỗi thumbnail phải có **một hình ảnh ngoạn mục** lấy từ chi tiết thật trong kịch bản, không chỉ nhân vật đứng trong cảnh đẹp. Các cách đã dùng ở v4:
+- **Bóng lộ bản chất:** nhân vật giả yếu, nhưng bóng trên tường là con sói khổng lồ mắt phát sáng.
+- **Lực vật lý:** bẻ gãy đồ vật, mảnh văng về phía máy quay, mắt phát sáng sau kính.
+- **Biểu tượng phát sáng khổng lồ:** logo hoặc huy hiệu toả tia sáng trên cả toà nhà.
+- **Tỉ lệ phi lý:** limo dài hết khung hình, tràn ra hai mép.
+Kèm theo: viền sáng quanh nhân vật chính, nền hơi mờ, giấy tờ hoặc đồ vật đang rách, văng giữa chừng. Chữ bản chất 1–2 từ, ví dụ FAKE SCARED, NOT WEAK, HER SCHOOL, BROKE ?!.
+
+### Bám tiêu đề + 2 nhân vật chính (người dùng chê v4–v6 Transfer, 08/12/2026)
+- Thumbnail phải **kể đúng tiêu đề trong 1 giây**: tiêu đề nói "crush/liked you" thì phải thấy Bo và Cleo với nhau (tim, má hồng, ôm tay); tiêu đề nói "secretly rich" thì thấy bí mật (thẻ đen giấu, limo) gắn với Cleo.
+- **Bo và Cleo luôn là tiêu điểm**, cả hai to (mỗi đầu khoảng 35–40% chiều cao) ở giữa. Phản diện (Tanner, bố Tanner) chỉ nhỏ và mờ phía sau. Không để phản diện chiếm nửa khung.
+- Mỗi thumbnail viết cho **một tiêu đề cụ thể**; chữ trên ảnh là phản ứng của "you" (SHE PICKED ME?!) hoặc từ khoá bí mật (SECRETLY RICH?!).
+- Mẫu đạt: `transfer-student-likes-you/thumb/out/transfer-picked-v7.jpg`, `transfer-rich-v7.jpg`.

@@ -70,17 +70,18 @@ export function layer(c, camera) {
   function box([x,z,X,Z], y, Y, color, options = {}) {
     const p = (x,y,z) => [x,y,z];
     const [ex,ey,ez] = camera.eye;
+    const defEdge = options.edge !== undefined ? options.edge : ((options.alpha ?? 1) >= .95 ? 'rgba(15,22,34,.16)' : undefined);
     const surface = (pts, factor) => {
-      face(pts, shade(color,factor*.88), {
-        lit: shade(color,factor*1.06), alpha: options.alpha, edge: options.edge,
+      face(pts, shade(color,factor*.86), {
+        lit: shade(color,factor*1.08), alpha: options.alpha, edge: defEdge,
       });
     };
-    if (ey > Y) surface([p(x,Y,z),p(X,Y,z),p(X,Y,Z),p(x,Y,Z)],1.16);
-    if (ey < y) surface([p(x,y,z),p(X,y,z),p(X,y,Z),p(x,y,Z)],.7);
-    if (ex < x) surface([p(x,y,z),p(x,y,Z),p(x,Y,Z),p(x,Y,z)],1.03);
-    if (ex > X) surface([p(X,y,z),p(X,y,Z),p(X,Y,Z),p(X,Y,z)],.81);
-    if (ez < z) surface([p(x,y,z),p(X,y,z),p(X,Y,z),p(x,Y,z)],.97);
-    if (ez > Z) surface([p(x,y,Z),p(X,y,Z),p(X,Y,Z),p(x,Y,Z)],.86);
+    if (ey > Y) surface([p(x,Y,z),p(X,Y,z),p(X,Y,Z),p(x,Y,Z)],1.18);
+    if (ey < y) surface([p(x,y,z),p(X,y,z),p(X,y,Z),p(x,y,Z)],.64);
+    if (ex < x) surface([p(x,y,z),p(x,y,Z),p(x,Y,Z),p(x,Y,z)],1.07);
+    if (ex > X) surface([p(X,y,z),p(X,y,Z),p(X,Y,Z),p(X,Y,z)],.77);
+    if (ez < z) surface([p(x,y,z),p(X,y,z),p(X,Y,z),p(x,Y,z)],.96);
+    if (ez > Z) surface([p(x,y,Z),p(X,y,Z),p(X,Y,Z),p(x,Y,Z)],.84);
   }
   function line(a,b,col,width=.02) {
     const p=camera.point(a), q=camera.point(b);
@@ -90,9 +91,9 @@ export function layer(c, camera) {
       c.lineWidth=Math.max(.8,(p.ppm+q.ppm)*width/2); c.strokeStyle=col; c.lineCap='round'; c.stroke();
     }});
   }
-  function drawAt(point, fn) {
+  function drawAt(point, fn, bias = 0) {
     const pixel = camera.point(point);
-    if (pixel) list.push({depth:pixel.depth,draw:()=>fn(pixel)});
+    if (pixel) list.push({depth:pixel.depth + bias,draw:()=>fn(pixel)});
   }
   function group(points, build, bias=0) {
     const view = clipNear(points.map(camera.toView));

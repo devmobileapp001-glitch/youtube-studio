@@ -1,0 +1,8 @@
+<!-- ngày: 2026-12-07 | loại: avatar kênh | nguồn: tạo hình Ren và Mio ở bản Nhật | tags: PantheonIF, tiếng Nhật, avatar | tóm tắt: Ảnh đại diện kênh Nhật. -->
+# Avatar PantheonIF bản Nhật
+
+Ảnh tạo bằng ImageGen tích hợp. Xuất PNG 800 × 800 và kiểm tra bản cắt tròn ở 98 px.
+
+## Prompt
+
+Create one polished square 1:1 YouTube profile picture for the Japanese edition of PantheonIF, an animated “what if” mystery and adventure channel. Use the provided two film thumbnail references only to match the identities of Ren and Mio, the original recurring cartoon protagonists. Produce a compact clean emblem with two large rounded, noseless cartoon faces and very little body: Ren at left with a light warm-tan round face, short navy-black parted hair, raised brow and a subtle curious grin; Mio at right with a soft ivory round face, straight chin-length black bob, clean blunt bangs and small ivory hair clip, a friendly confident smile. Tiny hints of Ren's navy blazer and Mio's burgundy bow near bottom. Each face should be very easy to distinguish at 98 pixels. Gentle glossy 2.5D shading, high-contrast outer silhouettes, warm coral rim on one side and clean cool electric blue rim on the other, centered on a single dark indigo to plum gradient field. One small muted coral circle behind the pair for contrast and a subtle Japanese visual cue. Avoid complex scenery, particles, noisy grain, tiny symbols and text. No typography, logos, borders, titles, watermarks, umbrellas, horns or additional characters. Center both faces together; their full readable features and hairstyles must fit inside an imaginary centered circle with 12% margin for YouTube's round crop. Premium original cartoon studio avatar, not a thumbnail.

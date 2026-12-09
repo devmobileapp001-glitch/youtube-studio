@@ -9,8 +9,9 @@
 import * as THREE from 'three';
 import { makeMat } from './core/stage3d.js';
 import { roundedBoxGeo } from './core/geo3d.js';
-import { createActor25D, updateActor25D } from './chars/actor25d.js';
-import { buildDramaSet25D } from './env/drama-sets-25d.js';
+import { createActor25D, updateActor25D, resolveObstacles3D } from './chars/actor25d.js';
+import { buildDramaSet25D, SET_OBSTACLES } from './env/drama-sets-25d.js';
+import { updateCloseUpFocus } from './env/relief25d.js';
 import * as CHAR from '../nhan-vat-2d/char2d.js';
 import { STUDENTS, OKAFOR, PRINCIPAL, PARENTS } from '../drama2d/actors.mjs';
 const { doubleRim } = CHAR;
@@ -463,7 +464,7 @@ export async function createDramaFilm25D({ glCanvas, hudCanvas, dialogue = [], s
     if (!actorPool.has(key)) {
       const person = personForActor(a, idx);
       const worldHeight = (a.size ?? 1.0) * (a.name === 'bo' || a.name === 'cleo' ? 1.82 : 1.88);
-      const act = createActor25D(CHAR.person, person, { doubleRimFn: doubleRim, worldHeight });
+      const act = createActor25D(CHAR.person, person, { doubleRimFn: doubleRim, worldHeight, reflection: true, reflectionOpacity: 0.10 });
       scene.add(act.group);
       actorPool.set(key, act);
     }
@@ -490,6 +491,7 @@ export async function createDramaFilm25D({ glCanvas, hudCanvas, dialogue = [], s
     // Ẩn toàn bộ diễn viên trước, rồi bật đúng cast của khung hiện tại
     for (const act of actorPool.values()) act.group.visible = false;
     const cast = sc.cast || [];
+    const speakerActor = activeSpeaker ? cast.find(c => String(c.name).toLowerCase() === activeSpeaker) : null;
     let buffActor = null;
     cast.forEach((a, idx) => {
       const act = getActor(a, idx);
@@ -498,35 +500,80 @@ export async function createDramaFilm25D({ glCanvas, hudCanvas, dialogue = [], s
       const dx = Number.isFinite(dir[0]) ? dir[0] : 0;
       const dz = Number.isFinite(dir[1]) ? dir[1] : -1;
       const facingYaw = Math.atan2(dx, -dz);
-      const ax = Number.isFinite(a.x) ? a.x : 0;
-      const az = Number.isFinite(a.z) ? a.z : 5;
-      const isTalking = activeSpeaker && String(a.name).toLowerCase() === activeSpeaker;
-      const action = a.run ? 'run' : (a.moving ? 'walk' : (isTalking ? 'talk' : 'idle'));
-      const groundY = Number.isFinite(a.floor) ? Math.max(0, a.floor) : 0;
-      const pose = {
-        expr: a.expr || 'calm',
-        talk: isTalking ? 0.5 + 0.5 * Math.sin(t * 16) : 0,
-        armNear: [0.06, -1.42],
-        armFar: [0.06, -1.42],
-        armL: [0.06, -1.42],
-        armR: [0.06, -1.42],
-      };
-      if (a.arm === 'liftOne' || a.arm === 'hand' || a.arm === 'point') {
-        pose.armNear = [-1.25, -2.55]; pose.armR = [-1.25, -2.55];
-      } else if (a.arm === 'phone') {
-        pose.armNear = [-0.65, -2.15]; pose.armR = [-0.65, -2.15];
-      } else if (a.arm === 'scold' || a.arm === 'shove') {
-        pose.armNear = [-0.72, -0.35]; pose.armR = [-0.72, -0.35];
-      } else if (a.arm === 'cower' || a.arm === 'cross') {
-        pose.armNear = [-0.35, -1.95]; pose.armFar = [-0.35, -1.95];
+      const ax0 = Number.isFinite(a.x) ? a.x : 0;
+      const az0 = Number.isFinite(a.z) ? a.z : 5;
+      // Đẩy tự động khỏi bàn ăn/sofa/quầy (bỏ qua nếu đang ngồi trên ghế/bàn học hoặc cưỡi xe)
+      const obs = (a.seat === undefined && !sc.bike && !sc.bicycle && !sc.moto) ? (SET_OBSTACLES[sc.set] || []) : [];
+      const resolved = obs.length ? resolveObstacles3D(ax0, -az0, obs, 0.36) : { x: ax0, z: -az0 };
+      const ax = resolved.x;
+      const az3d = resolved.z;
+      // Chống che ống kính: nếu có nhân vật đứng sát camera < 0.95m thì ẩn để không bao giờ che kín khung hình
+      const distToCam = Math.hypot(ax - camObj.position.x, az3d - camObj.position.z);
+      if (distToCam < 0.95) { act.group.visible = false; return; }
+      const nameLow = String(a.name || '').toLowerCase();
+      const isTalking = !!(activeSpeaker && nameLow === activeSpeaker);
+
+      // Nhận đúng action từ move() (a.action = 'walk'|'run') hoặc thoại (isTalking -> 'talk') hoặc cử chỉ tay (a.arm)
+      // Luật Video Mẫu 7/7: nhân vật chính không đứng đơ quá 2.5s (xen kẽ nhịp thở/nhún nhẹ/diễn tay khi lắng nghe)
+      let action = 'idle';
+      if (a.action === 'run' || a.run) action = 'run';
+      else if (a.action === 'walk' || a.moving) action = 'walk';
+      else if (a.arm === 'wave') action = 'wave';
+      else if (a.arm === 'point' || a.arm === 'scold') action = 'point';
+      else if (isTalking) action = 'talk';
+      else if (!nameLow.startsWith('x') && activeSpeaker === 'vo' && Math.sin(t * 1.15 + idx * 1.7) > 0.35) {
+        // Khi VO đang dẫn chuyện, nhân vật chính diễn cử chỉ nhẹ tự nhiên thay vì đứng im
+        action = 'talk';
       }
+
+      const groundY = Number.isFinite(a.floor) ? Math.max(0, a.floor) : 0;
+
+      // Mục tiêu ánh mắt 3D: người nghe nhìn về phía người đang nói; người nói nhìn về phía đối phương gần nhất
+      let lookAt = null;
+      if (speakerActor && speakerActor !== a && Number.isFinite(speakerActor.x) && Number.isFinite(speakerActor.z)) {
+        lookAt = [speakerActor.x, (speakerActor.floor ?? 0) + 1.48, -speakerActor.z];
+      } else if (isTalking) {
+        const partner = cast.find(c => c !== a && !String(c.name || '').startsWith('x'));
+        if (partner && Number.isFinite(partner.x) && Number.isFinite(partner.z)) {
+          lookAt = [partner.x, (partner.floor ?? 0) + 1.48, -partner.z];
+        }
+      }
+
+      // CHỈ ghi đè tay khi kịch bản chỉ định cử chỉ đặc biệt — KHÔNG ghi đè cứng armNear/armFar để autoKin diễn tự nhiên!
+      const talkAmp = isTalking ? (0.35 + 0.65 * Math.abs(Math.sin(t * 14 + idx))) : 0;
+      const pose = {
+        expr: a.expr || (isTalking ? 'happy' : 'calm'),
+        talk: talkAmp,
+        mouthOpen: isTalking ? (0.28 + 0.44 * Math.abs(Math.sin(t * 12 + idx))) : 0,
+      };
+      if (a.arm === 'liftOne' || a.arm === 'hand') {
+        const liftBob = Math.sin(t * 4.2) * 0.05;
+        pose.armNear = [-1.32 + liftBob, -2.55 + liftBob];
+        pose.armR = [-1.32 + liftBob, -2.55 + liftBob];
+      } else if (a.arm === 'phone') {
+        pose.armNear = [-0.68, -2.18];
+        pose.armR = [-0.68, -2.18];
+      } else if (a.arm === 'shove') {
+        const push = Math.sin(t * 10) * 0.14;
+        pose.armNear = [-0.78 + push, -0.32 + push];
+        pose.armR = [-0.78 + push, -0.32 + push];
+      } else if (a.arm === 'cower' || a.arm === 'cross') {
+        pose.armNear = [-0.35, -1.95];
+        pose.armFar = [-0.35, -1.95];
+      }
+
+      // Hiệu ứng rung người khi tức giận / run sợ (shiver)
+      const shiv = (a.shiver ?? 0) > 0 ? Math.sin(t * 48) * 0.035 * a.shiver : 0;
+
       updateActor25D(act, camObj, {
-        x: ax,
+        x: ax + shiv,
         y: groundY,
-        z: -az,
+        z: az3d,
         facingYaw: Number.isFinite(facingYaw) ? facingYaw : 0,
         action,
         t,
+        seed: idx * 13 + 7,
+        lookAt,
         pose,
       });
       if (a.buff) buffActor = a;
@@ -600,8 +647,13 @@ export async function createDramaFilm25D({ glCanvas, hudCanvas, dialogue = [], s
     const end = sequence.cuts[cutIndex + 1]?.[0] ?? sequence.to;
     const anchor = sequence.scene(Math.min(end - 0.001, at + Math.min(0.6, (end - at) * 0.4)));
     const sc = sequence.scene(t);
-    const activeLine = dialogue.find(d => t >= d.start && t <= d.end);
-    const activeSpeaker = activeLine?.speaker ? String(activeLine.speaker).toLowerCase() : null;
+    const activeLine = dialogue.find(d => {
+      const s = d.at ?? d.start ?? 0;
+      const e = d.end ?? (s + 3);
+      return t >= s && t <= e;
+    });
+    const rawSpeaker = activeLine?.by ?? activeLine?.speaker;
+    const activeSpeaker = rawSpeaker ? String(rawSpeaker).toLowerCase() : null;
 
     if (sc.split && sc.split.left && sc.split.right) {
       renderer.setScissorTest(true);
@@ -640,11 +692,21 @@ export async function createDramaFilm25D({ glCanvas, hudCanvas, dialogue = [], s
       camera.lookAt(...c.target);
       camera.updateProjectionMatrix();
       syncSceneObjects(sc, t, camera, activeSpeaker);
+      const activeSetObj = activeSetKey ? setCache.get(activeSetKey) : null;
+      if (activeSetObj?.userData?.hazePlane) {
+        updateCloseUpFocus(camera, c.target, { hazePlane: activeSetObj.userData.hazePlane });
+      }
       renderer.setViewport(0, 0, W, H);
       renderer.render(scene, camera);
     }
 
     hudCtx.clearRect(0, 0, W, H);
+    // Vignette 4 góc mềm chuẩn Video Mẫu 7/7
+    const vig = hudCtx.createRadialGradient(W * 0.5, H * 0.5, H * 0.42, W * 0.5, H * 0.5, W * 0.68);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(12,14,24,0.22)');
+    hudCtx.fillStyle = vig;
+    hudCtx.fillRect(0, 0, W, H);
     drawCommonHud(hudCtx, sc, t);
     drawSubtitles(hudCtx, activeLine);
   }

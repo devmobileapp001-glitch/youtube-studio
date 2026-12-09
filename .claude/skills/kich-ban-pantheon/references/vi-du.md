@@ -11,6 +11,8 @@ Mục đích: chỉ để thấy giọng kênh và 6 thiết bị đặc trưng.
 
 ---
 
+> Khi dùng mẫu này, đưa sự kiện lên hình trước. Các câu VO chỉ định luật hoặc chốt ý. Thoại của nhân vật tác động vào tình huống đang diễn ra.
+
 ## [00:00] NHỊP 1 · COLD OPEN
 VO: Mom says it before you even sit down.
 MOM: Calm down.

@@ -12,5 +12,7 @@
 | 8 | **THE LOOPHOLE** | 7:45–8:40 | "Read it again." Bo dùng chính chữ trong hợp đồng để gỡ; COUNTER về số có ý nghĩa; REAL TALK #3 nếu chưa đủ 3 | thẻ hợp đồng phát sáng, `burst`, `sparkles` |
 | 9 | **MIRROR + SIGN** | 8:40–9:30 | Lặp cảnh mở, Bo chọn khác; trả lại các chi tiết đã cài; giữ một thứ tốt; Max nói một câu thật lòng; "So… would you sign? Type SIGN or NOPE." | set của nhịp 1, `grade day` |
 
+**Cách triển khai:** mỗi nhịp là một tình huống người xem thấy xảy ra. Nhân vật nói để tác động ngay trong cảnh. VO ngoài cảnh dùng ngắn ở các điểm chốt và không thay cảnh diễn.
+
 **Tỷ lệ:** phần năng lực vui (nhịp 1–4) khoảng 45%, phần cái giá (5–7) khoảng 35%, phần gỡ và kết (8–9) khoảng 20%.
 **Tiêu đề:** "What If You …?". Không dùng IN HOA, dấu ba chấm hay năm trong tiêu đề. Tra trùng trước khi chốt.

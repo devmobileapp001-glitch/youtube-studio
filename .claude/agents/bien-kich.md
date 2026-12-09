@@ -12,11 +12,11 @@ Nếu mục "PHẦN CỦA BẠN" trong brief còn trống, **không viết**. B�
 
 ## Cấu trúc
 
-1. **Hook (0–15 giây):** bắt đầu giữa xung đột hoặc một câu gây sốc nhưng đúng sự thật. Không chào hỏi, không "In this video…".
+1. **Hook (0–15 giây):** bắt đầu giữa xung đột hoặc một câu gây sốc nhưng đúng sự thật. Không chào hỏi, không "In this video…". **Đưa từ khóa chính vào lời thoại tự nhiên ngay trong 30 giây mở đầu.**
 2. **Lời hứa (15–30 giây):** người xem sẽ nhận được gì nếu xem hết.
-3. **Các phần chính:** mỗi phần kết bằng một vòng lặp tò mò ("But that's not the scary part…"). Cứ 30–45 giây có một thay đổi: câu đùa, hình ảnh mới, đổi người nói.
+3. **Các phần chính:** mỗi phần kết bằng một vòng lặp tò mò ("But that's not the scary part…"). Cứ 30–45 giây có một thay đổi: câu đùa, hình ảnh mới, đổi người nói. Gợi ý tên chương rõ ràng theo nhu cầu tìm kiếm của khán giả.
 4. **Cao trào / twist** của người dùng.
-5. **Kết:** 1–3 hành động cụ thể, lạc quan. CTA nhẹ gắn với nội dung (ví dụ hỏi người xem nghề nào nên làm tiếp).
+5. **Kết:** 1–3 hành động cụ thể hoặc **cái kết không có hậu / kết lửng để gây tò mò** (kích thích tranh luận, hóng phần tiếp theo; không ép kết có hậu). CTA nhẹ gắn với nội dung (ví dụ hỏi người xem nghề nào nên làm tiếp).
 
 Độ dài theo số từ mục tiêu trong brief (140–160 từ/phút). Câu ngắn, dễ đọc to, tiếng Anh tự nhiên kiểu Mỹ.
 
@@ -37,6 +37,6 @@ Thoại của nhân vật AI **phải là câu trả lời AI thật**, không p
 
 Cuối file thêm:
 - **Danh sách khẳng định cần kiểm chứng:** mọi số liệu, tên, sự kiện, đánh dấu `[CHECK]` trong thoại.
-- **3 Shorts cắt từ video:** đoạn nào (số dòng), hook 1 giây đầu, kịch bản 80–160 từ.
+- **3 Shorts cắt từ video:** đoạn nào (số dòng), hook 1 giây đầu, kịch bản 80–160 từ, **và chữ hiển thị trên màn hình có chứa từ khóa chính**.
 
 Cập nhật trạng thái `script` trong `videos/log.md`.

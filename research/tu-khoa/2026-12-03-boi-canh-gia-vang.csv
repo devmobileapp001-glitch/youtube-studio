@@ -1,0 +1,18 @@
+date,metric,value,unit,source,reliability,url
+2026-01-28,gold_record_high,5589,USD/oz,CNBC (other source 5594.82 on 01-29),medium,https://www.cnbc.com/2026/11/19/gold-prices-fall-fed-rates-dollar.html
+2026-11-20,gold_spot_low_since_2025-09,3518,USD/oz,CNBC/Reuters,high,https://www.cnbc.com/amp/2026/11/20/gold-federal-reserve-price-dollar-metals.html
+2026-12-01,gold_world_morning,3620,USD/oz,VietnamPlus,medium,https://www.vietnamplus.vn/gia-vang-trong-nuoc-dao-chieu-giam-800000-dong-moi-luong-post1151575.vnp
+2026-09-17,fed_funds_upper,4.00,percent,Federal Reserve,high,https://www.federalreserve.gov/monetarypolicy/openmarket.htm
+2026-11-20,fed_hike25_probability_dec,96,percent,CNBC/Reuters citing CME FedWatch,medium,https://www.cnbc.com/amp/2026/11/20/gold-federal-reserve-price-dollar-metals.html
+2026-11-18,us10y_yield,5.09,percent,Yahoo Finance,medium,https://finance.yahoo.com/markets/commodities/articles/gold-14-month-low-traders-164318443.html
+2026-10-31,us_cpi_mom_oct,0.4,percent,BLS,high,https://www.bls.gov/news.release/cpi.nr0.htm
+2026-09-30,cb_net_buying_q3,321,tonnes,World Gold Council,high,https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/central-banks
+2026-09-30,etf_flow_q3,211,tonnes,World Gold Council,high,https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/investment
+2026-09-30,etf_holdings,4256,tonnes,World Gold Council,high,https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/investment
+2026-09-30,bar_coin_q3,267.8,tonnes,World Gold Council,high,https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026
+2026-11-13,goldman_target_end2027,4800,USD/oz,Yahoo/24-7 Wall St (other reports 4650),low,https://finance.yahoo.com/markets/commodities/articles/gold-14-month-low-traders-164318443.html
+2026-12-03,brent,95.87,USD/bbl,NationPress,low,https://www.nationpress.com/business/brent-nears-dollar96-gold-jumps-on-hormuz-jitters
+2026-11-25,gold_intraday_low,3446,USD/oz,Reuters via Korea Times (correction),medium,https://www.koreatimes.co.kr/world/20261126/gold-falls-3-to-more-than-one-year-low-after-data-shows-us-inflation-rose-further
+2026-12-02,fed_hike25_probability_dec_updated,91.5,percent,CNBC citing CME FedWatch,medium,https://cnbc.com/2026/12/02/treasury-yields-bonds-fed.html
+2026-11-15,goldman_target_end2027_latest,4650,USD/oz,Investing.com (correction),medium,https://uk.investing.com/news/commodities-news/goldman-sachs-just-slashed-its-2027-gold-forecast-here-are-the-new-numbers-4982647
+2026-10-31,us_pce_yoy_oct,3.8,percent,BEA,high,https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026

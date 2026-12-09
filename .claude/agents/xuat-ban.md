@@ -23,13 +23,13 @@ Script tự xử lý giờ mùa hè/đông của Mỹ. Video dài: thứ Ba ho�
 ## Giờ hẹn đăng (giờ VN) + giờ New York + giờ London
 ## Tiêu đề (phương án mặc định từ packaging.md)
 ## Mô tả (EN)
-  - 2 dòng đầu chứa từ khóa chính và lời hứa (hiện trên kết quả tìm kiếm)
+  - 2 dòng đầu chứa từ khóa chính và lời hứa (hiện trên kết quả tìm kiếm), dùng cụm từ liên quan tự nhiên, **tránh nhồi nhét từ khóa**
   - Tóm tắt 3–5 dòng
-  - Chương (timestamps) từ kịch bản, bắt đầu bằng 0:00
+  - Chương (timestamps) từ kịch bản, bắt đầu bằng 0:00, **đặt tên chương theo nhu cầu tìm kiếm của khán giả**
   - Với chuỗi tranh luận: "All AI responses are real. Tools used: … Date: …"
   - Nguồn tham khảo (từ review.md)
   - Ghi chú công khai: video có dùng công cụ AI cho hình ảnh/giọng đọc (nếu có)
-## Tags (10–15, từ khóa thật người ta tìm)
+## Tags (10–15, từ khóa thật người ta tìm; loại bỏ mọi thẻ tag không liên quan)
 ## Bình luận ghim (1 câu hỏi khơi gợi thảo luận)
 ## Community post (đăng 24–48 giờ sau)
 ## Shorts: 2–3 Shorts từ script.md, mỗi Short: tiêu đề, giờ hẹn, liên kết tới video dài (Related video)
@@ -40,7 +40,8 @@ Script tự xử lý giờ mùa hè/đông của Mỹ. Video dài: thứ Ba ho�
   - [ ] Audience: No, it's not made for kids
   - [ ] Altered or synthetic content: chọn đúng
   - [ ] Ngôn ngữ video, tiêu đề, mô tả: English
-  - [ ] Phụ đề tiếng Anh (tải file hoặc kiểm tra phụ đề tự động)
+  - [ ] Phụ đề tiếng Anh (tải file `.srt` chuẩn hoặc kiểm tra & sửa lỗi phụ đề tự động)
+  - [ ] Đủ 8 mục SEO trước khi bấm xuất bản: từ khóa trong kịch bản (đầu video), tiêu đề, đầu mô tả, phụ đề đã sửa, cụm từ liên quan tự nhiên (không nhồi), tên chương theo nhu cầu tìm kiếm, chữ hiển thị Shorts (nếu có), sạch tag không liên quan
   - [ ] Thumbnail + bật Test & Compare với 2–3 phương án
   - [ ] End screen + card dẫn tới video liên quan
   - [ ] Thêm vào playlist của chuỗi

@@ -1,0 +1,8 @@
+<!-- Ngày 2026-12-07 · Ảnh bìa bản Nhật dự án 11 · Nguồn: bản phim Nhật và thumbnail gốc. -->
+# Thumbnail 彼女の正体!?
+
+Ảnh JPG 1280 × 720 tạo bằng ImageGen tích hợp.
+
+## Prompt
+
+Generate a punchy 16:9 Japanese YouTube thumbnail for an animated supernatural mystery, glossy cartoon 2.5D. Reference 1 is the Japanese adult college characters: Ren has a round warm light-tan face, short dark navy parted hair, navy blazer, white shirt and muted burgundy tie; Mio has a round ivory face, blunt black bob and bangs, light blouse, burgundy bow, charcoal cardigan. Use those character identities exactly. Reference 2 gives the high-contrast rainy neon mood and the demon shadow concept only; ignore its characters, outfits and text. Two chest-up adults, very large recognizable faces. Ren on lower left grips the curved handle of a transparent umbrella, wide-eyed, looking toward Mio on right. Mio on right in fully covered campus cardigan and blouse, turning to the viewer with a subtle unnerving smile. A large unmistakable violet horned, bat-winged shadow rises behind her in the upper right, clean silhouette, glowing eyes, clear separation from Mio's cute face. Background is a wet Japanese station-side hotel street, warm entrance on the right, rain and cool blue rim light, deep violet with amber reflections and magenta halo. No other people. Exact Japanese thumbnail copy in upper left, two lines: first “彼女の” in bright white, second “正体!?” in golden yellow, bold black outlines readable on phones. Center-safe positioning with space above letters and around faces. No other text, logo, watermark or readable signs.

@@ -17,8 +17,37 @@ import {
   drawRealWindow2D,
   drawGlassDoors2D,
   drawFlagstoneFloor2D,
+  buildAtmosphericHazePlane2D,
   buildGodRaysPlane2D,
 } from './relief25d.js';
+
+// Bảng vật cản AABB (tọa độ Three.js: x, z = -z_drama) để resolveObstacles3D & audit-25d.mjs đảm bảo 0% xuyên bàn/sofa/quầy!
+export const SET_OBSTACLES = {
+  house: [
+    { minX: -0.95, maxX: 1.75, minZ: -6.48, maxZ: -5.12 }, // bàn ăn
+    { minX: -5.50, maxX: -2.70, minZ: -8.75, maxZ: -7.65 }, // sofa
+    { minX: -3.80, maxX: 4.75, minZ: -11.20, maxZ: -10.15 }, // tủ bếp & tủ lạnh
+  ],
+  cafe: [
+    { minX: -1.45, maxX: 4.45, minZ: -13.10, maxZ: -12.10 }, // quầy café
+    { minX: -3.00, maxX: -1.80, minZ: -5.80, maxZ: -4.60 }, // bàn tròn trái
+    { minX: 0.20, maxX: 1.40, minZ: -5.80, maxZ: -4.60 },   // bàn tròn giữa
+    { minX: 3.00, maxX: 4.20, minZ: -6.20, maxZ: -5.00 },   // bàn tròn phải
+  ],
+  cafeteria: [
+    { minX: -3.95, maxX: 3.95, minZ: -14.35, maxZ: -13.25 }, // quầy phục vụ
+    { minX: -4.95, maxX: -2.25, minZ: -5.12, maxZ: -4.08 },  // bàn ăn 1
+    { minX: 1.05, maxX: 3.75, minZ: -5.12, maxZ: -4.08 },    // bàn ăn 2
+  ],
+  boRoom: [
+    { minX: -4.30, maxX: -2.10, minZ: -9.95, maxZ: -8.45 }, // giường
+    { minX: -5.15, maxX: -3.25, minZ: -5.65, maxZ: -4.75 }, // bàn học
+  ],
+  court: [
+    { minX: -5.90, maxX: -3.70, minZ: -10.25, maxZ: -8.95 }, // ghế băng trái
+    { minX: 3.70, maxX: 5.90, minZ: -10.25, maxZ: -8.95 },   // ghế băng phải
+  ],
+};
 import {
   buildFloatingMotes3D,
   buildVendingMachine3D,
@@ -577,6 +606,9 @@ export function buildDramaSet25D(setName, { night = false } = {}) {
   // 1) HOUSE — Phòng khách + Bếp + Phòng ăn SIÊU CHI TIẾT NHƯ NHÀ THẬT
   if (setName === 'house') {
     root.add(buildRichFloor(16, 18, 'wood', 101, 0, -5.5));
+    const haze = buildAtmosphericHazePlane2D({ w: 18, h: 7, x: 0, y: 3.2, z: -9.8, mood: night ? 'night' : 'sunset', alpha: night ? 0.14 : 0.18 });
+    root.add(haze.mesh);
+    root.userData.hazePlane = haze;
     const topC = night ? '#584e68' : '#f5ecdc';
     const botC = night ? '#3e334a' : '#be8e62';
     const back = buildRichWall(16, 5.4, (ctx, cw, ch) => {
@@ -810,6 +842,9 @@ export function buildDramaSet25D(setName, { night = false } = {}) {
   if (setName === 'houseExterior') {
     root.add(buildSkyDome2D(night ? 'night' : 'sunset', 201));
     root.add(buildMidgroundLayer(night ? 'night' : 'sunset', false, 202));
+    const haze = buildAtmosphericHazePlane2D({ w: 30, h: 12, x: 0, y: 5.0, z: -12.5, mood: night ? 'night' : 'sunset', alpha: 0.20 });
+    root.add(haze.mesh);
+    root.userData.hazePlane = haze;
     root.add(buildRichFloor(34, 24, 'flagstone', 203, 0, -6));
     const facade = makePlane2D(16, 7.6, 2048, 1024, (ctx, cw, ch) => {
       drawBrickWall2D(ctx, 180, 120, cw - 360, ch - 120, { seed: 205, baseRgb: night ? [74, 82, 108] : [182, 114, 92] });
@@ -839,6 +874,9 @@ export function buildDramaSet25D(setName, { night = false } = {}) {
   if (setName === 'street') {
     root.add(buildSkyDome2D(mood, 701));
     root.add(buildMidgroundLayer(mood, true, 702));
+    const haze = buildAtmosphericHazePlane2D({ w: 34, h: 12, x: 0, y: 5.0, z: -11.5, mood, alpha: 0.20 });
+    root.add(haze.mesh);
+    root.userData.hazePlane = haze;
     root.add(buildRichFloor(36, 22, 'asphalt', 703, 0, -5.5));
     const facade = makePlane2D(28, 8.2, 2048, 1024, (ctx, cw, ch) => {
       drawBrickWall2D(ctx, 40, 120, cw * 0.44, ch - 120, { seed: 705, baseRgb: night ? [64, 66, 92] : [178, 104, 86] });
@@ -849,6 +887,11 @@ export function buildDramaSet25D(setName, { night = false } = {}) {
       drawPaintedFoliage(ctx, 980, ch - 95, 165, 130, 709, { flowers: !night });
     }, { transparent: true, lit: false });
     facade.mesh.position.set(0, 4.1, -10.8); root.add(facade.mesh);
+    // Mặt phố đối diện (Z = +7.5) để góc quay ngược trên phố vẫn thấy dãy nhà & cây xanh thay vì đường trống!
+    const oppFacade = facade.mesh.clone();
+    oppFacade.rotation.y = Math.PI;
+    oppFacade.position.set(0, 4.1, 7.2);
+    root.add(oppFacade);
     place(root, buildVendingMachine3D(), -5.4, 0, -9.6);
     place(root, buildBench3D(), 0.2, 0, -9.2);
     place(root, buildTrashBin3D(), 2.1, 0, -9.3);
@@ -865,6 +908,14 @@ export function buildDramaSet25D(setName, { night = false } = {}) {
     root.add(buildMidgroundLayer(mood, setName === 'court' || setName === 'rooftop', 1202));
     root.add(buildRichFloor(34, 24, setName === 'court' || setName === 'rooftop' ? 'concrete' : 'grass', 1203, 0, -8));
     for (const fx of [-9, -5, -1, 3, 7, 11]) place(root, buildFenceSection3D({ length: 3.8 }), fx, 0, -13.2);
+    if (setName === 'backyard') {
+      for (const fz of [-11, -7, -3]) {
+        place(root, buildFenceSection3D({ length: 3.8 }), -11.2, 0, fz, Math.PI * 0.5);
+        place(root, buildFenceSection3D({ length: 3.8 }), 11.2, 0, fz, Math.PI * 0.5);
+      }
+      place(root, buildPottedPlant3D(1.2, '#c97b54'), -6.2, 0, -9.2);
+      place(root, buildPottedPlant3D(1.1, '#c97b54'), 6.2, 0, -9.2);
+    }
     place(root, buildBench3D(), -4.8, 0, -9.6, 0.15);
     place(root, buildBench3D(), 4.8, 0, -9.6, -0.15);
     place(root, buildLampPost3D({ glow: night }), -8.0, 0, -10.5);
@@ -936,7 +987,7 @@ export function buildDramaSet25D(setName, { night = false } = {}) {
   backWall.position.set(0, cfg.h * 0.5, cfg.zc - cfg.d * 0.5);
   root.add(backWall);
 
-  encloseRichRoom(root, { w: cfg.w, h: cfg.h, d: cfg.d, zCenter: cfg.zc, topCol: cfg.top, botCol: cfg.bot, ceilCol: cfg.ceil, night, art: setName !== 'auditorium' && setName !== 'garage' });
+  encloseRichRoom(root, { w: cfg.w, h: cfg.h, d: cfg.d, zCenter: cfg.zc, topCol: cfg.top, botCol: cfg.bot, ceilCol: cfg.ceil, night, art: setName !== 'auditorium' && setName !== 'garage' && setName !== 'basement' });
 
   const wTex = woodTex([148, 98, 60], 77);
   if (setName === 'cafe') {
@@ -960,8 +1011,13 @@ export function buildDramaSet25D(setName, { night = false } = {}) {
     place(root, buildPottedPlant3D(1.0, '#64748b'), -6.8, 0, -13.5);
     for (const [tx, tz] of [[-3.6, -4.6], [2.4, -4.6], [-3.6, -7.8], [2.4, -7.8]]) {
       place(root, boxZ(2.6, 0.07, 0.96, '#ffffff', { map: wTex }), tx, 0.74, tz);
+      for (const lx of [-1.1, 1.1]) for (const lz of [-0.36, 0.36]) place(root, cylZ(0.03, 0.03, 0.72, '#64748b', 8), tx + lx, 0.36, tz + lz);
       place(root, boxZ(2.4, 0.06, 0.32, '#94a3b8'), tx, 0.44, tz - 0.70);
       place(root, boxZ(2.4, 0.06, 0.32, '#94a3b8'), tx, 0.44, tz + 0.70);
+      for (const lx of [-0.95, 0.95]) {
+        place(root, cylZ(0.025, 0.025, 0.42, '#475569', 8), tx + lx, 0.21, tz - 0.70);
+        place(root, cylZ(0.025, 0.025, 0.42, '#475569', 8), tx + lx, 0.21, tz + 0.70);
+      }
     }
   } else if (setName === 'gym') {
     for (const rx of [-4.2, 4.2]) {
@@ -980,11 +1036,22 @@ export function buildDramaSet25D(setName, { night = false } = {}) {
   } else if (setName === 'boRoom') {
     place(root, boxZ(2.1, 0.46, 1.38, '#ffffff', { map: fabricTex([72, 104, 152]) }), -3.2, 0.23, -9.2);
     place(root, boxZ(1.8, 0.07, 0.82, '#ffffff', { map: wTex }), -4.2, 0.74, -5.2);
+    for (const lx of [-5.0, -3.4]) for (const lz of [-5.52, -4.88]) place(root, cylZ(0.03, 0.025, 0.72, '#6b472b', 8), lx, 0.36, lz);
     place(root, boxZ(0.72, 0.46, 0.06, '#38bdf8'), -4.3, 1.06, -5.45, 0.15);
     place(root, buildBookcase3D(1.4, 2.1, 0.42), 3.8, 0, -11.6);
     place(root, buildPottedPlant3D(0.90, '#64748b'), 5.2, 0, -11.4);
+  } else if (setName === 'homeHallway') {
+    place(root, boxZ(1.5, 0.02, 11.5, '#ffffff', { map: rugTex() }), 0, 0.01, -6.5);
+    place(root, boxZ(0.50, 0.82, 1.5, '#ffffff', { map: wTex }), -2.18, 0.41, -7.2);
+    place(root, cylZ(0.14, 0.22, 0.28, '#fff2c2', 14), -2.18, 1.00, -7.2);
+    place(root, buildPottedPlant3D(0.95, '#c97b54'), 2.0, 0, -10.5);
   } else if (setName === 'basement') {
-    for (const sx of [-4.2, 4.2]) place(root, buildBookcase3D(1.8, 2.1, 0.56), sx, 0, -13.2);
+    for (const sx of [-4.2, 4.2]) {
+      place(root, buildBookcase3D(1.8, 2.1, 0.56), sx, 0, -13.2);
+      place(root, boxZ(1.2, 1.4, 0.55, '#64748b'), sx, 0.7, 1.2); // kệ đồ & tủ điện tường trước
+    }
+    place(root, boxZ(0.72, 0.95, 0.14, '#475569'), 0, 1.65, 1.85); // hộp cầu dao tường trước
+    place(root, cylZ(0.06, 0.06, 14, '#788296', 10), -6.5, 4.2, -6.0); // ống nước trần
   } else if (setName === 'garage') {
     for (const [px, pz] of [[-4.8, -6.5], [4.8, -6.5], [-4.8, -11.2], [4.8, -11.2]]) {
       place(root, boxZ(0.72, 4.8, 0.72, '#8b93a2'), px, 2.4, pz);

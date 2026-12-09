@@ -17,10 +17,10 @@ Người xem nhận ra PantheonIF ngay trong 20 giây đầu nhờ ba thứ: t�
 | 5 | **THE LOOPHOLE** | cao trào | Bo đọc lại hợp đồng. VO: "Read it again." Kẽ hở **nằm sẵn trong chữ của POWER hoặc FINE PRINT** từ đầu video; không có luật mới. Cho người xem có cơ hội đoán trước. |
 | 6 | **SIGN or NOPE** | câu cuối | "So… would you sign? Type SIGN or NOPE." Có thể kèm một lựa chọn cụ thể trong chuyện, ví dụ "SIGN if you'd keep the dog." |
 
-## 3. Giọng người dẫn (VO)
-- Ngôi "you", thì hiện tại. "You" chính là Bo trên hình; Bo hiếm khi nói.
+## 3. Giọng người dẫn ngoài cảnh và thoại trong cảnh
+- VO là giọng đọc thu âm ngoài hình, dùng ngôi "you", thì hiện tại. Không dựng người đọc, avatar hay nhân vật đại diện cho VO trong khung. Nhân vật không nhận vai người kể. Họ nói ngắn khi một câu nói tác động tới người hoặc việc ngay trước mặt.
 - **Tính cách:** như một người bạn lớn hơn đã đọc hết hợp đồng. Khô, ấm, châm chọc nhẹ, không bao giờ hù doạ.
-- **Câu:** trung bình 8 chữ, tối đa 16. Mỗi đoạn VO tối đa 3 câu, sau đó phải chuyển cảnh, chen thoại hoặc hiện chữ.
+- **Câu:** trung bình 8 chữ, tối đa 16. Một hoặc hai câu VO ở nhịp cần làm rõ ý. Để nguyên đoạn hình và âm thanh khi hành động tự truyền đạt được thông tin. Thời lượng phim tính theo timeline hình.
 - **Nhịp đùa "bật lại":** sau mỗi câu nặng là một câu đùa mặt lạnh, tối đa 1 lần mỗi 30 giây. Ví dụ: "Your grandpa is fine. Your browser history is not."
 - **Mốc thời gian làm tiêu đề chương:** "Day 1." "By Friday." "That night." "Three weeks later." Hiện bằng `titleCard`.
 - **Chi tiết cụ thể, không chung chung:** "the corner piece of pizza" thay vì "food"; "Mr. Okafor's coffee mug that says WORLD'S OKAYEST TEACHER" thay vì "the teacher".
@@ -52,7 +52,7 @@ Nhân vật phụ dùng một lần (thầy cô, người lạ) thì cũng phả
 3. **Cái giá phải là một cảnh có người thật**, không phải lời tổng kết. Viết "June's handwritten contract in the trash", không viết "your family suffers".
 4. **Thứ bậc khi leo thang:** nhà → trường → thành phố → cả nước hoặc thế giới, mỗi nấc có một con số (người, tiền, độ, ngày).
 5. **Kết soi gương:** cảnh kết lặp cảnh mở nhưng Bo chọn khác đi. Giữ lại **đúng một** thứ tốt từ năng lực.
-6. **Hy vọng:** cái giá có thể buồn nhưng cái kết luôn ấm và có ý nghĩa (theo giọng Studio: hài hước, đầy hy vọng).
+6. **Cái kết gây tò mò (không ép kết có hậu):** chấp nhận cái kết không có hậu, bittersweet hoặc kết lửng (mất mát thật, hoặc một chi tiết chưa khép lại) để gây tò mò, kéo bình luận tranh luận và giữ người xem hóng phần tiếp theo.
 
 ## 6. Điều cấm
 - Không mở bằng "Imagine if…" hay "Have you ever wondered…". Mở thẳng vào cảnh đang xảy ra.

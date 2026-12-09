@@ -4,13 +4,14 @@ loại: brief & hợp đồng kịch bản (kèm Location Arc 10 địa điểm)
 nguồn: yêu cầu trực tiếp của người dùng ngày 05/12/2026 + quy tắc Cờ chặn (d) (8–12 địa điểm)
 tags: PantheonIF, bully-sister-likes-you, Bo, Cleo, Tanner, Max, hop-dong, location-arc
 tóm tắt 1 dòng: Hợp đồng, Bản đồ 10 địa điểm và 3 phương án Twist cho kịch bản "What If the School Bully’s Older Sister Liked You?".
+ghi chú: đã sửa theo kiểm duyệt 05/12 — Cleo là học sinh năm cuối trường đối thủ Westbrook.
 ---
 
 # Hợp đồng Kịch bản — What If the School Bully’s Older Sister Liked You?
 
 - **Tựa SEO dự kiến:** `What If the School Bully’s Older Sister Liked You?`
 - **Từ khóa chính (30s đầu VO):** `school bully's older sister`, `liked you`, `bully`, `big sister`
-- **Dàn nhân vật PantheonIF:** `Bo` (chính), `Tanner` (tên trùm trường), `Cleo` (chị gái đại học cực ngầu, người duy nhất Tanner sợ xanh mặt), `Max` (bạn thân cảnh báo *"Bro. No."*), `Mom` / `June` (cảnh gia đình).
+- **Dàn nhân vật PantheonIF:** `Bo` (chính), `Tanner` (tên trùm trường), `Cleo` (chị gái năm cuối trường bên Westbrook cực ngầu, người duy nhất Tanner sợ xanh mặt; *sửa theo kiểm duyệt 05/12: học sinh năm cuối, không phải sinh viên đại học*), `Max` (bạn thân cảnh báo *"Bro. No."*), `Mom` / `June` (cảnh gia đình).
 - **COUNTER:** `TANNER'S RAGE: 10% → 100%` (hoặc `SURVIVAL ODDS: 99% → 5%`)
 - **Thời lượng mục tiêu:** 10:30–11:30 (đạt chuẩn 8–12 địa điểm, tối đa ≤ 2 nhịp liên tiếp/phòng, an toàn YouTube PG-13).
 

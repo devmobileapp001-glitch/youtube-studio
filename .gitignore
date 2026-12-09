@@ -40,3 +40,6 @@ channels/*/videos/
 **/renders/
 **/*-frames/
 **/frames/
+
+# Local Graphify index
+/graphify-out/

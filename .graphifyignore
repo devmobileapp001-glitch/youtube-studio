@@ -1,0 +1,25 @@
+# Chỉ mục dùng để tra tài liệu sản xuất và mã nguồn.
+/graphify-out/
+/.agents/skills/graphify/
+/data/
+/research/
+/channels/*/data/
+/channels/*/research/
+/tools/openmontage/
+char2d-monolith-backup.js
+*.min.js
+*.srt
+*.vtt
+*.csv
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.svg
+*.avif
+*.heic
+*.tif
+*.tiff
+*.bmp

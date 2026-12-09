@@ -38,6 +38,8 @@ Nói chuyện với người dùng bằng **tiếng Việt**. Kịch bản đưa
    - **DỪNG:** Chờ người dùng chọn Twist và thêm góc nhìn/câu đùa riêng (quy tắc *AI là trợ lý, không phải tác giả*).
 4. **Viết kịch bản đầy đủ** vào `videos/<slug>/script.md`:
    - Bám sát số từ, tốc độ (WPM) và cấu trúc nhịp trong file blueprint `references/styles/<mã-phong-cach>.md`.
+   - **Quy tắc SEO kịch bản (bắt buộc cho mọi kênh):** Đưa từ khóa chính vào lời thoại tự nhiên trong **30 giây mở đầu**; gợi ý tên chương theo nhu cầu tìm kiếm; nếu làm Shorts phải thêm từ khóa vào chữ hiển thị trên hình; xuất kèm phụ đề `.srt` chuẩn (hoặc sửa lỗi phụ đề tự động) trước khi đăng.
+   - **Lưu ý cái kết:** Có thể dùng **cái kết không có hậu / kết lửng để gây tò mò** (trả giá thật, chưa giải quyết hết hoặc nhá twist mới) nhằm kéo bình luận và giữ người xem hóng tập sau.
    - Định dạng từng block `## [mm:ss] NHỊP ...` gồm `VO:`, `BO:`/`CLEO:`/`MAX:`/`TANNER:`, `ON SCREEN:`, `VISUAL:`, `SFX:`.
 5. **Tự chấm điểm** theo [references/checklist.md](references/checklist.md) (ghi bảng điểm cuối `script.md`, đạt ≥ 17/20 và không dính 3 cờ chặn mới gửi `kiem-duyet`).
 6. **DỪNG:** Người dùng đọc to và duyệt kịch bản. Sau đó cập nhật `videos/log.md`, `kenh.md`, và `INDEX.md`.

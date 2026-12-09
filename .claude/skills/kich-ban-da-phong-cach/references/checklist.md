@@ -12,7 +12,7 @@
 | 7 | Có ≥ 4 chi tiết cài ở 2 phút đầu và trả lại ở phút cuối (cài-trả) | 2 |
 | 8 | Giấu đáp án / cú lật đến nửa sau video; manh mối cài công bằng nhưng đánh lạc hướng | 2 |
 | 9 | Có ít nhất 1 lựa chọn khó thật hoặc cú đảo ngược góc nhìn ở hồi 3 | 1 |
-| 10 | Kết ấm áp/ý nghĩa + câu hỏi tương tác cuối video (*SIGN or NOPE* hoặc chọn phe) | 1 |
+| 10 | Kết có sức nặng (kết không có hậu / kết lửng gây tò mò, hoặc giữ đúng 1 giá trị) + câu hỏi tương tác cuối video (*SIGN or NOPE* hoặc chọn phe) | 1 |
 
 ## B. 6 điểm đặc thù theo phong cách đã chọn
 - **Nếu chọn `power-escalation`:** Đủ `THE CONTRACT` (+ con số so sánh), `COUNTER`, `FINE PRINT` suy ra logic từ POWER, `THE LOOPHOLE` nằm sẵn trong chữ hợp đồng, 4 câu cửa miệng (6 điểm).
