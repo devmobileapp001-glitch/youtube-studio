@@ -49,8 +49,10 @@ Engine nằm trong `engine/`. Phim mẫu đã duyệt nằm trong `films/`:
     - Sao băng: đầu sáng đi trước, đuôi thuôn phía sau.
     - Phép thuật phải nhiều lớp: lõi trắng + vệt năng lượng cuộn + vòng ký tự xoay + trận pháp sàn + hạt bay + sóng xung kích.
     - Khiên đặt CẠNH người, không trùm lên mặt; mặt khiên hướng một nửa về máy.
-11. **Cỡ nhân vật trong khung:** người dùng muốn máy XA hơn mặc định (chốt ×1,44 so với bản đầu, hằng `FAR` + hàm `atF`).
-    - Shot góc thấp/sát tường thì KHÔNG kéo lùi; mở `fov` thay vào, vì kéo lùi làm máy lọt ra sau lan can/tường và bị che.
+11. **Cỡ nhân vật trong khung — ƯU TIÊN GÓC RỘNG MỞ RỘNG BỐI CẢNH** (người dùng chốt 10/12/2026):
+    - Mặc định mọi cảnh hành động, di chuyển, đối thoại đều dùng **góc rộng & máy lùi xa** (`fov 52–58°`, khoảng cách `4,5–8,5 m`, nhân vật chiếm khoảng **25–45% chiều cao khung**) để thấy rõ toàn bộ bối cảnh, không gian chiến đấu và chuyển động tổng quát.
+    - **Chỉ zoom / focus cận** (`fov 40–44°`, khoảng `2,2–3,2 m`) ở đúng khoảnh khắc đắt giá (biến hình, mắt/biểu cảm cao trào, chi tiết đạo cụ quan trọng).
+    - Shot góc thấp/sát tường thì KHÔNG kéo lùi xuyên tường; mở `fov` thay vào để tránh bị tường/lan can che.
 12. **Quần chúng:**
     - `S.person({ extra: true })`: quần chúng bị che mặt chỉ tính là cảnh báo; nhân vật chính bị che vẫn là lỗi.
     - Sau khi đổi máy hoặc đổi dáng đi phải chạy lại `duyet`, cả lỗi chân lún đất.
@@ -135,6 +137,9 @@ Engine nằm trong `engine/`. Phim mẫu đã duyệt nằm trong `films/`:
     - **Bắt buộc duyệt Action Beat Sheet trước khi dựng:** mỗi cảnh phải ghi rõ `[Hành động diễn ra trên hình]` + `[Di chuyển nhân vật/vật thể]`. Cảnh nào chỉ là "nhân vật đứng nói chuyện" bị loại ngay từ khâu kịch bản.
 19. **BẮT BUỘC tạo ảnh thiết kế concept trước cho mọi thứ khó hình dung bằng code** (người dùng yêu cầu 10/12/2026):
     - Trước khi dựng Three.js bất kỳ nhân vật Boss, lính mới, trạng thái biến hình (tóc dựng, hào quang), phi thuyền/đĩa bay hay cảnh tượng quy mô vũ trụ nào (như Pháp Tướng lớn gấp 10 lần Trái Đất) → **PHẢI tạo ảnh thiết kế nhiều góc độ / ảnh hình dung cảnh tượng** bằng Codex / image-generator, lưu vào `assets/ref-<ten>.jpg`, **mở soi ảnh thật trước**, rồi mới dùng Codex dựng mô hình Three.js bám sát chính xác tỷ lệ, màu sắc và chi tiết theo ảnh mẫu đó để không bao giờ bị sai hình khối hay sơ sài.
+20. **Chiến đấu gay cấn, hiệu ứng đa lớp & âm thanh chiến đấu ĐÃ TAI, hợp lý** (người dùng chốt 10/12/2026):
+    - Mọi pha ra đòn/va chạm lớn (đấm Serious Punch, phá giáp Boss, đỡ tia plasma, nổ đĩa bay/thiên thạch) phải kết hợp: **đà vung nhanh + impact frame đen-trắng (`impactFlash`) + sóng xung kích (`seriousPunchWave`/`impactBurst` đủ 9 lớp) + rung máy mạnh (`shake ≥ 1.0`)**.
+    - **Âm thanh chiến đấu phải có lực và khớp chính xác từng nhịp:** tiếng lấy đà rít gió (`whoosh`) → khoảng lặng tích lực 0.08 s → tiếng đấm/nổ nhiều tầng (sub-bass 32–55 Hz + tiếng nổ giòn mid + kính/giáp vỡ + sét năng lượng lách tách + dư chấn vang), tuyệt đối không dùng tiếng beep/nổ nhỏ đơn điệu. **Ưu tiên tải SFX thật miễn phí bản quyền từ Pixabay** lưu vào kho dùng chung `sfx-lib/` rồi phối lớp cùng `sfx.py` để đạt độ lực và độ chân thực điện ảnh cao nhất.
 
 ## Quy trình
 
