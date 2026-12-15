@@ -1,0 +1,49 @@
+[
+  "Nova",
+  0.858051282051282,
+  0.9128205128205128,
+  "#0b6475",
+  "#123148",
+  "#4dd8c6",
+  "#302552",
+  "#1d1835",
+  "#233e54",
+  "#52798b",
+  "#132039",
+  "#70f5ed",
+  {
+    "iris": "#5b9cc9",
+    "tone": 0,
+    "style": "bob",
+    "lashes": 1,
+    "cut": 4,
+    "eye": 0,
+    "smile": -1,
+    "body": {
+      "shoulder": 64,
+      "chest": 70,
+      "waist": 48,
+      "hip": 72,
+      "arm": 18,
+      "thigh": 33,
+      "knee": 19,
+      "ankle": 14,
+      "sleeve": "fit",
+      "skirt": 0,
+      "build": "Mảnh, chân thon",
+      "outfit": "Bộ liền thân cổ đứng và nẹp phát sáng",
+      "heightCm": 178,
+      "heads": 5.336448598130841,
+      "spine": 178,
+      "slimHands": true,
+      "stance": 29,
+      "strideWidth": 25
+    },
+    "shoe": {
+      "style": "runner",
+      "upper": "#191933",
+      "panel": "#25dbc9",
+      "sole": "#c7faf6"
+    }
+  }
+]

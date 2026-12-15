@@ -1,0 +1,49 @@
+[
+  "Jett",
+  0.8213333333333334,
+  0.9025641025641026,
+  "#edebf6",
+  "#8588ac",
+  "#fffafe",
+  "#26498b",
+  "#18254b",
+  "#22253e",
+  "#565e86",
+  "#101328",
+  "#ff7453",
+  {
+    "iris": "#299eae",
+    "tone": 1,
+    "style": "crest",
+    "lashes": 0,
+    "cut": 4,
+    "eye": 0,
+    "smile": 1,
+    "body": {
+      "shoulder": 69,
+      "chest": 72,
+      "waist": 54,
+      "hip": 62,
+      "arm": 19,
+      "thigh": 38,
+      "knee": 31,
+      "ankle": 18,
+      "sleeve": "jacket",
+      "skirt": 0,
+      "build": "Gầy, vai nhỏ",
+      "outfit": "Áo khoác kéo khóa, quần túi hộp bo gấu",
+      "heightCm": 176,
+      "heads": 5.261682242990654,
+      "spine": 182,
+      "slimHands": false,
+      "stance": 35,
+      "strideWidth": 28
+    },
+    "shoe": {
+      "style": "runner",
+      "upper": "#273776",
+      "panel": "#ff6748",
+      "sole": "#f8f5e9"
+    }
+  }
+]

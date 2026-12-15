@@ -1,0 +1,49 @@
+[
+  "Greta",
+  0.7767692307692308,
+  0.7846153846153846,
+  "#a3a1b1",
+  "#605769",
+  "#fff3dd",
+  "#674376",
+  "#362543",
+  "#33374b",
+  "#676886",
+  "#191e38",
+  "#ffbb91",
+  {
+    "iris": "#638997",
+    "tone": 0,
+    "style": "knot",
+    "lashes": 1,
+    "cut": 1,
+    "eye": 1,
+    "smile": 1,
+    "body": {
+      "shoulder": 72,
+      "chest": 89,
+      "waist": 83,
+      "hip": 96,
+      "arm": 24,
+      "thigh": 42,
+      "knee": 28,
+      "ankle": 20,
+      "sleeve": "knit",
+      "skirt": 126,
+      "build": "Thấp, đầy đặn",
+      "outfit": "Áo len cài nút, cổ ren và váy chữ A",
+      "heightCm": 153,
+      "heads": 4.934579439252336,
+      "spine": 194,
+      "slimHands": true,
+      "stance": 33,
+      "strideWidth": 26
+    },
+    "shoe": {
+      "style": "loafer",
+      "upper": "#46253b",
+      "panel": "#a45478",
+      "sole": "#261728"
+    }
+  }
+]

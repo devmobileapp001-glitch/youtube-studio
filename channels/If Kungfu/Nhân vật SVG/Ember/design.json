@@ -1,0 +1,49 @@
+[
+  "Ember",
+  0.8073846153846154,
+  0.841025641025641,
+  "#8a193d",
+  "#481439",
+  "#ff6671",
+  "#3c3447",
+  "#221a35",
+  "#7c253a",
+  "#b75256",
+  "#41162f",
+  "#ff9347",
+  {
+    "iris": "#d38921",
+    "tone": 1,
+    "style": "punk",
+    "lashes": 1,
+    "cut": 4,
+    "eye": 0,
+    "smile": 1,
+    "body": {
+      "shoulder": 71,
+      "chest": 76,
+      "waist": 53,
+      "hip": 75,
+      "arm": 22,
+      "thigh": 36,
+      "knee": 21,
+      "ankle": 15,
+      "sleeve": "asym",
+      "skirt": 0,
+      "build": "Săn chắc, gọn",
+      "outfit": "Áo khoác lệch khóa, đai chéo và quần phối mảng",
+      "heightCm": 164,
+      "heads": 5.093457943925234,
+      "spine": 184,
+      "slimHands": true,
+      "stance": 29,
+      "strideWidth": 25
+    },
+    "shoe": {
+      "style": "boot",
+      "upper": "#292237",
+      "panel": "#a82b48",
+      "sole": "#15121f"
+    }
+  }
+]

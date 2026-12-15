@@ -1,0 +1,49 @@
+[
+  "Kenzo",
+  0.8775384615384616,
+  0.9435897435897436,
+  "#292736",
+  "#131322",
+  "#63647b",
+  "#52657a",
+  "#28334b",
+  "#242437",
+  "#4d536e",
+  "#111328",
+  "#e9e0c2",
+  {
+    "iris": "#524042",
+    "tone": 2,
+    "style": "ronin",
+    "lashes": 0,
+    "cut": 0,
+    "eye": 0,
+    "smile": -1,
+    "body": {
+      "shoulder": 90,
+      "chest": 97,
+      "waist": 65,
+      "hip": 74,
+      "arm": 29,
+      "thigh": 45,
+      "knee": 38,
+      "ankle": 39,
+      "sleeve": "wide",
+      "skirt": 49,
+      "build": "Lưng rộng, eo gọn",
+      "outfit": "Võ phục tay rộng, đai vải và quần hakama",
+      "heightCm": 184,
+      "heads": 5.252336448598131,
+      "spine": 186,
+      "slimHands": false,
+      "stance": 44,
+      "strideWidth": 42
+    },
+    "shoe": {
+      "style": "slip",
+      "upper": "#242637",
+      "panel": "#5d7185",
+      "sole": "#ece1c9"
+    }
+  }
+]

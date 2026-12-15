@@ -1,0 +1,49 @@
+[
+  "Suri",
+  0.778974358974359,
+  0.7948717948717948,
+  "#562432",
+  "#2a1228",
+  "#ab5051",
+  "#e68023",
+  "#9d362c",
+  "#372849",
+  "#775376",
+  "#1a1530",
+  "#82e0d3",
+  {
+    "iris": "#998133",
+    "tone": 3,
+    "style": "puffs",
+    "lashes": 1,
+    "cut": 2,
+    "eye": 2,
+    "smile": 2,
+    "body": {
+      "shoulder": 69,
+      "chest": 81,
+      "waist": 61,
+      "hip": 86,
+      "arm": 22,
+      "thigh": 42,
+      "knee": 27,
+      "ankle": 15,
+      "sleeve": "puff",
+      "skirt": 30,
+      "build": "Nhỏ người, hông rộng",
+      "outfit": "Áo tay phồng, quần harem và đai đồng xu",
+      "heightCm": 155,
+      "heads": 4.962616822429906,
+      "spine": 189,
+      "slimHands": true,
+      "stance": 30,
+      "strideWidth": 25
+    },
+    "shoe": {
+      "style": "slip",
+      "upper": "#963929",
+      "panel": "#e9932c",
+      "sole": "#49263b"
+    }
+  }
+]

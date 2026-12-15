@@ -1,0 +1,49 @@
+[
+  "Ravi",
+  0.8379487179487178,
+  0.882051282051282,
+  "#281835",
+  "#170e21",
+  "#614366",
+  "#9a4432",
+  "#592034",
+  "#47344e",
+  "#765474",
+  "#231733",
+  "#ffcd69",
+  {
+    "iris": "#87572c",
+    "tone": 4,
+    "style": "turban",
+    "lashes": 0,
+    "cut": 0,
+    "eye": 1,
+    "smile": 1,
+    "body": {
+      "shoulder": 78,
+      "chest": 83,
+      "waist": 71,
+      "hip": 75,
+      "arm": 23,
+      "thigh": 45,
+      "knee": 33,
+      "ankle": 16,
+      "sleeve": "robe",
+      "skirt": 86,
+      "build": "Tầm trung, chắc người",
+      "outfit": "Áo kurta thêu, khăn vắt vai và quần phồng",
+      "heightCm": 172,
+      "heads": 5.05607476635514,
+      "spine": 191,
+      "slimHands": false,
+      "stance": 38,
+      "strideWidth": 30
+    },
+    "shoe": {
+      "style": "loafer",
+      "upper": "#742e25",
+      "panel": "#c76b31",
+      "sole": "#382032"
+    }
+  }
+]

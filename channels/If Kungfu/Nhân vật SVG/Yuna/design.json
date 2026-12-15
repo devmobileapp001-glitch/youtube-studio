@@ -1,0 +1,49 @@
+[
+  "Yuna",
+  0.8098461538461539,
+  0.8615384615384616,
+  "#241d39",
+  "#100e23",
+  "#61548e",
+  "#a62249",
+  "#581737",
+  "#272139",
+  "#554664",
+  "#151126",
+  "#ffc15b",
+  {
+    "iris": "#2a9186",
+    "tone": 1,
+    "style": "crane",
+    "lashes": 1,
+    "cut": 0,
+    "eye": 1,
+    "smile": 1,
+    "body": {
+      "shoulder": 65,
+      "chest": 73,
+      "waist": 47,
+      "hip": 76,
+      "arm": 18,
+      "thigh": 34,
+      "knee": 20,
+      "ankle": 14,
+      "sleeve": "bell",
+      "skirt": 79,
+      "build": "Thanh mảnh",
+      "outfit": "Áo giao lĩnh, đai obi và tà xếp nếp",
+      "heightCm": 168,
+      "heads": 5.186915887850467,
+      "spine": 183,
+      "slimHands": true,
+      "stance": 29,
+      "strideWidth": 25
+    },
+    "shoe": {
+      "style": "strap",
+      "upper": "#611936",
+      "panel": "#bf3054",
+      "sole": "#f6ce84"
+    }
+  }
+]

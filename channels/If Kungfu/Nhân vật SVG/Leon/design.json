@@ -1,0 +1,49 @@
+[
+  "Leon",
+  0.8773333333333334,
+  0.9641025641025641,
+  "#c68535",
+  "#74372a",
+  "#ffe799",
+  "#334565",
+  "#17213e",
+  "#503a45",
+  "#8e6a69",
+  "#281b30",
+  "#ecc785",
+  {
+    "iris": "#386e90",
+    "tone": 0,
+    "style": "sweep",
+    "lashes": 0,
+    "cut": 1,
+    "eye": 1,
+    "smile": 0,
+    "body": {
+      "shoulder": 81,
+      "chest": 86,
+      "waist": 60,
+      "hip": 68,
+      "arm": 23,
+      "thigh": 32,
+      "knee": 22,
+      "ankle": 17,
+      "sleeve": "shirt",
+      "skirt": 0,
+      "build": "Cao, gọn",
+      "outfit": "Sơ mi sáng, gile may đo và cà vạt",
+      "heightCm": 188,
+      "heads": 5.355140186915888,
+      "spine": 180,
+      "slimHands": false,
+      "stance": 37,
+      "strideWidth": 30
+    },
+    "shoe": {
+      "style": "oxford",
+      "upper": "#502d28",
+      "panel": "#965942",
+      "sole": "#211927"
+    }
+  }
+]

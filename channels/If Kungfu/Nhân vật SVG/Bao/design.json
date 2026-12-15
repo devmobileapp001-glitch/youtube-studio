@@ -1,0 +1,49 @@
+[
+  "Bao",
+  0.8275384615384616,
+  0.8358974358974359,
+  "#d9d6cb",
+  "#82788c",
+  "#fff6df",
+  "#465977",
+  "#212e51",
+  "#54455c",
+  "#978296",
+  "#30263f",
+  "#c1ecec",
+  {
+    "iris": "#54677b",
+    "tone": 2,
+    "style": "sage",
+    "lashes": 0,
+    "cut": 3,
+    "eye": 1,
+    "smile": 1,
+    "body": {
+      "shoulder": 86,
+      "chest": 100,
+      "waist": 108,
+      "hip": 99,
+      "arm": 32,
+      "thigh": 47,
+      "knee": 34,
+      "ankle": 27,
+      "sleeve": "robe",
+      "skirt": 102,
+      "build": "Thấp, bụng tròn",
+      "outfit": "Trường sam lam, khuy tết và quần rộng",
+      "heightCm": 163,
+      "heads": 4.934579439252336,
+      "spine": 197,
+      "slimHands": false,
+      "stance": 44,
+      "strideWidth": 35
+    },
+    "shoe": {
+      "style": "slip",
+      "upper": "#25263b",
+      "panel": "#516c92",
+      "sole": "#e5dbbf"
+    }
+  }
+]

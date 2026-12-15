@@ -1,0 +1,49 @@
+[
+  "Faye",
+  0.7664615384615384,
+  0.8153846153846154,
+  "#bd4726",
+  "#742335",
+  "#ff9958",
+  "#315a42",
+  "#183534",
+  "#38354b",
+  "#736780",
+  "#1c162c",
+  "#ffe494",
+  {
+    "iris": "#4a8b52",
+    "tone": 0,
+    "style": "twins",
+    "lashes": 1,
+    "cut": 0,
+    "eye": 1,
+    "smile": 1,
+    "body": {
+      "shoulder": 62,
+      "chest": 69,
+      "waist": 46,
+      "hip": 73,
+      "arm": 17,
+      "thigh": 32,
+      "knee": 19,
+      "ankle": 14,
+      "sleeve": "puff",
+      "skirt": 91,
+      "build": "Nhỏ nhắn",
+      "outfit": "Áo cổ vuông, dây đan trước và váy xòe",
+      "heightCm": 159,
+      "heads": 5.02803738317757,
+      "spine": 182,
+      "slimHands": true,
+      "stance": 28,
+      "strideWidth": 25
+    },
+    "shoe": {
+      "style": "strap",
+      "upper": "#543427",
+      "panel": "#aa7544",
+      "sole": "#302337"
+    }
+  }
+]

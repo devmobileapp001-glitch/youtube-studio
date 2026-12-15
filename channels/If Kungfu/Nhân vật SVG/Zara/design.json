@@ -1,0 +1,49 @@
+[
+  "Zara",
+  0.8866666666666666,
+  0.9333333333333333,
+  "#341d4c",
+  "#1a112f",
+  "#8f5fb1",
+  "#007572",
+  "#06424e",
+  "#282846",
+  "#545b80",
+  "#171732",
+  "#f8a863",
+  {
+    "iris": "#569e8f",
+    "tone": 3,
+    "style": "veil",
+    "lashes": 1,
+    "cut": 2,
+    "eye": 0,
+    "smile": -1,
+    "body": {
+      "shoulder": 66,
+      "chest": 74,
+      "waist": 53,
+      "hip": 77,
+      "arm": 19,
+      "thigh": 37,
+      "knee": 23,
+      "ankle": 19,
+      "sleeve": "fit",
+      "skirt": 138,
+      "build": "Dáng dài, vai xuôi",
+      "outfit": "Áo dài cổ cao, vạt xẻ và quần suông",
+      "heightCm": 182,
+      "heads": 5.345794392523364,
+      "spine": 177,
+      "slimHands": true,
+      "stance": 30,
+      "strideWidth": 25
+    },
+    "shoe": {
+      "style": "slip",
+      "upper": "#093c43",
+      "panel": "#17a18f",
+      "sole": "#192034"
+    }
+  }
+]

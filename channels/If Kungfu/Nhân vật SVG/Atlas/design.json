@@ -1,0 +1,49 @@
+[
+  "Atlas",
+  0.98,
+  1,
+  "#302034",
+  "#171022",
+  "#725063",
+  "#1c5967",
+  "#0e2a41",
+  "#323444",
+  "#56576a",
+  "#171929",
+  "#ed9853",
+  {
+    "iris": "#ac6730",
+    "tone": 5,
+    "style": "fade",
+    "lashes": 0,
+    "cut": 1,
+    "eye": 0,
+    "smile": -1,
+    "body": {
+      "shoulder": 102,
+      "chest": 112,
+      "waist": 73,
+      "hip": 76,
+      "arm": 39,
+      "thigh": 41,
+      "knee": 29,
+      "ankle": 19,
+      "sleeve": "bare",
+      "skirt": 0,
+      "build": "Vai rộng, cơ bắp",
+      "outfit": "Áo tập đô vật, quần viền đôi và băng cổ tay",
+      "heightCm": 195,
+      "heads": 5.271028037383177,
+      "spine": 191,
+      "slimHands": false,
+      "stance": 45,
+      "strideWidth": 36
+    },
+    "shoe": {
+      "style": "trainer",
+      "upper": "#183646",
+      "panel": "#e17e35",
+      "sole": "#f2e8d4"
+    }
+  }
+]

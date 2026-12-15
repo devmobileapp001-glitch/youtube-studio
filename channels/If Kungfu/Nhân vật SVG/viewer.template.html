@@ -1,0 +1,213 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio V17 · If Kungfu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171625;color:#fff3e5;font:15px system-ui}main{max-width:1280px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 356px;gap:22px}article{position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#6b5f74,#35334a 69%,#242336);border-radius:22px;touch-action:none;cursor:grab;overflow:hidden;border:1px solid #443f5c}article:active{cursor:grabbing}article svg#mainSvg{width:100%;height:calc(100dvh - 40px);display:block}header,footer{position:absolute;display:flex;align-items:center;justify-content:space-between;left:22px;right:22px;pointer-events:none;z-index:2}header{top:16px}footer{bottom:14px;font-size:12px;color:#e5dcee}b,output{color:#ffbb84;font-size:13px;font-variant-numeric:tabular-nums}h1{margin:5px 0 10px;font-size:28px}small{color:#ffbb84;letter-spacing:2px;font-size:11px;display:block}aside{align-self:start}nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}button,select{font:inherit;cursor:pointer;padding:8px 9px;background:#2c2a40;color:#fff4e6;border:1px solid #534b64;border-radius:10px}button:hover{border-color:#fdc3a1}button.on,#save{background:#ffc192;color:#301d23;font-weight:600;border-color:#ffc192}label{display:flex;justify-content:space-between;align-items:center;margin:10px 0 3px;font-size:13px}input{width:100%;accent-color:#ffb881}hr{border:none;border-bottom:1px solid #45415a;margin:13px 0}p{font-size:12px;color:#bfb9d4;line-height:1.45;margin:10px 0 0}#canvas{width:100%}#save{width:100%;margin-top:10px;padding:10px}#motion{grid-template-columns:repeat(3,1fr);gap:5px}#motion button{padding:7px 2px;font-size:12.5px}#angles{grid-template-columns:repeat(4,1fr);gap:5px;margin-top:6px}#angles button{padding:6px 2px;font-size:12px}#showcase{width:100%;margin:0 0 7px;border-color:#bd845c}
+#gizmo{position:absolute;top:46px;right:18px;width:96px;height:96px;z-index:3;background:rgba(20,18,34,.45);border:1px solid rgba(255,255,255,.12);border-radius:50%;backdrop-filter:blur(4px);cursor:pointer}
+#gizmo svg{width:100%;height:100%;display:block}
+#camHud{position:absolute;bottom:38px;left:22px;display:flex;gap:6px;z-index:3}
+#camHud button{padding:5px 9px;font-size:12px;background:rgba(30,28,46,.78);backdrop-filter:blur(4px)}#camHud button.on{background:#ffc192;color:#301d23}
+@media(max-width:780px){main{display:block;padding:12px}article{position:sticky;top:0;z-index:3}article svg#mainSvg{height:54dvh}aside{padding:14px 4px}header,footer{left:12px;right:12px}footer{bottom:7px}header{top:8px}h1{font-size:22px}#gizmo{width:76px;height:76px;top:38px;right:10px}}
+@media(min-width:781px){article{position:sticky;top:20px;align-self:start}}
+</style>
+<main><article id="stage"><header><small>IF KUNGFU · 3D ORBIT VIEWER</small><b id="readout"></b></header><div id="gizmo" title="Bấm để xoay góc nhanh"></div><div id="canvas"></div><div id="camHud"><button id="zoomOut">−</button><button id="zoomReset">100%</button><button id="zoomIn">+</button><button id="floorBtn" class="on">Sàn 3D</button></div><footer><span id="action"></span><span>Kéo: Xoay 3D · Cuộn: Zoom · Shift+Kéo / Chuột phải: Di chuyển · Đúp: Đặt lại</span></footer></article>
+<aside><small>NHÂN VẬT  ·  CAST_COUNT</small><h1><select aria-label="Nhân vật" style="width:100%" id="person"></select></h1>
+<nav style="margin-bottom:7px"><button id="zoom">Cận mặt</button><button id="next">Nhân vật sau →</button></nav>
+<small style="margin-bottom:4px">GÓC MÁY 3D NHANH</small>
+<nav id="angles">
+ <button data-cam="0,0">Chính diện</button>
+ <button data-cam="35,12">3/4 Trước</button>
+ <button data-cam="85,4">Ngang phải</button>
+ <button data-cam="-85,4">Ngang trái</button>
+ <button data-cam="180,8">Sau lưng</button>
+ <button data-cam="32,32">Trên cao</button>
+ <button data-cam="-26,-26">Góc thấp</button>
+ <button id="orbit3d">Đảo 3D</button>
+</nav>
+<hr>
+<button id="showcase">Xem 10 động tác mới</button><nav id="motion"></nav><hr>
+<nav><button id="play">Tạm dừng</button><button id="turn">Xoay 360°</button><button id="rig">Hiện xương</button><button id="reset">Đặt lại góc</button></nav>
+<div id="ranges"></div><button id="save">Lưu SVG nền trong</button>
+<p>Kéo tự do để xoay 360° ngang và −30° đến +35° cao–thấp giống xem mô hình 3D. Cuộn chuột để phóng to/thu nhỏ, giữ Shift hoặc chuột phải để dịch khung nhìn. Lưu SVG luôn xuất nền trong sạch (không kèm lưới sàn hay xương).</p>
+</aside></main><script>
+/*SOURCE*/
+const el=id=>document.getElementById(id)
+let closeup=false,selected=INITIAL
+el('person').innerHTML=cast.map(([name],j)=>'<option value="'+j+'">'+name+'</option>').join('')
+el('person').value=selected
+el('person').onchange=()=>{selected=Number(el('person').value);paint()}
+let showcase=false,az=-18,elv=10,posTime=.064,playing=true,spinning=false,orbiting=false,show=false,showGrid=true,mode=-1,handValue=-1,look=0,rate=1
+let camZoom=1,panX=0,panY=0,velAz=0,velElv=0,camTarget=null
+const inputs={}
+function control(id,title,lo,hi,fn){
+ el('ranges').insertAdjacentHTML('beforeend','<label for="'+id+'">'+title+'<output id="'+id+'V"></output></label><input id="'+id+'" type="range" min="'+lo+'" max="'+hi+'">')
+ inputs[id]=el(id);el(id).oninput=()=>{camTarget=null;velAz=0;velElv=0;fn(+el(id).value);paint()}
+}
+control('time','Thời gian',0,1000,x=>{posTime=x/1000;playing=false;spinning=false;orbiting=false})
+control('yaw','Xoay ngang 360°',-180,180,x=>{az=x;spinning=false;orbiting=false})
+control('pitch','Góc cao thấp (-30°..+35°)',-30,35,x=>{elv=x;orbiting=false})
+control('look','Quay đầu',-60,60,x=>look=x)
+control('curl','Nắm tay',-1,100,x=>handValue=x)
+control('rate','Tốc độ',25,200,x=>rate=x/100)
+function set(id,v,s){inputs[id].value=Math.round(v);el(id+'V').textContent=s}
+for(let [i,name] of ['Liên hoàn',...moves].entries()){
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>{showcase=false;choose(i-1)};el('motion').append(b)
+}
+const wrap=x=>(x+5400+180)%360-180
+function flyTo(targetAz,targetElv,targetZoom=1,targetPanX=0,targetPanY=0){
+ closeup=false;spinning=false;orbiting=false;velAz=0;velElv=0
+ camTarget={az:targetAz,elv:targetElv,zoom:targetZoom,px:targetPanX,py:targetPanY}
+}
+function choose(m){
+ mode=m;playing=true;posTime=m<0?.065:0;handValue=-1;closeup=false;spinning=false;orbiting=false
+ flyTo(m>=7?actions[m-7][2]:-18, m>=7?8:10, 1, 0, 0); look=0; paint()
+}
+document.querySelectorAll('#angles [data-cam]').forEach(btn=>{
+ btn.onclick=()=>{const [a,p]=btn.dataset.cam.split(',').map(Number);flyTo(a,p,camZoom,panX,panY)}
+})
+el('orbit3d').onclick=()=>{orbiting=!orbiting;if(orbiting){spinning=false;camTarget=null}paint()}
+el('floorBtn').onclick=()=>{showGrid=!showGrid;el('floorBtn').className=showGrid?'on':'';paint()}
+el('zoomIn').onclick=()=>{camZoom=min(3.2,camZoom*1.22);closeup=false;paint()}
+el('zoomOut').onclick=()=>{camZoom=max(.55,camZoom/1.22);closeup=false;paint()}
+el('zoomReset').onclick=()=>{flyTo(az,elv,1,0,0)}
+el('showcase').onclick=()=>{showcase=!showcase;if(showcase)choose(7);else paint()}
+
+function state(forExport=false){
+ return {index:selected,...(mode<0?sequence(posTime):{phase:posTime,mode}),angle:az,pitch:elv,bones:forExport?false:show,grid:forExport?false:showGrid,grip:handValue<0?-1:handValue/100,look}
+}
+
+function drawGizmo(){
+ const ra=az*deg, rp=elv*deg
+ const proj=([x,y,z])=>{
+  const rx=x*cos(ra)+z*sin(ra), rz=z*cos(ra)-x*sin(ra)
+  return [48+rx*30, 48+(y*cos(rp)+rz*sin(rp))*30, rz*cos(rp)-y*sin(rp)]
+ }
+ const axes=[
+  {p:proj([1,0,0]),col:'#ff6b7a',lbl:'X'},
+  {p:proj([0,-1,0]),col:'#7be882',lbl:'Y'},
+  {p:proj([0,0,1]),col:'#6ab7ff',lbl:'Z'}
+ ].sort((a,b)=>a.p[2]-b.p[2])
+ let s='<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">'
+ s+='<circle cx="48" cy="48" r="37" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-dasharray="3 3"/>'
+ for(const ax of axes){
+  const op=ax.p[2]<0?.45:1
+  s+='<line x1="48" y1="48" x2="'+n(ax.p[0])+'" y2="'+n(ax.p[1])+'" stroke="'+ax.col+'" stroke-width="2.4" opacity="'+op+'"/>'
+  s+='<circle cx="'+n(ax.p[0])+'" cy="'+n(ax.p[1])+'" r="8.5" fill="'+ax.col+'" opacity="'+op+'"/>'
+  s+='<text x="'+n(ax.p[0])+'" y="'+n(ax.p[1]+3.5)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#171625">'+ax.lbl+'</text>'
+ }
+ s+='</svg>'
+ el('gizmo').innerHTML=s
+}
+let gizmoCycle=0
+el('gizmo').onclick=()=>{
+ const presets=[[0,0],[35,12],[90,4],[180,6],[-90,4],[30,32],[-25,-26]]
+ gizmoCycle=(gizmoCycle+1)%presets.length
+ flyTo(presets[gizmoCycle][0],presets[gizmoCycle][1],1,0,0)
+}
+
+function paint(){
+ let s=state(false)
+ let svg=render(s).replace('<svg ','<svg id="mainSvg" ')
+ if(closeup){
+  const [,sx,sy]=cast[selected],m=svg.match(/id="Head" transform="translate\(([-.0-9]+) ([-.0-9]+)/)
+  const factor=selected<13?1:sy*704/(196*cast[selected][12].body.heads)
+  const action=svg.match(/data-head="([-.0-9]+) ([-.0-9]+)" data-zoom="([.0-9]+)"/)
+  if(action){const f=factor*action[3];svg=svg.replace('0 0 600 840',[+action[1]-182*f,+action[2]-191*f,364*f,382*f].join(' '))}
+  else if(m)svg=svg.replace('0 0 600 840',[300+(+m[1]-300)*sx-182*factor,778+(+m[2]-778)*sy-191*factor,364*factor,382*factor].join(' '))
+ }else if(camZoom!==1||panX!==0||panY!==0){
+  const vw=600/camZoom, vh=840/camZoom
+  const vx=300-vw/2-panX/camZoom, vy=420-vh/2-panY/camZoom
+  svg=svg.replace('0 0 600 840',[n(vx),n(vy),n(vw),n(vh)].join(' '))
+ }
+ el('canvas').innerHTML=svg
+ drawGizmo()
+ el('showcase').textContent=showcase?'Lặp động tác hiện tại':'Xem 10 động tác mới'
+ el('showcase').className=showcase?'on':''
+ el('zoom').textContent=closeup?'Toàn thân':'Cận mặt'
+ el('zoomReset').textContent=Math.round(camZoom*100)+'%'
+ el('action').textContent=moves[s.mode]
+ el('readout').textContent='Ngang '+Math.round((az+360)%360)+'° · Cao '+(elv>=0?'+':'')+Math.round(elv)+'°'
+ set('time',posTime*1000,Math.round(posTime*100)+'%');set('yaw',az,Math.round(az)+'°');set('pitch',elv,(elv>=0?'+':'')+Math.round(elv)+'°')
+ set('look',look,look+'°');set('curl',handValue,handValue<0?'Tự động':handValue+'%');set('rate',rate*100,rate.toFixed(2)+'×')
+ el('play').textContent=playing?'Tạm dừng':'Chạy tiếp'
+ el('turn').className=spinning?'on':'';el('orbit3d').className=orbiting?'on':''
+ el('rig').textContent=show?'Ẩn xương':'Hiện xương';el('rig').className=show?'on':''
+ Array.from(el('motion').children).forEach((b,i)=>b.className=i===mode+1?'on':'')
+}
+el('zoom').onclick=()=>{closeup=!closeup;if(closeup){camZoom=1;panX=0;panY=0}paint()}
+el('next').onclick=()=>{el('person').value=(selected+1)%cast.length;el('person').onchange()}
+el('play').onclick=()=>{playing=!playing;if(!playing){spinning=false;orbiting=false}paint()}
+el('turn').onclick=()=>{spinning=!spinning;if(spinning){orbiting=false;camTarget=null}paint()}
+el('rig').onclick=()=>{show=!show;paint()}
+el('reset').onclick=()=>{flyTo(0,0,1,0,0);look=0}
+el('save').onclick=()=>{playing=false;spinning=false;orbiting=false;paint();let a=document.createElement('a');a.download=cast[selected][0]+'-'+state().mode+'-'+Math.round(az)+'x'+Math.round(elv)+'.svg';a.href=URL.createObjectURL(new Blob([render(state(true))],{type:'image/svg+xml'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)}
+
+let drag=null,last=performance.now(),orbitTime=0
+el('stage').oncontextmenu=e=>e.preventDefault()
+el('stage').ondblclick=()=>flyTo(-18,10,1,0,0)
+el('stage').addEventListener('wheel',e=>{
+ e.preventDefault()
+ camTarget=null;closeup=false
+ const factor=e.deltaY<0?1.11:1/1.11
+ camZoom=max(.55,min(3.2,camZoom*factor))
+ paint()
+},{passive:false})
+el('stage').onpointerdown=e=>{
+ if(e.target.closest('button')||e.target.closest('#gizmo'))return
+ const isPan=e.button===2||e.shiftKey
+ drag={x:e.clientX,y:e.clientY,az,elv,px:panX,py:panY,pan:isPan,lx:e.clientX,ly:e.clientY}
+ camTarget=null;spinning=false;orbiting=false;velAz=0;velElv=0
+ el('stage').setPointerCapture(e.pointerId)
+}
+el('stage').onpointermove=e=>{
+ if(!drag)return
+ const dx=e.clientX-drag.x, dy=e.clientY-drag.y
+ const sdx=e.clientX-drag.lx, sdy=e.clientY-drag.ly
+ drag.lx=e.clientX; drag.ly=e.clientY
+ if(drag.pan){
+  closeup=false
+  panX=max(-260*camZoom,min(260*camZoom,drag.px+dx*1.15))
+  panY=max(-340*camZoom,min(340*camZoom,drag.py+dy*1.15))
+ }else{
+  az=wrap(drag.az+dx*.65)
+  elv=min(35,max(-30,drag.elv+dy*.32))
+  velAz=sdx*.42; velElv=sdy*.28
+ }
+ paint()
+}
+el('stage').onlostpointercapture=()=>drag=null
+
+function run(now){
+ let dt=min(.08,(now-last)/1000);last=now
+ let dirty=false
+ if(playing){
+  const period=mode<0?21:mode>=7?actions[mode-7][1]:[4,4,1.35,2.4,3,2.4,2.8][mode]
+  posTime+=dt*rate/period
+  if(showcase&&posTime>=1)choose(7+(mode-6)%actions.length)
+  posTime%=1; dirty=true
+ }
+ if(spinning){az=wrap(az+dt*rate*46);dirty=true}
+ if(orbiting){
+  orbitTime+=dt*rate
+  az=wrap(az+dt*rate*52)
+  elv=8+20*sin(orbitTime*1.05)
+  dirty=true
+ }
+ if(camTarget){
+  const k=min(1,dt*10)
+  let dAz=wrap(camTarget.az-az)
+  az=wrap(az+dAz*k); elv+=(camTarget.elv-elv)*k
+  camZoom+=(camTarget.zoom-camZoom)*k
+  panX+=(camTarget.px-panX)*k; panY+=(camTarget.py-panY)*k
+  if(abs(dAz)<.2&&abs(camTarget.elv-elv)<.2&&abs(camTarget.zoom-camZoom)<.005&&abs(camTarget.px-panX)<.5&&abs(camTarget.py-panY)<.5){
+   az=camTarget.az;elv=camTarget.elv;camZoom=camTarget.zoom;panX=camTarget.px;panY=camTarget.py;camTarget=null
+  }
+  dirty=true
+ }else if(!drag&&(abs(velAz)>.05||abs(velElv)>.05)){
+  az=wrap(az+velAz); elv=min(35,max(-30,elv+velElv))
+  velAz*=Math.pow(.04,dt); velElv*=Math.pow(.04,dt)
+  dirty=true
+ }
+ if(dirty)paint()
+ requestAnimationFrame(run)
+}
+paint();requestAnimationFrame(run)
+</script></html>

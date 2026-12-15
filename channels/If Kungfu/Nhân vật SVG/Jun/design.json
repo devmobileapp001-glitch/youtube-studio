@@ -1,0 +1,49 @@
+[
+  "Jun",
+  0.7940512820512821,
+  0.8102564102564103,
+  "#252434",
+  "#121225",
+  "#565675",
+  "#ecb143",
+  "#a24f27",
+  "#245061",
+  "#569392",
+  "#122739",
+  "#fff0bd",
+  {
+    "iris": "#785131",
+    "tone": 2,
+    "style": "bowl",
+    "lashes": 0,
+    "cut": 3,
+    "eye": 2,
+    "smile": 2,
+    "body": {
+      "shoulder": 70,
+      "chest": 81,
+      "waist": 81,
+      "hip": 80,
+      "arm": 24,
+      "thigh": 39,
+      "knee": 30,
+      "ankle": 20,
+      "sleeve": "jacket",
+      "skirt": 0,
+      "build": "Nhỏ, tròn người",
+      "outfit": "Hoodie túi trước và quần thể thao bo gấu",
+      "heightCm": 158,
+      "heads": 4.97196261682243,
+      "spine": 189,
+      "slimHands": false,
+      "stance": 36,
+      "strideWidth": 29
+    },
+    "shoe": {
+      "style": "runner",
+      "upper": "#246478",
+      "panel": "#f7b542",
+      "sole": "#fff3d9"
+    }
+  }
+]

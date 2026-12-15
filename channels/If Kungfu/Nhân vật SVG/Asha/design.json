@@ -1,0 +1,49 @@
+[
+  "Asha",
+  0.8387692307692308,
+  0.8923076923076924,
+  "#21192a",
+  "#120e22",
+  "#61465c",
+  "#326554",
+  "#163237",
+  "#673149",
+  "#9d5368",
+  "#361a36",
+  "#ffd278",
+  {
+    "iris": "#b5792f",
+    "tone": 4,
+    "style": "braid",
+    "lashes": 1,
+    "cut": 3,
+    "eye": 1,
+    "smile": 0,
+    "body": {
+      "shoulder": 72,
+      "chest": 86,
+      "waist": 57,
+      "hip": 87,
+      "arm": 23,
+      "thigh": 40,
+      "knee": 23,
+      "ankle": 16,
+      "sleeve": "one",
+      "skirt": 114,
+      "build": "Cao, đẫy đà",
+      "outfit": "Áo choàng chéo viền vàng, tà lệch và quần ôm",
+      "heightCm": 174,
+      "heads": 5.252336448598131,
+      "spine": 183,
+      "slimHands": true,
+      "stance": 29,
+      "strideWidth": 25
+    },
+    "shoe": {
+      "style": "strap",
+      "upper": "#57223a",
+      "panel": "#e2aa51",
+      "sole": "#321727"
+    }
+  }
+]

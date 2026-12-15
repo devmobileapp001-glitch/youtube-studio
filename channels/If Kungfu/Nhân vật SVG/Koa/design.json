@@ -1,0 +1,49 @@
+[
+  "Koa",
+  0.9990769230769231,
+  0.9794871794871794,
+  "#342131",
+  "#180f20",
+  "#824538",
+  "#217b84",
+  "#114158",
+  "#492e39",
+  "#906056",
+  "#241927",
+  "#ffd57c",
+  {
+    "iris": "#875022",
+    "tone": 4,
+    "style": "mane",
+    "lashes": 0,
+    "cut": 2,
+    "eye": 0,
+    "smile": 2,
+    "body": {
+      "shoulder": 99,
+      "chest": 116,
+      "waist": 112,
+      "hip": 104,
+      "arm": 40,
+      "thigh": 51,
+      "knee": 37,
+      "ankle": 27,
+      "sleeve": "bare",
+      "skirt": 46,
+      "build": "To khỏe, thân dày",
+      "outfit": "Áo choàng một vai và đai họa tiết hình học",
+      "heightCm": 191,
+      "heads": 5.130841121495327,
+      "spine": 197,
+      "slimHands": false,
+      "stance": 47,
+      "strideWidth": 38
+    },
+    "shoe": {
+      "style": "boot",
+      "upper": "#613727",
+      "panel": "#c88646",
+      "sole": "#261928"
+    }
+  }
+]

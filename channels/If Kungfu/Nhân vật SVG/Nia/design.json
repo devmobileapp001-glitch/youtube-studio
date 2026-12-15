@@ -1,0 +1,49 @@
+[
+  "Nia",
+  0.833076923076923,
+  0.8769230769230769,
+  "#472039",
+  "#240f29",
+  "#a94460",
+  "#db416b",
+  "#92214b",
+  "#2c2540",
+  "#6b5875",
+  "#181328",
+  "#ffe2ba",
+  {
+    "iris": "#9d5625",
+    "tone": 5,
+    "style": "coils",
+    "lashes": 1,
+    "cut": 4,
+    "eye": 2,
+    "smile": 2,
+    "body": {
+      "shoulder": 80,
+      "chest": 91,
+      "waist": 62,
+      "hip": 84,
+      "arm": 28,
+      "thigh": 41,
+      "knee": 24,
+      "ankle": 16,
+      "sleeve": "bare",
+      "skirt": 0,
+      "build": "Vận động viên cơ bắp",
+      "outfit": "Áo thi đấu, quần đùi ngoài quần bó và băng tay",
+      "heightCm": 171,
+      "heads": 5.130841121495327,
+      "spine": 187,
+      "slimHands": true,
+      "stance": 34,
+      "strideWidth": 27
+    },
+    "shoe": {
+      "style": "trainer",
+      "upper": "#a51d50",
+      "panel": "#ff6690",
+      "sole": "#fff2df"
+    }
+  }
+]

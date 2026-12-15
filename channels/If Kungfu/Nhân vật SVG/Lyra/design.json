@@ -1,0 +1,49 @@
+[
+  "Lyra",
+  0.8346153846153846,
+  0.8974358974358975,
+  "#c9c6f6",
+  "#756caa",
+  "#fffaff",
+  "#576abe",
+  "#332559",
+  "#29214a",
+  "#65568e",
+  "#191335",
+  "#f3dca5",
+  {
+    "iris": "#7950b8",
+    "tone": 2,
+    "style": "tails",
+    "lashes": 1,
+    "cut": 1,
+    "eye": 1,
+    "smile": 0,
+    "body": {
+      "shoulder": 63,
+      "chest": 71,
+      "waist": 45,
+      "hip": 74,
+      "arm": 17,
+      "thigh": 34,
+      "knee": 21,
+      "ankle": 15,
+      "sleeve": "bell",
+      "skirt": 102,
+      "build": "Thanh thoát",
+      "outfit": "Áo tay chuông, cổ cánh sen và váy cánh hoa",
+      "heightCm": 175,
+      "heads": 5.317757009345795,
+      "spine": 176,
+      "slimHands": true,
+      "stance": 29,
+      "strideWidth": 25
+    },
+    "shoe": {
+      "style": "strap",
+      "upper": "#4a4287",
+      "panel": "#9683d7",
+      "sole": "#f3dcb3"
+    }
+  }
+]

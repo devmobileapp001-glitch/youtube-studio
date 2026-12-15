@@ -1,0 +1,49 @@
+[
+  "Diego",
+  0.8446666666666667,
+  0.9282051282051282,
+  "#582c2a",
+  "#301623",
+  "#b25d39",
+  "#b53d29",
+  "#672336",
+  "#364454",
+  "#6b7889",
+  "#1b2339",
+  "#f8ce81",
+  {
+    "iris": "#668935",
+    "tone": 3,
+    "style": "wave",
+    "lashes": 0,
+    "cut": 0,
+    "eye": 2,
+    "smile": 2,
+    "body": {
+      "shoulder": 84,
+      "chest": 88,
+      "waist": 64,
+      "hip": 69,
+      "arm": 27,
+      "thigh": 34,
+      "knee": 24,
+      "ankle": 20,
+      "sleeve": "tee",
+      "skirt": 0,
+      "build": "Thể thao cân đối",
+      "outfit": "Áo bóng chày tay lỡ và quần chạy sọc bên",
+      "heightCm": 181,
+      "heads": 5.214953271028037,
+      "spine": 187,
+      "slimHands": false,
+      "stance": 39,
+      "strideWidth": 31
+    },
+    "shoe": {
+      "style": "trainer",
+      "upper": "#a83427",
+      "panel": "#fff3db",
+      "sole": "#f9e6c5"
+    }
+  }
+]

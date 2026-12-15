@@ -1,0 +1,49 @@
+[
+  "Idris",
+  0.9156923076923077,
+  0.9538461538461539,
+  "#51404b",
+  "#261926",
+  "#bbb0ac",
+  "#792e37",
+  "#401a30",
+  "#343343",
+  "#767182",
+  "#1a172a",
+  "#e8c693",
+  {
+    "iris": "#946839",
+    "tone": 5,
+    "style": "bald",
+    "lashes": 0,
+    "cut": 3,
+    "eye": 0,
+    "smile": 0,
+    "body": {
+      "shoulder": 94,
+      "chest": 107,
+      "waist": 93,
+      "hip": 88,
+      "arm": 32,
+      "thigh": 44,
+      "knee": 30,
+      "ankle": 23,
+      "sleeve": "coat",
+      "skirt": 64,
+      "build": "Vai ngang, đậm người",
+      "outfit": "Áo khoác hai hàng nút, cầu vai và thắt lưng",
+      "heightCm": 186,
+      "heads": 5.149532710280373,
+      "spine": 192,
+      "slimHands": false,
+      "stance": 42,
+      "strideWidth": 34
+    },
+    "shoe": {
+      "style": "boot",
+      "upper": "#2a2230",
+      "panel": "#95443c",
+      "sole": "#171420"
+    }
+  }
+]
