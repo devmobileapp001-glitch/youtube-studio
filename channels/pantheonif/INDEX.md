@@ -16,3 +16,9 @@
 - 2026-12-07 · Bản Nhật dự án 4 · [MP4 9:15](<Channel Nhật /crush-father-yakuza-ja/crush-father-yakuza-ja.mp4>) · [Phụ đề Nhật](<Channel Nhật /crush-father-yakuza-ja/crush-father-yakuza-ja.srt>) · [Mã dựng](<Channel Nhật /crush-father-yakuza-ja/README.md>) · Kokoro, 1080p30 · [MP4 trên Google Drive](https://drive.google.com/file/d/12HNIcaUeXzTTk-ukGnALF4vEBXUBUTB6/view?usp=drive_link).
 - 2026-12-07 · Phim Yakuza bản Nhật · [Metadata YouTube A/B](<Channel Nhật /crush-father-yakuza-ja/PantheonIF-Yakuza-YouTube-Metadata-JA-AB.md>) · [Thumbnail A](<Channel Nhật /crush-father-yakuza-ja/PantheonIF-Yakuza-JP-Thumbnail-A.jpg>) · [Thumbnail B](<Channel Nhật /crush-father-yakuza-ja/PantheonIF-Yakuza-JP-Thumbnail-B.jpg>) · [Thư mục Google Drive](https://drive.google.com/drive/folders/15kGgGdXgPjCd7i_dvfahBseq3omkt1mC).
 - 2026-12-07 · videos/danh-sach-tieu-de-vi.csv · Bảng tiêu đề EN + bản dịch tiếng Việt của 13 video PantheonIF (trạng thái từng video)
+
+- 15/12/2026 · PantheonIF — Bo 3D giả 2D v1, 49 xương, vẫy chào 4 giây. Thư mục từ gốc dự án `channels/pantheonif/bo-cong-cu/nhan-vat-3d/bo-v1/` có Bo.blend, Bo.glb và Bo-sheet.png. Frame Studio dùng mã `725230db43f0bc3f`.
+
+- 15/12/2026 · PantheonIF — Bo v2 thay v1 trong Frame Studio, giữ nguồn v1. Cận mặt và mẫu mới ở `channels/pantheonif/bo-cong-cu/nhan-vat-3d/bo-v2/` gồm Bo-face.png, Bo.blend và Bo.glb.
+
+- 15/12/2026 · PantheonIF — Thêm Cleo, Max, Tanner và 18 vai phụ 3D vào Frame Studio. Bảng mẫu và so sánh với If Kungfu V16 ở `channels/pantheonif/bo-cong-cu/nhan-vat-3d/cast-v2/INDEX.md`.

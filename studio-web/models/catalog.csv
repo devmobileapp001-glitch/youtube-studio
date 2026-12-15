@@ -1,0 +1,46 @@
+﻿key,name,part,version,source,channel,bones,bytes,joints,duration,tracks
+93f089f0e994f5e0,Master,ProRig_Master,cast-factory-v5,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/cast-factory-v5/cast_factory_v5.blend,If do,49,10109636,52,5.958333333333333,6
+81c07d22eed75fd0,Razor,ProRig_Razor,cast-factory-v5,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/cast-factory-v5/cast_factory_v5.blend,If do,49,10414104,52,5.958333333333333,4
+f029ea95f8444ad9,Viktor,ProRig_Viktor,cast-factory-v5,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/cast-factory-v5/cast_factory_v5.blend,If do,49,13341240,52,5.958333333333333,36
+a6eb34d7cebabf7b,Kurogane,ProRig_Kurogane,cast-factory-v5,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/cast-factory-v5/cast_factory_v5.blend,If do,49,9802716,52,5.958333333333333,37
+596c188f1a59f59c,Girl,Rig_Girl,cast-rigged-v3,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/cast-rigged-v3/cast_all_rigged_v3.blend,If do,11,5937428,12,5.958333333333333,6
+b92b1dd076367ee4,Buster,Rig_Buster,cast-rigged-v3,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/cast-rigged-v3/cast_all_rigged_v3.blend,If do,7,4075312,8,5.958333333333333,5
+e49a8aa88c4a8bc8,Boy,boy,u8_nhanvat_v3,channels/If do/u8-tai-dung/blender/u8_nhanvat_v3.blend,If do,8,3445412,49,2.966666666666667,38
+be1f877752fdaf35,Stride,Hips,Stride,ThreeJS/Stride/Stride.blend,ThreeJS,0,3365792,15,11.666666666666666,27
+88bd125779e2663a,Reed,ProRig_Reed,jade-06,channels/If do/nhan-vat/reed-v4/jade-06/Reed.blend,If do,49,13612496,56,5.208333333333333,47
+56de5629fa271234,Võ sĩ,VoSi_ProRig,vo-si-action-v6,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/vo-si-action-v6/vo_si_v6_fullrig.blend,If do,50,25393188,55,9.958333333333334,47
+e1ea454e37c1d1b4,Kai,Kai,If do · Three.js,channels/If do/nhan-vat/kai/kai-gioi-thieu.js,If do,0,7484596,373,1.2,138
+de4c78dab9353e61,June,June,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4649948,328,1.2,137
+cc882942164f31cf,Max,Max,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4785680,340,1.2,137
+dc4866f830ed49b7,Cleo,Cleo,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4666368,329,1.2,137
+c228e0c88a53272d,Tanner,Tanner,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4785288,340,1.2,137
+5f77bb63ef18df62,Okafor,Okafor,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4687548,327,1.2,137
+8372c8574b05a6a2,Mom,Mom,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4575208,325,1.2,137
+73ab3c244fbbc77c,Reyes,Reyes,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4699964,329,1.2,137
+816fa877afcae9ca,Walt,Walt,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4532320,322,1.2,137
+4cb2932719e1eff4,Brute,Brute,If do · Three.js,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/thugs-iron-fang.js,If do,0,3939484,313,1.2,137
+3f620dfb9a6e31b7,Slick,Slick,If do · Three.js,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/thugs-iron-fang.js,If do,0,4080212,318,1.2,137
+949866950ecf1318,Alien,Alien,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/alien-assets.js,If do,0,5041340,348,2,13
+f6ea0bbf11b90cd7,Vexar,Vexar,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/boss-and-titan.js,If do,0,8476104,560,3.2,13
+63debbbf2b542fd9,Bo,ProRig_Bo,Bo v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/bo-v2/Bo.blend,pantheonif,49,10133248,52,4.0,15
+b2454012c444584a,Cleo,ProRig_Cleo,Cleo v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/cleo-v2/Cleo.blend,pantheonif,49,9267740,52,4.0,15
+a20f72bc89a11c58,Max,ProRig_Max,Max v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/max-v2/Max.blend,pantheonif,49,7137056,52,4.0,15
+bae175b4221ff455,Tanner,ProRig_Tanner,Tanner v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/tanner-v2/Tanner.blend,pantheonif,49,6272376,52,4.0,15
+9170ce3747c37d9a,StudentA,ProRig_StudentA,StudentA v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/studenta-v2/StudentA.blend,pantheonif,49,6486328,52,4.0,15
+cb033c4121ebaff5,StudentB,ProRig_StudentB,StudentB v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/studentb-v2/StudentB.blend,pantheonif,49,6454388,52,4.0,15
+825e6b8914f496ed,StudentC,ProRig_StudentC,StudentC v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/studentc-v2/StudentC.blend,pantheonif,49,6280900,52,4.0,15
+5eaeb7b1b0dfe52c,Agent,ProRig_Agent,Agent v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/agent-v2/Agent.blend,pantheonif,49,6717560,52,4.0,15
+b9dac981153b1381,Pilot,ProRig_Pilot,Pilot v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/pilot-v2/Pilot.blend,pantheonif,49,6539484,52,4.0,15
+2576c8cf959f0392,GroundCrew,ProRig_GroundCrew,GroundCrew v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/groundcrew-v2/GroundCrew.blend,pantheonif,49,6329924,52,4.0,15
+5f491457a217795c,Dad,ProRig_Dad,Dad v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/dad-v2/Dad.blend,pantheonif,49,6478996,52,4.0,15
+b0b4c1bce07d09ab,Grandma,ProRig_Grandma,Grandma v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/grandma-v2/Grandma.blend,pantheonif,49,7395656,52,4.0,15
+85f16617dea8b1b0,Busker,ProRig_Busker,Busker v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/busker-v2/Busker.blend,pantheonif,49,6259432,52,4.0,15
+03573c218661d598,Commuter,ProRig_Commuter,Commuter v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/commuter-v2/Commuter.blend,pantheonif,49,6381436,52,4.0,15
+fece9f46ebdda68d,Traveler,ProRig_Traveler,Traveler v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/traveler-v2/Traveler.blend,pantheonif,49,6472644,52,4.0,15
+27478fe7d6c6076f,Vendor,ProRig_Vendor,Vendor v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/vendor-v2/Vendor.blend,pantheonif,49,6278472,52,4.0,15
+9b6cd69c3f54bdb2,Kid,ProRig_Kid,Kid v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/kid-v2/Kid.blend,pantheonif,49,6708420,52,4.0,15
+0c8769c2a222bd9a,TeeOrange,ProRig_TeeOrange,TeeOrange v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/teeorange-v2/TeeOrange.blend,pantheonif,49,6440080,52,4.0,15
+a96b9ad1de8ad367,TeeTeal,ProRig_TeeTeal,TeeTeal v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/teeteal-v2/TeeTeal.blend,pantheonif,49,6507768,52,4.0,15
+ac8301f582ed4f55,PurpleGym,ProRig_PurpleGym,PurpleGym v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/purplegym-v2/PurpleGym.blend,pantheonif,49,6394700,52,4.0,15
+cb7ecb6014d93078,GreyGym,ProRig_GreyGym,GreyGym v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/greygym-v2/GreyGym.blend,pantheonif,49,6296032,52,4.0,15
+0ef9767088a42cd8,MomApron,ProRig_MomApron,MomApron v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/momapron-v2/MomApron.blend,pantheonif,49,6424160,52,4.0,15

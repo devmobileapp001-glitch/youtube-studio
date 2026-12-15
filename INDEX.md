@@ -1416,3 +1416,19 @@ Mỗi file dữ liệu mới được thêm 1 dòng ở đây. Tìm ở đây tr
 | 2026-12-10 | kịch bản Tập 2 v4 (One-Punch Man) | channels/If do/kich-ban/earth-defender/tap-2-v4-overlord-vexar.md | If do, Earth's Defender, Part 2, v4, Overlord Vexar, Serious Punch, Pháp Tướng | Kịch bản bom tấn ~12:30 (15 trường đoạn hành động liên tục, 0 cảnh đứng nói chuyện): Kai thức tỉnh tóc dựng + Serious Punch, Boss Overlord Vexar 2 Form, Pháp Tướng 10x Trái Đất |
 | 2026-12-10 | module 3D Boss & Pháp Tướng 10x (Codex) | channels/If do/dung-phim-toon-threejs/engine/boss-and-titan.js | If do, Three.js, Codex, Overlord Vexar, Kai Overdrive, Astral Titan 10x | 724 meshes dựng sát 3 ảnh concept: `bossVexar` (2 Form), `kaiOverdrive` (tóc dựng trắng-xanh + hào quang), `seriousPunchWave`, `astralTitanEarth` (Pháp Tướng 10x Trái Đất) |
 | 2026-12-10 | video hoàn chỉnh Tập 2 v4 Bom Tấn (12:20) | channels/If do/videos/earth-defender-p2-v4-vexar/earth-defender-p2-v4-vexar-12phut.mp4 | If do, Earth's Defender, Part 2, v4, Overlord Vexar, Serious Punch, Pháp Tướng 10x | 12:20.00 1080p 30fps (-16 LUFS), 15 trường đoạn hành động liên tục 0 lỗi, góc rộng điện ảnh, Boss Vexar 2 Form, Kai Overdrive Đấm Thiên Thạch & Pháp Tướng 10x Trái Đất |
+
+## Frame Studio · 2026-12-14
+
+- [Mở Frame Studio](Mở%20Frame%20Studio.command) · [Mã nguồn, hướng dẫn và dữ liệu](studio-web/INDEX.md) · Công cụ quản lý chung cho các thư mục trong channels/.
+
+- Frame Studio · 10 nhân vật 3D có xương và hoạt ảnh · [Danh mục](studio-web/models/catalog.csv) · [Hướng dẫn và tệp nguồn](studio-web/INDEX.md)
+
+- Frame Studio · [23 model có chuyển động](studio-web/models/catalog.csv) · [65 bối cảnh và ảnh nền If do](studio-web/locations/catalog.csv) · [Hướng dẫn](studio-web/INDEX.md)
+
+- 2026-12-15 · [Frame Studio · Bộ lọc All, Kênh, Thư mục](studio-web/INDEX.md) · [Kiểm tra](studio-web/test-filters.cjs)
+
+- 15/12/2026 · PantheonIF — Bo 3D giả 2D v1, 49 xương, vẫy chào 4 giây. Thư mục từ gốc dự án `channels/pantheonif/bo-cong-cu/nhan-vat-3d/bo-v1/` có Bo.blend, Bo.glb và Bo-sheet.png. Frame Studio dùng mã `725230db43f0bc3f`.
+
+- 15/12/2026 · PantheonIF — Bo v2 thay v1 trong Frame Studio, giữ nguồn v1. Cận mặt và mẫu mới ở `channels/pantheonif/bo-cong-cu/nhan-vat-3d/bo-v2/` gồm Bo-face.png, Bo.blend và Bo.glb.
+
+- 15/12/2026 · PantheonIF — Thêm Cleo, Max, Tanner và 18 vai phụ 3D vào Frame Studio. Bảng mẫu và so sánh với If Kungfu V16 ở `channels/pantheonif/bo-cong-cu/nhan-vat-3d/cast-v2/INDEX.md`.

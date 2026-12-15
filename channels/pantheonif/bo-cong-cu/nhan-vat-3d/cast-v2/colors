@@ -1,0 +1,10 @@
+name,style,sex,tone,hc,tc,sl,ac,pc,sh,scale,jaw,eye=cfg.split()
+scale,jaw,eye=map(float,(scale,jaw,eye))
+girl=sex=='f';skirt=name in ('Cleo','StudentB');tee=name.startswith('Tee') or name.endswith('Gym') or name=='MomApron'
+def tint(col,k):return bytes(min(255,int(x*k)) for x in bytes.fromhex(col)).hex()
+def paint(n,col):return mat(n,col,tint(col,.78),tint(col,1.1))
+skin=mat('Skin',tone,tint(tone,.87),tint(tone,1.045));dark=mat('Ink','241f32');cream=paint('Cream','fff3e5');white=mat('Glint','fffdf5')
+hair=paint('Hair',hc);lock=paint('Strands',tint(hc,1.23));gloss=paint('Silk',tint(hc,1.67))
+coat=paint('Top',tc);trouser=paint('Legs',pc);orange=paint('Contrast',ac);sole=paint('Sole',tint(sh,.64));pink=paint('Flush',tint(tone,.83))
+shoe=paint('Shoes',sh);sleeve=paint('Sleeves',sl);cuff=cream if skirt else paint('Trim',tint(sl,.8));gold=paint('Honey Gold','ffcc5e')
+sx=.89

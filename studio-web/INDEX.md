@@ -1,0 +1,101 @@
+# Frame Studio · 14/12/2026
+
+Ứng dụng chạy trên Mac bằng Node.js. Mở [Mở Frame Studio.command](../Mở%20Frame%20Studio.command), giữ Terminal chạy và truy cập [trang quản lý](http://127.0.0.1:4178). Nếu ứng dụng đang chạy, lệnh mở lại trang. Dừng bằng Ctrl+C sau khi tác vụ hoàn tất. Máy chủ chỉ lắng nghe 127.0.0.1. Không chuyển tiếp cổng ra Internet.
+
+Mã nguồn đặt trong youtube-studio/studio-web. Tệp khởi động nằm ở gốc youtube-studio. Dữ liệu kênh nằm trong channels/.
+
+## Quy trình sản xuất
+
+1. Bấm tên kênh để chuyển. Biểu tượng thư mục trong danh sách kênh duyệt thư mục con và mở vị trí hiện tại trong Finder. Tạo kênh sẽ tạo thư mục bên cạnh If Kungfu cùng videos, kich-ban, thumbnails, nhan-vat, bo-canh và INDEX.md. Không tạo tài khoản YouTube. Liên kết tượng trưng himi-game dùng chung pantheonif nên chỉ liệt kê pantheonif.
+2. Quét lại sau khi có tệp mới. Web nhận diện video MP4, M4V, MOV và WebM, nhóm theo thư mục dự án. Chọn bản xuất trong cửa sổ chi tiết. Tệp không hỗ trợ phát trong trình duyệt vẫn dùng được qua Finder. Thư mục đặc biệt, thư mục ẩn, liên kết mềm, thư mục frames và node_modules được bỏ qua.
+3. Trong Nhân vật, mở một trong 33 mẫu rig If Kungfu, đổi tư thế, bật xương, xoay và tải SVG. Bản tĩnh và ảnh nhập chỉ có xem ảnh. Các thẻ Bối cảnh bao gồm ảnh góc máy, cảnh nguồn và mẫu Blender đã dựng.
+4. Kịch bản nhận diện tệp Markdown và TXT theo tên script, kich-ban, vo hoặc thư mục kich-ban, scripts. Có thể tạo mới hoặc nhập thủ công. Tìm kiếm bằng tên, đường dẫn, nhãn và ghi chú, không phân biệt dấu. Nhấn / để tìm. Bấm trái tim để đánh dấu. Nút ba chấm cho phép lưu trữ và khôi phục, không xóa nguồn.
+5. Trong Video hay Nội dung đăng, chỉnh tiêu đề, mô tả, tags, trạng thái, liên kết nhân vật, cảnh và kịch bản. Chọn ảnh đã nhập ở Thumbnail. Có thể gắn ngược từ ảnh sang video. Bản nháp video cho phép liên kết một video sẵn có. Tệp upload, youtube hoặc metadata Markdown nhận diện theo tiêu đề mục thông dụng. Khi có phương án A/B, kiểm tra kỹ tiêu đề nhập sẵn trước khi dùng. Có thể xuất Markdown hoặc sao chép. Không tự đăng lên mạng.
+6. Lưu thay đổi trước khi đóng. Kịch bản và nội dung đăng có tối đa 15 bản nội dung trước. Chọn phiên bản để đưa vào trình soạn rồi bấm lưu để khôi phục. Nguồn của dự án cũ giữ nguyên. Bản nháp được quản lý riêng dưới studio-web, kể cả khi đang xem kênh khác. Khi đổi tên hoặc di chuyển nguồn bằng Finder, đường dẫn thay đổi có thể làm mất liên kết với bản nháp trước.
+
+## AI và Blender
+
+- Chọn AI & Blender ở cuối thanh bên. Dấu xanh cho biết tìm thấy chương trình trên máy. Không xác nhận tài khoản, hạn mức hay kết nối mạng. Claude, Agy, Codex dùng CLI đăng nhập riêng trong tài khoản macOS. Không nhập mật khẩu hoặc khóa API vào ô yêu cầu.
+- Soạn cùng AI lưu nội dung, mở khung soạn và chờ bấm Gửi. Kiểm tra lại phần gửi trước khi chạy vì nhà cung cấp có thể nhận nội dung và tính phí. CLI chạy trong thư mục tác vụ riêng. Claude tắt công cụ, Codex dùng read-only, Agy dùng plan và sandbox. Phiên bản hoặc chính sách CLI có thể yêu cầu đăng nhập hoặc từ chối thao tác.
+- Hàng đợi xử lý lần lượt, giới hạn 15 phút mỗi lượt. Có thể dừng, xem kết quả, sao chép, xuất Markdown hoặc tạo kịch bản. Đóng trình duyệt vẫn chạy nếu Terminal còn mở. Khởi động lại máy chủ đánh dấu các lượt dở là đã dừng. Các yêu cầu và kết quả được lưu cục bộ dưới dạng văn bản.
+- Blender 5.3 chạy nền bằng hai mẫu hình học, cho chọn màu và tên. Khi xong, bấm Xem mô hình để mở ảnh, tải .blend hoặc mở Blender. Mẫu võ sinh là mô hình tĩnh. Đây là công cụ dựng theo mẫu, chưa tạo mô hình tùy ý từ mô tả hay tự gắn xương 3D.
+
+## Tệp hệ thống
+
+- [Giao diện](index.html) · [Tương tác](app.js) · [Kiểu hiển thị](style.css) · [Máy chủ](server.mjs) · [Hàng đợi](work.mjs) · [Mẫu Blender](model.py)
+- [Thử giao diện Chrome](test.cjs) dùng Playwright của ThreeJS. Chạy node test.cjs từ studio-web khi web đang mở. Thêm --model để tạo một mẫu Blender thật. [Thử lưu dữ liệu](test-storage.py) chạy bằng python3 studio-web/test-storage.py từ gốc youtube-studio, dùng thư mục tạm riêng.
+- Dữ liệu phát sinh gồm library.json, drafts/ với draft.md và record.json từng mục, uploads/ chứa bản sao nhập, jobs/ chứa job.json cùng model.blend và preview.png nếu dựng 3D. Sao lưu các mục này cùng thư mục kênh. cache/ chỉ chứa ảnh trích video.
+- [Mẫu đã thử](jobs/9524d35b-1bae-4845-9faf-332ea8c7326e/model.blend) · [Ảnh](jobs/9524d35b-1bae-4845-9faf-332ea8c7326e/preview.png) · [Nhật ký](jobs/9524d35b-1bae-4845-9faf-332ea8c7326e/job.json)
+- Phụ thuộc vào vị trí tương đối của bộ rig If Kungfu và blender_kit.py trong kho youtube-studio. FFmpeg và ffprobe dùng cho ảnh video. Không cần cài gói npm riêng cho máy chủ.
+
+## Model 3D · Bộ sưu tập dùng chung
+
+[Mở thư viện](http://127.0.0.1:4178/#models) · [Danh sách CSV](models/catalog.csv) · [Dữ liệu](models/models.json) · [Trình xem](viewer.js) · [Xuất Blender](catalog.py) · [Tạo ảnh](thumbs.cjs) · [Kiểm tra giao diện](test-models.cjs)
+
+
+Thư viện chính giữ một GLB có xương và chuyển động cho mỗi tên nhân vật. Đã thay 59 bản tĩnh bằng 10 bản động và bổ sung 13 model Three.js từ If do. Hai mẫu tên Girl dùng chung một mục, ưu tiên bản cast-rigged-v3. Stride sử dụng khớp tạo từ các nút điều khiển. Dữ liệu nguồn vẫn nằm ở dự án gốc, có thể chứa nhiều nhân vật và các phiên bản khác. Màu, lưới giày và một số biến dạng là phiên bản tối ưu cho web.
+
+Mở thẻ để tự phát, bấm Tạm dừng hoặc kéo thanh thời gian. Có thể hiện xương, chuyển sang lưới, chỉnh tốc độ 0,25–2×, xoay góc và tải GLB kèm chuyển động. Ảnh thẻ là tư thế đầu. Nút Làm mới đọc lại danh mục trên đĩa.
+
+Quy trình tái tạo từ thư mục youtube-studio dùng Blender nền với --factory-startup --disable-autoexec --python-exit-code 1 -P studio-web/catalog.py để lấy tư thế gốc vào .bind-poses. Tiếp tục với [bake.py](bake.py) theo cùng cách để ghi trọng số, khớp và chuyển động. Chạy node studio-web/thumbs.cjs để tạo ảnh và node studio-web/test-rigs.cjs để [kiểm tra khung](test-rigs.cjs). Các tệp hỗ trợ gồm [mặt nam](faces/boy_0001.png), [mặt nữ](faces/girl_0001.png), [Three.js](vendor/LICENSE), vendor/three.module.min.js, controls/OrbitControls.js, loaders/GLTFLoader.js và utils/BufferGeometryUtils.js.
+
+- Master · cast-factory-v5 · 52 khớp · 5.96 giây · [GLB](models/93f089f0e994f5e0.glb) · [Ảnh](models/93f089f0e994f5e0.png)
+- Razor · cast-factory-v5 · 52 khớp · 5.96 giây · [GLB](models/81c07d22eed75fd0.glb) · [Ảnh](models/81c07d22eed75fd0.png)
+- Viktor · cast-factory-v5 · 52 khớp · 5.96 giây · [GLB](models/f029ea95f8444ad9.glb) · [Ảnh](models/f029ea95f8444ad9.png)
+- Kurogane · cast-factory-v5 · 52 khớp · 5.96 giây · [GLB](models/a6eb34d7cebabf7b.glb) · [Ảnh](models/a6eb34d7cebabf7b.png)
+- Girl · cast-rigged-v3 · 12 khớp · 5.96 giây · [GLB](models/596c188f1a59f59c.glb) · [Ảnh](models/596c188f1a59f59c.png)
+- Buster · cast-rigged-v3 · 8 khớp · 5.96 giây · [GLB](models/b92b1dd076367ee4.glb) · [Ảnh](models/b92b1dd076367ee4.png)
+- Boy · u8_nhanvat_v3 · 49 khớp · 2.97 giây · [GLB](models/e49a8aa88c4a8bc8.glb) · [Ảnh](models/e49a8aa88c4a8bc8.png)
+- Stride · Stride · 15 khớp · 11.67 giây · [GLB](models/be1f877752fdaf35.glb) · [Ảnh](models/be1f877752fdaf35.png)
+- Reed · jade-06 · 56 khớp · 5.21 giây · [GLB](models/88bd125779e2663a.glb) · [Ảnh](models/88bd125779e2663a.png)
+- Võ sĩ · vo-si-action-v6 · 55 khớp · 9.96 giây · [GLB](models/56de5629fa271234.glb) · [Ảnh](models/56de5629fa271234.png)
+
+## If do · Nhân vật và bối cảnh dùng chung
+
+[Model 3D](http://127.0.0.1:4178/#models) · [Bối cảnh](http://127.0.0.1:4178/#sets) · [Danh sách cảnh](locations/catalog.csv) · [Nguồn](locations/index.json)
+
+Các nhân vật Three.js được xuất từ hệ thống khớp của If do. Hoạt ảnh bước đi và chuyển động mẫu được ghi thành GLB. Biểu cảm, vật liệu, vải và hiệu ứng thời gian thực có thể khác khi chuyển đổi. Các tệp JavaScript gốc được giữ trong kênh If do. Để tạo lại thư viện, chạy quy trình Blender riêng cho 10 mẫu gốc trong thư mục tạm, giữ nguyên 13 mục Three.js khi gộp. [Bộ xuất Three.js](ifdo-source/pack.cjs) và [mã tạo chuyển động](ifdo-source/make.js) chạy từ gốc youtube-studio, dùng thư mục tạm để tạo dữ liệu trước khi gộp theo tên.
+
+[Khung xem](set.html) và [cấu hình cảnh](sets.js) dùng các module gốc của kênh, OrbitControls và vendor/geometries/RoundedBoxGeometry.js. Cảnh Three.js cho phép di chuyển máy trong bố cục tĩnh, không phát toàn bộ phim. Một số cảnh có thêm mặt đất hoặc ánh sáng phục vụ xem trước. Mục Blender mở tệp gốc. Ảnh nền hiển thị và tải từ nguồn. Các nguồn có thể dùng chung giữa các kênh, còn ghi chú và liên kết được lưu theo kênh.
+
+- Kai · [GLB](models/e1ea454e37c1d1b4.glb) · [Ảnh](models/e1ea454e37c1d1b4.png)
+- June · [GLB](models/de4c78dab9353e61.glb) · [Ảnh](models/de4c78dab9353e61.png)
+- Max · [GLB](models/cc882942164f31cf.glb) · [Ảnh](models/cc882942164f31cf.png)
+- Cleo · [GLB](models/dc4866f830ed49b7.glb) · [Ảnh](models/dc4866f830ed49b7.png)
+- Tanner · [GLB](models/c228e0c88a53272d.glb) · [Ảnh](models/c228e0c88a53272d.png)
+- Okafor · [GLB](models/5f77bb63ef18df62.glb) · [Ảnh](models/5f77bb63ef18df62.png)
+- Mom · [GLB](models/8372c8574b05a6a2.glb) · [Ảnh](models/8372c8574b05a6a2.png)
+- Reyes · [GLB](models/73ab3c244fbbc77c.glb) · [Ảnh](models/73ab3c244fbbc77c.png)
+- Walt · [GLB](models/816fa877afcae9ca.glb) · [Ảnh](models/816fa877afcae9ca.png)
+- Brute · [GLB](models/4cb2932719e1eff4.glb) · [Ảnh](models/4cb2932719e1eff4.png)
+- Slick · [GLB](models/3f620dfb9a6e31b7.glb) · [Ảnh](models/3f620dfb9a6e31b7.png)
+- Alien · [GLB](models/949866950ecf1318.glb) · [Ảnh](models/949866950ecf1318.png)
+- Vexar · [GLB](models/f6ea0bbf11b90cd7.glb) · [Ảnh](models/f6ea0bbf11b90cd7.png)
+- Lớp học Westbrook · [Ảnh cảnh](locations/lop-hoc.jpg)
+- Phòng ngủ · [Ảnh cảnh](locations/phong-ngu.jpg)
+- Bếp nhà Kai · [Ảnh cảnh](locations/bep-nha.jpg)
+- Nhà ăn trường học · [Ảnh cảnh](locations/nha-an.jpg)
+- Siêu thị · [Ảnh cảnh](locations/sieu-thi.jpg)
+- Khu phố nhà Kai · [Ảnh cảnh](locations/pho-nha.jpg)
+- Bãi phế liệu · [Ảnh cảnh](locations/bai-phe-lieu.jpg)
+- Sân vận động · [Ảnh cảnh](locations/san-van-dong.jpg)
+- Đài thiên văn · [Ảnh cảnh](locations/thien-van.jpg)
+- Tháp truyền hình · [Ảnh cảnh](locations/thap-truyen-hinh.jpg)
+- Ga tàu điện ngầm · [Ảnh cảnh](locations/ham-ga.jpg)
+- Cung điện Vexar · [Ảnh cảnh](locations/cung-dien-boss.jpg)
+- Thành phố về đêm · [Ảnh cảnh](locations/thanh-pho-dem.jpg)
+- Quảng trường đổ nát · [Ảnh cảnh](locations/chien-truong-v6.jpg)
+- Hẻm núi sa mạc · [Ảnh cảnh](locations/thien-nhien.jpg)
+- Đại dương · [Ảnh cảnh](locations/dai-duong.jpg)
+
+- [Kiểm tra If do trên Chrome](test-ifdo.cjs) · [Nguồn tạo ảnh cảnh](ifdo-source/sets.js)
+
+## Bộ lọc thư viện · 15/12/2026
+
+Nhân vật, Model 3D và Bối cảnh có bộ lọc Kênh và Thư mục theo nguồn. All đặt lại điều kiện tìm kiếm và xem tất cả nguồn. Chọn thư mục cha bao gồm thư mục con. Bộ lọc nguồn độc lập với kênh đang làm việc. Mục dùng chung chỉ hiện một lần, dùng ghi chú của kênh đang làm việc. Mục riêng của kênh khác khi chỉnh sửa vẫn ghi về kênh sở hữu. Ba mục nhớ riêng lựa chọn trong lúc chuyển trang. [Kiểm tra bộ lọc bằng Chrome](test-filters.cjs).
+
+- 15/12/2026 · PantheonIF — Bo 3D giả 2D v1, 49 xương, vẫy chào 4 giây. Thư mục từ gốc dự án `channels/pantheonif/bo-cong-cu/nhan-vat-3d/bo-v1/` có Bo.blend, Bo.glb và Bo-sheet.png. Frame Studio dùng mã `725230db43f0bc3f`.
+
+- 15/12/2026 · PantheonIF — Bo v2 thay v1 trong Frame Studio, giữ nguồn v1. Cận mặt và mẫu mới ở `channels/pantheonif/bo-cong-cu/nhan-vat-3d/bo-v2/` gồm Bo-face.png, Bo.blend và Bo.glb.
+
+- 15/12/2026 · PantheonIF — Thêm Cleo, Max, Tanner và 18 vai phụ 3D vào Frame Studio. Bảng mẫu và so sánh với If Kungfu V16 ở `channels/pantheonif/bo-cong-cu/nhan-vat-3d/cast-v2/INDEX.md`.

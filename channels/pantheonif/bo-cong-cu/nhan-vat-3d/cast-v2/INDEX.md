@@ -1,0 +1,25 @@
+# PantheonIF · 15/12/2026
+
+Cast.png gồm 21 mẫu bổ sung. Compare.png đối chiếu với Linh và Reed V16 của If Kungfu. Faces.png gồm Bo, Cleo, Max, Tanner. Cleo-study.png gồm 4 góc và tư thế. Mỗi vai có một bộ đồ mặc định. Tông da cho các mẫu gốc dạng bóng tối được chọn lại theo hướng Bo V2. Tạo lại ở thư mục tạm bằng prepare.py rồi dùng Blender chạy batch.py -- Cleo Max Tanner hoặc danh sách tên trong cast.txt.
+
+- [Cleo](../cleo-v2/INDEX.md)
+- [Max](../max-v2/INDEX.md)
+- [Tanner](../tanner-v2/INDEX.md)
+- [StudentA](../studenta-v2/INDEX.md)
+- [StudentB](../studentb-v2/INDEX.md)
+- [StudentC](../studentc-v2/INDEX.md)
+- [Agent](../agent-v2/INDEX.md)
+- [Pilot](../pilot-v2/INDEX.md)
+- [GroundCrew](../groundcrew-v2/INDEX.md)
+- [Dad](../dad-v2/INDEX.md)
+- [Grandma](../grandma-v2/INDEX.md)
+- [Busker](../busker-v2/INDEX.md)
+- [Commuter](../commuter-v2/INDEX.md)
+- [Traveler](../traveler-v2/INDEX.md)
+- [Vendor](../vendor-v2/INDEX.md)
+- [Kid](../kid-v2/INDEX.md)
+- [TeeOrange](../teeorange-v2/INDEX.md)
+- [TeeTeal](../teeteal-v2/INDEX.md)
+- [PurpleGym](../purplegym-v2/INDEX.md)
+- [GreyGym](../greygym-v2/INDEX.md)
+- [MomApron](../momapron-v2/INDEX.md)

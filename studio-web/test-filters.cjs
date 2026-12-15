@@ -1,0 +1,37 @@
+const {chromium}=require('../ThreeJS/node_modules/playwright')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await chromium.launch({channel:'chrome'})
+ try{
+ const p=await browser.newPage({viewport:{width:1360,height:900}})
+ p.setDefaultTimeout(10000)
+ p.on('pageerror',e=>console.error(e))
+ await p.goto('http://127.0.0.1:4178/#people')
+ await p.waitForSelector('#sourceChannel')
+ const count=async()=>Number(await p.locator('#count').textContent())
+ for(const [type,folder] of [['people','nhan-vat'],['models','videos/100k-punches-10-years'],['sets','videos/100k-punches-10-years/bo-canh']]){
+ await p.locator('[data-act=nav][data-id='+type+']').first().click()
+ const all=await count()
+ if(type==='models')assert.equal(all,23)
+ await p.selectOption('#sourceChannel','If do')
+ const channel=await count()
+ if(type==='sets')assert.equal(channel,65)
+ await p.selectOption('#sourceFolder',folder)
+ const subset=await count()
+ assert(subset>0&&subset<=channel&&channel<=all)
+ console.log(type,all,channel,subset)
+ if(type==='sets'){await p.waitForTimeout(500);await p.screenshot({path:'/tmp/frame30.jpg'})}
+ await p.fill('#search','not-found-1234')
+ assert.equal(await count(),0)
+ await p.click('[data-act=allSources]')
+ assert.equal(await count(),all)
+ assert.equal(await p.locator('#sourceFolder').inputValue(),'')
+ }
+ await p.setViewportSize({width:390,height:820})
+ await p.selectOption('#sourceChannel','If do')
+ await p.selectOption('#sourceFolder','videos/100k-punches-10-years/bo-canh')
+ assert.equal(await count(),9)
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ await p.screenshot({path:'/tmp/frame31.jpg'})
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e.message);process.exitCode=1})

@@ -1,0 +1,66 @@
+﻿name,group,source,image,key
+Lớp học Westbrook,Three.js,dung-phim-toon-threejs/engine/sets/lop-hoc.js,,lop-hoc
+Phòng ngủ,Three.js,dung-phim-toon-threejs/engine/sets/phong-ngu.js,,phong-ngu
+Bếp nhà Kai,Three.js,dung-phim-toon-threejs/engine/sets/bep-nha.js,,bep-nha
+Nhà ăn trường học,Three.js,dung-phim-toon-threejs/engine/sets/nha-an.js,,nha-an
+Siêu thị,Three.js,dung-phim-toon-threejs/engine/sets/sieu-thi.js,,sieu-thi
+Khu phố nhà Kai,Three.js,dung-phim-toon-threejs/engine/sets/pho-nha.js,,pho-nha
+Bãi phế liệu,Three.js,dung-phim-toon-threejs/engine/sets/bai-phe-lieu.js,,bai-phe-lieu
+Sân vận động,Three.js,dung-phim-toon-threejs/engine/sets/san-van-dong.js,,san-van-dong
+Đài thiên văn,Three.js,dung-phim-toon-threejs/engine/sets/thien-van.js,,thien-van
+Tháp truyền hình,Three.js,dung-phim-toon-threejs/engine/sets/thap-truyen-hinh.js,,thap-truyen-hinh
+Ga tàu điện ngầm,Three.js,dung-phim-toon-threejs/engine/sets/ham-ga.js,,ham-ga
+Cung điện Vexar,Three.js,dung-phim-toon-threejs/engine/sets/cung-dien-boss.js,,cung-dien-boss
+Thành phố về đêm,Three.js,dung-phim-toon-threejs/engine/sets/thanh-pho-dem.js,,thanh-pho-dem
+Quảng trường đổ nát,Three.js,dung-phim-toon-threejs/engine/sets/chien-truong-v6.js,,chien-truong-v6
+Hẻm núi sa mạc,Three.js,dung-phim-toon-threejs/engine/sets/thien-nhien.js,,thien-nhien
+Đại dương,Three.js,dung-phim-toon-threejs/engine/sets/thien-nhien.js,,dai-duong
+Sườn núi,Blender,dung-phim-blender/gravity-v2/01-ridge.blend,dung-phim-blender/gravity-v2/01-ridge.png,
+Nhà gỗ,Blender,dung-phim-blender/gravity-v2/02-cabin.blend,dung-phim-blender/gravity-v2/02-cabin.png,
+Phố thị,Blender,dung-phim-blender/gravity-v2/03-street.blend,dung-phim-blender/gravity-v2/03-street.png,
+Bến cảng,Blender,dung-phim-blender/gravity-v2/04-harbor.blend,dung-phim-blender/gravity-v2/04-harbor.png,
+Bữa tối,Blender,dung-phim-blender/gravity-v2/05-dinner.blend,dung-phim-blender/gravity-v2/05-dinner.png,
+Đỉnh núi,Blender,dung-phim-blender/gravity-v2/06-summit.blend,dung-phim-blender/gravity-v2/06-summit.png,
+Khu trò chơi,Blender,dung-phim-blender/gravity-v2/07-arcade.blend,dung-phim-blender/gravity-v2/07-arcade.png,
+Trọng lực,Blender,dung-phim-blender/gravity-v2/08-gravity.blend,dung-phim-blender/gravity-v2/08-gravity.png,
+Phòng thí nghiệm,Blender,dung-phim-blender/gravity-v2/09-lab.blend,dung-phim-blender/gravity-v2/09-lab.png,
+Pine Crossing,Blender,dung-phim-blender/cabin-film/Pine-Crossing-UHD.blend,dung-phim-blender/cabin-film/cover-4K.jpg,
+Núi · Cảnh chuẩn,Blender,dung-phim-blender/canh-chuan-mau/Canh01_ChuanVideoMau.blend,dung-phim-blender/canh-chuan-mau/stills/mau_01_wide_mountains.png,
+Vách đá · Rừng thông,Blender,dung-phim-blender/canh-real-01/Canh01_Real3D_Reed.blend,dung-phim-blender/canh-real-01/stills/real_01_wide_mountains.png,
+Thung lũng · Cảnh thử,Blender,dung-phim-blender/canh-test-01/Canh01_ChuanIfDo.blend,dung-phim-blender/canh-test-01/stills/c01_f0024.png,
+Vách đá · Núi nổ,Blender,videos/100k-punches-10-years/render-blender-3m/s01_v2/S01_VachDa_v2.blend,videos/100k-punches-10-years/render-blender-3m/s01_v2/stills/v2_f0409.png,
+Nhà gỗ · Khổ luyện,Blender,videos/100k-punches-10-years/render-blender-3m/s02a/S02A_NhaGo_KhoLuyen.blend,videos/100k-punches-10-years/render-blender-3m/s02a/stills/s02a_f0096.png,
+Sân tập Reed,Blender,videos/100k-punches-10-years/render-blender-3m/reed_test15s/Reed_Matte25D_Test15s.blend,videos/100k-punches-10-years/render-blender-3m/reed_test15s/stills/reed_f0036.png,
+Đền trong rừng,Blender,videos/100k-punches-10-years/render-blender-3m/full3d_hybrid/Reed_Full3D_Hybrid.blend,videos/100k-punches-10-years/render-blender-3m/full3d_hybrid/h3d_01_wide_back.png,
+Pine · Bố trí cảnh,Blender,videos/100k-punches-10-years/pine-5m/Shot-layouts.blend,videos/100k-punches-10-years/pine-5m/still.jpg,
+U7 · Cảnh V8,Blender,u7-tai-dung/v8-blender3d/shot_v8.blend,u7-tai-dung/v8-blender3d/so-sanh-v8-blender3d-codex.png,
+Làng lúc hoàng hôn,Ảnh nền,nhan-vat/kai/bo-canh/lang-hoang-hon.png,nhan-vat/kai/bo-canh/lang-hoang-hon.png,
+Vách đá thung lũng,Ảnh nền,videos/100k-punches-10-years/bo-canh/bg-01-vach-da-thung-lung.png,videos/100k-punches-10-years/bo-canh/bg-01-vach-da-thung-lung.png,
+Nhà gỗ trong rừng,Ảnh nền,videos/100k-punches-10-years/bo-canh/bg-02-nha-go-trong-rung.png,videos/100k-punches-10-years/bo-canh/bg-02-nha-go-trong-rung.png,
+Phố chợ,Ảnh nền,videos/100k-punches-10-years/bo-canh/bg-03-pho-cho-thanh-pho.png,videos/100k-punches-10-years/bo-canh/bg-03-pho-cho-thanh-pho.png,
+Con hẻm tối,Ảnh nền,videos/100k-punches-10-years/bo-canh/bg-04-con-hem-toi.png,videos/100k-punches-10-years/bo-canh/bg-04-con-hem-toi.png,
+Đại lộ,Ảnh nền,videos/100k-punches-10-years/bo-canh/bg-05-dai-lo-thanh-pho.png,videos/100k-punches-10-years/bo-canh/bg-05-dai-lo-thanh-pho.png,
+Trung tâm arcade,Ảnh nền,videos/100k-punches-10-years/bo-canh/bg-06-trung-tam-arcade.png,videos/100k-punches-10-years/bo-canh/bg-06-trung-tam-arcade.png,
+Phòng họp,Ảnh nền,videos/100k-punches-10-years/bo-canh/bg-07-phong-hop-bang-dang.png,videos/100k-punches-10-years/bo-canh/bg-07-phong-hop-bang-dang.png,
+Bến cảng container,Ảnh nền,videos/100k-punches-10-years/bo-canh/bg-08-ben-cang-container.png,videos/100k-punches-10-years/bo-canh/bg-08-ben-cang-container.png,
+Bến cảng đêm bão,Ảnh nền,videos/100k-punches-10-years/bo-canh/bg-09-ben-cang-dem-bao.png,videos/100k-punches-10-years/bo-canh/bg-09-ben-cang-dem-bao.png,
+Bãi phế liệu,Ảnh nền,videos/earth-defender-p1-5phut/bo-canh/bai-phe-lieu.png,videos/earth-defender-p1-5phut/bo-canh/bai-phe-lieu.png,
+Phố nhà · Ban đêm,Ảnh nền,videos/earth-defender-p1-5phut/bo-canh/pho-nha-dem.png,videos/earth-defender-p1-5phut/bo-canh/pho-nha-dem.png,
+Phố nhà · Hoàng hôn,Ảnh nền,videos/earth-defender-p1-5phut/bo-canh/pho-nha-hoang-hon.png,videos/earth-defender-p1-5phut/bo-canh/pho-nha-hoang-hon.png,
+Phố nhà · Buổi sáng,Ảnh nền,videos/earth-defender-p1-5phut/bo-canh/pho-nha-sang.png,videos/earth-defender-p1-5phut/bo-canh/pho-nha-sang.png,
+Sân vận động đêm,Ảnh nền,videos/earth-defender-p1-5phut/bo-canh/san-van-dong-dem.png,videos/earth-defender-p1-5phut/bo-canh/san-van-dong-dem.png,
+Tầng bình lưu,Ảnh nền,videos/earth-defender-p1-5phut/bo-canh/tang-binh-luu.png,videos/earth-defender-p1-5phut/bo-canh/tang-binh-luu.png,
+Đài thiên văn chạng vạng,Ảnh nền,videos/earth-defender-p1-5phut/bo-canh/thien-van-chang-vang.png,videos/earth-defender-p1-5phut/bo-canh/thien-van-chang-vang.png,
+Phố sáng,Ảnh nền,videos/earth-defender-p1-hook/bo-canh/pho-sang.png,videos/earth-defender-p1-hook/bo-canh/pho-sang.png,
+Thành phố đêm,Ảnh nền,videos/earth-defender-p1-hook/bo-canh/thanh-pho-dem.png,videos/earth-defender-p1-hook/bo-canh/thanh-pho-dem.png,
+Đại dương,Ảnh nền,videos/earth-defender-p2-v7/bo-canh/dai-duong.png,videos/earth-defender-p2-v7/bo-canh/dai-duong.png,
+Hẻm núi sa mạc,Ảnh nền,videos/earth-defender-p2-v7/bo-canh/hem-nui-sa-mac.png,videos/earth-defender-p2-v7/bo-canh/hem-nui-sa-mac.png,
+Khí quyển cực quang,Ảnh nền,videos/earth-defender-p2-v7/bo-canh/khi-quyen-cuc-quang.png,videos/earth-defender-p2-v7/bo-canh/khi-quyen-cuc-quang.png,
+Mặt Trăng và Trái Đất,Ảnh nền,videos/earth-defender-p2-v7/bo-canh/mat-trang-trai-dat-moc.png,videos/earth-defender-p2-v7/bo-canh/mat-trang-trai-dat-moc.png,
+Cửa sổ nhà Kai,Ảnh nền,videos/earth-defender-p2-v7/bo-canh/nha-kai-cua-so.png,videos/earth-defender-p2-v7/bo-canh/nha-kai-cua-so.png,
+Nóc cao ốc,Ảnh nền,videos/earth-defender-p2-v7/bo-canh/noc-cao-oc-may-do.png,videos/earth-defender-p2-v7/bo-canh/noc-cao-oc-may-do.png,
+Phố quanh nhà,Ảnh nền,videos/earth-defender-p2-v7/bo-canh/pho-quanh-nha.png,videos/earth-defender-p2-v7/bo-canh/pho-quanh-nha.png,
+Quảng trường bình minh,Ảnh nền,videos/earth-defender-p2-v7/bo-canh/quang-truong-binh-minh.png,videos/earth-defender-p2-v7/bo-canh/quang-truong-binh-minh.png,
+Bão bụi Sao Hỏa,Ảnh nền,videos/earth-defender-p2-v7/bo-canh/sao-hoa-bao-bui.png,videos/earth-defender-p2-v7/bo-canh/sao-hoa-bao-bui.png,
+Thành phố bị vây,Ảnh nền,videos/earth-defender-p2-v7/bo-canh/thanh-pho-bi-vay.png,videos/earth-defender-p2-v7/bo-canh/thanh-pho-bi-vay.png,
+Thành phố chiến sự,Ảnh nền,videos/earth-defender-p2-v7/bo-canh/thanh-pho-chien-su.png,videos/earth-defender-p2-v7/bo-canh/thanh-pho-chien-su.png,

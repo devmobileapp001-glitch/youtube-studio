@@ -1,0 +1,42 @@
+loft('Top',[(0,0,z,x,y) for z,x,y in [(.846,.18,.126),(.907,.198,.146),(1.05,.16 if girl else .191,.134),(1.27,.191 if girl else .211,.148),(1.37,.20,.134),(1.411,.166,.113),(1.442,.099,.088)]],coat,C,.005)
+def band(n,z,w,x,y,m,b=C):
+ loft(n,[(0,0,z+d,x,y) for d in [-w,w]],m,b,.001)
+band('Collar',1.433,.017,.111,.1,cream if skirt else cuff)
+if skirt:
+ loft('Pleats',[(0,0,z,x,y,.032,20) for z,x,y in [(.672,.243,.187),(.684,.245,.188),(.938,.189,.149),(1.008,.173,.145)]],orange,'Pelvis',.004)
+ band('Waist',1.002,.019,.185,.151,cuff,'Pelvis')
+ for k in range(15):
+  a=2*pi*k/15
+  line('Pleat',[(r*sin(a),-h*cos(a),z) for r,h,z in [(.248,.191,.68),(.182,.149,.993)]],.002,dark,'Pelvis')
+if name in ['Cleo','Agent','Pilot','Dad','Grandma','Busker','Tanner','Traveler','GroundCrew','Kid']:
+ width=.009
+ if name in ['Dad','Grandma','Busker']:width=.053
+ line('Seam',[(0,-y,z) for z,y in [(1.01 if skirt else .86,.14),(1.05,.136),(1.27,.149),(1.37,.136),(1.425,.099)]],width,orange if name in ['Dad','Grandma'] else cuff,C)
+ for z,y in [(1.076,.145),(1.19,.15),(1.31,.149)]:
+  ball('Button',(0,-y-width,z),(.012,.007,.012),gold if name=='Pilot' else cream,C,.001)
+if name in ['Agent','Pilot','Tanner','Traveler','Cleo']:
+ for s in (-1,1):
+  ball('Collar',(s*.057,-.119,1.389),(.061,.024,.038),cream,C,.002,s*.38)
+if name in ['Agent','Pilot']:
+ line('Tie',[(0,-.165,1.39),(0,-.17,1.19)],.022,orange if name=='Agent' else dark,C)
+ for s in (-1,1):ball('Epaulette',(s*.182,0,1.415),(.068,.077,.014),gold,C,.002)
+ ball('Badge',(-.105,-.135,1.26),(.044,.009,.014),gold,C,.002,-.35)
+if name=='Max':
+ ball('Hood',(0,.106,1.349),(.237,.117,.136),cuff,C,.004)
+ for s in (-1,1):
+  line('Cord',[(s*.05,-.122,1.402),(s*.055,-.154,1.30),(s*.061,-.157,1.20+.023*s)],.006,cream,C)
+ ball('Pouch',(0,-.12,1.014),(.148,.035,.08),cuff,C,.003)
+if name in ['Vendor','MomApron']:
+ apron=orange if name=='MomApron' else paint('Apron','2e593b')
+ for s in (-1,1):line('Bibs',[(s*.084,-.075,1.43),(s*.097,-.145,1.25)],.015,apron,C)
+ loft('Apron',[(0,-.096,z,x,.077) for z,x in [(.77,.198),(1.048,.17),(1.28,.128)]],apron,C,.004)
+ ball('Pocket',(0,-.163,.956),(.108,.025,.054),cream,C,.002)
+if name in ['GroundCrew','Commuter','Kid','StudentC'] or name.endswith('Gym'):
+ for z in ([.98,1.22] if name!='Kid' else [.932,1.04,1.15,1.26]):
+  band('Stripe',z,.015 if name!='Kid' else .005,.207,.15,cream if name=='GroundCrew' else cuff if name=='Kid' else orange)
+if name=='Traveler':line('Strap',[(-.135,-.091,1.406),(0,-.17,1.165),(.162,-.105,.885)],.023,orange,C)
+if name=='Busker':
+ scarf=paint('Scarf','d95344')
+ band('Scarf',1.414,.047,.167,.147,scarf)
+ line('Knit',[(0,-.165,1.394),(.09,-.147,1.162)],.043,scarf,C)
+for s,t in [(-1,'R'),(1,'L')]:

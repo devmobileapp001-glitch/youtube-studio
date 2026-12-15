@@ -1,0 +1,81 @@
+if girl:
+ for s in (-1,1):
+  for a in range(2):
+   brush('Lashes',lambda u:(s*(.127+.009*a+.014*u),1.733-.006*a+.012*u*u),lambda u:.006*(1-u),dark,.008)
+ brush('Tint',lambda u:(-.031+.066*u,1.591-.004*sin(pi*u)+.005*u),lambda u:.006*sin(pi*u),lip,.0017)
+if style=='wave':
+ for j in range(-4,5):
+  x=j*.056
+  rows=[]
+  for k in range(44):
+   t=k/43;r=.082*(.08+.92*min(1,(t*12)**.5,((1-t)*5)**.5))
+   rows.append((x+.021*sin(t*6*pi+j*.6),.24-.002*j*j+.018*cos(t*pi*6+j),.97+.933*t+.027*cos(j*2),r,.095*r/.082))
+  loft('Waves',rows,lock if j%3==1 else hair,C,.003)
+  line('Ripple',[(x,y+h,z) for x,y,z,w,h in rows[4:-7]],.003,gloss,C)
+ for s in [-1,1]:
+  rows=[]
+  for k in range(43):
+   t=k/42
+   rows.append((s*(.24+.032*sin(5*pi*t)-.063*t**9),.159+.019*cos(6*pi*t)-.132*t**4,1.01+.876*t,.071*min(1,.08+t*7,.07+(1-t)*7),.077*min(1,.1+t*8)))
+  loft('Cascade',rows,lock,C,.003)
+  line('Flow',[(x,y-h,z) for x,y,z,w,h in rows[5:-3]],.004,gloss,C)
+ curl([(.072,-.152,1.952),(-.088,-.24,2.038),(-.264,-.207,1.876),(-.222,-.116,1.58)],.089,lock)
+ curl([(.075,-.194,1.901),(-.089,-.279,1.946),(-.124,-.231,1.8),(-.248,-.099,1.68)],.061,hair)
+ curl([(.053,-.174,1.933),(.183,-.202,1.963),(.264,-.172,1.787),(.257,-.071,1.612)],.064,lock)
+ bloom=paint('Blossom','ff86ab')
+ for k in range(5):
+  a=k*2*pi/5
+  ball('Petal',(-.207+.032*cos(a),-.239+.012*cos(a),1.837+.032*sin(a)),(.024,.019,.025),bloom,'Head',.001)
+ ball('Pollen',(-.207,-.261,1.837),(.019,.017,.019),gold)
+elif style=='afro':
+ for k in range(3):
+  for i in range(14-3*k):
+   a=(i+.39*k)*2*pi/(14-3*k);r=.242-.068*k
+   ball('Coil',(r*sin(a),.012-r*cos(a),1.793+.114*cos(a)+k*.06+.015*sin(5*a)),(.1,.1,.10),lock if i%4==1 else hair,'Head',.002)
+elif style in ['cap','wool']:
+ loft('Hat',[(0,.017,z,r,r) for z,r in [(1.851,.275),(1.9,.289),(1.949,.268),(2.02,.206),(2.064,.135),(2.082,.049)]],orange,'Head',.004)
+ if style=='cap':
+  ball('Visor',(.024,-.213,1.89),(.278,.179,.027),orange,'Head',.004)
+  ball('Button',(0,.015,2.087),(.031,.032,.018),orange,'Head',.002)
+  ball('Emblem',(0,-.26,1.934),(.034,.01,.034),cream,'Head',.002)
+ else:
+  loft('Brim',[(0,.012,z,.302,.30) for z in [1.824,1.902]],orange,'Head',.004)
+  for k in range(42):
+   a=k*pi/21
+   line('Rib',[(.302*sin(a),.012-.30*cos(a),z) for z in [1.83,1.896]],.0035,paint('Wool',tint(ac,.84)))
+else:
+ if style=='bob':
+  for s in (-1,1):loft('Bob',[(s*x,.017,z,w,h) for x,z,w,h in [(.218,1.42,.078,.162),(.225,1.52,.081,.172),(.225,1.8,.068,.157),(.15,1.94,.047,.108)]],hair,'Head',.004)
+ if style in ['bun','puffs']:
+  for s in ([0] if style=='bun' else [-1,1]):
+   ball('Bun',(s*.231,.103,1.993 if not s else 1.918),(.127,.131,.126),hair,'Head',.004)
+   ball('Tie',(s*.194,.074,1.925 if not s else 1.89),(.115,.127,.041),orange,'Head',.002)
+ flip=-1 if name in ('Dad','Traveler','GreyGym','StudentB') else 1
+ for k in range(3 if style!='short' else 6):
+  x0=.103-.032*k
+  curl([(flip*x0,-.096,1.982),(flip*(x0-.134),-.239,1.988-k*.019),(-flip*(.23-.028*k),-.205,1.925-k*.018),(-flip*(.257-.026*k),-.128-.023*k,1.729+.015*k)],.053 if style!='short' else .039,lock if k%2==0 else hair)
+ curl([(.07*flip,-.136,1.968),(.21*flip,-.16,1.961),(.27*flip,-.11,1.829),(.241*flip,-.088,1.699)],.058,hair)
+if name in ('Agent','Dad','Grandma'):
+ for s in (-1,1):
+  pts=[]
+  for a in range(65):
+   t=a*pi/32;x=s*(.093+.075*cos(t));z=1.713+(.064 if name=='Grandma' else .053)*sin(t)
+   pts.append((x,-.263+.42*abs(x),z))
+  line('Specs',pts,.0065,dark)
+  line('Temple',[(s*.165,-.19,1.734),(s*.256,-.02,1.716)],.005,dark)
+ line('Bridge',[(-.019,-.255,1.72),(0,-.258,1.725),(.019,-.255,1.72)],.006,dark)
+if name in ('Kid','GroundCrew','Traveler'):
+ for s in (-1,1):
+  if name=='Traveler':
+   ball('Earbud',(s*.266,-.045,1.681),(.018,.02,.02),white)
+   line('Stem',[(s*.267,-.045,1.681),(s*.267,-.045,1.633)],.009,white)
+  else:
+   ball('Headphones',(s*.283,-.012,1.716),(.063,.106,.108),dark,'Head',.004)
+   ball('Pad',(s*.329,-.022,1.716),(.028,.069,.072),orange if name=='Kid' else cuff)
+if name=='Vendor':
+ patch('Beard',hair,lambda u,v:((u*2-1)*(.08+.112*v),1.485+.078*(2*u-1)**2+v*(.091+.03*(2*u-1)**2)),.003,75,25)
+ for s in (-1,1):brush('Moustache',lambda u:(s*(.004+.057*u),1.631-.015*u*u),lambda u:.016*sin(pi*u)**.55,hair,.003)
+if name=='Grandma':
+ for s in (-1,1):
+  ball('Pearl',(s*.254,-.045,1.639),(.019,.016,.019),cream,'Head',.002)
+  for a in range(2):brush('Crease',lambda u:(s*(.121+.037*u),1.662-.013*a+.003*u),lambda u:.003*sin(pi*u),umber,.003)

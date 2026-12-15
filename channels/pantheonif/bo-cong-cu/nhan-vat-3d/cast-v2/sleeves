@@ -1,0 +1,4 @@
+ if tee:
+  o=bpy.data.objects['Sleeve '+t];o.data.materials.append(skin)
+  for poly in o.data.polygons:
+   if poly.center.z<1.19:poly.material_index=2
