@@ -1,0 +1,4 @@
+interface:
+  display_name: "Phong cách Cartoon"
+  short_description: "Chọn cách dựng nhân vật và cảnh theo phong cách từng kênh"
+  default_prompt: "Dùng $phong-cach-cartoon để chọn cách dựng nhân vật dựa trên mẫu và định dạng đầu ra của tôi."
