@@ -1,0 +1,4 @@
+interface:
+  display_name: "If Kungfu • Nhân vật SVG"
+  short_description: "Vẽ và tạo dáng nhân vật cartoon SVG có khớp chuyển động"
+  default_prompt: "Dùng $ve-nhan-vat-svg tạo nhân vật cartoon có khớp và kiểm tra các góc."

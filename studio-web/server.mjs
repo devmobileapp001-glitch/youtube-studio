@@ -8,11 +8,11 @@ import {fileURLToPath} from 'node:url'
 import {createHash,randomUUID} from 'node:crypto'
 import {execFileSync,spawn} from 'node:child_process'
 import {pipeline} from 'node:stream/promises'
-import {cast,render} from '../channels/If Kungfu/dung-video-if-kungfu/skills/ve-nhan-vat-svg/assets/rig.mjs'
+import {cast,render} from '../channels/If Kungfu/xuong-dung-phim-cartoon/skills/ve-nhan-vat-svg/assets/rig.mjs'
 const base=path.dirname(fileURLToPath(import.meta.url))
 process.chdir(path.resolve(base,'../channels/If Kungfu'))
 const allowed=p=>{const real=fs.realpathSync(p);return real.startsWith(path.resolve('..')+'/')||real.startsWith(base+'/')||real.startsWith(path.resolve('../../ThreeJS/Stride')+'/')}
-const web='../../studio-web/',root='Nhân vật SVG',rig='dung-video-if-kungfu/skills/ve-nhan-vat-svg/assets/',host='127.0.0.1:'+(process.env.PORT||4178)
+const web='../../studio-web/',root='Nhân vật SVG',rig='xuong-dung-phim-cartoon/skills/ve-nhan-vat-svg/assets/',host='127.0.0.1:'+(process.env.PORT||4178)
 const read=(p,d={})=>{try{return JSON.parse(fs.readFileSync(p))}catch{return d}}
 const dbfile=web+'library.json',db=fs.existsSync(dbfile)?JSON.parse(fs.readFileSync(dbfile)):{},save=()=>{fs.writeFileSync(dbfile+'.tmp',JSON.stringify(db,null,2));fs.renameSync(dbfile+'.tmp',dbfile)}
 const extract=promisify(execFile),waiting=[],posters=new Map()

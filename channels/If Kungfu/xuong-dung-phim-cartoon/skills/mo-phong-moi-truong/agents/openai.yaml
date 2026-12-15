@@ -1,0 +1,4 @@
+interface:
+  display_name: "If Kungfu • Mô phỏng môi trường"
+  short_description: "Tạo gió và chuyển động cây cỏ trong cảnh Three.js"
+  default_prompt: "Dùng $mo-phong-moi-truong thêm gió nhẹ qua vườn phong."

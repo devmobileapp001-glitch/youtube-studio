@@ -1,0 +1,4 @@
+interface:
+  display_name: "If Kungfu • Ánh sáng và chỉnh màu"
+  short_description: "Đặt đèn và cân màu giữa các cảnh hoạt hình Three.js"
+  default_prompt: "Dùng $anh-sang-chinh-mau tạo ánh chiều ấm và giữ rõ màu da qua các cú cắt."

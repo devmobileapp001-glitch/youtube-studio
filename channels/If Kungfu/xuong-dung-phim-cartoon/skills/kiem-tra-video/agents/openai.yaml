@@ -1,0 +1,4 @@
+interface:
+  display_name: "If Kungfu • Kiểm tra video"
+  short_description: "Rà soát hình đen, khựng hình, âm thanh và thông số video"
+  default_prompt: "Dùng $kiem-tra-video kiểm tra phim trước khi bàn giao và ghi mốc nghi lỗi."

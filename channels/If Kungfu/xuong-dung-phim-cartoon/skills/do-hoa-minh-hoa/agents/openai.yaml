@@ -1,0 +1,4 @@
+interface:
+  display_name: "If Kungfu • Đồ họa minh họa"
+  short_description: "Tạo chữ, số đếm và thanh dữ liệu động cho video"
+  default_prompt: "Dùng $do-hoa-minh-hoa minh họa thời gian bằng số đếm chuyển động."

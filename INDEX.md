@@ -1432,3 +1432,5 @@ Mỗi file dữ liệu mới được thêm 1 dòng ở đây. Tìm ở đây tr
 - 15/12/2026 · PantheonIF — Bo v2 thay v1 trong Frame Studio, giữ nguồn v1. Cận mặt và mẫu mới ở `channels/pantheonif/bo-cong-cu/nhan-vat-3d/bo-v2/` gồm Bo-face.png, Bo.blend và Bo.glb.
 
 - 15/12/2026 · PantheonIF — Thêm Cleo, Max, Tanner và 18 vai phụ 3D vào Frame Studio. Bảng mẫu và so sánh với If Kungfu V16 ở `channels/pantheonif/bo-cong-cu/nhan-vat-3d/cast-v2/INDEX.md`.
+
+- 2026-12-15 · [Xưởng dựng phim Cartoon](channels/If%20Kungfu/xuong-dung-phim-cartoon/SKILL.md) · `$xuong-dung-phim-cartoon` điều phối 19 skill chuyên biệt. Frame Studio sử dụng bộ rig SVG trong thư mục mới.

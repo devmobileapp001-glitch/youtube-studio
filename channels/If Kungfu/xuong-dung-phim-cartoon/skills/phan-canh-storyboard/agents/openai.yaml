@@ -1,0 +1,4 @@
+interface:
+  display_name: "If Kungfu • Phân cảnh và storyboard"
+  short_description: "Chia lời kể thành cảnh và xuất bảng hình theo khung"
+  default_prompt: "Dùng $phan-canh-storyboard chia kịch bản thành các cảnh có điểm nhìn rõ."

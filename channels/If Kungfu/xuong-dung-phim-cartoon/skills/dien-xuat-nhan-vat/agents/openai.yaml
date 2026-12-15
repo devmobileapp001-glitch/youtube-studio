@@ -1,0 +1,4 @@
+interface:
+  display_name: "If Kungfu • Diễn xuất nhân vật"
+  short_description: "Điều khiển hướng nhìn, nét mặt và tương tác theo nhịp"
+  default_prompt: "Dùng $dien-xuat-nhan-vat dựng ánh mắt và phản ứng cho hai người gặp nhau."

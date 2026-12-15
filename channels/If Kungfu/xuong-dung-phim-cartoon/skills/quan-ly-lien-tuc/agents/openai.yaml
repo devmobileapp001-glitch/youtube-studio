@@ -1,0 +1,4 @@
+interface:
+  display_name: "If Kungfu • Liên tục giữa cảnh"
+  short_description: "Kiểm tra trạng thái nhân vật và đạo cụ qua điểm nối"
+  default_prompt: "Dùng $quan-ly-lien-tuc kiểm tra diễn viên và đạo cụ ở hai phía điểm cắt."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "If Kungfu • Quản lý render"
+  short_description: "Kết xuất nhiều cảnh, tái sử dụng cảnh không đổi"
+  default_prompt: "Dùng $quan-ly-render xuất lại các cảnh đã thay đổi trong dự án."

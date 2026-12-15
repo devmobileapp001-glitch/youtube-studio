@@ -1,0 +1,25 @@
+{
+  "art": {
+    "roof": "235269"
+  },
+  "script": {
+    "a": "The garden is awake.",
+    "b": "So are the clouds."
+  },
+  "scenes": [
+    {
+      "id": "garden",
+      "style": "court",
+      "film": "garden.json",
+      "art": {}
+    },
+    {
+      "id": "mist",
+      "style": "pavilion",
+      "film": "mist.json",
+      "art": {
+        "roof": "1c555a"
+      }
+    }
+  ]
+}

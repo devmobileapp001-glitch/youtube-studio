@@ -1,0 +1,4 @@
+interface:
+  display_name: "If Kungfu • Âm thanh và lồng tiếng"
+  short_description: "Đặt thoại, nhạc, tiếng nền và hiệu ứng theo khung phim"
+  default_prompt: "Dùng $am-thanh-long-tieng phối giọng kể, nhạc nền và âm thanh môi trường cho phim."

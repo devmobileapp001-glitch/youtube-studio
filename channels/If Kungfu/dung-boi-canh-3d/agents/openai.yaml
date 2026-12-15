@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vân Đài • Dựng bối cảnh 3D"
+  short_description: "Dựng cảnh cartoon 3D bằng Three.js, xuất WebGL, GLB và MP4"
+  default_prompt: "Dùng $dung-boi-canh-3d dựng một sân chùa trên núi lúc bình minh, có biển mây và khoảng trống cho nhân vật."

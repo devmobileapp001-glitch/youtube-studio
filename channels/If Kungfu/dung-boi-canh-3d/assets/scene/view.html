@@ -1,0 +1,55 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vân Đài 3D • If Kungfu</title>
+<style>body{margin:0;background:#272439;overflow:hidden}canvas{display:block;touch-action:none;cursor:grab}nav[hidden]{display:none}nav{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);background:#251d33ed;padding:6px;border-radius:28px;display:flex;max-width:95vw;overflow:auto;gap:4px}button{background:none;border:none;border-radius:24px;color:#fff0d4;font:600 14px system-ui;padding:10px 16px;white-space:nowrap;cursor:pointer}button:hover,.on{background:#ffca71;color:#291932}</style>
+<nav><button>Sân võ</button><button>Kiến trúc</button><button>Toàn cảnh</button><button>Cổng núi</button><button>Vườn phong</button><button>Biển mây</button><button>↻ Tự xoay</button><button>Ảnh PNG</button></nav>
+<script type="module">
+import * as T from 'data:text/javascript;base64,LIB'
+/*SCENE*/
+const qa=location.search.includes('qa'),R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
+document.body.append(R.domElement)
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(47,1,.05,205),world=build(T,config)
+document.title=config.title
+scene.add(world);scene.fog=new T.FogExp2(parseInt(config.fog,16),.015)
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap
+let sun=new T.DirectionalLight(0xffe0ab,2.36)
+sun.position.set(-10,16,-7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
+Object.assign(sun.shadow.camera,{left:-17,right:17,bottom:-17,top:17,near:.2,far:54})
+sun.shadow.normalBias=.026;sun.shadow.bias=-.00014
+scene.add(sun,new T.HemisphereLight(0xfff4ff,0xffc1bd,1.94))
+const sky=new T.Mesh(new T.SphereGeometry(115,48,32),new T.ShaderMaterial({side:T.BackSide,
+vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+fragmentShader:'varying vec3 d;void main(){vec3 v=normalize(d);float a=distance(v,normalize(vec3(-.23,.29,-1.)));vec3 c=mix(vec3(1.,.78,.56),vec3(.235,.65,.8),smoothstep(.06,.61,v.y));c+=vec3(.39,.23,.06)*exp(-5.*a);gl_FragColor=vec4(pow(mix(c,vec3(1.,1.,.84),1.-smoothstep(.076,.078,a)),vec3(2.2)),1.);}'}))
+scene.add(sky)
+const paint=cloudPass(T,R,scene,cam)
+const views=[[.245,.195,7,0,1.77,-1.75],[-.21,.225,6.15,5.73,2.28,-1.95],[.43,1.02,33,0,1,0],[0,.119,8.7,0,2,-3.6],[.38,.1,4.6,-6.3,1.6,-9.2],[.53,.09,6.8,-6,7.4,-14]]
+let yaw,pitch,d,x,y,z,spin=false,drag,dirty=true
+const btn=document.querySelectorAll('button')
+if(qa)document.querySelector('nav').hidden=true
+let garden=false
+function update(){
+ const rise=Math.min(1,Math.max(0,(d-7)/5))
+ const p=Math.max(pitch,.78*rise)
+ const safe=Math.max(0,Math.min(1,(Math.abs(yaw-views[1][0])-.05)/.41))
+ const side=x>2?1-safe:1
+ const targetZ=z*(1-rise)*side,targetX=x*(1-rise)*side
+ cam.fov=63-13*rise;cam.updateProjectionMatrix()
+ cam.position.set(targetX+d*Math.sin(yaw)*Math.cos(p),y+d*Math.sin(p),targetZ+d*Math.cos(yaw)*Math.cos(p))
+ // Limit lateral travel under the eaves when orbiting close to the floor.
+ const maxR=garden?16:5.65+Math.max(0,cam.position.y-5.95)*2.55
+ const len=Math.hypot(cam.position.x,cam.position.z)
+ if(len>maxR){cam.position.x*=maxR/len;cam.position.z*=maxR/len}
+ cam.lookAt(targetX,y,targetZ);paint();R.shadowMap.autoUpdate=false;dirty=false
+}
+window.view=i=>{[yaw,pitch,d,x,y,z]=views[i];garden=i===4||i===5;spin=false;btn.forEach((b,j)=>b.classList.toggle('on',i===j));update()}
+function resize(){R.setPixelRatio(Math.min(devicePixelRatio,1.7));R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();dirty=true}
+resize();window.onresize=resize;view(0)
+btn.forEach((b,i)=>b.onclick=()=>{if(i<6)view(i);else if(i===6){spin=!spin;if(spin){garden=false;x=z=0;d=31;pitch=.98}b.classList.toggle('on',spin)}else{let a=document.createElement('a');a.download='Scene.png';a.href=R.domElement.toDataURL();a.click()}})
+let c=R.domElement
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch];spin=false;btn.forEach(b=>b.classList.remove('on'))}
+c.onlostpointercapture=()=>drag=null
+c.onpointermove=e=>{if(!drag)return;yaw=drag[2]-(e.clientX-drag[0])*.006;pitch=Math.max(.02,Math.min(1.43,drag[3]+(e.clientY-drag[1])*.005));dirty=true}
+c.onwheel=e=>{d=Math.max(2.1,Math.min(34,d*Math.exp(.001*e.deltaY)));dirty=true}
+let last=0
+function loop(t){if(spin){yaw+=Math.min(60,t-last)*.00016;dirty=true}last=t;if(dirty)update();requestAnimationFrame(loop)}loop(0)
+window.ready=true
+</script></html>

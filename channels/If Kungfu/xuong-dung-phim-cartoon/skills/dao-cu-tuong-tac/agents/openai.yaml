@@ -1,0 +1,4 @@
+interface:
+  display_name: "If Kungfu • Đạo cụ tương tác"
+  short_description: "Neo đạo cụ hoạt hình vào tay và theo dõi điểm tiếp xúc"
+  default_prompt: "Dùng $dao-cu-tuong-tac cho nhân vật cầm một bông hoa."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "If Kungfu • Đồng bộ lời thoại"
+  short_description: "Đặt khẩu hình theo âm thanh và xuất phụ đề SRT"
+  default_prompt: "Dùng $dong-bo-loi-thoai căn khẩu hình và phụ đề theo bản thu."

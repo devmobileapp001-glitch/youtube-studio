@@ -1,0 +1,122 @@
+{
+  "fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "actors": [
+    {
+      "name": "Kenzo",
+      "at": [
+        0,
+        0.026,
+        0
+      ],
+      "height": 1.76,
+      "mode": 0,
+      "cycle": 3.5,
+      "yaw": -22,
+      "acting": {
+        "smile": [
+          [
+            0,
+            0
+          ],
+          [
+            55,
+            1
+          ]
+        ],
+        "grip": [
+          [
+            0,
+            0.4
+          ]
+        ]
+      },
+      "props": [
+        {
+          "hand": "RightHand",
+          "kind": "scroll"
+        }
+      ]
+    }
+  ],
+  "fadeIn": 0,
+  "fadeOut": 6,
+  "wind": {
+    "strength": 0.065
+  },
+  "burnCaptions": true,
+  "cues": [
+    {
+      "line": "b",
+      "text": "So are the clouds.",
+      "speaker": "Kenzo",
+      "voice": "voice.aiff",
+      "start": 23,
+      "end": 86
+    }
+  ],
+  "graphics": [
+    {
+      "start": 0,
+      "end": 46,
+      "text": "HIGH PAVILION",
+      "bar": 1,
+      "size": 36
+    }
+  ],
+  "shots": [
+    {
+      "id": "wide",
+      "intent": "Giới thiệu không gian",
+      "seconds": 1.25,
+      "move": "arc",
+      "path": [
+        [
+          1,
+          1.5,
+          4
+        ],
+        [
+          0.3,
+          1.45,
+          3.6
+        ]
+      ],
+      "target": [
+        0,
+        0.94,
+        0
+      ],
+      "fov": 37
+    },
+    {
+      "id": "face",
+      "intent": "Đọc biểu cảm",
+      "seconds": 2.75,
+      "move": "push",
+      "path": [
+        [
+          0,
+          1.55,
+          2.45
+        ],
+        [
+          0,
+          1.55,
+          2.1
+        ]
+      ],
+      "focus": "Kenzo",
+      "offset": [
+        0,
+        1.44,
+        0
+      ],
+      "fov": 26
+    }
+  ],
+  "grade": {
+    "brightness": 1.025
+  }
+}

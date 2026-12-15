@@ -1,0 +1,4 @@
+interface:
+  display_name: "If Kungfu • Đạo diễn nghệ thuật"
+  short_description: "Thống nhất bảng màu và nhận diện qua các bối cảnh"
+  default_prompt: "Dùng $dao-dien-nghe-thuat chốt mỹ thuật cho chuỗi cảnh sân võ."

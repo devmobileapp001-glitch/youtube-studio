@@ -1,0 +1,4 @@
+interface:
+  display_name: "Xưởng dựng phim Cartoon"
+  short_description: "Ghép bối cảnh 3D, nhân vật SVG và đường máy thành phim"
+  default_prompt: "Dùng $xuong-dung-phim-cartoon dựng một đoạn hoạt hình có nhân vật trong bối cảnh 3D."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "If Kungfu • Dựng phim và hậu kỳ"
+  short_description: "Kiểm tra nhịp cắt và ghép cảnh theo trật tự phim"
+  default_prompt: "Dùng $dung-phim-hau-ky ghép các cảnh đã duyệt thành phim."

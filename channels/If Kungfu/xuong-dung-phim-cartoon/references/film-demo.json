@@ -1,0 +1,368 @@
+{
+  "fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "fadeIn": 8,
+  "fadeOut": 12,
+  "actors": [
+    {
+      "name": "Yuna",
+      "at": [
+        -1.18,
+        0.026,
+        0.15
+      ],
+      "yaw": 88,
+      "height": 1.68,
+      "mode": 16,
+      "cycle": 3.8,
+      "acting": {
+        "look": [
+          [
+            0,
+            0
+          ],
+          [
+            72,
+            0
+          ],
+          [
+            90,
+            7
+          ],
+          [
+            111,
+            3
+          ],
+          [
+            146,
+            0
+          ]
+        ],
+        "smile": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ],
+          [
+            90,
+            1
+          ],
+          [
+            210,
+            1
+          ]
+        ],
+        "blink": [
+          [
+            0,
+            0
+          ],
+          [
+            98,
+            0
+          ],
+          [
+            100,
+            1
+          ],
+          [
+            103,
+            0
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "frame": 0,
+          "at": [
+            -1.18,
+            0.026,
+            0.15
+          ],
+          "yaw": 76,
+          "mode": 16,
+          "phase": 0
+        },
+        {
+          "frame": 72,
+          "at": [
+            -1.18,
+            0.026,
+            0.15
+          ],
+          "yaw": 85,
+          "mode": 16,
+          "phase": 0.52
+        },
+        {
+          "frame": 130,
+          "at": [
+            -1.18,
+            0.026,
+            0.15
+          ],
+          "yaw": 88,
+          "mode": 16,
+          "phase": 1.14
+        },
+        {
+          "frame": 201,
+          "at": [
+            -1.18,
+            0.026,
+            0.15
+          ],
+          "yaw": 82,
+          "mode": 16,
+          "phase": 1.7
+        },
+        {
+          "frame": 251,
+          "at": [
+            -1.18,
+            0.026,
+            0.15
+          ],
+          "yaw": 79,
+          "mode": 16,
+          "phase": 2
+        }
+      ]
+    },
+    {
+      "name": "Kenzo",
+      "at": [
+        1.18,
+        0.026,
+        -0.04
+      ],
+      "yaw": -88,
+      "height": 1.84,
+      "mode": 0,
+      "cycle": 4.1,
+      "acting": {
+        "look": [
+          [
+            0,
+            0
+          ],
+          [
+            132,
+            0
+          ],
+          [
+            151,
+            8
+          ],
+          [
+            180,
+            0
+          ]
+        ],
+        "blink": [
+          [
+            0,
+            0
+          ],
+          [
+            135,
+            0
+          ],
+          [
+            137,
+            1
+          ],
+          [
+            140,
+            0
+          ]
+        ],
+        "smile": [
+          [
+            0,
+            -0.3
+          ],
+          [
+            138,
+            -0.3
+          ],
+          [
+            159,
+            0.85
+          ]
+        ]
+      }
+    }
+  ],
+  "axis": [
+    "Yuna",
+    "Kenzo"
+  ],
+  "shots": [
+    {
+      "id": "arrival",
+      "intent": "Xác lập sân và vị trí hai người",
+      "seconds": 3,
+      "move": "dolly",
+      "path": [
+        [
+          -2.2,
+          4.4,
+          5.2
+        ],
+        [
+          -0.95,
+          3.1,
+          5.35
+        ],
+        [
+          0.08,
+          2.37,
+          5.08
+        ]
+      ],
+      "target": [
+        0,
+        1.08,
+        0
+      ],
+      "fov": 49,
+      "ease": "out",
+      "transition": "cut"
+    },
+    {
+      "id": "greeting",
+      "intent": "Cận vừa, Yuna vẫy tay",
+      "seconds": 2.5,
+      "move": "truck",
+      "path": [
+        [
+          1.84,
+          1.53,
+          1.1
+        ],
+        [
+          1.48,
+          1.51,
+          1.38
+        ]
+      ],
+      "focus": "Yuna",
+      "offset": [
+        0.32,
+        1.32,
+        0
+      ],
+      "fov": 24,
+      "transition": "cut"
+    },
+    {
+      "id": "reaction",
+      "intent": "Đảo góc sang ánh mắt Kenzo",
+      "seconds": 2,
+      "move": "push",
+      "path": [
+        [
+          -1.12,
+          1.57,
+          1.75
+        ],
+        [
+          -0.68,
+          1.61,
+          1.46
+        ]
+      ],
+      "focus": "Kenzo",
+      "offset": [
+        -0.14,
+        1.57,
+        0
+      ],
+      "fov": 25,
+      "transition": "cut"
+    },
+    {
+      "id": "return",
+      "intent": "Trở lại toàn cảnh và giữ hướng nhìn",
+      "seconds": 3,
+      "move": "arc",
+      "path": [
+        [
+          2.48,
+          1.98,
+          4.48
+        ],
+        [
+          1.42,
+          2.16,
+          4.97
+        ],
+        [
+          0.14,
+          2.42,
+          5.46
+        ]
+      ],
+      "target": [
+        0,
+        1.04,
+        0
+      ],
+      "fov": 37,
+      "transition": "dissolve",
+      "blend": 9
+    }
+  ],
+  "effects": [
+    {
+      "kind": "leaf",
+      "count": 47,
+      "center": [
+        0,
+        2.2,
+        -1.5
+      ],
+      "span": [
+        9,
+        4,
+        2.7
+      ],
+      "start": 0,
+      "end": 252,
+      "seed": 503,
+      "speed": 0.135,
+      "wind": 0.12,
+      "size": 0.058
+    }
+  ],
+  "lighting": {
+    "sun": {
+      "color": "#ffdaae",
+      "intensity": 2.46
+    },
+    "sky": {
+      "color": "#ffefff",
+      "intensity": 1.89
+    },
+    "rim": {
+      "at": [
+        5,
+        4,
+        -6
+      ],
+      "color": "#ffbf72",
+      "intensity": 0.32
+    }
+  },
+  "grade": {
+    "brightness": 1.025,
+    "contrast": 1.035,
+    "saturate": 1.03
+  }
+}

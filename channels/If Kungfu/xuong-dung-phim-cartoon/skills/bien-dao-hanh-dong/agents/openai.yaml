@@ -1,0 +1,4 @@
+interface:
+  display_name: "If Kungfu • Biên đạo hành động"
+  short_description: "Dàn chuyển động, đường đi, nhịp động tác và chân trụ"
+  default_prompt: "Dùng $bien-dao-hanh-dong chia nhịp đi, dừng và vẫy tay cho một nhân vật."

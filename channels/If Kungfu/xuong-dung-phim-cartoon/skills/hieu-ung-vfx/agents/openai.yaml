@@ -1,0 +1,4 @@
+interface:
+  display_name: "If Kungfu • Hiệu ứng hình ảnh"
+  short_description: "Tạo hiệu ứng lá bay, hạt sáng và bụi cho phim hoạt hình"
+  default_prompt: "Dùng $hieu-ung-vfx thêm lá bay nhẹ vào toàn cảnh mùa thu."

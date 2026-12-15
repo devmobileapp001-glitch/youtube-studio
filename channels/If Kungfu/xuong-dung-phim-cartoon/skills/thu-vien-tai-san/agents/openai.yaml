@@ -1,0 +1,4 @@
+interface:
+  display_name: "If Kungfu • Thư viện tài sản"
+  short_description: "Lập danh mục, kiểm tra và dùng lại tài sản phim"
+  default_prompt: "Dùng $thu-vien-tai-san thống kê tài sản dùng chung trong dự án."
