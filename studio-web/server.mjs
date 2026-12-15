@@ -1,3 +1,4 @@
+import {createEditor} from './editor.mjs'
 import {status,enqueue,stop,finished} from './work.mjs'
 import {promisify} from 'node:util'
 import {execFile} from 'node:child_process'
@@ -48,6 +49,68 @@ const titles={'ifk-v3':'If Kungfu · V3','ifk-studio-test':'If Kungfu · Studio 
 const pretty=s=>titles[s]||s.replace(/[-_]/g,' ').replace(/\b\w/g,c=>c.toUpperCase())
 const home='If Kungfu',channels=()=>fs.readdirSync('..',{withFileTypes:true}).filter(e=>e.isDirectory()&&!e.name.startsWith('.')).map(e=>e.name)
 const textfile=p=>fs.statSync(p).size<2000000?fs.readFileSync(p,'utf8'):''
+// A model has per-workspace IDs and may also have a portrait in People.
+const trashKey=x=>x.modelKey?'model:'+x.modelKey:x.type==='people'?'person:'+x.id:null
+const deletedAt=x=>db.characterTrash?.[trashKey(x)]
+// Group drafts inside one channel and distinguish finished exports from test footage.
+function scriptInfo(relPath,p){
+ const parts=relPath.split('/'),stem=path.parse(p).name,project=parts[1]
+ const root=/^(kich-ban|scripts?)$/i.test(parts[0])
+ const flat=parts.length===1||root&&parts.length===2
+ const slug=stem.replace(/^(script|kich-ban|kịch-bản|voiceover|vo|screenplay)[-_ ]+/i,'').replace(/[-_ ](?:script|kich-ban)(?=[-_ ]|$).*$/i,'').replace(/[-_ ]v\d+(?:\.\d+)*.*$/i,'')
+ const key=flat?slug||stem:parts[0]==='videos'||root?project:parts.slice(0,-1).join('/')
+ const version=stem.match(/(?:^|[-_ ])v(\d+(?:\.\d+)*)/i)?.[1]||''
+ const brief=/^(hop-dong|brief|outline|de-cuong)$/i.test(stem)
+ const script=/^(script|kich-ban|kịch-bản|screenplay|vo|voiceover|narration)(?:[-_ .]|$)/i.test(stem)||flat&&/-script-/i.test(stem)
+ const skip=/^(research|doi-thu|assets|bo-cong-cu|thuong-hieu|branding|data)\//i.test(relPath)||/^(thiet-ke|review|readme|index|ke-hoach|huong-dan|timeline|notes|upload|metadata|series-|tap-\d)/i.test(stem)||/truoc-|backup|archive/i.test(stem)
+ if(skip||(!brief&&!script&&!root))return {}
+ const title=textfile(p).match(/^#\s+(.+)$/m)?.[1].replace(/^Hợp đồng Kịch bản\s*[—:-]\s*/i,'').trim()
+ return {queueKey:key,queueTitle:title||pretty(flat?slug||stem:key.split('/').pop()),version,
+  queueRank:brief?1:/^(vo|voiceover|narration)(-|$)/i.test(stem)?2:/-vi\b/i.test(stem)?3:4}
+}
+function pendingScripts(rows){
+ const groups=new Map(),finished=new Set(),partial=new Set(),linkedIds=new Set()
+ const progress=read(web+'script-progress.json',{})
+ const key=(x,k)=>x.channel+'/'+k.toLowerCase()
+ const merge=x=>({...x,...db[x.id]})
+ const films=rows.filter(x=>x.type==='films').map(merge)
+ const output=f=>f.variants?.filter(v=>v.size>0&&!/(^|\/)(stills|stickers|assets|nhan-vat-3d|footage|review|tests?|samples?|refs?|clips?)\//i.test(v.name)&&!/(^|[-_/.])(preview|demo|test|teaser|sample|draft|proof|qa|seg\d+)([-_.0-9]|$)/i.test(v.name))||[]
+ const ready=new Set(films.filter(f=>output(f).length).map(f=>f.id))
+ for(const f of films){
+  const files=output(f),manual=ready.has(f.linkedVideo)||f.status==='Đã đăng'
+  if(!manual&&!files.length)continue
+  const pieces=!manual&&files.every(v=>/(^|[-_/])(part[-_]?\d*|s\d+[a-z]?|scene\d+|\d+phut|hook)([-_.]|$)/i.test(v.name))
+  const buckets=pieces?partial:finished
+  if(f.project){
+   buckets.add(key(f,f.project))
+   const episode=f.project.match(/^(.+?)-(?:p|ep|tap-?)(\d+)(?:-|$)/i)
+   if(episode)buckets.add(key(f,episode[1]+'#'+Number(episode[2])))
+  }
+  if(!pieces)for(const id of f.links||[])linkedIds.add(id)
+ }
+ for(const row of rows){
+  if(row.type!=='scripts'||(!row.queueKey&&!row.upload))continue
+  const x=merge(row),id=key(x,x.queueKey||x.id)
+  if(!groups.has(id))groups.set(id,[])
+  groups.get(id).push(x)
+ }
+ const series=new Set([...groups.keys()].filter(k=>/#\d+$/.test(k)).map(k=>k.replace(/#\d+$/,'')))
+ const result=[]
+ for(const [id,group] of groups){
+  if(series.has(id)&&group.every(x=>x.queueRank===1))continue
+  if(finished.has(id)||progress[id]?.done||group.some(x=>linkedIds.has(x.id)||x.status==='Đã đăng'||x.hasVideo))continue
+  const x=group.sort((a,b)=>b.queueRank-a.queueRank||(b.version||'').localeCompare(a.version||'','en',{numeric:true})||b.time-a.time)[0]
+  if(x.archived||x.upload&&!db[x.id]?.text?.trim()&&!textfile(x.path).trim())continue
+  const stage=partial.has(id)?'Đã dựng một phần':x.queueRank===1?'Đề cương':progress[id]?.check?'Cần kiểm tra':'Chưa có video'
+  result.push({...x,group:stage,name:db[x.id]?.name||x.queueTitle||x.name,queueNote:progress[id]?.check||'',text:undefined,history:undefined})
+ }
+ return result
+}
+const scriptText=x=>{
+ const raw=textfile(x.path)
+ return x.section?raw.slice(...x.section):raw
+}
+
 function scan(channel=home){
  if(!channels().includes(channel))throw Error('Kênh không tồn tại')
  const prefix=channel===home?'':'../'+channel+'/'
@@ -85,12 +148,27 @@ function scan(channel=home){
  const project=p=>rel(p).split('/')[1]
  for(const p of paths){
   const r=rel(p),base=path.basename(p),label=pretty(path.parse(p).name),pr=project(p)
-  if(/\.(txt|md)$/i.test(r)&&!/^index\./i.test(base)&&(/^(kich-ban|scripts?)\//i.test(r)||/^(script|kich-ban|kịch-bản|vo-|voiceover|screenplay)/i.test(base))){
-   add('scripts',label,p,{group:path.extname(p).slice(1).toUpperCase(),project:pr})
+  if(/\.(txt|md)$/i.test(r)&&!/^index\./i.test(base)&&(/^(kich-ban|scripts?)\//i.test(r)||/^(script|kich-ban|kịch-bản|vo[-.]|voiceover|screenplay|narration)/i.test(base)||(!r.includes("/")&&/-script-/i.test(base)))){
+   const info=scriptInfo(r,p)
+   add('scripts',label,p,{group:path.extname(p).slice(1).toUpperCase(),project:pr,...info})
+   if(/^series-/i.test(base)){
+    const raw=textfile(p),parts=[...raw.matchAll(/^# (?:PHẦN|TẬP|EPISODE) (\d+)[^:(\n]*(?:\(\d+:\d+\))?\s*:\s*(.+)$/gmi)]
+    for(const [i,m] of parts.entries()){
+     const num=Number(m[1]),key=pr+'#'+num
+     const name=pretty(pr)+' · Tập '+num+' · '+m[2].split(' — ')[0]
+     add('scripts',name,p,{id:hash('episode/'+p+'#'+num),section:[m.index,parts[i+1]?.index??raw.length],group:'Tập phim',project:pr,queueKey:key,queueRank:4,queueTitle:name})
+    }
+   }
   }
   if(/\.(png|jpg|webp|jpeg|svg)$/i.test(r)){
    if(/thumb|anh-bia|thumbnail/i.test(r))add('thumbs',label,p,{group:'Ảnh bìa',project:pr})
    else if(channel!==home&&/\b(bo-canh|backgrounds?|scenes?|bối cảnh)\//i.test(r))add('sets',label,p,{group:'Hình nền',project:pr})
+   else if(channel==='pantheonif'&&base==='tao-hinh-nhan-vat.png')continue
+   else if(channel==='pantheonif'&&['bo-cong-cu/nhan-vat-3d/','bo-cong-cu/nhan-vat-2d/tham-chieu/','branding/nhan-vat/','videos/cast-test/','research/'].some(dir=>r.startsWith(dir))){
+    // The 3D catalog below selects the current version and one portrait per character.
+    if(r==='branding/nhan-vat/theo-round-design-sheet-2026-11-17.png')
+     add('people','Theo',p,{group:'Thiết kế',project:pr})
+   }
    else if(channel!==home&&/(nhan-vat|characters?|cast-|actors)\b/i.test(r)&&!/(frame|render)\d{3}/i.test(r))add('people',label,p,{group:'Thiết kế',project:pr})
   }
  }
@@ -137,7 +215,7 @@ function scan(channel=home){
    }
    return (raw.match(/```[^\n]*\n([\s\S]+?)```/)?.[1]||raw).replace(/\n---\s*$/,'').trim()
   }
-  for(let x of items)if(x.project===k&&x.type==='scripts')links.add(x.id)
+  for(let x of items)if(x.type==='scripts'&&((x.queueKey||x.project)===k||x.path.startsWith(proj+"/")))links.add(x.id)
 
   add('films',pretty(path.parse(k).name),proj,{project:k,title:field('titles?|tiêu đề|hai tiêu đề|hai title|two seo titles').split('\n').find(t=>t.trim())?.replace(/^\*\*Chính:\*\*\s*/,'')||'',description:field('description|mô tả|video description'),keywords:field('tags?|thẻ|youtube tags'),source,group:top==='videos'?'Dự án':'Thử nghiệm',variants,links:[...links].filter(Boolean),src:variants[0]?.src||'',time:Math.max(0,...variants.map(v=>v.time))})
  }
@@ -156,7 +234,11 @@ function scan(channel=home){
   const source='../../'+m.source, file=web+'models/'+m.key
   if(!fs.existsSync(file+'.glb')||!fs.existsSync(file+'.png'))continue
   const blend=source.endsWith('.blend')?url(source):''
-  add('models',m.name,file+'.png',{id:hash('models/'+channel+'/'+m.key),group:m.channel,version:m.version,bones:m.bones,joints:m.joints,duration:m.duration,part:m.part,bytes:m.bytes,glb:url(file+'.glb'),angle:m.angle,kind:m.source.endsWith('.js')?'Three.js':'Blender',blend,path:fs.existsSync(source)?source:file+'.glb'})
+  if(channel==='pantheonif'&&m.channel===channel&&!byName[m.name]&&m.source.startsWith('channels/pantheonif/bo-cong-cu/nhan-vat-3d/')){
+   const front=prefix+path.dirname(m.source.slice(('channels/'+channel+'/').length))+'/front.png'
+   byName[m.name]=add('people',m.name,fs.existsSync(front)?front:file+'.png',{group:'Thiết kế',project:'nhan-vat-3d',modelKey:m.key,version:m.version})
+  }
+  add('models',m.name,file+'.png',{modelKey:m.key,id:hash('models/'+channel+'/'+m.key),group:m.channel,version:m.version,bones:m.bones,joints:m.joints,duration:m.duration,part:m.part,bytes:m.bytes,glb:url(file+'.glb'),angle:m.angle,kind:m.source.endsWith('.js')?'Three.js':'Blender',blend,path:fs.existsSync(source)?source:file+'.glb'})
  }
  for(let j of finished())if(j.channel===channel)add(j.kind,j.name,web+'jobs/'+j.id+'/preview.png',{group:'Blender',blend:url(web+'jobs/'+j.id+'/model.blend')})
  for(let p of all(web+'uploads')){
@@ -169,13 +251,15 @@ function scan(channel=home){
  catalog=catalog.filter(x=>x.channel!==channel).concat(items)
 }
 scan()
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.svg':'image/svg+xml','.js':'text/javascript','.mjs':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.mp4':'video/mp4','.webm':'video/webm','.mov':'video/quicktime','.m4v':'video/mp4'}
+const editor=createEditor({web,channels,all,url,db,status,enqueue,allowed,refresh:c=>loadedChannels.delete(c)})
+const mime={'.wav':'audio/wav','.mp3':'audio/mpeg','.m4a':'audio/mp4','.ogg':'audio/ogg','.flac':'audio/flac','.aac':'audio/aac','.html':'text/html; charset=utf-8','.css':'text/css','.svg':'image/svg+xml','.js':'text/javascript','.mjs':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.mp4':'video/mp4','.webm':'video/webm','.mov':'video/quicktime','.m4v':'video/mp4'}
 const server=http.createServer(async(req,res)=>{
  const u=new URL(req.url,'http://'+host),route=u.pathname
  const send=(x,status=200,type='application/json')=>{res.writeHead(status,{'Content-Type':type});res.end(type==='application/json'?JSON.stringify(x):x)}
  res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options',route==='/set.html'?'SAMEORIGIN':'DENY');res.setHeader('Cross-Origin-Resource-Policy','same-origin')
  try{
  if(req.headers.host!==host||req.method==='POST'&&(req.headers.origin!=='http://'+host||req.headers['x-studio']!=='1'))return send('Forbidden',403)
+ if(route.startsWith('/edit/'))return await editor(req,u,send)
  if(route==='/tree'){
   const n=u.searchParams.get('channel')
   if(!channels().includes(n))return send('',404)
@@ -198,11 +282,23 @@ const server=http.createServer(async(req,res)=>{
     (x.type==='people'||(x.type==='sets'&&!x.origin))))
   const sharedPictures=new Set(items.filter(x=>x.type==='sets'&&x.origin).map(x=>x.src))
   const unique=items.filter(x=>x.type!=='sets'||x.origin||!sharedPictures.has(x.src))
-  return send(unique.map(x=>({...x,...db[x.id],text:undefined,history:undefined})))
+  if(u.searchParams.get('trash')==='characters'){
+   const deleted=new Map()
+   for(const x of unique){
+    const key=trashKey(x),time=deletedAt(x)
+    if(!key||!time||deleted.has(key)&&x.type!=='models')continue
+    deleted.set(key,{id:x.id,name:db[x.id]?.name||x.name,channel:x.channel,
+     origin:x.type==='models'?x.group:x.channel,src:x.src,time,model:!!x.modelKey})
+   }
+   return send([...deleted.values()].sort((a,b)=>b.time-a.time))
+  }
+  const library=unique.filter(x=>!deletedAt(x)).map(x=>({...x,...db[x.id],text:undefined,history:undefined}))
+  if(scope&&u.searchParams.has('pending'))return send({library,pending:pendingScripts(catalog.filter(x=>sources.includes(x.channel)))})
+  return send(library)
  }
  if(route==='/status')return send({...status(url),channels:channels()})
  const id=u.searchParams.get('id'),obj=catalog.find(x=>x.id===id)
- if(route==='/text'&&obj)return send({text:obj.type==='scripts'?(db[id]?.text??textfile(obj.path)):'',history:db[id]?.history||[]})
+ if(route==='/text'&&obj)return send({text:obj.type==='scripts'?(db[id]?.text??scriptText(obj)):'',history:db[id]?.history||[]})
  if(req.method==='POST'){
   const channel=u.searchParams.get('channel')||home
   if(!channels().includes(channel))return send('Kênh không tồn tại',400)
@@ -234,6 +330,21 @@ const server=http.createServer(async(req,res)=>{
    db[id]={name:path.parse(name).name,upload:true,channel};save();scan(channel);return send(id)
   }
   if(!obj||obj.channel!==channel)return send('Không tìm thấy',404)
+  if(route==='/trash-character'||route==='/restore-character'){
+   const key=trashKey(obj)
+   if(!key)return send('Chỉ áp dụng cho nhân vật và model 3D',400)
+   const trash=db.characterTrash??={},old=trash[key]
+   if(route==='/trash-character'){
+    if(old)return send('Nhân vật đã ở trong thùng rác',409)
+    trash[key]=Date.now()
+   }else{
+    if(!old)return send('Nhân vật đã được khôi phục',409)
+    delete trash[key]
+   }
+   try{save()}catch(e){if(old)trash[key]=old;else delete trash[key];throw e}
+   return send(true)
+  }
+  if(deletedAt(obj))return send('Nhân vật đang ở trong thùng rác',409)
   if(route==='/blender'&&obj.blend){
    const model=files.get(obj.blend.slice(6))
    if(!model||(!model.startsWith(web+'jobs/')&&!['models','sets'].includes(obj.type))||!fs.existsSync(model))return send('Không thấy mô hình',404)
@@ -248,14 +359,17 @@ const server=http.createServer(async(req,res)=>{
    const old={...obj,...m}
    const snapshot={time:Date.now()}
    for(let key of ['title','description','keywords','cover','links'])snapshot[key]=old[key]??(key==='links'?[]:'')
-   if(obj.type==='scripts')snapshot.text=old.text??textfile(obj.path)
+   if(obj.type==='scripts')snapshot.text=old.text??scriptText(obj)
    m.history=[snapshot,...(m.history||[])].slice(0,15)
   }
   if(typeof v.text==='string'&&obj.type==='scripts')m.text=v.text
   if(typeof v.linkedVideo==='string')m.linkedVideo=v.linkedVideo
   for(let k of ['name','notes','tags','status','title','description','keywords','cover'])if(typeof v[k]==='string')m[k]=v[k].trim()
-  for(let k of ['fav','archived'])if(typeof v[k]==='boolean')m[k]=v[k]
-  if(Array.isArray(v.links))m.links=v.links.filter(i=>catalog.some(x=>x.id===i&&x.type!=='films'))
+  for(let k of ['fav','archived','hasVideo'])if(typeof v[k]==='boolean')m[k]=v[k]
+  if(Array.isArray(v.links)){
+   const hidden=(m.links||[]).filter(i=>!catalog.some(x=>x.id===i&&!deletedAt(x)))
+   m.links=[...new Set([...hidden,...v.links.filter(i=>catalog.some(x=>x.id===i&&x.type!=='films'))])]
+  }
   save()
   if(['films','scripts'].includes(obj.type)&&(v.name||v.cover!==undefined)){
    const dir=web+'drafts/'+id
@@ -275,7 +389,7 @@ const server=http.createServer(async(req,res)=>{
  }
  const engine='../If do/dung-phim-toon-threejs/engine/'
  const dependencies=['studio.js','limbs.js','outline.js','fx.js','world.js','props.js','alien-assets.js',...read(web+'locations/index.json',[]).filter(a=>a.key).map(a=>a.source.split('/engine/')[1])]
- const modules=['/sets.js','/set.html','/vendor/geometries/RoundedBoxGeometry.js','/viewer.js','/vendor/three.module.min.js','/vendor/controls/OrbitControls.js','/vendor/loaders/GLTFLoader.js','/vendor/utils/BufferGeometryUtils.js']
+ const modules=['/edit.html','/edit.js','/edit.css','/sets.js','/set.html','/vendor/geometries/RoundedBoxGeometry.js','/viewer.js','/vendor/three.module.min.js','/vendor/controls/OrbitControls.js','/vendor/loaders/GLTFLoader.js','/vendor/utils/BufferGeometryUtils.js']
  let p=route.startsWith('/engine/')&&dependencies.includes(route.slice(8))?engine+route.slice(8):modules.includes(route)?web+route.slice(1):route.startsWith('/poster/')?await poster(route.slice(8)):({'/':web+'index.html','/app.js':web+'app.js','/style.css':web+'style.css','/rig.mjs':rig+'rig.mjs','/ensemble.mjs':rig+'ensemble.mjs'})[route]||(route.startsWith('/file/')&&files.get(route.slice(6)))
  if(!p||!fs.statSync(p).isFile()||!allowed(p))return send('',404)
  const size=fs.statSync(p).size,range=req.headers.range?.match(/^bytes=(\d+)-(\d*)$/),start=range?+range[1]:0,end=range&&range[2]?Math.min(+range[2],size-1):size-1

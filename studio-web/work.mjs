@@ -29,12 +29,13 @@ export function stop(id){
   if(active?.job===j)active.kill()
  }
 }
-export function enqueue({tool,prompt,channel,kind,color,name}){
+export function enqueue({tool,prompt,channel,kind,color,name,frame}){
  if(!Object.hasOwn(bin,tool)||!fs.existsSync(bin[tool]))throw Error('Không tìm thấy ứng dụng')
  if(tool!=='blender'&&(!prompt?.trim()||prompt.length>50000))throw Error('Nhập yêu cầu tối đa 50.000 ký tự')
  if(tool==='blender'&&(!['people','sets'].includes(kind)||!/^#[0-9a-f]{6}$/i.test(color)))throw Error('Sai cấu hình')
  const j={id:randomUUID(),tool,channel,time:Date.now(),state:'queued',name:String(name||tool).slice(0,160),kind,color,prompt:tool==='blender'?'':prompt,result:''}
- fs.mkdirSync(base+'/'+j.id);jobs.unshift(j);queue.push(j);persist(j);run()
+ fs.mkdirSync(base+'/'+j.id);if(Buffer.isBuffer(frame)&&tool==='codex'){fs.writeFileSync(base+'/'+j.id+'/frames.jpg',frame);j.frames=true}
+ jobs.unshift(j);queue.push(j);persist(j);run();return j.id
 }
 function run(){
  if(active)return
@@ -45,7 +46,7 @@ function run(){
  const args={
  claude:['--print','--no-session-persistence','--tools','','--strict-mcp-config','--mcp-config','{"mcpServers":{}}'],
  agy:['--sandbox','--mode','plan','--disable-slash-commands','--print'],
- codex:['exec','--ephemeral','--sandbox','read-only','--skip-git-repo-check','-'],
+ codex:['exec','--ephemeral','--sandbox','read-only','--skip-git-repo-check',...(j.frames?['-i','frames.jpg']:[]),'-'],
  blender:['-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P',path.resolve(base,'../model.py'),'--',dir,j.kind,j.color]
  }
  j.state='running';persist(j)

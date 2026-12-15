@@ -12,3 +12,17 @@ dialog{border:none;border-radius:18px;padding:0;box-shadow:0 24px 100px #16140f3
 
 .env{display:block;border:0;width:100%;aspect-ratio:16/9;border-radius:10px;background:#1e2230}.modelFilters{gap:6px}.modelFilters .btn{font-size:12.5px}
 .scopes{display:flex;align-items:center;gap:10px;margin:-5px 0 19px}.scopes label{display:flex;align-items:center;gap:7px;background:white;border:1px solid #dfdfdd;border-radius:9px;min-width:0;padding:0 10px;color:var(--dim);font-size:13px;white-space:nowrap}.scopes label .ico{width:16px;height:16px}.scopes select{font-size:13.5px;min-height:37px;padding:0 4px;border:none;flex:1;color:#29292b;text-overflow:ellipsis;box-shadow:none}.scopes #sourceChannel{min-width:140px}.asset-source{font-size:13px;overflow-wrap:anywhere;color:#626266}.scopes+.modelFilters{margin-top:-5px}.scopes .primary{background:var(--red)}@media(max-width:760px){.scopes{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}.scopes label.grow{grid-column:1/-1}.scopes #sourceChannel{min-width:0}.scopes select{width:0}.scopes label{padding:0 7px}}
+
+.trash-open{margin-left:auto}
+.btn.trash-action,.actionrow.trash-action{color:#b42318}
+.btn.trash-action:hover,.actionrow.trash-action:hover{background:#fff1ef}
+.btn.trash-confirm{background:#b42318;color:white;border-color:#b42318}
+.btn.trash-confirm:hover{background:#91180f}
+.trash-thumb{width:44px;height:54px;object-fit:contain;background:#f5f4f1;border-radius:7px}
+@media(max-width:600px){.title:has(.trash-open){flex-wrap:wrap;gap:7px}.title:has(.trash-open) h1{width:100%}.trash-open{margin-left:0}}
+
+.queue-tip{font-size:13px;color:#676662;margin:12px 0 18px;line-height:1.5}
+.pending-results .card .name{white-space:normal;overflow-wrap:anywhere;font-weight:600;line-height:1.4}
+.pending-results .card .art.scripts{background:#f4eee4;color:#924c29;aspect-ratio:4}
+.pending-results .list .card .art.scripts{aspect-ratio:1.35}
+.pending-results .card .caption small{display:block;margin-top:5px}

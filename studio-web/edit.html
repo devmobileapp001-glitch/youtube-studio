@@ -1,0 +1,28 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bàn dựng · Frame Studio</title><link rel="stylesheet" href="/edit.css">
+<body>
+<header><a href="/" title="Quay về Frame Studio">‹ <b>F</b> Frame Studio</a>
+<select id="channel" title="Kênh lưu bản xuất"></select><select id="projects" title="Mở dự án"></select><button id="create">＋ Mới</button>
+<input id="name" maxlength="75" aria-label="Tên dự án"><small id="saved">Đã lưu</small><i></i>
+<select id="ratio"><option>16:9</option><option>9:16</option><option>1:1</option></select><button class="primary" id="export">Xuất MP4 ↗</button></header>
+<main>
+<section class="pool">
+<nav><button id="video">▣ Video</button><button id="audio">♫ Âm thanh</button><i></i><button id="scan" title="Quét lại thư viện">↻</button></nav>
+<div class="row"><input id="search" placeholder="Tìm tên hoặc thư mục…"><button id="upload">＋ Nhập</button><input type="file" multiple hidden id="file" accept=".mp4,.mov,.m4v,.webm,.mp3,.wav,.m4a,.ogg,.aac,.flac"></div>
+<div class="row"><select id="scope"></select><select id="category"></select><button id="fav" title="Yêu thích">★</button></div>
+<div id="count"></div><div id="assets"></div>
+<div id="listen" hidden><strong id="song"></strong><img id="wave" alt=""><audio controls id="player"></audio></div>
+</section>
+<section class="monitor">
+<nav><strong>Xem trước</strong><i></i><small id="current"></small><button id="full" title="Toàn màn hình">⛶</button></nav>
+<div class="stage"><div id="frame"><div id="crop"><video playsinline id="movie"></video></div><span id="empty">Thêm video vào timeline để bắt đầu</span></div></div>
+<div class="row controls"><time id="clock"></time><i></i><button id="prev">❮</button><button id="play">▶</button><button id="next">❯</button><i></i><small>30 fps</small></div>
+</section>
+<section id="inspector"></section>
+</main>
+<section class="timeline">
+<nav><button id="undo" title="Hoàn tác">↶</button><button id="redo" title="Làm lại">↷</button><button id="split">✂ Tách</button><button id="focusAI">✦ Sửa với AI</button><button id="duplicate">Nhân đôi</button><button id="remove">Xoá đoạn</button><i></i><small id="hint">Kéo để đổi thứ tự hoặc đặt âm thanh</small><button id="fit">Vừa khung</button><input id="zoom" type="range" min="1" max="200" value="55"></nav>
+<div id="scroll"><div id="tracks"></div></div></section>
+<footer><span id="message">Sẵn sàng</span><i></i><a href="" hidden id="result" target="_blank">Mở MP4 ↗</a><small>Space · Phát &nbsp; / &nbsp; S · Tách &nbsp; / &nbsp; ⌘ Z · Hoàn tác</small></footer>
+<dialog id="tags"><form><h3>Thông tin âm thanh</h3><label>Tên hiển thị<input id="title" required maxlength="140"></label><label>Phân loại<input id="group" placeholder="Nhạc nền, Giọng đọc, Hiệu ứng…" list="groups" maxlength="80"></label><datalist id="groups"><option>Nhạc nền</option><option>Giọng đọc</option><option>Hiệu ứng</option><option>Không gian</option></datalist><button class="primary">Lưu</button> <button type="button" id="close">Huỷ</button></form></dialog>
+<script type="module" src="/edit.js"></script></body></html>

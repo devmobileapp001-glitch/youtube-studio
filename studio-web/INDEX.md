@@ -99,3 +99,24 @@ Nhân vật, Model 3D và Bối cảnh có bộ lọc Kênh và Thư mục theo 
 - 15/12/2026 · PantheonIF — Bo v2 thay v1 trong Frame Studio, giữ nguồn v1. Cận mặt và mẫu mới ở `channels/pantheonif/bo-cong-cu/nhan-vat-3d/bo-v2/` gồm Bo-face.png, Bo.blend và Bo.glb.
 
 - 15/12/2026 · PantheonIF — Thêm Cleo, Max, Tanner và 18 vai phụ 3D vào Frame Studio. Bảng mẫu và so sánh với If Kungfu V16 ở `channels/pantheonif/bo-cong-cu/nhan-vat-3d/cast-v2/INDEX.md`.
+
+- 15/12/2026 · PantheonIF — Đã đưa Bo V1 và bản sao GLB vào Thùng rác. Thư viện Nhân vật lấy ảnh chính diện của 22 mẫu 3D từ danh mục và ảnh chuẩn Theo. Giữ ảnh tham chiếu, các góc khác và khung phim thử ở nguồn. Các GLB web PantheonIF liên kết đến bản trong thư mục nhân vật.
+
+## Thùng rác nhân vật
+
+Trong Model 3D hoặc Nhân vật, mở menu ba chấm hoặc trang chi tiết. Chọn Xóa và xác nhận. Mở Thùng rác trong một trong hai mục để khôi phục. Model dùng chung có một trạng thái xóa theo mã model cho tất cả kênh, gồm cả ảnh đại diện liên kết. Nhân vật độc lập dùng ID riêng. Trạng thái lưu ở characterTrash trong library.json. Tệp nguồn, ghi chú và liên kết video được giữ lại.
+
+## Kịch bản chưa làm video
+
+[Mở danh sách](http://127.0.0.1:4178/#pending) để lọc theo kênh, thư mục, tình trạng sản xuất và tên. Bấm Làm mới sau khi thêm tệp. Mỗi dự án ưu tiên kịch bản chính, phiên bản cao hơn, sau đó đến bản dịch, lời thoại và đề cương. Tệp series có tiêu đề từng phần được tách thành mục riêng trong thư viện. Các chỉnh sửa được lưu trong Frame Studio, giữ nguyên tệp Markdown gốc.
+
+Kết quả dựa trên tệp video của dự án, liên kết trong thư viện và [ghi nhận bản dựng cũ](script-progress.json). Bản dựng một phần và các trường hợp cần kiểm tra có bộ lọc riêng. Với video lưu ngoài dự án, đánh dấu Đã có video ở nơi khác rồi lưu. Có thể bỏ dấu này trong Kịch bản của kênh gốc. Danh sách không đồng bộ với tài khoản YouTube.
+
+## 2026-12-15 · Âm thanh và Dựng video
+
+- Mở /edit.html#sounds để tìm theo kênh, nghe thử, đánh dấu sao, sửa tên và loại. Dùng dấu cộng để đặt âm thanh tại vạch phát. Thư viện quét kênh và tệp đã nhập. Tệp nhập riêng và nhãn ở studio-web/editor-data, không ghi đè nguồn.
+- Mở /edit.html hoặc chọn Dựng video từ một bản phim. Dự án tự lưu theo kênh trong localStorage của trình duyệt và địa chỉ đang dùng. Kéo giữa đoạn để đổi thứ tự, kéo hai mép để cắt, S để tách, Space phát, Cmd Z hoàn tác. Âm thanh dùng thời gian tuyệt đối. Phần sau cuối phim bị cắt khi xuất.
+- Xuất FFmpeg MP4 H.264/AAC 30 fps theo 16:9, 9:16 hoặc 1:1, giữ tỉ lệ và thêm viền khi cần. Bản xuất vào channels/<kênh>/videos/frame-*/. Giới hạn 500 đoạn, 64 lớp âm, 4 GB mỗi tệp nhập. Dự trù dung lượng trống cho các đoạn tạm MKV.
+- AI sửa hoặc dựng lại từ đoạn gốc bằng đề xuất JSON giới hạn ở cắt, tốc độ, thu phóng, màu và âm lượng. Bấm gửi mới gọi CLI. Codex nhận thêm ảnh ghép 6 khung hình, lưu trong jobs cùng yêu cầu. Agy và Claude nhận chữ và thông số. Duyệt trước khi áp dụng.
+- Tạo cảnh mới chỉ bật nếu máy chủ được khởi động với FRAME_VIDEO_GENERATOR trỏ tới đường dẫn tuyệt đối của chương trình tạo video tin cậy. Chương trình chạy trong thư mục tạm, nhận ba đối số ref.mp4 prompt.txt result.mp4, phải ghi MP4 vào đối số thứ ba trong 30 phút. Không có dịch vụ tạo video mặc định.
+- Mã nguồn edit.html, edit.css, edit.js, editor.mjs, tích hợp qua app.js, server.mjs và work.mjs. Kiểm tra bằng python3 studio-web/test-editor.py và python3 studio-web/test-storage.py từ gốc dự án.

@@ -1,7 +1,7 @@
 import tempfile,pathlib,shutil,json,time,subprocess,urllib.request as h
 base=pathlib.Path(tempfile.mkdtemp())
 base.mkdir(parents=True,exist_ok=True)
-for f in ['studio-web/server.mjs','studio-web/work.mjs','channels/If Kungfu/xuong-dung-phim-cartoon/skills/ve-nhan-vat-svg/assets/rig.mjs','channels/If Kungfu/xuong-dung-phim-cartoon/skills/ve-nhan-vat-svg/assets/ensemble.mjs']:
+for f in ['studio-web/server.mjs','studio-web/work.mjs','studio-web/editor.mjs','channels/If Kungfu/xuong-dung-phim-cartoon/skills/ve-nhan-vat-svg/assets/rig.mjs','channels/If Kungfu/xuong-dung-phim-cartoon/skills/ve-nhan-vat-svg/assets/ensemble.mjs']:
  (base/f).parent.mkdir(parents=True,exist_ok=True)
  shutil.copy(pathlib.Path(__file__).resolve().parents[1]/f,base/f)
 import os

@@ -2,6 +2,9 @@ import {render,moves} from './rig.mjs'
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],page=$('#page'),modal=$('dialog')
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 const ic={
+sound:'M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3h3M20 16a3 3 0 1 1-3-3h3M9 9l11-2',
+cut:'M8 8L21 21M8 16L21 3M9 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7',
 people:'M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a3.6 3.6 0 1 1-7.2 0A3.6 3.6 0 1 1 12 7M16 4a3.5 3.5 0 0 1 0 7m2 4q4 1 4 6',
 sets:'M2 19 10 5l5 8 3-5 5 11zM7 11l3 2 2-3M17 4h.01',
 films:'M3 9v10q0 2 2 2h14q2 0 2-2V9zM3 9 2 5l18-3 1 4zM7 4l3 4m3-5 3 4',
@@ -22,16 +25,17 @@ search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6',
 more:'M4 12h.05M12 12h.05M20 12h.05',play:'M7 4v16l13-8z',menu:'M3 5h18M3 12h18M3 19h18',save:'M4 16v5h16v-5M12 2v13m-5-5 5 5 5-5',upload:'M4 16v5h16v-5M12 15V2M7 7l5-5 5 5',blender:'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10',
 publish:'M3 4h18v16H3zM9 8v8l7-4z'}
 ic.models=ic.blender
+ic.pending=ic.scripts
 const I=k=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path '+(k==='more'?'style="stroke-width:3.7"':'')+' d="'+ic[k]+'"/></svg>'
-const label={models:'Model 3D',people:'Nhân vật',sets:'Bối cảnh',scripts:'Kịch bản',films:'Video',thumbs:'Thumbnail',publish:'Nội dung đăng',fav:'Yêu thích',archived:'Lưu trữ',channels:'Thư mục kênh',ai:'AI & Blender',jobs:'Tác vụ nền'}
-let channel=localStorage.channel||'If Kungfu',tab=localStorage.tab||'people',data=[],sys={},q='',group='',state='',sort='',view=localStorage.view||'grid',toastTimer,serial=0
-const get=id=>data.find(x=>x.id===id),tools={claude:'Claude',agy:'Agy',codex:'Codex',blender:'Blender'},states=['Sẵn sàng','Bản nháp','Đang làm','Chờ duyệt','Đã duyệt','Đã đăng']
+const label={pending:'Chưa làm video',models:'Model 3D',people:'Nhân vật',sets:'Bối cảnh',scripts:'Kịch bản',films:'Video',thumbs:'Thumbnail',publish:'Nội dung đăng',fav:'Yêu thích',archived:'Lưu trữ',channels:'Thư mục kênh',ai:'AI & Blender',jobs:'Tác vụ nền'}
+let channel=localStorage.channel||'If Kungfu',tab=localStorage.tab||'people',data=[],pending=[],sys={},q='',group='',state='',sort='',view=localStorage.view||'grid',toastTimer,serial=0
+const get=id=>(tab==='pending'&&pending.find(x=>x.id===id))||data.find(x=>x.id===id)||pending.find(x=>x.id===id),tools={claude:'Claude',agy:'Agy',codex:'Codex',blender:'Blender'},states=['Sẵn sàng','Bản nháp','Đang làm','Chờ duyệt','Đã duyệt','Đã đăng']
 function toast(t){clearTimeout(toastTimer);$('#toast').textContent=t;$('#toast').className='show';toastTimer=setTimeout(()=>$('#toast').className='',2800)}
 function fail(e){if(modal.open)$('#error').textContent=e.message||String(e);else toast(e.message||e)}
 window.addEventListener('unhandledrejection',e=>fail(e.reason))
-async function api(path,body){
+async function api(path,body,ownerChannel){
  const id=new URL(path,location.origin).searchParams.get('id')
- const owner=(id&&get(id)?.channel)||channel
+ const owner=ownerChannel||(id&&get(id)?.channel)||channel
  const r=await fetch(path+(path.includes('?')?'&':'?')+'channel='+encodeURIComponent(owner),body===undefined?{}:{method:'POST',headers:{'X-Studio':'1'},body:body instanceof File?body:JSON.stringify(body)})
  const v=await r.json();if(!r.ok)throw Error(v);return v
 }
@@ -49,7 +53,7 @@ function dialog(title,content,full=false,foot=''){
 modal.onclose=()=>{dispose();modal.innerHTML=''}
 modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
 const types=()=>tab==='publish'?'films':tab
-const libraryTabs=['people','models','sets']
+const libraryTabs=['people','models','sets','pending']
 const scopes=Object.fromEntries(libraryTabs.map(t=>[t,{source:'',folder:''}]))
 function originOf(x){
  return x.type==='models'?x.group:x.origin||x.channel
@@ -91,23 +95,24 @@ function scopeControls(items){
  $('#sourceFolder').onchange=e=>{f.folder=e.target.value;group='';draw()}
 }
 function entries(t){
+ if(t==='pending')return pending
  return data.filter(x=>t==='archived'?x.archived:!x.archived&&(t==='fav'?x.fav:x.type===(t==='publish'?'films':t)))
 }
 const running=()=>sys.jobs.filter(x=>x.channel===channel&&['running','queued'].includes(x.state)).length
 function brand(k){return '<span class="brand" title="'+tools[k]+' · '+(sys.tools[k]?'Đã tìm thấy':'Chưa cài')+'" style="color:'+({claude:'#d1764d',agy:'#3973d5',codex:'#28282a',blender:'#ea8529'})[k]+'">'+({claude:'✳',agy:'Λ',codex:'⌘',blender:I('blender')})[k]+'<i class="dot '+(sys.tools[k]?'':'off')+'"></i></span>'}
 function sidebar(){
  let nav=(...keys)=>keys.map(k=>'<button class="nav '+(tab===k?'on':'')+'" data-act="nav" data-id="'+k+'">'+I(k)+label[k]+'<span class="num">'+(k==='jobs'?running()||'':k==='channels'?sys.channels.length:['ai','publish'].includes(k)?'':entries(k).length)+'</span></button>').join('')
- $('aside').innerHTML='<div class="logo"><svg viewBox="0 0 40 40" width="34"><rect x="1" y="1" width="38" height="38" rx="11" fill="#d84b36"/><path d="M10 29V11h21l-4 6H16v3h10l-4 6h-6v3Z" fill="white"/></svg>Frame Studio</div><button class="channel" data-act="nav" data-id="channels"><span class="stamp">'+esc(channel.slice(0,2).toUpperCase())+'</span><span class="grow"><strong class="ell">'+esc(channel)+'</strong><small>Kênh hiện tại</small></span>'+I('swap')+'</button><div class="label">Thư viện</div>'+nav('people','models','sets','scripts','films','thumbs','publish')+'<div class="label">Quản lý</div>'+nav('channels','fav','archived','jobs')+'<div class="connection"><div class="connbox"><button data-act="nav" data-id="ai">'+I('ai')+'AI & Blender<span class="grow"></span>'+I('chev')+'</button><div class="row">'+Object.keys(tools).map(k=>'<button data-act="tool" data-id="'+k+'">'+brand(k)+'</button>').join('')+'</div></div></div>'
+ $('aside').innerHTML='<div class="logo"><svg viewBox="0 0 40 40" width="34"><rect x="1" y="1" width="38" height="38" rx="11" fill="#d84b36"/><path d="M10 29V11h21l-4 6H16v3h10l-4 6h-6v3Z" fill="white"/></svg>Frame Studio</div><button class="channel" data-act="nav" data-id="channels"><span class="stamp">'+esc(channel.slice(0,2).toUpperCase())+'</span><span class="grow"><strong class="ell">'+esc(channel)+'</strong><small>Kênh hiện tại</small></span>'+I('swap')+'</button><div class="label">Thư viện</div>'+nav('people','models','sets','scripts','pending','films','thumbs','publish')+'<button class="nav" data-act="soundLibrary">'+I('sound')+'Âm thanh</button><button class="nav" data-act="cutEditor">'+I('cut')+'Dựng video</button><div class="label">Quản lý</div>'+nav('channels','fav','archived','jobs')+'<div class="connection"><div class="connbox"><button data-act="nav" data-id="ai">'+I('ai')+'AI & Blender<span class="grow"></span>'+I('chev')+'</button><div class="row">'+Object.keys(tools).map(k=>'<button data-act="tool" data-id="'+k+'">'+brand(k)+'</button>').join('')+'</div></div></div>'
  $('header').innerHTML='<div class="row crumb">'+btn('menu','','menu','square menu')+I('channels')+'<span>'+esc(channel)+'</span>'+I('chev')+'<strong>'+label[tab]+'</strong></div><div class="row">'+btn('scan','Quét lại','refresh','hideMobile')+btn('folder','','channels','square')+'<div class="divider"></div><span class="avatar">FS</span></div>'
  $('header [data-act=folder]').title='Mở thư mục kênh trong Finder'
 }
 async function load(scan=false){
  let n=++serial
  page.innerHTML='<div class="empty">Đang đọc thư viện…</div>'
- let a=await api('/api?library=all'+(scan?'&scan=1':''));if(n!==serial)return
- data=a;draw();if(scan)toast('Đã cập nhật thư viện')
+ let a=await api('/api?library=all&pending=1'+(scan?'&scan=1':''));if(n!==serial)return
+ data=a.library;pending=a.pending;draw();if(scan)toast('Đã cập nhật thư viện')
 }
-function go(t){tab=localStorage.tab=t;q=group=state='';sort=['films','scripts','thumbs','publish'].includes(t)?'Mới nhất':'Mặc định';$('aside').classList.remove('open');draw();window.scrollTo(0,0)}
+function go(t){tab=localStorage.tab=t;q=group=state='';sort=['films','scripts','pending','thumbs','publish'].includes(t)?'Mới nhất':'Mặc định';$('aside').classList.remove('open');draw();window.scrollTo(0,0)}
 function title(action='',text='',count=null){return '<div class="title"><h1>'+label[tab]+(count==null?'':' <span class="counter" id="count">'+count+'</span>')+'</h1>'+(action?btn(action,text,action==='scan'?'refresh':'plus','btn primary'):'')+'</div>'}
 function draw(){
  sidebar()
@@ -115,8 +120,18 @@ function draw(){
  if(tab==='ai')return ai()
  if(tab==='jobs')return showJobs()
  let x=entries(tab),k=types()
- page.innerHTML=title(tab==='models'?'scan':['fav','archived'].includes(tab)?'':'add',tab==='models'?'Làm mới':'Thêm '+(label[k]||'').toLowerCase(),x.length)+'<div class="tools"><div class="search">'+I('search')+'<input type="search" id="search" placeholder="Tìm kiếm '+label[k].toLowerCase()+'..." value="'+esc(q)+'"><kbd>/</kbd></div><div class="grow"></div>'+btn('filter','Bộ lọc','filter')+'<select id="sort" aria-label="Sắp xếp">'+opt(['Mặc định','Mới nhất','Tên A – Z','Tên Z – A'],sort)+'</select><div class="switch">'+['grid','list'].map(v=>btn(v,'',v,view===v?'on':'')).join('')+'</div></div><div class="filter '+(group||state?'':'hidden')+'"><select id="group"><option value="">Tất cả nhóm</option>'+opt([...new Set(x.map(a=>a.type==='models'?a.kind:a.group))],group)+'</select><select id="state"><option value="">Tất cả trạng thái</option>'+opt(states,state)+'</select>'+btn('clear','Xóa lọc','close')+'</div><div id="results"></div>'
+ page.innerHTML=title(['pending','models'].includes(tab)?'scan':['fav','archived'].includes(tab)?'':'add',['pending','models'].includes(tab)?'Làm mới':'Thêm '+(label[k]||'').toLowerCase(),x.length)+'<div class="tools"><div class="search">'+I('search')+'<input type="search" id="search" placeholder="Tìm kiếm '+label[k].toLowerCase()+'..." value="'+esc(q)+'"><kbd>/</kbd></div><div class="grow"></div>'+btn('filter','Bộ lọc','filter')+'<select id="sort" aria-label="Sắp xếp">'+opt(['Mặc định','Mới nhất','Tên A – Z','Tên Z – A'],sort)+'</select><div class="switch">'+['grid','list'].map(v=>btn(v,'',v,view===v?'on':'')).join('')+'</div></div><div class="filter '+(group||state?'':'hidden')+'"><select id="group"><option value="">Tất cả nhóm</option>'+opt([...new Set(x.map(a=>a.type==='models'?a.kind:a.group))],group)+'</select><select id="state"><option value="">Tất cả trạng thái</option>'+opt(states,state)+'</select>'+btn('clear','Xóa lọc','close')+'</div><div id="results"></div>'
  if(libraryTabs.includes(tab))scopeControls(x)
+ if(tab==='pending'){
+  const stages=['Chưa có video','Đề cương','Đã dựng một phần','Cần kiểm tra']
+  const counts=x.filter(inScope)
+  const buttons=['Tất cả',...stages].map(n=>{
+   const count=counts.filter(a=>n==='Tất cả'||a.group===n).length
+   return count||group===n?btn('modelFilter',n+' · '+count,'','btn '+((group||'Tất cả')===n?'primary':''),n):''
+  }).join('')
+  $('.scopes').insertAdjacentHTML('afterend','<div class="row wrap modelFilters">'+buttons+'</div><p class="queue-tip">Mỗi dự án hiện một bản ưu tiên. Mở kịch bản để đánh dấu đã có video nếu bạn lưu bản dựng ở nơi khác.</p>')
+ }
+ if(['people','models'].includes(tab))$('.title h1').insertAdjacentHTML('afterend',btn('characterTrash','Thùng rác','trash','btn trash-open'))
  if(['models','sets'].includes(tab)){
   $('.scopes').insertAdjacentHTML('afterend','<div class="row wrap modelFilters">'+['Tất cả',...new Set(x.filter(inScope).map(a=>a.type==='models'?a.kind:a.group))].map(n=>btn('modelFilter',n,'','btn '+((group||'Tất cả')===n?'primary':''),n)).join('')+'</div>')
  }
@@ -145,10 +160,12 @@ function card(x,i){
  const k=x.type,v=x.variants?.[0]||get(x.linkedVideo)?.variants?.[0],cover=get(x.cover),n=tab==='publish'&&x.title?x.title:x.name
  let sub=x.origin?x.origin+' · '+x.group:k==='models'?x.joints+' khớp · '+x.duration.toFixed(1)+'s':x.status|| (k==='people'&&x.index!=null?'SVG  ·  '+moves.length+' động tác':k==='films'?(x.variants.length?x.variants.length+' bản dựng':'Bản nháp'):x.project||x.group)
  if(libraryTabs.includes(k)&&!x.origin)sub=originOf(x)+' · '+sub
+ if(tab==='pending')sub=x.channel+' · '+x.group+(x.version?' · v'+x.version:'')
  let art=k==='models'?'<img loading="lazy" src="'+x.src+'"><span class="badge3">'+I('blender')+' 3D</span>':k==='scripts'?I(k):k==='films'?(cover?'<img loading="lazy" src="'+cover.src+'">':v?'<img loading="lazy" src="'+v.src.replace('/file/','/poster/')+'">':I(k))+(v?'<span class="play">'+I('play')+'</span>'+(v.duration?'<span class="time">'+dur(v.duration)+'</span>':''):''):(k==='people'?land(i):'')+'<img loading="lazy" class="'+(x.preview?'bust':'')+'" src="'+(x.preview||x.src)+'">'
  return '<article tabindex="0" role="button" class="card" data-act="detail" data-id="'+x.id+'"><div class="art '+k+'">'+art+'</div>'+btn('fav','','fav','fav '+(x.fav?'on':''),x.id)+'<div class="caption between"><div class="grow"><div class="ell name">'+esc(n)+'</div><small class="ell">'+esc(sub)+'</small></div>'+btn('more','','more','more',x.id)+'</div></article>'
 }
 function results(){
+ $('#results').classList.toggle('pending-results',tab==='pending')
  const a=entries(tab).filter(x=>inScope(x)&&norm([originOf(x),x.name,x.group,x.origin,x.kind,x.version,x.tags,x.notes,x.path,x.title,x.description,x.keywords,x.body?.outfit].join(' ')).includes(norm(q.trim()))&&(!group||(x.type==='models'?x.kind:x.group)===group)&&(!state||state===(x.status||'Sẵn sàng')))
  if(tab==='sets'&&(!sort||sort==='Mặc định'))a.sort((x,y)=>Number(!!y.location)-Number(!!x.location))
  if(tab==='models'&&(!sort||sort==='Mặc định')){
@@ -161,7 +178,7 @@ function results(){
  if(sort==='Mới nhất')a.sort((x,y)=>y.time-x.time)
  if(sort.startsWith('Tên'))a.sort((x,y)=>x.name.localeCompare(y.name,'vi')*(sort.endsWith('A')?-1:1))
  $('#count').textContent=a.length
- $('#results').innerHTML=a.length?'<div class="'+view+(['people','models','fav','archived'].includes(tab)?'':' wide')+'">'+a.map(card).join('')+'</div>':'<div class="empty panel"><h3>'+(q||group||state||scopes[tab]?.folder||scopes[tab]?.source?'Không tìm thấy kết quả':'Danh sách đang trống')+'</h3><p class="muted">'+(q||group||state?'Thử từ khóa hoặc bộ lọc khác.':tab==='fav'?'Bấm trái tim trên thẻ để lưu vào đây.':tab==='archived'?'Các mục được lưu trữ sẽ xuất hiện ở đây.':'Thêm tệp mới hoặc quét lại thư mục kênh.')+'</p>'+btn(q||group||state?'clear':'scan',q||group||state?'Xóa bộ lọc':'Quét lại','refresh')+'</div>'
+ $('#results').innerHTML=a.length?'<div class="'+view+(['people','models','fav','archived'].includes(tab)?'':' wide')+'">'+a.map(card).join('')+'</div>':'<div class="empty panel"><h3>'+(q||group||state||scopes[tab]?.folder||scopes[tab]?.source?'Không tìm thấy kết quả':'Danh sách đang trống')+'</h3><p class="muted">'+(q||group||state?'Thử từ khóa hoặc bộ lọc khác.':tab==='fav'?'Bấm trái tim trên thẻ để lưu vào đây.':tab==='archived'?'Các mục được lưu trữ sẽ xuất hiện ở đây.':tab==='pending'?'Chưa tìm thấy kịch bản cần dựng trong phạm vi này.':'Thêm tệp mới hoặc quét lại thư mục kênh.')+'</p>'+btn(q||group||state?'clear':'scan',q||group||state?'Xóa bộ lọc':'Quét lại','refresh')+'</div>'
 }
 async function tree(n,sub=''){
  const url='/tree?channel='+encodeURIComponent(n)+'&sub='+encodeURIComponent(sub),a=await api(url)
@@ -178,7 +195,7 @@ let detailId,history=[]
 const link=(href,text,name='')=>'<a class="btn" href="'+esc(href)+'" download="'+esc(name)+'">'+I('save')+esc(text)+'</a>'
 function dl(blob,name){let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 async function save(id,changes){
- let x=await api('/save?id='+id,changes);data=data.map(a=>a.id===id?x:a);draw()
+ let x=await api('/save?id='+id,changes);if(x.type==='scripts'||x.type==='films')return load();data=data.map(a=>a.id===id?x:a);draw()
 }
 const select=(id,options,sel)=>'<select id="'+id+'">'+options.map(([k,n])=>'<option value="'+esc(k)+'" '+(sel===k?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'
 function linked(x){
@@ -205,6 +222,11 @@ async function detail(x){
  if(!isFilm)preview+='<small>Video sử dụng</small><div class="row wrap">'+(linked(x).map(y=>btn('detail',y.name,'films','btn',y.id)).join('')||'<span class="muted">Chưa liên kết</span>')+'</div>'
  let meta=field('name',isFilm?'Tên dự án':'Tên hiển thị',x.name)+
  '<label class="field">Trạng thái<select id="status">'+opt(states,x.status||'Sẵn sàng')+'</select></label>'
+ if(isScript){
+  meta='<div class="inset asset-source">'+I('channels')+' '+esc(x.channel)+' / '+esc(folderOf(x))+'</div>'+
+   (x.queueNote?'<p class="queue-tip">'+esc(x.queueNote)+'</p>':'')+
+   '<label class="tick"><input type="checkbox" id="hasVideo" '+(x.hasVideo?'checked':'')+'>Đã có video ở nơi khác</label>'+meta
+ }
  if(isFilm)meta+=field('title','Tiêu đề YouTube',x.title,2)+'<small id="len"></small>'+field('description','Mô tả',x.description,6)+field('keywords','Tags cách nhau bằng dấu phẩy',x.keywords,2)+'<div class="row wrap">'+btn('copy','Sao chép')+btn('export','Xuất nội dung','save')+'</div>'+(x.source?'<small class="ell">Nguồn · '+esc(x.source)+'</small>':'')
  if(x.origin)meta='<div class="inset"><strong>'+esc(x.origin)+' · '+esc(x.group)+'</strong><br><small>'+esc(x.location?'Cảnh 3D tương tác':x.blend?'Xem ảnh và mở cảnh gốc trong Blender':'Ảnh nền tĩnh')+'</small></div>'+meta
  if(libraryTabs.includes(k))meta='<div class="inset asset-source">'+I('channels')+' '+esc(originOf(x))+' / '+esc(folderOf(x))+'</div>'+meta
@@ -212,6 +234,8 @@ async function detail(x){
  if(x.body?.heightCm)meta+='<div class="inset">'+esc(x.body.heightCm+' cm · '+x.body.build)+'<br><small>'+esc(x.body.outfit)+'</small></div>'
  meta+=field('tags','Nhãn nội bộ',x.tags)+field('notes','Ghi chú',x.notes,3)
  if(isFilm||isScript)meta+='<div class="row wrap">'+btn('sendAI','Soạn cùng AI','ai')+(history.length?select('history',[['','Phiên bản trước'],...history.map((a,i)=>[i,new Date(a.time).toLocaleString('vi')])]):'')+'</div>'
+ if(isFilm&&x.variants?.length)meta+=btn('editVideo','Dựng video','films','btn',x.id)
+ if(canTrash(x))meta+=btn('askTrash',trashLabel(x),'trash','btn trash-action',x.id)
  meta+='<small style="overflow-wrap:anywhere">'+esc(x.path)+'</small>'
  dialog(label[k]+' · '+x.name,'<div class="split"><div><div class="left stack">'+preview+'</div></div><div class="pad stack pane">'+meta+'</div></div>',true,btn('reveal','Finder','channels','btn',x.id)+'<div class="row">'+btn('close','Đóng')+btn('save','Lưu thay đổi','','btn primary',x.id)+'</div>')
  if(isScript){$('#text').className='editor';$('#text').oninput=()=>$('#words').textContent=($('#text').value.match(/\S+/g)||[]).length+' từ';$('#text').oninput()}
@@ -267,6 +291,7 @@ async function detail(x){
 function changes(){
  let v={}
  for(let f of ['name','notes','tags','status','title','description','keywords','cover','text','linkedVideo'])if($('#'+f))v[f]=$('#'+f).value
+ if($('#hasVideo'))v.hasVideo=$('#hasVideo').checked
  if($('#cover'))v.links=$$('.rel:checked').map(a=>a.value)
  return v
 }
@@ -275,8 +300,26 @@ function add(){
  let k=types(),ext=k==='films'?'.mp4,.mov,.webm':k==='scripts'?'.txt,.md':'.svg,.png,.jpg,.jpeg,.webp'
  dialog('Thêm '+label[k].toLowerCase(),'<div class="pad stack">'+(['scripts','films'].includes(k)?field('newName','Tạo bản nháp theo tên')+btn('create','Tạo bản nháp','plus','btn',k)+'<small>Hoặc nhập từ máy</small>':'')+'<input id="files" type="file" multiple accept="'+ext+'"><small>'+ext+' · Mỗi tệp tối đa '+(k==='scripts'?'2 MB':'2 GB')+'</small>'+btn('upload','Nhập tệp','upload','btn primary')+'</div>')
 }
+const canTrash=x=>['models','people'].includes(x.type)
+const trashLabel=x=>x.modelKey?'Xóa model':'Xóa nhân vật'
+function askTrash(id){
+ const x=get(id)
+ if(!x||!canTrash(x))return
+ const ids=new Set(data.filter(y=>y.id===id||x.modelKey&&x.modelKey===y.modelKey).map(y=>y.id))
+ const count=data.filter(y=>y.type==='films'&&y.links?.some(i=>ids.has(i))).length
+ const msg=x.modelKey?'Model dùng chung sẽ biến mất khỏi mọi kênh, kể cả thẻ nhân vật tương ứng.':'Nhân vật sẽ biến mất khỏi thư viện và bộ lọc All.'
+ dialog(trashLabel(x)+'?', '<div class="pad stack"><strong>'+esc(x.name)+' · '+esc(originOf(x))+'</strong><span>'+msg+'</span>'+
+  (count?'<strong>Đang liên kết với '+count+' video trong kênh này.</strong>':'')+
+  '<small>Giữ nguyên tệp gốc và liên kết video. Bạn có thể khôi phục từ Thùng rác của Frame Studio.</small></div>',
+  false,btn('close','Hủy')+btn('confirmTrash','Chuyển vào thùng rác','trash','btn trash-confirm',id))
+}
+async function characterTrash(){
+ const rows=await api('/api?library=all&trash=characters')
+ dialog('Thùng rác nhân vật', '<div class="pad stack">'+(rows.map(x=>'<div class="row"><img class="trash-thumb" alt="" src="'+esc(x.src)+'"><div class="grow"><strong>'+esc(x.name)+'</strong><br><small>'+esc(x.origin)+' · '+new Date(x.time).toLocaleDateString('vi')+'</small></div>'+btn('restoreCharacter','Khôi phục','','btn',x.id)+'</div>').join('')||'<p>Thùng rác trống.</p>')+'</div>')
+ for(const b of $$('[data-act=restoreCharacter]'))b.dataset.owner=rows.find(x=>x.id===b.dataset.id).channel
+}
 function more(x){
- dialog(x.name,'<div class="pad">'+[['detail','Xem và chỉnh sửa','scripts'],['fav',x.fav?'Bỏ yêu thích':'Yêu thích','fav'],['reveal','Hiện trong Finder','channels'],['archive',x.archived?'Khôi phục':'Chuyển vào lưu trữ','archived']].map(([a,t,i])=>btn(a,t,i,'actionrow',x.id)).join('')+'</div>')
+ dialog(x.name,'<div class="pad">'+[['detail','Xem và chỉnh sửa','scripts'],['fav',x.fav?'Bỏ yêu thích':'Yêu thích','fav'],['reveal','Hiện trong Finder','channels'],['archive',x.archived?'Khôi phục':'Chuyển vào lưu trữ','archived']].map(([a,t,i])=>btn(a,t,i,'actionrow',x.id)).join('')+(canTrash(x)?btn('askTrash',trashLabel(x),'trash','actionrow trash-action',x.id):'')+'</div>')
 }
 let selected='claude',promptDraft=''
 function ai(){
@@ -294,6 +337,19 @@ function showJobs(){
  page.innerHTML=title('toAI','Tạo tác vụ',jobs.length)+'<div class="stack">'+(jobs.map(j=>'<div class="panel stack"><div class="row">'+brand(j.tool)+'<div class="grow"><h3>'+esc(j.name)+'</h3><small>'+tools[j.tool]+' · '+new Date(j.time).toLocaleString('vi')+'</small></div><span class="tag">'+({queued:'Đang chờ',running:'Đang chạy',done:'Hoàn tất',error:'Lỗi',stopped:'Đã dừng'})[j.state]+'</span></div>'+(j.prompt?'<details><summary>Yêu cầu</summary><p class="job">'+esc(j.prompt)+'</p></details>':'')+'<p class="job">'+esc(j.result)+'</p><div class="row wrap">'+(j.blend?link(j.blend,'Tải .blend',j.name+'.blend')+btn('model','Xem mô hình','blender','btn',j.id):['queued','running'].includes(j.state)?btn('cancel','Dừng','close','btn',j.id):btn('again','Dùng lại yêu cầu','refresh','btn',j.id)+(j.result?btn('copyJob','Sao chép kết quả','','btn',j.id)+btn('jobFile','Xuất kết quả','save','btn',j.id)+(j.state==='done'?btn('toScript','Tạo kịch bản','scripts','btn',j.id):''):''))+'</div></div>').join('')||'<div class="panel empty">Chưa có tác vụ trong kênh này.</div>')+'</div>'
 }
 const commands={
+ soundLibrary:()=>location.assign('/edit.html#sounds'),cutEditor:()=>location.assign('/edit.html'),
+ editVideo:id=>location.assign('/edit.html?src='+encodeURIComponent(get(id).variants[+($('#variant')?.value||0)].src)),
+ askTrash,characterTrash,
+ confirmTrash:async(id,b)=>{
+  b.disabled=true
+  try{await api('/trash-character?id='+encodeURIComponent(id),{});modal.close();await load();toast('Đã chuyển vào thùng rác')}
+  finally{b.disabled=false}
+ },
+ restoreCharacter:async(id,b)=>{
+  b.disabled=true
+  try{await api('/restore-character?id='+encodeURIComponent(id),{},b.dataset.owner);await load();await characterTrash();toast('Đã khôi phục nhân vật')}
+  finally{b.disabled=false}
+ },
  allSources:()=>{scopes[tab]={source:'',folder:''};go(tab)},
  modelFilter:n=>{group=n==='Tất cả'?'':n;draw()},
  menu:()=>$('aside').classList.toggle('open'),nav:go,close:()=>modal.close(),scan:()=>load(true),
@@ -342,10 +398,10 @@ document.addEventListener('click',async e=>{
 document.onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('article'))e.target.click();if(e.key==='/'&&!modal.open&&$('#search')&&!e.target.matches('input,textarea')){e.preventDefault();$('#search').focus()}}
 sys=await api('/status');if(!sys.channels.includes(channel))channel='If Kungfu'
 if(!label[tab])tab='people'
-if(['#people','#models','#sets'].includes(location.hash)){tab=location.hash.slice(1);historyReset()}
+if(['#people','#models','#sets','#pending'].includes(location.hash)){tab=location.hash.slice(1);historyReset()}
 function historyReset(){window.history.replaceState(null,'',location.pathname)}
-window.addEventListener('hashchange',()=>{if(['#people','#models','#sets'].includes(location.hash)){go(location.hash.slice(1));historyReset()}})
-sort=['films','scripts','thumbs','publish'].includes(tab)?'Mới nhất':'Mặc định'
+window.addEventListener('hashchange',()=>{if(['#people','#models','#sets','#pending'].includes(location.hash)){go(location.hash.slice(1));historyReset()}})
+sort=['films','scripts','pending','thumbs','publish'].includes(tab)?'Mới nhất':'Mặc định'
 await load()
 setInterval(async()=>{
  try{
