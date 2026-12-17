@@ -1,0 +1,73 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mira • SVG 3D</title>
+<style>
+*{box-sizing:border-box}body{background:#102329;color:#fff4df;margin:0;font:15px system-ui}main{max-width:1500px;display:grid;grid-template-columns:minmax(0,1fr) 345px;padding:24px;gap:32px;margin:auto;align-items:center}section{overflow:hidden;border-radius:25px;background:radial-gradient(ellipse at 54% 35%,#fff9e6,#e8cfb3);position:relative;height:calc(100dvh - 48px);touch-action:none;cursor:grab}section:active{cursor:grabbing}section.dark{background:radial-gradient(#536071,#202739)}canvas,section svg{position:absolute;inset:0;width:100%;height:100%;user-select:none;pointer-events:none;object-fit:contain}header{position:absolute;inset:20px 23px auto;display:flex;align-items:center;justify-content:space-between;color:#25353a;pointer-events:none;font-size:13px;font-weight:650}.dark header{color:#f4e1c3}h1{font:600 62px/1.1 Georgia;letter-spacing:-2px;margin:6px 0 10px}small{letter-spacing:2px;color:#8ddfc4;font-size:11px;font-weight:700}p{color:#afc6c4;line-height:1.5;font-size:14px;margin:0 0 16px}nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}button,select{border:1px solid #436065;background:#1a343a;color:#fff3dc;font:inherit;border-radius:12px;padding:10px;cursor:pointer}button:hover,select:hover{border-color:#95e7d3}.active{background:#a0e7cd;color:#12272a;border-color:transparent}select{width:100%;margin:10px auto}input{accent-color:#85e2c6;width:100%;cursor:pointer;margin:0}label{display:flex;justify-content:space-between;margin:10px 0 3px}output{color:#95e5ca}hr{border:0;border-top:1px solid #375258;margin:16px 0}#save{border:none;background:#ffc460;color:#2a2026;font-weight:650;width:100%;margin-top:12px}footer{position:absolute;bottom:13px;left:20px;color:#625042;font-size:12px;pointer-events:none}.dark footer{color:white}
+@media(max-width:820px){main{display:block;padding:10px}section{height:56dvh;position:sticky;top:0;z-index:4}aside{padding:16px 8px}h1{font-size:38px}header{inset:10px 15px auto}footer{bottom:6px}p{font-size:13px}}
+</style>
+<main><section id="stage"><div id="art"></div><canvas id="live" hidden></canvas><div id="overlay"></div><header><span id="type"></span><span id="angleLabel"></span></header><footer>Kéo để xoay</footer></section>
+<aside><small>IF KUNGFU　 /　 SVG 3D</small><h1>Mira</h1><p>Kéo ngang để xem một vòng, kéo dọc để đổi góc máy. Dừng ở tư thế bạn thích để xem bản vector.</p>
+<nav id="modes"><button>Đứng</button><button>Đi bộ</button><button>Vẫy tay</button><button>Chống hông</button></nav>
+<select id="expression" aria-label="Biểu cảm"><option>Mỉm cười</option><option>Nháy mắt</option><option>Tập trung</option></select>
+<nav><button id="play">Chuyển động</button><button id="spin">Tự xoay</button><button id="zoom">Cận mặt</button><button id="rig">Hiện xương</button></nav>
+<div id="controls"></div><hr><nav><button id="reset">Về ban đầu</button><button id="bg">Đổi nền</button></nav>
+<button id="save">Lưu tư thế SVG</button></aside></main>
+<script>
+/*MODEL*/
+const $=id=>document.getElementById(id),init={angle:22,pitch:0,phase:0,close:false,look:0,raise:0,mode:0,expression:0}
+let s={...init},moving=false,turning=false,drag=null,rig=false,last=0,timer=0
+const ctx=$('live').getContext('2d'),palette32=rgb.map(c=>((c&255)<<16)|(c&65280)|(c>>16)|0xff000000)
+const clamp=(x,l,h)=>max(l,min(h,x)),wrap=t=>(t+3780)%360-180
+for(let [key,name,l,h] of [['angle','Góc xoay',-180,180],['pitch','Góc cao thấp',-35,35],['look','Quay đầu',-55,55],['raise','Nâng tay',0,100],['phase','Thời gian',0,1000]]){
+ $('controls').insertAdjacentHTML('beforeend','<label for="'+key+'">'+name+'<output id="'+key+'Val"></output></label><input type="range" id="'+key+'" min="'+l+'" max="'+h+'">')
+ $(key).oninput=e=>{moving=turning=false;s[key]=+e.target.value/(key==='phase'?1000:1);if(key==='raise'&&s.mode!==0)s.mode=0;preview()}
+}
+function sync(){
+ $('play').textContent=moving?'Tạm dừng':'Chuyển động'
+ $('spin').className=turning?'active':''
+ $('zoom').textContent=s.close?'Toàn thân':'Cận mặt'
+ $('rig').textContent=rig?'Ẩn xương':'Hiện xương'
+ $('rig').className=rig?'active':''
+ $('expression').selectedIndex=s.expression
+ Array.from($('modes').children).forEach((b,i)=>b.className=i===s.mode?'active':'')
+ $('angleLabel').textContent=Math.round((s.angle+360)%360)%360+'°'
+ for(let k of ['angle','pitch','look','raise','phase']){$(k).value=Math.round(s[k]*(k==='phase'?1000:1));$(k+'Val').textContent=Math.round(s[k]*(k==='phase'?100:1))+(['phase','raise'].includes(k)?'%':'°')}
+}
+function draw(fast=false){
+ sync()
+ let ratio=$('stage').clientWidth/$('stage').clientHeight
+ let H=fast?min(860,Math.round(800/ratio)):min(1536,Math.round(1770/ratio))
+ let W=Math.round(H*ratio)
+ let pic=render(s,W,H);outlines(pic)
+ $('art').hidden=!(!fast);$('live').hidden=!fast
+ if(fast){
+  if($('live').width!=W||$('live').height!=H){$('live').width=W;$('live').height=H}
+  let img=ctx.createImageData(W,H),data=new Uint32Array(img.data.buffer)
+  for(let j=0;j<data.length;j++){let k=pic.pixels[j];if(k)data[j]=palette32[k]}
+  ctx.putImageData(img,0,0)
+ }else $('art').innerHTML=toSVG(pic)
+ $('overlay').innerHTML=rig?'<svg viewBox="0 0 '+W+' '+H+'">'+skeleton(pic)+'</svg>':''
+ $('type').textContent=fast?'3D':'SVG'
+}
+function preview(){draw(true);clearTimeout(timer);timer=setTimeout(()=>{if(!moving&&!turning&&!drag)draw()},145)}
+function update(){draw(moving||turning)}
+$('stage').onpointerdown=e=>{drag=[e.clientX,e.clientY,s.angle,s.pitch];turning=false;$('stage').setPointerCapture(e.pointerId)}
+$('stage').onpointermove=e=>{if(!drag)return;s.angle=wrap(drag[2]+(e.clientX-drag[0])*.62);s.pitch=clamp(drag[3]+(e.clientY-drag[1])*.26,-35,35);if(!moving)draw(true)}
+$('stage').onlostpointercapture=()=>{drag=null;update()}
+Array.from($('modes').children).forEach((b,i)=>b.onclick=()=>{s.mode=i;s.phase=0;s.raise=0;moving=i===1||i===2;update()})
+$('expression').onchange=e=>{s.expression=e.target.selectedIndex;update()}
+$('spin').onclick=()=>{turning=!turning;update()}
+$('play').onclick=()=>{moving=!moving;if(!moving)turning=false;update()}
+$('zoom').onclick=()=>{s.close=!s.close;update()}
+$('reset').onclick=()=>{moving=turning=rig=false;s={...init};update()}
+$('rig').onclick=()=>{rig=!rig;update()}
+$('bg').onclick=()=>$('stage').classList.toggle('dark')
+$('save').onclick=()=>{moving=turning=false;draw();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([snapshot(s,s.close?1280:1050,s.close?1140:1680)],{type:'image/svg+xml'}));a.download='Mira-'+Math.round(s.angle)+'-'+s.mode+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function tick(t){
+ let dt=min(.1,(t-last)/1000);last=t
+ if(turning)s.angle=wrap(s.angle+35*dt)
+ if(moving)s.phase=(s.phase+dt/[4,1.2,2.7,4][s.mode])%1
+ if(moving||turning)draw(true)
+ requestAnimationFrame(tick)
+}
+window.onresize=preview
+draw();requestAnimationFrame(tick)
+</script></html>

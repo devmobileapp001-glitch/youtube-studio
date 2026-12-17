@@ -1,0 +1,4 @@
+interface:
+  display_name: "Đạo diễn camera • If Kungfu"
+  short_description: "Đặt góc, bám người, lia máy, kiểm tra trục nhìn và vật cản"
+  default_prompt: "Dùng $dao-dien-camera thiết kế góc nhìn và chuyển cảnh cho một đoạn hoạt hình."

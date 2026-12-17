@@ -9,11 +9,13 @@ import {fileURLToPath} from 'node:url'
 import {createHash,randomUUID} from 'node:crypto'
 import {execFileSync,spawn} from 'node:child_process'
 import {pipeline} from 'node:stream/promises'
-import {cast,render} from '../channels/If Kungfu/xuong-dung-phim-cartoon/skills/ve-nhan-vat-svg/assets/rig.mjs'
+
 const base=path.dirname(fileURLToPath(import.meta.url))
-process.chdir(path.resolve(base,'../channels/If Kungfu'))
-const allowed=p=>{const real=fs.realpathSync(p);return real.startsWith(path.resolve('..')+'/')||real.startsWith(base+'/')||real.startsWith(path.resolve('../../ThreeJS/Stride')+'/')}
-const web='../../studio-web/',root='Nhân vật SVG',rig='xuong-dung-phim-cartoon/skills/ve-nhan-vat-svg/assets/',host='127.0.0.1:'+(process.env.PORT||4178)
+const nested=fs.existsSync(path.resolve(base,'../channels/Channel Cartoon/If Kungfu'))
+process.chdir(path.resolve(base,nested?'../channels/Channel Cartoon/If Kungfu':'../channels/If Kungfu'))
+const {cast,render}=await import(path.resolve('xuong-dung-phim-cartoon/skills/ve-nhan-vat-svg/assets/rig.mjs'))
+const allowed=p=>{const real=fs.realpathSync(p);return real.startsWith(path.resolve(base,'../channels')+'/')||real.startsWith(base+'/')||real.startsWith(path.resolve('../../ThreeJS/Stride')+'/')}
+const web=nested?'../../../studio-web/':'../../studio-web/',root='Nhân vật SVG',rig='xuong-dung-phim-cartoon/skills/ve-nhan-vat-svg/assets/',host='127.0.0.1:'+(process.env.PORT||4178)
 const read=(p,d={})=>{try{return JSON.parse(fs.readFileSync(p))}catch{return d}}
 const dbfile=web+'library.json',db=fs.existsSync(dbfile)?JSON.parse(fs.readFileSync(dbfile)):{},save=()=>{fs.writeFileSync(dbfile+'.tmp',JSON.stringify(db,null,2));fs.renameSync(dbfile+'.tmp',dbfile)}
 const extract=promisify(execFile),waiting=[],posters=new Map()
@@ -40,14 +42,21 @@ async function poster(key){
  })()
  posters.set(cache,task);return task
 }
-const files=new Map(),hash=p=>createHash('sha256').update(p.replace('../../studio-web/','studio-web/')).digest('hex').slice(0,20)
+const files=new Map(),hash=p=>createHash('sha256').update(p.replace(web,'studio-web/').replace(/^\.\.\/\.\.\//,'../')).digest('hex').slice(0,20)
 const url=p=>{if(!p||!fs.existsSync(p)||!allowed(p))return '';let k=hash(p);files.set(k,p);return '/file/'+k}
 const all=d=>fs.existsSync(d)?fs.readdirSync(d,{withFileTypes:true}).filter(e=>!e.name.startsWith('.')&&!['node_modules','__pycache__','frames','render-frames','venv','studio-web'].includes(e.name)).flatMap(e=>e.isDirectory()?all(d+'/'+e.name):e.isFile()?[d+'/'+e.name]:[]):[]
 let catalog=[],probes={}
 const loadedChannels=new Set()
 const titles={'ifk-v3':'If Kungfu · V3','ifk-studio-test':'If Kungfu · Studio Test','van-dai-camera':'Vân Đài · Camera','first-light':'First Light','Cloudcourt':'Vân Đài · Chuyển cảnh'}
 const pretty=s=>titles[s]||s.replace(/[-_]/g,' ').replace(/\b\w/g,c=>c.toUpperCase())
-const home='If Kungfu',channels=()=>fs.readdirSync('..',{withFileTypes:true}).filter(e=>e.isDirectory()&&!e.name.startsWith('.')).map(e=>e.name)
+const worldRoot='assets/toon-world-kit/'
+const worldGroups={nature:'Thiên nhiên',fx:'Hiệu ứng',vehicles:'Xe cộ',furniture:'Nội thất',buildings:'Kiến trúc',props:'Đạo cụ'}
+const worldItems=()=>read(worldRoot+'world.json',[]).filter(w=>/^[a-z0-9-]+$/.test(w.id)&&Object.hasOwn(worldGroups,w.category))
+const home='If Kungfu'
+const dirs=d=>fs.readdirSync(d,{withFileTypes:true}).filter(e=>e.isDirectory()&&!e.name.startsWith('.')&&!['skill','Channel Cartoon'].includes(e.name)).map(e=>e.name)
+const channels=()=>nested?[...new Set([...dirs('..'),...dirs('../..')])]:dirs('..')
+const channelPath=c=>(nested&&!fs.existsSync('../'+c)?'../../':'../')+c
+
 const textfile=p=>fs.statSync(p).size<2000000?fs.readFileSync(p,'utf8'):''
 // A model has per-workspace IDs and may also have a portrait in People.
 const trashKey=x=>x.modelKey?'model:'+x.modelKey:x.type==='people'?'person:'+x.id:null
@@ -113,7 +122,7 @@ const scriptText=x=>{
 
 function scan(channel=home){
  if(!channels().includes(channel))throw Error('Kênh không tồn tại')
- const prefix=channel===home?'':'../'+channel+'/'
+ const prefix=channel===home?'':channelPath(channel)+'/'
 
  let items=[],byName={},scenes={},projects={}
  function add(type,name,p,extra={}){
@@ -219,6 +228,12 @@ function scan(channel=home){
 
   add('films',pretty(path.parse(k).name),proj,{project:k,title:field('titles?|tiêu đề|hai tiêu đề|hai title|two seo titles').split('\n').find(t=>t.trim())?.replace(/^\*\*Chính:\*\*\s*/,'')||'',description:field('description|mô tả|video description'),keywords:field('tags?|thẻ|youtube tags'),source,group:top==='videos'?'Dự án':'Thử nghiệm',variants,links:[...links].filter(Boolean),src:variants[0]?.src||'',time:Math.max(0,...variants.map(v=>v.time))})
  }
+ for(const w of worldItems()){
+  const pic=worldRoot+'cards/'+w.id+'.jpg',model=worldRoot+'models/'+w.id+'.glb'
+  if(!fs.existsSync(pic)||!fs.existsSync(model))continue
+  add('sets',w.name,pic,{id:hash('toon/'+channel+'/'+w.id),origin:home,group:'Toon · '+worldGroups[w.category],
+   location:w.id,world:true,path:model,glb:url(model)})
+ }
  for(const a of read(web+'locations/index.json',[])){
   const src='../If do/'+a.source
   const pic=a.key?web+'locations/'+a.key+'.jpg':'../If do/'+a.image
@@ -231,7 +246,7 @@ function scan(channel=home){
  const models=read(web+'models/models.json',[])
  for(const m of models){
   if(!/^[a-f0-9]{16}$/.test(m.key))continue
-  const source='../../'+m.source, file=web+'models/'+m.key
+  const source=(nested?'../../../':'../../')+m.source.replace(/^channels\/If Kungfu\//,nested?'channels/Channel Cartoon/If Kungfu/':'channels/If Kungfu/'), file=web+'models/'+m.key
   if(!fs.existsSync(file+'.glb')||!fs.existsSync(file+'.png'))continue
   const blend=source.endsWith('.blend')?url(source):''
   if(channel==='pantheonif'&&m.channel===channel&&!byName[m.name]&&m.source.startsWith('channels/pantheonif/bo-cong-cu/nhan-vat-3d/')){
@@ -251,19 +266,19 @@ function scan(channel=home){
  catalog=catalog.filter(x=>x.channel!==channel).concat(items)
 }
 scan()
-const editor=createEditor({web,channels,all,url,db,status,enqueue,allowed,refresh:c=>loadedChannels.delete(c)})
-const mime={'.wav':'audio/wav','.mp3':'audio/mpeg','.m4a':'audio/mp4','.ogg':'audio/ogg','.flac':'audio/flac','.aac':'audio/aac','.html':'text/html; charset=utf-8','.css':'text/css','.svg':'image/svg+xml','.js':'text/javascript','.mjs':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.mp4':'video/mp4','.webm':'video/webm','.mov':'video/quicktime','.m4v':'video/mp4'}
+const editor=createEditor({web,channels,channelPath,all,url,db,status,enqueue,allowed,refresh:c=>loadedChannels.delete(c)})
+const mime={'.glb':'model/gltf-binary','.wav':'audio/wav','.mp3':'audio/mpeg','.m4a':'audio/mp4','.ogg':'audio/ogg','.flac':'audio/flac','.aac':'audio/aac','.html':'text/html; charset=utf-8','.css':'text/css','.svg':'image/svg+xml','.js':'text/javascript','.mjs':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.mp4':'video/mp4','.webm':'video/webm','.mov':'video/quicktime','.m4v':'video/mp4'}
 const server=http.createServer(async(req,res)=>{
  const u=new URL(req.url,'http://'+host),route=u.pathname
  const send=(x,status=200,type='application/json')=>{res.writeHead(status,{'Content-Type':type});res.end(type==='application/json'?JSON.stringify(x):x)}
- res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options',route==='/set.html'?'SAMEORIGIN':'DENY');res.setHeader('Cross-Origin-Resource-Policy','same-origin')
+ res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options',['/set.html','/toon/Studio.html'].includes(route)?'SAMEORIGIN':'DENY');res.setHeader('Cross-Origin-Resource-Policy','same-origin')
  try{
  if(req.headers.host!==host||req.method==='POST'&&(req.headers.origin!=='http://'+host||req.headers['x-studio']!=='1'))return send('Forbidden',403)
  if(route.startsWith('/edit/'))return await editor(req,u,send)
  if(route==='/tree'){
   const n=u.searchParams.get('channel')
   if(!channels().includes(n))return send('',404)
-  const d=path.resolve('..',n),sub=u.searchParams.get('sub')||''
+  const d=path.resolve(channelPath(n)),sub=u.searchParams.get('sub')||''
   const f=path.resolve(d,sub)
   if(f!==d&&(!f.startsWith(d+'/')||sub.split('/').some(k=>k.startsWith('.')||k==='node_modules')||fs.realpathSync(f)!==f))return send('',400)
   if(req.method==='POST'){spawn('open',[f]);return send(true)}
@@ -302,7 +317,7 @@ const server=http.createServer(async(req,res)=>{
  if(req.method==='POST'){
   const channel=u.searchParams.get('channel')||home
   if(!channels().includes(channel))return send('Kênh không tồn tại',400)
-  if(route==='/folder'){spawn('open',[path.resolve('..',channel)]);return send(true)}
+  if(route==='/folder'){spawn('open',[path.resolve(channelPath(channel))]);return send(true)}
   if(route==='/cancel'){stop(id);return send(true)}
   if(route==='/job'||route==='/create'){
    let buf='';req.setEncoding('utf8');for await(let part of req){buf+=part;if(buf.length>100000)return send('',413)}
@@ -311,7 +326,7 @@ const server=http.createServer(async(req,res)=>{
    const n=v.name?.trim()
    if(!n||!/^[\p{L}\p{M}\d _()-]{1,100}$/u.test(n))return send('Tên dùng chữ, số, khoảng trắng, gạch và ngoặc',400)
    if(v.type==='channels'){
-    let d=path.resolve('..',n);fs.mkdirSync(d)
+    let d=path.resolve(channelPath(n));fs.mkdirSync(d)
     for(let sub of ['videos','kich-ban','thumbnails','nhan-vat','bo-canh'])fs.mkdirSync(path.join(d,sub))
     fs.writeFileSync(path.join(d,'INDEX.md'),'# '+n+'\n');return send(n)
    }
@@ -387,10 +402,12 @@ const server=http.createServer(async(req,res)=>{
   res.setHeader('Cache-Control','max-age=3600')
   return send(svg,200,'image/svg+xml')
  }
+ const toon=route==='/toon/Studio.html'?worldRoot+'Studio.html':
+  route.startsWith('/toon/models/')&&worldItems().some(w=>route==='/toon/models/'+w.id+'.glb')?worldRoot+route.slice(6):''
  const engine='../If do/dung-phim-toon-threejs/engine/'
  const dependencies=['studio.js','limbs.js','outline.js','fx.js','world.js','props.js','alien-assets.js',...read(web+'locations/index.json',[]).filter(a=>a.key).map(a=>a.source.split('/engine/')[1])]
  const modules=['/edit.html','/edit.js','/edit.css','/sets.js','/set.html','/vendor/geometries/RoundedBoxGeometry.js','/viewer.js','/vendor/three.module.min.js','/vendor/controls/OrbitControls.js','/vendor/loaders/GLTFLoader.js','/vendor/utils/BufferGeometryUtils.js']
- let p=route.startsWith('/engine/')&&dependencies.includes(route.slice(8))?engine+route.slice(8):modules.includes(route)?web+route.slice(1):route.startsWith('/poster/')?await poster(route.slice(8)):({'/':web+'index.html','/app.js':web+'app.js','/style.css':web+'style.css','/rig.mjs':rig+'rig.mjs','/ensemble.mjs':rig+'ensemble.mjs'})[route]||(route.startsWith('/file/')&&files.get(route.slice(6)))
+ let p=toon?toon:route.startsWith('/engine/')&&dependencies.includes(route.slice(8))?engine+route.slice(8):modules.includes(route)?web+route.slice(1):route.startsWith('/poster/')?await poster(route.slice(8)):({'/':web+'index.html','/app.js':web+'app.js','/style.css':web+'style.css','/rig.mjs':rig+'rig.mjs','/ensemble.mjs':rig+'ensemble.mjs'})[route]||(route.startsWith('/file/')&&files.get(route.slice(6)))
  if(!p||!fs.statSync(p).isFile()||!allowed(p))return send('',404)
  const size=fs.statSync(p).size,range=req.headers.range?.match(/^bytes=(\d+)-(\d*)$/),start=range?+range[1]:0,end=range&&range[2]?Math.min(+range[2],size-1):size-1
  if(route.startsWith('/poster/'))res.setHeader('Cache-Control','private,max-age=120')

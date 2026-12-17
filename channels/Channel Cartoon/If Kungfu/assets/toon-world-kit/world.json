@@ -1,0 +1,287 @@
+[
+  {
+    "id": "oak-tree",
+    "name": "Cây sồi tán tròn",
+    "category": "nature"
+  },
+  {
+    "id": "pine-tree",
+    "name": "Cây thông nhiều tầng",
+    "category": "nature"
+  },
+  {
+    "id": "sakura-tree",
+    "name": "Cây anh đào hoa rơi",
+    "category": "nature"
+  },
+  {
+    "id": "palm-tree",
+    "name": "Cây dừa nhiệt đới",
+    "category": "nature"
+  },
+  {
+    "id": "maple-tree",
+    "name": "Cây phong thu đỏ",
+    "category": "nature"
+  },
+  {
+    "id": "willow-tree",
+    "name": "Cây liễu rủ",
+    "category": "nature"
+  },
+  {
+    "id": "bush",
+    "name": "Bụi cây có hoa",
+    "category": "nature"
+  },
+  {
+    "id": "grass-patch",
+    "name": "Khóm cỏ xanh",
+    "category": "nature"
+  },
+  {
+    "id": "flower-bed",
+    "name": "Khóm hoa 5 cánh",
+    "category": "nature"
+  },
+  {
+    "id": "rock-small",
+    "name": "Cụm đá nhỏ",
+    "category": "nature"
+  },
+  {
+    "id": "rock-large",
+    "name": "Tảng đá lớn phủ rêu",
+    "category": "nature"
+  },
+  {
+    "id": "cliff-boulder",
+    "name": "Mỏm đá vách tầng",
+    "category": "nature"
+  },
+  {
+    "id": "mountain-peak",
+    "name": "Ngọn núi đỉnh tuyết",
+    "category": "nature"
+  },
+  {
+    "id": "mountain-range",
+    "name": "Dãy núi nhiều tầng",
+    "category": "nature"
+  },
+  {
+    "id": "cloud",
+    "name": "Mây toon bồng bềnh",
+    "category": "fx"
+  },
+  {
+    "id": "smoke-plume",
+    "name": "Luồng khói bốc lên",
+    "category": "fx"
+  },
+  {
+    "id": "water-drop",
+    "name": "Giọt nước & vòng sóng",
+    "category": "fx"
+  },
+  {
+    "id": "water-pond",
+    "name": "Hồ nước gợn sóng",
+    "category": "fx"
+  },
+  {
+    "id": "campfire",
+    "name": "Bếp lửa trại",
+    "category": "fx"
+  },
+  {
+    "id": "rain-shower",
+    "name": "Cụm hạt mưa rơi",
+    "category": "fx"
+  },
+  {
+    "id": "dining-table",
+    "name": "Bàn ăn gỗ",
+    "category": "furniture"
+  },
+  {
+    "id": "school-desk",
+    "name": "Bàn học sinh",
+    "category": "furniture"
+  },
+  {
+    "id": "office-desk",
+    "name": "Bàn làm việc & PC",
+    "category": "furniture"
+  },
+  {
+    "id": "cafe-table",
+    "name": "Bàn tròn quán café",
+    "category": "furniture"
+  },
+  {
+    "id": "wooden-chair",
+    "name": "Ghế gỗ tựa nan",
+    "category": "furniture"
+  },
+  {
+    "id": "school-chair",
+    "name": "Ghế học sinh",
+    "category": "furniture"
+  },
+  {
+    "id": "sofa",
+    "name": "Ghế sofa 3 chỗ",
+    "category": "furniture"
+  },
+  {
+    "id": "park-bench",
+    "name": "Ghế băng công viên",
+    "category": "furniture"
+  },
+  {
+    "id": "bookshelf",
+    "name": "Tủ sách 4 tầng",
+    "category": "furniture"
+  },
+  {
+    "id": "bed",
+    "name": "Giường ngủ gỗ",
+    "category": "furniture"
+  },
+  {
+    "id": "bicycle",
+    "name": "Xe đạp có giỏ",
+    "category": "vehicles"
+  },
+  {
+    "id": "motorcycle",
+    "name": "Xe mô tô thể thao",
+    "category": "vehicles"
+  },
+  {
+    "id": "scooter",
+    "name": "Xe tay ga cổ điển",
+    "category": "vehicles"
+  },
+  {
+    "id": "sedan-car",
+    "name": "Ô tô Sedan 4 chỗ",
+    "category": "vehicles"
+  },
+  {
+    "id": "suv-car",
+    "name": "Ô tô SUV địa hình",
+    "category": "vehicles"
+  },
+  {
+    "id": "pickup-truck",
+    "name": "Xe bán tải chở hàng",
+    "category": "vehicles"
+  },
+  {
+    "id": "city-bus",
+    "name": "Xe buýt trường học",
+    "category": "vehicles"
+  },
+  {
+    "id": "wood-cabin",
+    "name": "Nhà gỗ ống khói",
+    "category": "buildings"
+  },
+  {
+    "id": "suburban-house",
+    "name": "Nhà đơn 2 tầng",
+    "category": "buildings"
+  },
+  {
+    "id": "shop-building",
+    "name": "Quán Café 2 tầng",
+    "category": "buildings"
+  },
+  {
+    "id": "apartment-building",
+    "name": "Chung cư 5 tầng",
+    "category": "buildings"
+  },
+  {
+    "id": "skyscraper",
+    "name": "Cao ốc văn phòng",
+    "category": "buildings"
+  },
+  {
+    "id": "school-building",
+    "name": "Trường học tháp đồng hồ",
+    "category": "buildings"
+  },
+  {
+    "id": "pavilion",
+    "name": "Đình gỗ công viên",
+    "category": "buildings"
+  },
+  {
+    "id": "city-block",
+    "name": "Cả thành phố Toon",
+    "category": "buildings"
+  },
+  {
+    "id": "street-lamp",
+    "name": "Đèn đường cổ điển",
+    "category": "props"
+  },
+  {
+    "id": "traffic-light",
+    "name": "Đèn giao thông",
+    "category": "props"
+  },
+  {
+    "id": "vending-machine",
+    "name": "Máy bán nước tự động",
+    "category": "props"
+  },
+  {
+    "id": "mailbox",
+    "name": "Hòm thư sân nhà",
+    "category": "props"
+  },
+  {
+    "id": "trash-bin",
+    "name": "Thùng rác công cộng",
+    "category": "props"
+  },
+  {
+    "id": "fence-section",
+    "name": "Hàng rào gỗ trắng",
+    "category": "props"
+  },
+  {
+    "id": "wood-crate",
+    "name": "Thùng gỗ kiện hàng",
+    "category": "props"
+  },
+  {
+    "id": "potted-plant",
+    "name": "Chậu cây cảnh",
+    "category": "props"
+  },
+  {
+    "id": "backpack",
+    "name": "Ba lô học sinh",
+    "category": "props"
+  },
+  {
+    "id": "coffee-cup",
+    "name": "Ly cà phê / trà sữa",
+    "category": "props"
+  },
+  {
+    "id": "smartphone",
+    "name": "Điện thoại thông minh",
+    "category": "props"
+  },
+  {
+    "id": "signpost",
+    "name": "Biển báo giao thông",
+    "category": "props"
+  }
+]

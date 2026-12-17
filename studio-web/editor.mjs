@@ -45,7 +45,7 @@ async function render(dir,clips,sounds,size,t){
  filters.push('[0:a]'+sounds.map((_,i)=>'[a'+i+']').join('')+'amix=inputs='+(sounds.length+1)+':duration=first:normalize=0,alimiter=limit=0.97:latency=1[mix]')
  await ff(...args,'-filter_complex',filters.join(';'),'-map','0:v','-map','[mix]','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart','-t',String(total),dir+'/result.mp4')
 }
-export function createEditor({web,channels,all,url,db,status,enqueue,allowed,refresh}){
+export function createEditor({web,channels,channelPath,all,url,db,status,enqueue,allowed,refresh}){
  const root=web+'editor-data/',meta=root+'library.json',media=new Map(),tasks=new Map(),generator=process.env.FRAME_VIDEO_GENERATOR
  fs.mkdirSync(root,{recursive:true})
  const waves=new Map()
@@ -61,7 +61,7 @@ export function createEditor({web,channels,all,url,db,status,enqueue,allowed,ref
  }
  function library(){
   media.clear()
-  for(const c of channels())for(const p of all(c==='If Kungfu'?'.':'../'+c))register(p.replace(/^\.\//,''),c)
+  for(const c of channels())for(const p of all(c==='If Kungfu'?'.':channelPath(c)))register(p.replace(/^\.\//,''),c)
   for(const p of all(web+'uploads/films')){
    const x=db[path.basename(path.dirname(p))]
    if(x?.upload)register(p,x.channel,x.name)
@@ -175,8 +175,8 @@ export function createEditor({web,channels,all,url,db,status,enqueue,allowed,ref
      }
      await render(dir,clips,sounds,size,t)
      const slug=String(v.name||'Studio').replace(/[^\p{L}\p{N} -]/gu,'').trim().slice(0,50)||'Studio'
-     const d=(channel==='If Kungfu'?'':'../'+channel+'/')+'videos/frame-'+slug+'-'+randomUUID().slice(0,8)
-     fs.mkdirSync(d,{recursive:true});check(fs.realpathSync(d).startsWith(fs.realpathSync('../'+channel)+'/'))
+     const d=(channel==='If Kungfu'?'':channelPath(channel)+'/')+'videos/frame-'+slug+'-'+randomUUID().slice(0,8)
+     fs.mkdirSync(d,{recursive:true});check(fs.realpathSync(d).startsWith(fs.realpathSync(channelPath(channel))+'/'))
      const p=d+'/'+slug+'.mp4'
      fs.renameSync(dir+'/result.mp4',p);refresh(channel)
      return register(p,channel)

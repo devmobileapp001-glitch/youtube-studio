@@ -1,0 +1,799 @@
+{
+  "file": "../../dung-boi-canh-3d/assets/scene/camera-moves.json",
+  "fps": 24,
+  "boxCount": 0,
+  "shots": [
+    {
+      "id": "geography",
+      "from": 0,
+      "to": 71,
+      "meters": 15.7275,
+      "peakMps": 11.3516,
+      "peakFrame": 1,
+      "peakAimDegSec": 8.159,
+      "turnFrame": 9,
+      "issues": {},
+      "marks": [
+        {
+          "frame": 0,
+          "eye": [
+            8,
+            18,
+            13
+          ],
+          "target": [
+            0,
+            0.8,
+            -1
+          ],
+          "fov": 51,
+          "rollDeg": 0
+        },
+        {
+          "frame": 18,
+          "eye": [
+            4.9791,
+            11.9582,
+            9.9725
+          ],
+          "target": [
+            0,
+            0.8,
+            -1
+          ],
+          "fov": 51,
+          "rollDeg": 0
+        },
+        {
+          "frame": 36,
+          "eye": [
+            3.1433,
+            8.2866,
+            7.0056
+          ],
+          "target": [
+            0,
+            0.8,
+            -1
+          ],
+          "fov": 51,
+          "rollDeg": 0
+        },
+        {
+          "frame": 53,
+          "eye": [
+            2.2176,
+            6.4353,
+            5.3681
+          ],
+          "target": [
+            0,
+            0.8,
+            -1
+          ],
+          "fov": 51,
+          "rollDeg": 0
+        },
+        {
+          "frame": 71,
+          "eye": [
+            2,
+            6,
+            5
+          ],
+          "target": [
+            0,
+            0.8,
+            -1
+          ],
+          "fov": 51,
+          "rollDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "side",
+      "from": 72,
+      "to": 143,
+      "meters": 5,
+      "peakMps": 1.6901,
+      "peakFrame": 129,
+      "peakAimDegSec": 0,
+      "turnFrame": null,
+      "issues": {},
+      "marks": [
+        {
+          "frame": 72,
+          "eye": [
+            -2.5,
+            1.35,
+            4
+          ],
+          "target": [
+            -2.5,
+            1.35,
+            -4
+          ],
+          "fov": 56,
+          "rollDeg": 0
+        },
+        {
+          "frame": 90,
+          "eye": [
+            -1.2324,
+            1.35,
+            4
+          ],
+          "target": [
+            -1.2324,
+            1.35,
+            -4
+          ],
+          "fov": 56,
+          "rollDeg": 0
+        },
+        {
+          "frame": 108,
+          "eye": [
+            0.0352,
+            1.35,
+            4
+          ],
+          "target": [
+            0.0352,
+            1.35,
+            -4
+          ],
+          "fov": 56,
+          "rollDeg": 0
+        },
+        {
+          "frame": 125,
+          "eye": [
+            1.2324,
+            1.35,
+            4
+          ],
+          "target": [
+            1.2324,
+            1.35,
+            -4
+          ],
+          "fov": 56,
+          "rollDeg": 0
+        },
+        {
+          "frame": 143,
+          "eye": [
+            2.5,
+            1.35,
+            4
+          ],
+          "target": [
+            2.5,
+            1.35,
+            -4
+          ],
+          "fov": 56,
+          "rollDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "survey",
+      "from": 144,
+      "to": 239,
+      "meters": 0,
+      "peakMps": 0,
+      "peakFrame": null,
+      "peakAimDegSec": 47.5414,
+      "turnFrame": 191,
+      "issues": {},
+      "marks": [
+        {
+          "frame": 144,
+          "eye": [
+            0,
+            1.65,
+            4
+          ],
+          "target": [
+            -7,
+            1.65,
+            -2
+          ],
+          "fov": 52,
+          "rollDeg": 0
+        },
+        {
+          "frame": 168,
+          "eye": [
+            0,
+            1.65,
+            4
+          ],
+          "target": [
+            -5.6251,
+            1.65,
+            -2.6823
+          ],
+          "fov": 52,
+          "rollDeg": 0
+        },
+        {
+          "frame": 192,
+          "eye": [
+            0,
+            1.65,
+            4
+          ],
+          "target": [
+            0.4501,
+            1.65,
+            -4.976
+          ],
+          "fov": 52,
+          "rollDeg": 0
+        },
+        {
+          "frame": 215,
+          "eye": [
+            0,
+            1.65,
+            4
+          ],
+          "target": [
+            5.9361,
+            1.65,
+            -2.5147
+          ],
+          "fov": 52,
+          "rollDeg": 0
+        },
+        {
+          "frame": 239,
+          "eye": [
+            0,
+            1.65,
+            4
+          ],
+          "target": [
+            7,
+            1.65,
+            -2
+          ],
+          "fov": 52,
+          "rollDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "rise",
+      "from": 240,
+      "to": 311,
+      "meters": 0,
+      "peakMps": 0,
+      "peakFrame": null,
+      "peakAimDegSec": 25.2413,
+      "turnFrame": 273,
+      "issues": {},
+      "marks": [
+        {
+          "frame": 240,
+          "eye": [
+            2.8,
+            1.2,
+            0
+          ],
+          "target": [
+            8,
+            0,
+            -2
+          ],
+          "fov": 43,
+          "rollDeg": 0
+        },
+        {
+          "frame": 258,
+          "eye": [
+            2.8,
+            1.2,
+            0
+          ],
+          "target": [
+            8,
+            0.6295,
+            -2
+          ],
+          "fov": 43,
+          "rollDeg": 0
+        },
+        {
+          "frame": 276,
+          "eye": [
+            2.8,
+            1.2,
+            0
+          ],
+          "target": [
+            8,
+            2.357,
+            -2
+          ],
+          "fov": 43,
+          "rollDeg": 0
+        },
+        {
+          "frame": 293,
+          "eye": [
+            2.8,
+            1.2,
+            0
+          ],
+          "target": [
+            8,
+            3.9153,
+            -2
+          ],
+          "fov": 43,
+          "rollDeg": 0
+        },
+        {
+          "frame": 311,
+          "eye": [
+            2.8,
+            1.2,
+            0
+          ],
+          "target": [
+            8,
+            4.4,
+            -2
+          ],
+          "fov": 43,
+          "rollDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "from": 312,
+      "to": 371,
+      "meters": 2.7,
+      "peakMps": 2.3349,
+      "peakFrame": 313,
+      "peakAimDegSec": 0,
+      "turnFrame": null,
+      "issues": {},
+      "marks": [
+        {
+          "frame": 312,
+          "eye": [
+            0,
+            1.5,
+            5.5
+          ],
+          "target": [
+            0,
+            1.5,
+            0
+          ],
+          "fov": 42,
+          "rollDeg": 0
+        },
+        {
+          "frame": 327,
+          "eye": [
+            0,
+            1.5,
+            4.2281
+          ],
+          "target": [
+            0,
+            1.5,
+            0
+          ],
+          "fov": 42,
+          "rollDeg": 0
+        },
+        {
+          "frame": 342,
+          "eye": [
+            0,
+            1.5,
+            3.3579
+          ],
+          "target": [
+            0,
+            1.5,
+            0
+          ],
+          "fov": 42,
+          "rollDeg": 0
+        },
+        {
+          "frame": 356,
+          "eye": [
+            0,
+            1.5,
+            2.908
+          ],
+          "target": [
+            0,
+            1.5,
+            0
+          ],
+          "fov": 42,
+          "rollDeg": 0
+        },
+        {
+          "frame": 371,
+          "eye": [
+            0,
+            1.5,
+            2.8
+          ],
+          "target": [
+            0,
+            1.5,
+            0
+          ],
+          "fov": 42,
+          "rollDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "arc",
+      "from": 372,
+      "to": 455,
+      "meters": 6.4264,
+      "peakMps": 2.7871,
+      "peakFrame": 414,
+      "peakAimDegSec": 31.9383,
+      "turnFrame": 414,
+      "issues": {},
+      "marks": [
+        {
+          "frame": 372,
+          "eye": [
+            -3,
+            1.55,
+            4
+          ],
+          "target": [
+            0,
+            1.55,
+            0
+          ],
+          "fov": 41,
+          "rollDeg": 0
+        },
+        {
+          "frame": 393,
+          "eye": [
+            -2.108,
+            1.55,
+            4.5068
+          ],
+          "target": [
+            0,
+            1.55,
+            0
+          ],
+          "fov": 41,
+          "rollDeg": 0
+        },
+        {
+          "frame": 414,
+          "eye": [
+            0.0581,
+            1.55,
+            4.9997
+          ],
+          "target": [
+            0,
+            1.55,
+            0
+          ],
+          "fov": 41,
+          "rollDeg": 0
+        },
+        {
+          "frame": 434,
+          "eye": [
+            2.108,
+            1.55,
+            4.5068
+          ],
+          "target": [
+            0,
+            1.55,
+            0
+          ],
+          "fov": 41,
+          "rollDeg": 0
+        },
+        {
+          "frame": 455,
+          "eye": [
+            3,
+            1.55,
+            4
+          ],
+          "target": [
+            0,
+            1.55,
+            0
+          ],
+          "fov": 41,
+          "rollDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "low",
+      "from": 456,
+      "to": 527,
+      "meters": 3.9755,
+      "peakMps": 2.0156,
+      "peakFrame": 492,
+      "peakAimDegSec": 23.2448,
+      "turnFrame": 494,
+      "issues": {},
+      "marks": [
+        {
+          "frame": 456,
+          "eye": [
+            0,
+            0.38,
+            2
+          ],
+          "target": [
+            -5,
+            0.4,
+            -1
+          ],
+          "fov": 54,
+          "rollDeg": 0
+        },
+        {
+          "frame": 474,
+          "eye": [
+            -0.5234,
+            0.4374,
+            1.6416
+          ],
+          "target": [
+            -5.0002,
+            0.4002,
+            -1.0001
+          ],
+          "fov": 54,
+          "rollDeg": 0
+        },
+        {
+          "frame": 492,
+          "eye": [
+            -1.6879,
+            0.5746,
+            0.891
+          ],
+          "target": [
+            -5.9388,
+            1.4014,
+            -1.3129
+          ],
+          "fov": 54,
+          "rollDeg": 0
+        },
+        {
+          "frame": 509,
+          "eye": [
+            -2.838,
+            0.7387,
+            0.2886
+          ],
+          "target": [
+            -7.4244,
+            2.9861,
+            -1.8081
+          ],
+          "fov": 54,
+          "rollDeg": 0
+        },
+        {
+          "frame": 527,
+          "eye": [
+            -3.4,
+            0.82,
+            0
+          ],
+          "target": [
+            -8,
+            3.6,
+            -2
+          ],
+          "fov": 54,
+          "rollDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "from": 528,
+      "to": 587,
+      "meters": 0,
+      "peakMps": 0,
+      "peakFrame": null,
+      "peakAimDegSec": 0,
+      "turnFrame": null,
+      "issues": {},
+      "marks": [
+        {
+          "frame": 528,
+          "eye": [
+            -3.2,
+            1.8,
+            0
+          ],
+          "target": [
+            -8,
+            3.6,
+            -2
+          ],
+          "fov": 42,
+          "rollDeg": 0
+        },
+        {
+          "frame": 543,
+          "eye": [
+            -3.2,
+            1.8,
+            0
+          ],
+          "target": [
+            -8,
+            3.6,
+            -2
+          ],
+          "fov": 38.9822,
+          "rollDeg": 0
+        },
+        {
+          "frame": 558,
+          "eye": [
+            -3.2,
+            1.8,
+            0
+          ],
+          "target": [
+            -8,
+            3.6,
+            -2
+          ],
+          "fov": 32.6722,
+          "rollDeg": 0
+        },
+        {
+          "frame": 572,
+          "eye": [
+            -3.2,
+            1.8,
+            0
+          ],
+          "target": [
+            -8,
+            3.6,
+            -2
+          ],
+          "fov": 27.4429,
+          "rollDeg": 0
+        },
+        {
+          "frame": 587,
+          "eye": [
+            -3.2,
+            1.8,
+            0
+          ],
+          "target": [
+            -8,
+            3.6,
+            -2
+          ],
+          "fov": 26,
+          "rollDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "exit",
+      "from": 588,
+      "to": 683,
+      "meters": 13.2607,
+      "peakMps": 5.3622,
+      "peakFrame": 633,
+      "peakAimDegSec": 40.5731,
+      "turnFrame": 612,
+      "issues": {},
+      "marks": [
+        {
+          "frame": 588,
+          "eye": [
+            -2.8,
+            1.8,
+            1
+          ],
+          "target": [
+            -7,
+            2,
+            -2
+          ],
+          "fov": 48,
+          "rollDeg": 0
+        },
+        {
+          "frame": 612,
+          "eye": [
+            -2.0418,
+            2.9374,
+            2.9311
+          ],
+          "target": [
+            -4.9359,
+            1.7051,
+            -1.4103
+          ],
+          "fov": 48,
+          "rollDeg": 0
+        },
+        {
+          "frame": 636,
+          "eye": [
+            0.2951,
+            6.6731,
+            5.2951
+          ],
+          "target": [
+            -1.3467,
+            1.1924,
+            -0.3848
+          ],
+          "fov": 48,
+          "rollDeg": 0
+        },
+        {
+          "frame": 659,
+          "eye": [
+            1.5954,
+            10.7137,
+            6.5954
+          ],
+          "target": [
+            0,
+            1,
+            0
+          ],
+          "fov": 48,
+          "rollDeg": 0
+        },
+        {
+          "frame": 683,
+          "eye": [
+            2,
+            12,
+            7
+          ],
+          "target": [
+            0,
+            1,
+            0
+          ],
+          "fov": 48,
+          "rollDeg": 0
+        }
+      ]
+    }
+  ]
+}

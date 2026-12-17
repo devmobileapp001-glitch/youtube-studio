@@ -1,0 +1,72 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IF KUNGFU · Toon Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141722;color:#faf7ef;font:15px system-ui}main{width:min(1180px,96vw,calc((100vh - 182px)*1.7778));margin:20px auto}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{font-weight:650;letter-spacing:.075em}small,footer{font-size:13px;color:#b8c1d6}canvas{width:100%;display:block;border-radius:14px;cursor:grab;touch-action:none;margin:15px 0}button,select{cursor:pointer;padding:9px 13px;background:#252a39;border:1px solid #40465d;border-radius:8px;font:inherit;color:inherit}button.on,button:hover{background:#ffd691;color:#28223a}input{accent-color:#ffcf86;flex:1;min-width:90px}footer{margin-top:14px}#angle{font-variant-numeric:tabular-nums}@media(max-width:820px),(max-height:500px){main{width:96vw}button,select{font-size:12px;padding:7px}}
+</style><main><header><span>IF KUNGFU　/　<span id="title"></span></span><small id="angle"></small></header>
+<div id="stage"></div><nav><span><button data-mode="idle">Đứng</button> <button data-mode="walk" class="on">Đi bộ</button> <button data-mode="run">Chạy</button></span>
+<button id="play">Dừng</button><select id="speed" aria-label="Tốc độ"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select>
+<button id="back">←</button><input id="bar" aria-label="Chu kỳ" type="range" min="0" max="999" value="0"><button id="next">→</button><button id="reset">Góc ngang</button></nav>
+<footer><span>Kéo để xoay · Cuộn để phóng to · Phím cách để dừng · ← → từng khung</span><span><button id="legs">Soi chân</button> <button id="feet">Toàn thân</button></span></footer></main>
+<script type="module">
+import * as T from 'data:text/javascript;base64,THREE_DATA'
+/*ACTOR*/
+const config=/*CONFIG*/,actor=createActor(T,config),scene=new T.Scene(),cam=new T.PerspectiveCamera(28,16/9,.04,90)
+const get=id=>document.getElementById(id)
+get('title').textContent=config.name
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,stencil:true})
+const canvas=r.domElement
+get('stage').appendChild(canvas)
+r.setSize(1440,810,false)
+scene.add(actor.root)
+const fog='#e2deed'
+scene.fog=new T.Fog(fog,8,20);scene.background=new T.Color(fog)
+const floor=new T.Mesh(new T.PlaneGeometry(100,100),new T.MeshBasicMaterial({color:0xece7e2}))
+floor.rotation.x=-Math.PI/2;scene.add(floor)
+const grid=new T.GridHelper(90,90,0xb7aec0,0xcfc6ce);grid.position.y=.001;scene.add(grid)
+const ticks=new T.Group();scene.add(ticks)
+for(let i=-14;i<=14;i++){
+ let b=new T.Mesh(new T.BoxGeometry(.045,.002,.32),new T.MeshBasicMaterial({color:i%5===0?0xb06b43:0xa2949a}))
+ b.position.set(i,.003,.85);ticks.add(b)
+}
+const shadow=new T.MeshBasicMaterial({color:0x493e68,transparent:true,opacity:.195,depthWrite:false,side:T.DoubleSide,stencilWrite:true,stencilFunc:T.EqualStencilFunc,stencilRef:0,stencilZPass:T.IncrementStencilOp})
+const proj=new T.Matrix4().set(1,-.46,0,0,0,0,0,.005,0,-.53,1,0,0,0,0,1),sil=[]
+actor.root.traverse(o=>{if(o.isMesh&&!o.userData.edge&&o.geometry.attributes.position.count>120){let a=new T.Mesh(o.geometry,shadow);a.matrixAutoUpdate=false;a.frustumCulled=false;scene.add(a);sil.push([o,a])}})
+let modeView='hair';let time=0,mode='walk',active=true,az=.83,el=.14,zoom=1,low=config.hair==="drift"
+get('feet').textContent=low?'Toàn thân':'Cận tóc'
+function draw(t,m,A,E,Z,L){
+ const result=actor.pose(t,m)
+ const x=result.distance
+ grid.position.x=ticks.position.x=Math.floor(x)
+ actor.root.updateMatrixWorld(true)
+ for(let [o,a] of sil)a.matrix.multiplyMatrices(proj,o.matrixWorld)
+ const focus=new T.Vector3(x+(m==='run'?.25:.075),L?.67:1.49,0)
+ if(L&&modeView==='hair'){actor.parts.head.getWorldPosition(focus);focus.y+=.094}
+ cam.position.set(Math.sin(A)*Math.cos(E),Math.sin(E),Math.cos(A)*Math.cos(E)).multiplyScalar((L?(modeView==="hair"?3.04:3.39):7.22)*Z).add(focus)
+ cam.lookAt(focus)
+ r.render(scene,cam)
+}
+function refresh(){
+ draw(time,mode,az,el,zoom,low)
+ const f=(time*cycles[mode].hz)%1
+ get('bar').value=f*1000;get('play').textContent=active?'Dừng':'Phát'
+ get('angle').textContent=Math.round(az*180/Math.PI)%360+'°　/　'+Math.floor(f*100)+'% chu kỳ'
+}
+let last=performance.now()
+function tick(now){let dt=(now-last)/1000;last=now;if(active){time+=dt*Number(get('speed').value);time%=10/cycles[mode].hz;refresh()}requestAnimationFrame(tick)}
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;time=0;active=true;for(let e of document.querySelectorAll('[data-mode]'))e.classList.toggle('on',e===b);refresh()}
+get('play').onclick=()=>{active=!active;refresh()}
+get('bar').oninput=e=>{active=false;time=(Math.floor(time*cycles[mode].hz)+e.target.value/1000)/cycles[mode].hz;refresh()}
+function step(n){active=false;time+=n/30;if(time<0)time+=1/cycles[mode].hz;refresh()}
+get('back').onclick=()=>step(-1);get('next').onclick=()=>step(1)
+get('legs').onclick=()=>{low=!(low&&modeView==='legs');modeView='legs';get('legs').textContent=low?'Toàn thân':'Soi chân';get('feet').textContent='Cận tóc';zoom=1;refresh()}
+get('feet').onclick=()=>{low=!(low&&modeView==='hair');modeView='hair';get('legs').textContent='Soi chân';get('feet').textContent=low?'Toàn thân':'Cận tóc';zoom=1;refresh()}
+get('reset').onclick=()=>{az=0;el=.1;zoom=1;refresh()}
+window.onkeydown=e=>{if(['Space','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();if(e.code==='Space')get('play').click();else step(e.code==='ArrowLeft'?-1:1)}}
+let drag
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,az,el];canvas.setPointerCapture(e.pointerId)}
+canvas.onpointermove=e=>{if(drag){az=drag[2]-(e.clientX-drag[0])*.009;el=Math.max(-.05,Math.min(.88,drag[3]+(e.clientY-drag[1])*.005));refresh()}}
+canvas.onlostpointercapture=()=>drag=null
+canvas.onwheel=e=>{e.preventDefault();zoom=Math.min(1.9,Math.max(.5,zoom*Math.exp(e.deltaY*.001)));refresh()}
+window.capture=(w,t,m,a,e,l)=>{active=false;if(canvas.width!==w)r.setSize(w,w*9/16,false);draw(t,m,a,e,1,l);return canvas.toDataURL('image/jpeg',.965)}
+if(!location.search){refresh();requestAnimationFrame(tick)}
+</script></html>

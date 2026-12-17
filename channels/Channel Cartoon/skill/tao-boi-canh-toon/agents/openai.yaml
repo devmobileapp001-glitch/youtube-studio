@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bối cảnh & Đạo cụ Toon Three.js"
+  short_description: "57 model/component 3D toon đồng bộ nhân vật (cây, đá, núi, mây, bàn ghế, xe, nhà, thành phố)"
+  default_prompt: "Hãy dùng $tao-boi-canh-toon để dựng bối cảnh hoặc ghép các component Three.js toon và xuất trình xem 360°."

@@ -1,0 +1,264 @@
+﻿Nhân vật,Kênh,Đường dẫn,Chuyển động,Số tư thế kiểm tra,Tư thế xuyên vải
+Bo Toon,pantheonif,pantheon-bo-cleo/Bo/model.glb,idle walk run,164,0
+Cleo Toon,pantheonif,pantheon-bo-cleo/Cleo/model.glb,idle walk run,164,0
+Sư phụ Vân,If Kungfu,master-yun/model.glb,idle walk run,164,0
+Amara,If Kungfu,toon-cast-v1/Amara/model.glb,idle walk run,164,0
+Kian,If Kungfu,toon-cast-v1/Kian/model.glb,idle walk run,164,0
+Nari,If Kungfu,toon-cast-v1/Nari/model.glb,idle walk run,164,0
+Orin,If Kungfu,toon-cast-v1/Orin/model.glb,idle walk run,164,0
+Gió Bụi V6,If Kungfu,magic-toon-v6/DriftPlus/model.glb,idle walk run,164,0
+Gió Bụi V5,If Kungfu,magic-toon-v5/DriftPlus/model.glb,idle walk run,164,0
+Gió Bụi V4,If Kungfu,magic-toon-v4/Drift/model.glb,idle walk run,164,0
+Magic V3,If Kungfu,magic-toon-v3/Magic/model.glb,idle walk run,164,0
+Max (Bạn thân) · P001,pantheonif,pantheon-crowd-60/models/P001.glb,idle walk run,0,N/A
+Tanner (Đối thủ) · P002,pantheonif,pantheon-crowd-60/models/P002.glb,idle walk run,0,N/A
+Mẹ Bo (Gia đình) · P003,pantheonif,pantheon-crowd-60/models/P003.glb,idle walk run,164,0
+Bé Học sinh · P004,pantheonif,pantheon-crowd-60/models/P004.glb,idle walk run,0,N/A
+Phố xá #1 · P005,pantheonif,pantheon-crowd-60/models/P005.glb,idle walk run,164,0
+Chuyên môn #1 · P006,pantheonif,pantheon-crowd-60/models/P006.glb,idle walk run,0,N/A
+Học sinh #2 · P007,pantheonif,pantheon-crowd-60/models/P007.glb,idle walk run,0,N/A
+Văn phòng #2 · P008,pantheonif,pantheon-crowd-60/models/P008.glb,idle walk run,0,N/A
+Thể thao #2 · P009,pantheonif,pantheon-crowd-60/models/P009.glb,idle walk run,0,N/A
+Gia đình #2 · P010,pantheonif,pantheon-crowd-60/models/P010.glb,idle walk run,164,0
+Phố xá #2 · P011,pantheonif,pantheon-crowd-60/models/P011.glb,idle walk run,164,0
+Chuyên môn #2 · P012,pantheonif,pantheon-crowd-60/models/P012.glb,idle walk run,0,N/A
+Học sinh #3 · P013,pantheonif,pantheon-crowd-60/models/P013.glb,idle walk run,0,N/A
+Văn phòng #3 · P014,pantheonif,pantheon-crowd-60/models/P014.glb,idle walk run,0,N/A
+Thể thao #3 · P015,pantheonif,pantheon-crowd-60/models/P015.glb,idle walk run,0,N/A
+Gia đình #3 · P016,pantheonif,pantheon-crowd-60/models/P016.glb,idle walk run,164,0
+Phố xá #3 · P017,pantheonif,pantheon-crowd-60/models/P017.glb,idle walk run,0,N/A
+Chuyên môn #3 · P018,pantheonif,pantheon-crowd-60/models/P018.glb,idle walk run,0,N/A
+Học sinh #4 · P019,pantheonif,pantheon-crowd-60/models/P019.glb,idle walk run,164,0
+Văn phòng #4 · P020,pantheonif,pantheon-crowd-60/models/P020.glb,idle walk run,0,N/A
+Thể thao #4 · P021,pantheonif,pantheon-crowd-60/models/P021.glb,idle walk run,0,N/A
+Gia đình #4 · P022,pantheonif,pantheon-crowd-60/models/P022.glb,idle walk run,0,N/A
+Phố xá #4 · P023,pantheonif,pantheon-crowd-60/models/P023.glb,idle walk run,164,0
+Chuyên môn #4 · P024,pantheonif,pantheon-crowd-60/models/P024.glb,idle walk run,0,N/A
+Học sinh #5 · P025,pantheonif,pantheon-crowd-60/models/P025.glb,idle walk run,0,N/A
+Văn phòng #5 · P026,pantheonif,pantheon-crowd-60/models/P026.glb,idle walk run,164,0
+Thể thao #5 · P027,pantheonif,pantheon-crowd-60/models/P027.glb,idle walk run,0,N/A
+Gia đình #5 · P028,pantheonif,pantheon-crowd-60/models/P028.glb,idle walk run,0,N/A
+Phố xá #5 · P029,pantheonif,pantheon-crowd-60/models/P029.glb,idle walk run,164,0
+Chuyên môn #5 · P030,pantheonif,pantheon-crowd-60/models/P030.glb,idle walk run,0,N/A
+Học sinh #6 · P031,pantheonif,pantheon-crowd-60/models/P031.glb,idle walk run,0,N/A
+Văn phòng #6 · P032,pantheonif,pantheon-crowd-60/models/P032.glb,idle walk run,0,N/A
+Thể thao #6 · P033,pantheonif,pantheon-crowd-60/models/P033.glb,idle walk run,0,N/A
+Gia đình #6 · P034,pantheonif,pantheon-crowd-60/models/P034.glb,idle walk run,164,0
+Phố xá #6 · P035,pantheonif,pantheon-crowd-60/models/P035.glb,idle walk run,164,0
+Chuyên môn #6 · P036,pantheonif,pantheon-crowd-60/models/P036.glb,idle walk run,0,N/A
+Học sinh #7 · P037,pantheonif,pantheon-crowd-60/models/P037.glb,idle walk run,0,N/A
+Văn phòng #7 · P038,pantheonif,pantheon-crowd-60/models/P038.glb,idle walk run,0,N/A
+Thể thao #7 · P039,pantheonif,pantheon-crowd-60/models/P039.glb,idle walk run,0,N/A
+Gia đình #7 · P040,pantheonif,pantheon-crowd-60/models/P040.glb,idle walk run,164,0
+Phố xá #7 · P041,pantheonif,pantheon-crowd-60/models/P041.glb,idle walk run,0,N/A
+Chuyên môn #7 · P042,pantheonif,pantheon-crowd-60/models/P042.glb,idle walk run,0,N/A
+Học sinh #8 · P043,pantheonif,pantheon-crowd-60/models/P043.glb,idle walk run,164,0
+Văn phòng #8 · P044,pantheonif,pantheon-crowd-60/models/P044.glb,idle walk run,0,N/A
+Thể thao #8 · P045,pantheonif,pantheon-crowd-60/models/P045.glb,idle walk run,0,N/A
+Gia đình #8 · P046,pantheonif,pantheon-crowd-60/models/P046.glb,idle walk run,164,0
+Phố xá #8 · P047,pantheonif,pantheon-crowd-60/models/P047.glb,idle walk run,164,0
+Chuyên môn #8 · P048,pantheonif,pantheon-crowd-60/models/P048.glb,idle walk run,164,0
+Học sinh #9 · P049,pantheonif,pantheon-crowd-60/models/P049.glb,idle walk run,0,N/A
+Văn phòng #9 · P050,pantheonif,pantheon-crowd-60/models/P050.glb,idle walk run,0,N/A
+Thể thao #9 · P051,pantheonif,pantheon-crowd-60/models/P051.glb,idle walk run,0,N/A
+Gia đình #9 · P052,pantheonif,pantheon-crowd-60/models/P052.glb,idle walk run,0,N/A
+Phố xá #9 · P053,pantheonif,pantheon-crowd-60/models/P053.glb,idle walk run,164,0
+Chuyên môn #9 · P054,pantheonif,pantheon-crowd-60/models/P054.glb,idle walk run,0,N/A
+Học sinh #10 · P055,pantheonif,pantheon-crowd-60/models/P055.glb,idle walk run,164,0
+Văn phòng #10 · P056,pantheonif,pantheon-crowd-60/models/P056.glb,idle walk run,0,N/A
+Thể thao #10 · P057,pantheonif,pantheon-crowd-60/models/P057.glb,idle walk run,0,N/A
+Gia đình #10 · P058,pantheonif,pantheon-crowd-60/models/P058.glb,idle walk run,0,N/A
+Phố xá #10 · P059,pantheonif,pantheon-crowd-60/models/P059.glb,idle walk run,164,0
+Chuyên môn #10 · P060,pantheonif,pantheon-crowd-60/models/P060.glb,idle walk run,0,N/A
+Dân làng · Q001,If Kungfu,crowd-96/models/Q001.glb,idle walk run,164,0
+Dân làng · Q002,If Kungfu,crowd-96/models/Q002.glb,idle walk run,164,0
+Dân làng · Q003,If Kungfu,crowd-96/models/Q003.glb,idle walk run,164,0
+Dân làng · Q004,If Kungfu,crowd-96/models/Q004.glb,idle walk run,164,0
+Dân làng · Q005,If Kungfu,crowd-96/models/Q005.glb,idle walk run,164,0
+Dân làng · Q006,If Kungfu,crowd-96/models/Q006.glb,idle walk run,164,0
+Dân làng · Q007,If Kungfu,crowd-96/models/Q007.glb,idle walk run,164,0
+Dân làng · Q008,If Kungfu,crowd-96/models/Q008.glb,idle walk run,164,0
+Dân làng · Q009,If Kungfu,crowd-96/models/Q009.glb,idle walk run,164,0
+Dân làng · Q010,If Kungfu,crowd-96/models/Q010.glb,idle walk run,164,0
+Dân làng · Q011,If Kungfu,crowd-96/models/Q011.glb,idle walk run,164,0
+Dân làng · Q012,If Kungfu,crowd-96/models/Q012.glb,idle walk run,164,0
+Môn sinh · Q013,If Kungfu,crowd-96/models/Q013.glb,idle walk run,164,0
+Môn sinh · Q014,If Kungfu,crowd-96/models/Q014.glb,idle walk run,164,0
+Môn sinh · Q015,If Kungfu,crowd-96/models/Q015.glb,idle walk run,164,0
+Môn sinh · Q016,If Kungfu,crowd-96/models/Q016.glb,idle walk run,164,0
+Môn sinh · Q017,If Kungfu,crowd-96/models/Q017.glb,idle walk run,164,0
+Môn sinh · Q018,If Kungfu,crowd-96/models/Q018.glb,idle walk run,164,0
+Môn sinh · Q019,If Kungfu,crowd-96/models/Q019.glb,idle walk run,164,0
+Môn sinh · Q020,If Kungfu,crowd-96/models/Q020.glb,idle walk run,164,0
+Môn sinh · Q021,If Kungfu,crowd-96/models/Q021.glb,idle walk run,164,0
+Môn sinh · Q022,If Kungfu,crowd-96/models/Q022.glb,idle walk run,164,0
+Môn sinh · Q023,If Kungfu,crowd-96/models/Q023.glb,idle walk run,164,0
+Môn sinh · Q024,If Kungfu,crowd-96/models/Q024.glb,idle walk run,164,0
+Thương nhân · Q025,If Kungfu,crowd-96/models/Q025.glb,idle walk run,164,0
+Thương nhân · Q026,If Kungfu,crowd-96/models/Q026.glb,idle walk run,164,0
+Thương nhân · Q027,If Kungfu,crowd-96/models/Q027.glb,idle walk run,164,0
+Thương nhân · Q028,If Kungfu,crowd-96/models/Q028.glb,idle walk run,164,0
+Thương nhân · Q029,If Kungfu,crowd-96/models/Q029.glb,idle walk run,164,0
+Thương nhân · Q030,If Kungfu,crowd-96/models/Q030.glb,idle walk run,164,0
+Thương nhân · Q031,If Kungfu,crowd-96/models/Q031.glb,idle walk run,164,0
+Thương nhân · Q032,If Kungfu,crowd-96/models/Q032.glb,idle walk run,164,0
+Thương nhân · Q033,If Kungfu,crowd-96/models/Q033.glb,idle walk run,164,0
+Thương nhân · Q034,If Kungfu,crowd-96/models/Q034.glb,idle walk run,164,0
+Thương nhân · Q035,If Kungfu,crowd-96/models/Q035.glb,idle walk run,164,0
+Thương nhân · Q036,If Kungfu,crowd-96/models/Q036.glb,idle walk run,164,0
+Thư sinh · Q037,If Kungfu,crowd-96/models/Q037.glb,idle walk run,164,0
+Thư sinh · Q038,If Kungfu,crowd-96/models/Q038.glb,idle walk run,164,0
+Thư sinh · Q039,If Kungfu,crowd-96/models/Q039.glb,idle walk run,164,0
+Thư sinh · Q040,If Kungfu,crowd-96/models/Q040.glb,idle walk run,164,0
+Thư sinh · Q041,If Kungfu,crowd-96/models/Q041.glb,idle walk run,164,0
+Thư sinh · Q042,If Kungfu,crowd-96/models/Q042.glb,idle walk run,164,0
+Thư sinh · Q043,If Kungfu,crowd-96/models/Q043.glb,idle walk run,164,0
+Thư sinh · Q044,If Kungfu,crowd-96/models/Q044.glb,idle walk run,164,0
+Thư sinh · Q045,If Kungfu,crowd-96/models/Q045.glb,idle walk run,164,0
+Thư sinh · Q046,If Kungfu,crowd-96/models/Q046.glb,idle walk run,164,0
+Thư sinh · Q047,If Kungfu,crowd-96/models/Q047.glb,idle walk run,164,0
+Thư sinh · Q048,If Kungfu,crowd-96/models/Q048.glb,idle walk run,164,0
+Lữ khách · Q049,If Kungfu,crowd-96/models/Q049.glb,idle walk run,164,0
+Lữ khách · Q050,If Kungfu,crowd-96/models/Q050.glb,idle walk run,164,0
+Lữ khách · Q051,If Kungfu,crowd-96/models/Q051.glb,idle walk run,164,0
+Lữ khách · Q052,If Kungfu,crowd-96/models/Q052.glb,idle walk run,164,0
+Lữ khách · Q053,If Kungfu,crowd-96/models/Q053.glb,idle walk run,164,0
+Lữ khách · Q054,If Kungfu,crowd-96/models/Q054.glb,idle walk run,164,0
+Lữ khách · Q055,If Kungfu,crowd-96/models/Q055.glb,idle walk run,164,0
+Lữ khách · Q056,If Kungfu,crowd-96/models/Q056.glb,idle walk run,164,0
+Lữ khách · Q057,If Kungfu,crowd-96/models/Q057.glb,idle walk run,164,0
+Lữ khách · Q058,If Kungfu,crowd-96/models/Q058.glb,idle walk run,164,0
+Lữ khách · Q059,If Kungfu,crowd-96/models/Q059.glb,idle walk run,164,0
+Lữ khách · Q060,If Kungfu,crowd-96/models/Q060.glb,idle walk run,164,0
+Thợ thủ công · Q061,If Kungfu,crowd-96/models/Q061.glb,idle walk run,164,0
+Thợ thủ công · Q062,If Kungfu,crowd-96/models/Q062.glb,idle walk run,164,0
+Thợ thủ công · Q063,If Kungfu,crowd-96/models/Q063.glb,idle walk run,164,0
+Thợ thủ công · Q064,If Kungfu,crowd-96/models/Q064.glb,idle walk run,164,0
+Thợ thủ công · Q065,If Kungfu,crowd-96/models/Q065.glb,idle walk run,164,0
+Thợ thủ công · Q066,If Kungfu,crowd-96/models/Q066.glb,idle walk run,164,0
+Thợ thủ công · Q067,If Kungfu,crowd-96/models/Q067.glb,idle walk run,164,0
+Thợ thủ công · Q068,If Kungfu,crowd-96/models/Q068.glb,idle walk run,164,0
+Thợ thủ công · Q069,If Kungfu,crowd-96/models/Q069.glb,idle walk run,164,0
+Thợ thủ công · Q070,If Kungfu,crowd-96/models/Q070.glb,idle walk run,164,0
+Thợ thủ công · Q071,If Kungfu,crowd-96/models/Q071.glb,idle walk run,164,0
+Thợ thủ công · Q072,If Kungfu,crowd-96/models/Q072.glb,idle walk run,164,0
+Cao niên · Q073,If Kungfu,crowd-96/models/Q073.glb,idle walk run,164,0
+Cao niên · Q074,If Kungfu,crowd-96/models/Q074.glb,idle walk run,164,0
+Cao niên · Q075,If Kungfu,crowd-96/models/Q075.glb,idle walk run,164,0
+Cao niên · Q076,If Kungfu,crowd-96/models/Q076.glb,idle walk run,164,0
+Cao niên · Q077,If Kungfu,crowd-96/models/Q077.glb,idle walk run,164,0
+Cao niên · Q078,If Kungfu,crowd-96/models/Q078.glb,idle walk run,164,0
+Cao niên · Q079,If Kungfu,crowd-96/models/Q079.glb,idle walk run,164,0
+Cao niên · Q080,If Kungfu,crowd-96/models/Q080.glb,idle walk run,164,0
+Cao niên · Q081,If Kungfu,crowd-96/models/Q081.glb,idle walk run,164,0
+Cao niên · Q082,If Kungfu,crowd-96/models/Q082.glb,idle walk run,164,0
+Cao niên · Q083,If Kungfu,crowd-96/models/Q083.glb,idle walk run,164,0
+Cao niên · Q084,If Kungfu,crowd-96/models/Q084.glb,idle walk run,164,0
+Trẻ em · Q085,If Kungfu,crowd-96/models/Q085.glb,idle walk run,164,0
+Trẻ em · Q086,If Kungfu,crowd-96/models/Q086.glb,idle walk run,164,0
+Trẻ em · Q087,If Kungfu,crowd-96/models/Q087.glb,idle walk run,164,0
+Trẻ em · Q088,If Kungfu,crowd-96/models/Q088.glb,idle walk run,164,0
+Trẻ em · Q089,If Kungfu,crowd-96/models/Q089.glb,idle walk run,164,0
+Trẻ em · Q090,If Kungfu,crowd-96/models/Q090.glb,idle walk run,164,0
+Trẻ em · Q091,If Kungfu,crowd-96/models/Q091.glb,idle walk run,164,0
+Trẻ em · Q092,If Kungfu,crowd-96/models/Q092.glb,idle walk run,164,0
+Trẻ em · Q093,If Kungfu,crowd-96/models/Q093.glb,idle walk run,164,0
+Trẻ em · Q094,If Kungfu,crowd-96/models/Q094.glb,idle walk run,164,0
+Trẻ em · Q095,If Kungfu,crowd-96/models/Q095.glb,idle walk run,164,0
+Trẻ em · Q096,If Kungfu,crowd-96/models/Q096.glb,idle walk run,164,0
+Cảnh sát · C001,If Kungfu,city-96/models/C001.glb,idle walk run,164,0
+Dạo phố · C002,If Kungfu,city-96/models/C002.glb,idle walk run,164,0
+Văn phòng · C003,If Kungfu,city-96/models/C003.glb,idle walk run,164,0
+Y tế · C004,If Kungfu,city-96/models/C004.glb,idle walk run,164,0
+Công trường · C005,If Kungfu,city-96/models/C005.glb,idle walk run,164,0
+Thể thao · C006,If Kungfu,city-96/models/C006.glb,idle walk run,164,0
+Cao niên · C007,If Kungfu,city-96/models/C007.glb,idle walk run,164,0
+Học sinh · C008,If Kungfu,city-96/models/C008.glb,idle walk run,164,0
+Cảnh sát · C009,If Kungfu,city-96/models/C009.glb,idle walk run,164,0
+Dạo phố · C010,If Kungfu,city-96/models/C010.glb,idle walk run,164,0
+Văn phòng · C011,If Kungfu,city-96/models/C011.glb,idle walk run,164,0
+Y tế · C012,If Kungfu,city-96/models/C012.glb,idle walk run,164,0
+Công trường · C013,If Kungfu,city-96/models/C013.glb,idle walk run,164,0
+Thể thao · C014,If Kungfu,city-96/models/C014.glb,idle walk run,164,0
+Cao niên · C015,If Kungfu,city-96/models/C015.glb,idle walk run,164,0
+Học sinh · C016,If Kungfu,city-96/models/C016.glb,idle walk run,164,0
+Cảnh sát · C017,If Kungfu,city-96/models/C017.glb,idle walk run,164,0
+Dạo phố · C018,If Kungfu,city-96/models/C018.glb,idle walk run,164,0
+Văn phòng · C019,If Kungfu,city-96/models/C019.glb,idle walk run,164,0
+Y tế · C020,If Kungfu,city-96/models/C020.glb,idle walk run,164,0
+Công trường · C021,If Kungfu,city-96/models/C021.glb,idle walk run,164,0
+Thể thao · C022,If Kungfu,city-96/models/C022.glb,idle walk run,164,0
+Cao niên · C023,If Kungfu,city-96/models/C023.glb,idle walk run,164,0
+Học sinh · C024,If Kungfu,city-96/models/C024.glb,idle walk run,164,0
+Cảnh sát · C025,If Kungfu,city-96/models/C025.glb,idle walk run,164,0
+Dạo phố · C026,If Kungfu,city-96/models/C026.glb,idle walk run,164,0
+Văn phòng · C027,If Kungfu,city-96/models/C027.glb,idle walk run,164,0
+Y tế · C028,If Kungfu,city-96/models/C028.glb,idle walk run,164,0
+Công trường · C029,If Kungfu,city-96/models/C029.glb,idle walk run,164,0
+Thể thao · C030,If Kungfu,city-96/models/C030.glb,idle walk run,164,0
+Cao niên · C031,If Kungfu,city-96/models/C031.glb,idle walk run,164,0
+Học sinh · C032,If Kungfu,city-96/models/C032.glb,idle walk run,164,0
+Cảnh sát · C033,If Kungfu,city-96/models/C033.glb,idle walk run,164,0
+Dạo phố · C034,If Kungfu,city-96/models/C034.glb,idle walk run,164,0
+Văn phòng · C035,If Kungfu,city-96/models/C035.glb,idle walk run,164,0
+Y tế · C036,If Kungfu,city-96/models/C036.glb,idle walk run,164,0
+Công trường · C037,If Kungfu,city-96/models/C037.glb,idle walk run,164,0
+Thể thao · C038,If Kungfu,city-96/models/C038.glb,idle walk run,164,0
+Cao niên · C039,If Kungfu,city-96/models/C039.glb,idle walk run,164,0
+Học sinh · C040,If Kungfu,city-96/models/C040.glb,idle walk run,164,0
+Cảnh sát · C041,If Kungfu,city-96/models/C041.glb,idle walk run,164,0
+Dạo phố · C042,If Kungfu,city-96/models/C042.glb,idle walk run,164,0
+Văn phòng · C043,If Kungfu,city-96/models/C043.glb,idle walk run,164,0
+Y tế · C044,If Kungfu,city-96/models/C044.glb,idle walk run,164,0
+Công trường · C045,If Kungfu,city-96/models/C045.glb,idle walk run,164,0
+Thể thao · C046,If Kungfu,city-96/models/C046.glb,idle walk run,164,0
+Cao niên · C047,If Kungfu,city-96/models/C047.glb,idle walk run,164,0
+Học sinh · C048,If Kungfu,city-96/models/C048.glb,idle walk run,164,0
+Cảnh sát · C049,If Kungfu,city-96/models/C049.glb,idle walk run,164,0
+Dạo phố · C050,If Kungfu,city-96/models/C050.glb,idle walk run,164,0
+Văn phòng · C051,If Kungfu,city-96/models/C051.glb,idle walk run,164,0
+Y tế · C052,If Kungfu,city-96/models/C052.glb,idle walk run,164,0
+Công trường · C053,If Kungfu,city-96/models/C053.glb,idle walk run,164,0
+Thể thao · C054,If Kungfu,city-96/models/C054.glb,idle walk run,164,0
+Cao niên · C055,If Kungfu,city-96/models/C055.glb,idle walk run,164,0
+Học sinh · C056,If Kungfu,city-96/models/C056.glb,idle walk run,164,0
+Cảnh sát · C057,If Kungfu,city-96/models/C057.glb,idle walk run,164,0
+Dạo phố · C058,If Kungfu,city-96/models/C058.glb,idle walk run,164,0
+Văn phòng · C059,If Kungfu,city-96/models/C059.glb,idle walk run,164,0
+Y tế · C060,If Kungfu,city-96/models/C060.glb,idle walk run,164,0
+Công trường · C061,If Kungfu,city-96/models/C061.glb,idle walk run,164,0
+Thể thao · C062,If Kungfu,city-96/models/C062.glb,idle walk run,164,0
+Cao niên · C063,If Kungfu,city-96/models/C063.glb,idle walk run,164,0
+Học sinh · C064,If Kungfu,city-96/models/C064.glb,idle walk run,164,0
+Cảnh sát · C065,If Kungfu,city-96/models/C065.glb,idle walk run,164,0
+Dạo phố · C066,If Kungfu,city-96/models/C066.glb,idle walk run,164,0
+Văn phòng · C067,If Kungfu,city-96/models/C067.glb,idle walk run,164,0
+Y tế · C068,If Kungfu,city-96/models/C068.glb,idle walk run,164,0
+Công trường · C069,If Kungfu,city-96/models/C069.glb,idle walk run,164,0
+Thể thao · C070,If Kungfu,city-96/models/C070.glb,idle walk run,164,0
+Cao niên · C071,If Kungfu,city-96/models/C071.glb,idle walk run,164,0
+Học sinh · C072,If Kungfu,city-96/models/C072.glb,idle walk run,164,0
+Cảnh sát · C073,If Kungfu,city-96/models/C073.glb,idle walk run,164,0
+Dạo phố · C074,If Kungfu,city-96/models/C074.glb,idle walk run,164,0
+Văn phòng · C075,If Kungfu,city-96/models/C075.glb,idle walk run,164,0
+Y tế · C076,If Kungfu,city-96/models/C076.glb,idle walk run,164,0
+Công trường · C077,If Kungfu,city-96/models/C077.glb,idle walk run,164,0
+Thể thao · C078,If Kungfu,city-96/models/C078.glb,idle walk run,164,0
+Cao niên · C079,If Kungfu,city-96/models/C079.glb,idle walk run,164,0
+Học sinh · C080,If Kungfu,city-96/models/C080.glb,idle walk run,164,0
+Cảnh sát · C081,If Kungfu,city-96/models/C081.glb,idle walk run,164,0
+Dạo phố · C082,If Kungfu,city-96/models/C082.glb,idle walk run,164,0
+Văn phòng · C083,If Kungfu,city-96/models/C083.glb,idle walk run,164,0
+Y tế · C084,If Kungfu,city-96/models/C084.glb,idle walk run,164,0
+Công trường · C085,If Kungfu,city-96/models/C085.glb,idle walk run,164,0
+Thể thao · C086,If Kungfu,city-96/models/C086.glb,idle walk run,164,0
+Cao niên · C087,If Kungfu,city-96/models/C087.glb,idle walk run,164,0
+Học sinh · C088,If Kungfu,city-96/models/C088.glb,idle walk run,164,0
+Cảnh sát · C089,If Kungfu,city-96/models/C089.glb,idle walk run,164,0
+Dạo phố · C090,If Kungfu,city-96/models/C090.glb,idle walk run,164,0
+Văn phòng · C091,If Kungfu,city-96/models/C091.glb,idle walk run,164,0
+Y tế · C092,If Kungfu,city-96/models/C092.glb,idle walk run,164,0
+Công trường · C093,If Kungfu,city-96/models/C093.glb,idle walk run,164,0
+Thể thao · C094,If Kungfu,city-96/models/C094.glb,idle walk run,164,0
+Cao niên · C095,If Kungfu,city-96/models/C095.glb,idle walk run,164,0
+Học sinh · C096,If Kungfu,city-96/models/C096.glb,idle walk run,164,0

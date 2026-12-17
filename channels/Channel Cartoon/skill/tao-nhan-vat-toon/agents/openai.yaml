@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nhân vật Toon Three.js"
+  short_description: "Dựng model toon, kiểm tra dáng đi và chạy"
+  default_prompt: "Hãy dùng $tao-nhan-vat-toon tạo một nhân vật Three.js riêng và kiểm tra chuyển động đi bộ, chạy."

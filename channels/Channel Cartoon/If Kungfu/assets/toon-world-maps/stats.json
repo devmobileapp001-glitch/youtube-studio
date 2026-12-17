@@ -1,0 +1,142 @@
+[
+  {
+    "file": "01-newyork.jpg",
+    "id": "map-newyork",
+    "meshes": 2630,
+    "instanced": 21,
+    "instances": 6198
+  },
+  {
+    "file": "01-newyork-far.jpg",
+    "id": "map-newyork",
+    "meshes": 2630,
+    "instanced": 21,
+    "instances": 6198
+  },
+  {
+    "file": "01-newyork-night.jpg",
+    "id": "map-newyork",
+    "meshes": 2630,
+    "instanced": 21,
+    "instances": 6198
+  },
+  {
+    "file": "02-london.jpg",
+    "id": "map-london",
+    "meshes": 1208,
+    "instanced": 13,
+    "instances": 2717
+  },
+  {
+    "file": "02-london-eye.jpg",
+    "id": "map-london",
+    "meshes": 1208,
+    "instanced": 13,
+    "instances": 2717
+  },
+  {
+    "file": "03-forest-mountain.jpg",
+    "id": "map-forest-mountain",
+    "meshes": 1197,
+    "instanced": 11,
+    "instances": 18671
+  },
+  {
+    "file": "03-forest-lake.jpg",
+    "id": "map-forest-mountain",
+    "meshes": 1197,
+    "instanced": 11,
+    "instances": 18671
+  },
+  {
+    "file": "04-coastal-beach.jpg",
+    "id": "map-coastal-beach",
+    "meshes": 630,
+    "instanced": 9,
+    "instances": 5715
+  },
+  {
+    "file": "04-coastal-village.jpg",
+    "id": "map-coastal-beach",
+    "meshes": 630,
+    "instanced": 9,
+    "instances": 5715
+  },
+  {
+    "file": "05-rocky-canyon.jpg",
+    "id": "map-rocky-canyon",
+    "meshes": 350,
+    "instanced": 5,
+    "instances": 12657
+  },
+  {
+    "file": "06-desert-oasis.jpg",
+    "id": "map-desert-oasis",
+    "meshes": 258,
+    "instanced": 6,
+    "instances": 4445
+  },
+  {
+    "file": "06-desert-camp.jpg",
+    "id": "map-desert-oasis",
+    "meshes": 258,
+    "instanced": 6,
+    "instances": 4445
+  },
+  {
+    "file": "07-grand-bridge.jpg",
+    "id": "map-grand-bridge",
+    "meshes": 2563,
+    "instanced": 9,
+    "instances": 1277
+  },
+  {
+    "file": "07-grand-bridge-city.jpg",
+    "id": "map-grand-bridge",
+    "meshes": 2563,
+    "instanced": 9,
+    "instances": 1277
+  },
+  {
+    "file": "08-great-river.jpg",
+    "id": "map-great-river",
+    "meshes": 633,
+    "instanced": 13,
+    "instances": 10465
+  },
+  {
+    "file": "09-bedroom.jpg",
+    "id": "set-bedroom",
+    "meshes": 294,
+    "instanced": 0,
+    "instances": 0
+  },
+  {
+    "file": "10-kitchen.jpg",
+    "id": "set-kitchen",
+    "meshes": 318,
+    "instanced": 0,
+    "instances": 0
+  },
+  {
+    "file": "11-livingroom.jpg",
+    "id": "set-livingroom",
+    "meshes": 305,
+    "instanced": 0,
+    "instances": 0
+  },
+  {
+    "file": "12-bathroom.jpg",
+    "id": "set-bathroom",
+    "meshes": 178,
+    "instanced": 0,
+    "instances": 0
+  },
+  {
+    "file": "13-family-home.jpg",
+    "id": "map-family-home",
+    "meshes": 2147,
+    "instanced": 6,
+    "instances": 3553
+  }
+]

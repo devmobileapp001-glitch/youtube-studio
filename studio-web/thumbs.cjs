@@ -1,4 +1,4 @@
-const fs=require('fs'),path=require('path'),{chromium}=require(path.resolve(process.cwd(),'ThreeJS/node_modules/playwright'))
+const fs=require('fs'),path=require('path'),{chromium}=require(require.resolve('playwright',{paths:[__dirname,path.resolve(__dirname,'../ThreeJS'),path.resolve(__dirname,'../channels/Channel Cartoon/If Kungfu/.toon-tools')]}))
 const root=__dirname
 const server=require('http').createServer((req,res)=>{
  if(req.url==='/'){res.setHeader('Content-Type','text/html');return res.end('<style>body{margin:0;background:#eee}canvas{width:420px;height:420px}</style><script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script><canvas></canvas>')}
@@ -14,7 +14,7 @@ try{
  for(let m of JSON.parse(fs.readFileSync(root+'/models/models.json'))){
   const name=root+'/models/'+m.key+'.png'
   if(fs.existsSync(name)&&fs.statSync(name).mtimeMs>=fs.statSync(name.replace('.png','.glb')).mtimeMs)continue
-  const data=await p.evaluate(async m=>{await v.load('/models/'+m.key+'.glb',m.angle??.22);return document.querySelector('canvas').toDataURL()},m)
+  const data=await p.evaluate(async m=>{await v.load('/models/'+m.key+'.glb',m.angle??.22,m.channel==='If Kungfu'&&m.version?.startsWith('Toon · '));return document.querySelector('canvas').toDataURL()},m)
   fs.writeFileSync(name,Buffer.from(data.split(',')[1],'base64'))
  }
 }finally{await browser.close();server.close()}

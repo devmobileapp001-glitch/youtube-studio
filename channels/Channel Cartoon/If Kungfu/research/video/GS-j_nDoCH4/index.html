@@ -1,0 +1,24 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phân tích chuyển động · IamInterested</title>
+<style>body{margin:32px auto;padding:0 20px;max-width:1050px;background:#111721;color:#ecf2fc;font:17px/1.55 system-ui}h1{line-height:1.2}h2,a,b,output{color:#ffcb69}img{width:100%;display:block;border-radius:9px}input{width:100%;accent-color:#fcbb58}section{display:grid;grid-template-columns:1fr 1fr;gap:18px}figure{margin:0}figcaption{padding-top:10px}small{color:#b5c8de}#frame{max-width:900px}summary{cursor:pointer} @media(max-width:680px){section{grid-template-columns:1fr}}</style>
+<small>IF KUNGFU &nbsp; / &nbsp; NGHIÊN CỨU HÌNH ẢNH &nbsp; · &nbsp; 1920 × 1080 &nbsp; / &nbsp; 30 FPS</small>
+<h1>Video này có dùng Blender?</h1>
+<p><a href="https://www.youtube.com/watch?v=GS-j_nDoCH4">What If You Got Twice as Strong Every Time You Lost?</a> · <a href="https://www.youtube.com/@I_am_interested">IamInterested</a></p>
+<p><b>Dấu hiệu 3D rất rõ.</b> Dữ liệu tệp, mô tả video và giới thiệu kênh chưa xác nhận phần mềm. Phong cách tô mảng sáng tối có thể làm bằng <a href="https://docs.blender.org/manual/en/3.3/render/shader_nodes/converter/shader_to_rgb.html">Blender EEVEE</a> hoặc <a href="https://threejs.org/docs/pages/MeshToonMaterial.html">Three.js</a>. Đó là khả năng kỹ thuật, chưa phải bằng chứng nguồn.</p>
+<h2>01 · Kéo để kiểm tra phối cảnh</h2>
+<img id="frame" src="orbit-00.jpg" alt="Góc thấp nhìn lên sàn đấu">
+<input id="slider" aria-label="Khung hình" type="range" min="0" max="11" value="0"><output id="time">07:55.000 · 1/12</output>
+<p>Quan sát cột gần, đầu nhân vật và góc đài xa. Trong 11 khoảng khung hình, trên ảnh rộng 900 px, đỉnh cột gần dịch từ x ≈ 535 tới 638, đầu nhân vật ở x ≈ 486, cột xa bên trái dịch từ khoảng 250 tới 180. Dây đỏ chuyển từ trên đầu sang che một phần đầu. Các dấu hiệu này phù hợp với máy quay di chuyển trong cảnh 3D. Một cú phóng to toàn ảnh đơn thuần không giải thích được sự thay đổi che khuất.</p>
+<script>
+const s=document.querySelector('#slider');s.oninput=()=>{let i=+s.value;document.querySelector('#frame').src='orbit-'+String(i).padStart(2,'0')+'.jpg';document.querySelector('#time').textContent='07:'+(55+i/30).toFixed(3)+' · '+(i+1)+'/12'}
+</script>
+<h2>02 · Nhân vật và ánh sáng</h2>
+<section>
+<figure><img src="s75.jpg"><figcaption><b>01:15</b> · Dây đài che phần đầu. Viền đầu rõ hơn đường nét thân áo và các chi tiết nền.</figcaption></figure>
+<figure><img src="s375.jpg"><figcaption><b>06:15</b> · Góc nghiêng cho thấy mắt thu hẹp ở mép khối cầu. Ánh sáng chia đầu và áo thành các vùng màu.</figcaption></figure>
+<figure><img src="s424.86.jpg"><figcaption><b>07:04.86</b> · Mắt và miệng mang nét đồ họa phẳng, ria có khối. Có thể dùng họa tiết hoặc hình học bám mặt. Chưa xác định cách triển khai.</figcaption></figure>
+<figure><img src="s565.jpg"><figcaption><b>09:25</b> · Nhân vật chính có đường viền và nhiều chi tiết hơn khán giả. Đám đông lặp hình khối, đổi màu và vị trí. Không thể kết luận dùng kỹ thuật nhân bản nào.</figcaption></figure>
+</section>
+<h2>03 · Lớp đồ họa và nhịp chuyển động</h2>
+<img src="m472.jpg"><p>07:52–07:54 · Vệt tốc độ xuất hiện giữa các góc quay. Chữ ở góc màn hình giữ vị trí khi máy di chuyển. Có thể xử lý trong lúc dựng cảnh hoặc khi hậu kỳ.</p>
+<details><summary>Xem 66 ảnh khảo sát toàn video, cách nhau 10 giây từ giây thứ 5</summary><img src="sheet-1.jpg"><img src="sheet-2.jpg"><img src="sheet-3.jpg"></details>
+<p><a href="probe.json">Thông số FFprobe</a> · 19.803 khung hình H.264, âm thanh AAC. Tốc độ 30 fps của tệp không cho biết tần suất đặt keyframe. Không có thông tin xác định phần mềm dựng hình.</p></html>

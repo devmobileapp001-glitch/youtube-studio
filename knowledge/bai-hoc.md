@@ -114,3 +114,39 @@ Nguồn: `channels/pantheonif/research/kich-ban-doi-thu/2026-11-25-phan-tich-cac
 - Góc thấp giữa bãi trống chỉ ra trời. Muốn dùng góc thấp phải có vật cao phía sau.
 - Bối cảnh dọc 9:16 cần đủ 3 lớp: tiền cảnh sát máy, trung cảnh 1–3 m sau nhân vật, hậu cảnh. Mặt đất cần chi tiết (cỏ, đá lát, vũng nước). Mốc: shot đã duyệt có ~49% trời và đất trơn, 15–17 khối bối cảnh.
 - Mẫu u7: mọi con số trong lời dẫn được vẽ thành nét phấn **trong không gian 3D**, vẽ dần khớp lời; cắt trung bình 1,53 s/shot; khoảng 20% cận chi tiết.
+
+## 2026-12-09: hook Earth's Defender (toon Three.js, kênh If do)
+- Phông vẽ (Codex) ghép trụ 360° phải giấu chỗ nối và mép: xoay chỗ nối ra 2 bên, hoà mép trên vào màu trời, đất nối liền chân phông. Người dùng nhìn ra ngay chỗ lặp gương và dải trống.
+- Dáng đi là chi tiết người xem soi kỹ nhất: thân phải quay theo hướng đi, tay ngược chân, gối co, gót–mũi. Dùng 1 bộ đi bộ chung (`engine/walk.js`), kiểm bằng cảnh thử nhìn ngang trước khi render cả phim.
+- Hiệu ứng phép thuật cần nhiều lớp (lõi, vệt cuộn, vòng ký tự, hạt, sóng xung kích); một khối trụ trơn bị chê "chưa đẹp".
+- Người dùng thích nhân vật nhỏ hơn trong khung (máy xa ×1,44). Kéo máy lùi phải kiểm vật cản phía sau máy (lan can, tường).
+- Kiểm kết quả kiểm duyệt từng cảnh trước khi ghép và tự mở video; đừng mở bản thiếu cảnh.
+- Người dùng đặt chuẩn cao cho chuyển động và đồ vật: khối hộp trơn (xe buýt, máy lạnh) và nhân vật đứng im/động tác chậm đều bị coi là "robot", "sơ sài". Ngay từ bản đầu phải có cử động nền, lấy đà–vượt đích, cắt 1,5–2,5 s/shot và đồ vật nhiều bộ phận thật.
+
+## 2026-12-09 · Toon Three.js (If do, Earth's Defender P1 bản 2)
+- Người dùng soi cơ khí đồ vật: bánh xe sai trục/không lăn bị bắt lỗi ngay. Xe chạy → `rollWheels`, soi ảnh tĩnh góc thấp thấy bánh.
+- Cảnh hành động cao trào (chặn xe, thiên thạch vào khiên) phải "bung bùng nổ": dùng `impactBurst` + rung máy + âm thanh nhiều lớp. Hiệu ứng nhẹ bị chê yếu.
+- Muốn tăng tốc render thì đo trước: nghẽn ở khâu chụp khung (94%), không ở vẽ. Giảm siêu lấy mẫu ss 3 → 2 nhanh ~1,7×, còn thêm luồng hay đổi JPEG gần như không giúp.
+- (09/12, tối) Thử hướng B (bỏ chụp màn hình) → chậm hơn 3–7×, đã gỡ. Bài học: đo với 1 luồng mới thấy đúng chỗ nghẽn; số "chụp chiếm 94%" trước đó là sai vì thời gian chờ GPU bị tính vào khâu chụp. Nút cổ chai thật là GPU (siêu lấy mẫu + shader viền).
+
+## 2026-12-11 · Phông Codex trụ: vạch mực ở vành trên + đường nối ảnh
+- Vành trên phông trụ (`backdrop`) giáp nền trời trống → shader viền vẽ một vòng cung mực trên trời. Sửa: `skyDome(S, bd)` trong `videos/earth-defender-p2-v7/v7-kit.js` = nửa vòm dẹt cùng bán kính, cùng lớp ID backdrop, cùng màu trời (tiếp tuyến liền với thành phông). Không dùng vòm cầu xa (nhảy độ sâu → vẫn có vạch) hay đánh dấu fx.
+- Máy quay far = 200 m: vành phông/vòm phải nằm trong 200 m (phông r 150 thì `copies ≥ 3`; vòm dẹt flat 0,4).
+- `copies` lẻ + MirroredRepeat → 1 đường nối gãy ảnh. Luôn dùng `copies` chẵn.
+- Đặt hiệu ứng bám tay trong `S.post` (sau khi giải IK); đo tư thế ra đòn trong setup bằng `punchCombo(...); kai.update()`.
+
+## 2026-12-11 · Toon Three.js: bay + nắm đấm + nối phông biển
+- Tư thế bay: đặt thân theo vector vận tốc (yaw + nghiêng mũi), xoay quanh HÔNG chứ không quanh chân, nếu không thân lệch khỏi quỹ đạo/xuyên khung cửa (`superFly` trong v7-kit.js).
+- Bay xuyên cửa sổ: phải bỏ song cửa (gắn vào cánh mở) — `check` bắt được "thân xuyên cửa sổ".
+- Nắm đấm: ngón cái phải gập ôm ngang trước ngón trỏ–giữa (abduction âm, đối 1,25); để ngón cái dạng ra nhìn như ra hiệu xin đi nhờ. Kiểm bằng máy cận bám `hand.root.localToWorld` trong S.post.
+- Nối phông biển: ĐO chân trời ảnh bằng numpy (đừng đoán), rồi đặt sương đúng màu nước sát chân trời → biển 3D tan vào ảnh.
+- (11/12) Đã dùng `rotateX`/`superFly` thì mỗi khung phải đặt lại CẢ 3 trục `root.rotation.set(0, yaw, 0)`, không chỉ `.y`; nếu không, độ nghiêng còn sót lại làm nhân vật ngã ngửa ở các cảnh sau. Kiểm bằng máy nhìn ngang + nhìn từ trên.
+- (11/12, Toon Three.js) Ẩn người trong cảnh: dùng `root.visible = false` (bộ kiểm bỏ qua), không hạ xuống y = -50 (bị báo lún đất hàng loạt). Máy bám người đã ẩn → shot trống: soi ảnh tổng duyệt.
+- (11/12) `impactBurst` lớn (scale ≥ 3) có quầng sprite ~30 m và vòng sóng ống dày > 1 m: máy nằm trong đó thì hiện tấm xám mờ cắt thẳng. Đã sửa trong fx.js (kiểm trong S.post). Tìm lỗi kiểu này: ẩn lần lượt `scene.children[i]` rồi đo một điểm ảnh.
+- (11/12) Đích tay IK của quần chúng: tính từ vai thật `a.S` và hướng ra ngoài `sign(a.S.x - vaiKia.S.x)`; KHÔNG dùng `sign(a.S.x)`. Người đứng lệch tâm có thân lệch nên 2 vai cùng dấu, hai tay kéo về một phía thành tư thế "dab"/che mặt.
+- (11/12) Người nằm bị thương: đặt `leg.ctl.foot` rõ ràng cho cả 2 chân; máy `eyes()` sẽ chui vào đầu người nằm, nên tự đặt máy phía trên mặt.
+
+## 2026-12-12 · If Kungfu · SVG thuần vs Blender
+- Clip 7 s (168 khung) dựng toàn SVG + render resvg 7 luồng: ~12 s tổng; cùng clip nhân vật SVG + phông Blender EEVEE: ~230 s. Phông Blender chiếm gần hết thời gian.
+- resvg panic (geom.rs:27) khi đường thẳng đứng/ngang có `opacity` (bbox rộng 0) → dùng `stroke-opacity`.
+- Tay/chân liền mạch trong SVG: vẽ toàn bộ lớp viền trước rồi lớp màu (hợp khối), che viền gốc ngón bằng mask, gradient da theo toạ độ thật dùng chung thân–tay.

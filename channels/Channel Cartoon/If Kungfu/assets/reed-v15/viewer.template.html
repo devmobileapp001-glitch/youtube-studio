@@ -1,0 +1,60 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reed V15 · If Kungfu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171625;color:#fff3e5;font:15px system-ui}main{max-width:1220px;margin:auto;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:24px}article{position:relative;display:grid;place-items:center;background:radial-gradient(ellipse,#716376,#37354b 69%,#29283d);border-radius:22px;touch-action:none;cursor:grab;overflow:hidden}article svg{width:100%;height:calc(100dvh - 48px);display:block}header,footer{position:absolute;display:flex;align-items:center;justify-content:space-between;left:24px;right:24px;pointer-events:none}header{top:18px}footer{bottom:15px;font-size:12px;color:#e5dcee}b,output{color:#ffbb84;font-size:13px;font-variant-numeric:tabular-nums}h1{margin:5px 0 12px;font-size:32px}small{color:#ffbb84;letter-spacing:2px;font-size:11px}aside{align-self:center}nav{display:grid;grid-template-columns:1fr 1fr;gap:7px}button,select{font:inherit;cursor:pointer;padding:10px;background:#2c2a40;color:#fff4e6;border:1px solid #534b64;border-radius:11px}button:hover{border-color:#fdc3a1}button.on,#save{background:#ffc192;color:#301d23;font-weight:600}label{display:flex;justify-content:space-between;align-items:center;margin:12px 0 4px}input{width:100%;accent-color:#ffb881}hr{border:none;border-bottom:1px solid #45415a;margin:16px 0}p{font-size:13px;color:#bfb9d4;line-height:1.45}#canvas{width:100%}#save{width:100%;margin-top:10px}#motion button{font-size:14px}
+@media(max-width:760px){main{display:block;padding:12px}article{position:sticky;top:0;z-index:3}article svg{height:53dvh}aside{padding:15px 4px}header,footer{left:12px;right:12px}footer{bottom:7px}header{top:8px}h1{font-size:23px}}
+</style>
+<main><article id="stage"><header><small>IF KUNGFU</small><b id="readout"></b></header><div id="canvas"></div><footer><span id="action"></span><span>Kéo để xoay</span></footer></article>
+<aside><small>NHÂN VẬT  ·  15</small><h1>Reed</h1>
+<nav id="motion"></nav><hr><nav><button id="play">Tạm dừng</button><button id="turn">Tự xoay</button><button id="rig">Hiện xương</button><button id="reset">Chính diện</button></nav>
+<div id="ranges"></div><button id="save">Lưu SVG nền trong</button>
+<p>Kéo ngang để xoay người, kéo dọc để đổi góc nhìn. Kéo thanh thời gian để dừng trên một tư thế. Đưa độ nắm tay về sát trái để trả lại chuyển động tự nhiên.</p>
+</aside></main><script>
+/*SOURCE*/
+const el=id=>document.getElementById(id)
+let az=-13,elv=0,posTime=.064,playing=true,spinning=false,show=false,mode=-1,handValue=-1,look=0,rate=1
+const inputs={}
+function control(id,title,lo,hi,fn){
+ el('ranges').insertAdjacentHTML('beforeend','<label for="'+id+'">'+title+'<output id="'+id+'V"></output></label><input id="'+id+'" type="range" min="'+lo+'" max="'+hi+'">')
+ inputs[id]=el(id);el(id).oninput=()=>{fn(+el(id).value);paint()}
+}
+control('time','Thời gian',0,1000,x=>{posTime=x/1000;playing=false;spinning=false})
+control('yaw','Góc xoay',-180,180,x=>{az=x;spinning=false})
+control('pitch','Góc cao thấp',-28,28,x=>elv=x)
+control('look','Quay đầu',-60,60,x=>look=x)
+control('curl','Nắm tay',-1,100,x=>handValue=x)
+control('rate','Tốc độ',25,200,x=>rate=x/100)
+function set(id,v,s){inputs[id].value=Math.round(v);el(id+'V').textContent=s}
+for(let [i,name] of ['Liên hoàn',...moves].entries()){
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>{mode=i-1;playing=true;posTime=mode<0?.065:0;handValue=-1;paint()};el('motion').append(b)
+}
+function state(){return {...(mode<0?sequence(posTime):{phase:posTime,mode}),angle:az,pitch:elv,bones:show,grip:handValue<0?-1:handValue/100,look}}
+function paint(){
+ let s=state()
+ el('canvas').innerHTML=render(s)
+ el('action').textContent=moves[s.mode]
+ el('readout').textContent=Math.round((az+360)%360)+'°'
+ set('time',posTime*1000,Math.round(posTime*100)+'%');set('yaw',az,Math.round(az)+'°');set('pitch',elv,Math.round(elv)+'°')
+ set('look',look,look+'°');set('curl',handValue,handValue<0?'Tự động':handValue+'%');set('rate',rate*100,rate.toFixed(2)+'×')
+ el('play').textContent=playing?'Tạm dừng':'Chạy tiếp'
+ el('turn').className=spinning?'on':'';el('rig').className=show?'on':''
+ Array.from(el('motion').children).forEach((b,i)=>b.className=i===mode+1?'on':'')
+}
+el('play').onclick=()=>{playing=!playing;if(!playing)spinning=false;paint()}
+el('turn').onclick=()=>{spinning=!spinning;paint()}
+el('rig').onclick=()=>{show=!show;paint()}
+el('reset').onclick=()=>{spinning=false;az=0;elv=0;look=0;paint()}
+el('save').onclick=()=>{playing=false;spinning=false;paint();let a=document.createElement('a');a.download='Reed-'+state().mode+'-'+Math.round(az)+'.svg';a.href=URL.createObjectURL(new Blob([render({...state(),bones:false})],{type:'image/svg+xml'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)}
+let drag=null,last=performance.now()
+const wrap=x=>(x+5400+180)%360-180
+el('stage').onpointerdown=e=>{drag=[e.clientX,e.clientY,az,elv];spinning=false;el('stage').setPointerCapture(e.pointerId)}
+el('stage').onpointermove=e=>{if(!drag)return;az=wrap(drag[2]+(e.clientX-drag[0])*.65);elv=min(28,max(-28,drag[3]+(e.clientY-drag[1])*.24));paint()}
+el('stage').onlostpointercapture=()=>drag=null
+function run(now){
+ let dt=min(.08,(now-last)/1000);last=now
+ if(playing)posTime=(posTime+dt*rate/(mode<0?21:[4,4,1.35,2.4,3,2.4,2.8][mode]))%1
+ if(spinning)az=wrap(az+dt*rate*38)
+ if(playing||spinning)paint()
+ requestAnimationFrame(run)
+}
+paint();requestAnimationFrame(run)
+</script></html>

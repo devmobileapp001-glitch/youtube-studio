@@ -1,0 +1,97 @@
+﻿ID,Nhóm,Dáng,Chiều cao (cm),Model
+C001,Cảnh sát,Gầy,164,models/C001.glb
+C002,Dạo phố,Cân đối,169,models/C002.glb
+C003,Văn phòng,Đậm,171,models/C003.glb
+C004,Y tế,Gầy,176,models/C004.glb
+C005,Công trường,Cân đối,181,models/C005.glb
+C006,Thể thao,Đậm,183,models/C006.glb
+C007,Cao niên,Gầy,184,models/C007.glb
+C008,Học sinh,Cân đối,151,models/C008.glb
+C009,Cảnh sát,Mảnh,183,models/C009.glb
+C010,Dạo phố,Vai rộng,188,models/C010.glb
+C011,Văn phòng,Tròn,193,models/C011.glb
+C012,Y tế,Mảnh,147,models/C012.glb
+C013,Công trường,Vai rộng,152,models/C013.glb
+C014,Thể thao,Tròn,157,models/C014.glb
+C015,Cao niên,Mảnh,155,models/C015.glb
+C016,Học sinh,Vai rộng,122,models/C016.glb
+C017,Cảnh sát,Cân đối,157,models/C017.glb
+C018,Dạo phố,Đậm,159,models/C018.glb
+C019,Văn phòng,Gầy,164,models/C019.glb
+C020,Y tế,Cân đối,169,models/C020.glb
+C021,Công trường,Đậm,171,models/C021.glb
+C022,Thể thao,Gầy,176,models/C022.glb
+C023,Cao niên,Cân đối,177,models/C023.glb
+C024,Học sinh,Đậm,141,models/C024.glb
+C025,Cảnh sát,Vai rộng,176,models/C025.glb
+C026,Dạo phố,Tròn,181,models/C026.glb
+C027,Văn phòng,Mảnh,183,models/C027.glb
+C028,Y tế,Vai rộng,188,models/C028.glb
+C029,Công trường,Tròn,193,models/C029.glb
+C030,Thể thao,Mảnh,147,models/C030.glb
+C031,Cao niên,Vai rộng,148,models/C031.glb
+C032,Học sinh,Tròn,115,models/C032.glb
+C033,Cảnh sát,Đậm,147,models/C033.glb
+C034,Dạo phố,Gầy,152,models/C034.glb
+C035,Văn phòng,Cân đối,157,models/C035.glb
+C036,Y tế,Đậm,159,models/C036.glb
+C037,Công trường,Gầy,164,models/C037.glb
+C038,Thể thao,Cân đối,169,models/C038.glb
+C039,Cao niên,Đậm,167,models/C039.glb
+C040,Học sinh,Gầy,134,models/C040.glb
+C041,Cảnh sát,Tròn,169,models/C041.glb
+C042,Dạo phố,Mảnh,171,models/C042.glb
+C043,Văn phòng,Vai rộng,176,models/C043.glb
+C044,Y tế,Tròn,181,models/C044.glb
+C045,Công trường,Mảnh,183,models/C045.glb
+C046,Thể thao,Vai rộng,188,models/C046.glb
+C047,Cao niên,Tròn,189,models/C047.glb
+C048,Học sinh,Mảnh,105,models/C048.glb
+C049,Cảnh sát,Gầy,188,models/C049.glb
+C050,Dạo phố,Cân đối,193,models/C050.glb
+C051,Văn phòng,Đậm,147,models/C051.glb
+C052,Y tế,Gầy,152,models/C052.glb
+C053,Công trường,Cân đối,157,models/C053.glb
+C054,Thể thao,Đậm,159,models/C054.glb
+C055,Cao niên,Gầy,160,models/C055.glb
+C056,Học sinh,Cân đối,127,models/C056.glb
+C057,Cảnh sát,Mảnh,159,models/C057.glb
+C058,Dạo phố,Vai rộng,164,models/C058.glb
+C059,Văn phòng,Tròn,169,models/C059.glb
+C060,Y tế,Mảnh,171,models/C060.glb
+C061,Công trường,Vai rộng,176,models/C061.glb
+C062,Thể thao,Tròn,181,models/C062.glb
+C063,Cao niên,Mảnh,179,models/C063.glb
+C064,Học sinh,Vai rộng,146,models/C064.glb
+C065,Cảnh sát,Cân đối,181,models/C065.glb
+C066,Dạo phố,Đậm,183,models/C066.glb
+C067,Văn phòng,Gầy,188,models/C067.glb
+C068,Y tế,Cân đối,193,models/C068.glb
+C069,Công trường,Đậm,147,models/C069.glb
+C070,Thể thao,Gầy,152,models/C070.glb
+C071,Cao niên,Cân đối,153,models/C071.glb
+C072,Học sinh,Đậm,117,models/C072.glb
+C073,Cảnh sát,Vai rộng,152,models/C073.glb
+C074,Dạo phố,Tròn,157,models/C074.glb
+C075,Văn phòng,Mảnh,159,models/C075.glb
+C076,Y tế,Vai rộng,164,models/C076.glb
+C077,Công trường,Tròn,169,models/C077.glb
+C078,Thể thao,Mảnh,171,models/C078.glb
+C079,Cao niên,Vai rộng,172,models/C079.glb
+C080,Học sinh,Tròn,139,models/C080.glb
+C081,Cảnh sát,Đậm,171,models/C081.glb
+C082,Dạo phố,Gầy,176,models/C082.glb
+C083,Văn phòng,Cân đối,181,models/C083.glb
+C084,Y tế,Đậm,183,models/C084.glb
+C085,Công trường,Gầy,188,models/C085.glb
+C086,Thể thao,Cân đối,193,models/C086.glb
+C087,Cao niên,Đậm,143,models/C087.glb
+C088,Học sinh,Gầy,110,models/C088.glb
+C089,Cảnh sát,Tròn,193,models/C089.glb
+C090,Dạo phố,Mảnh,147,models/C090.glb
+C091,Văn phòng,Vai rộng,152,models/C091.glb
+C092,Y tế,Tròn,157,models/C092.glb
+C093,Công trường,Mảnh,159,models/C093.glb
+C094,Thể thao,Vai rộng,164,models/C094.glb
+C095,Cao niên,Tròn,165,models/C095.glb
+C096,Học sinh,Mảnh,129,models/C096.glb

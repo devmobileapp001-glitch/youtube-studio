@@ -1,0 +1,71 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>City Cast 96</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ece5d4;color:#163a38;font:16px system-ui}header,footer{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:14px;background:#17273e;color:#ffefca}strong{letter-spacing:2px;margin-right:12px}button,select{font:inherit;color:inherit;background:#344967;border:1px solid #68817a;border-radius:8px;padding:8px;cursor:pointer}button:hover{background:#896337}main{position:relative;background:linear-gradient(#d7d5e3,#faf0d8 80%);overflow:hidden}canvas{display:block;touch-action:none}label{position:absolute;transform:translateX(-50%);white-space:nowrap;text-align:center;cursor:pointer;font-weight:650}small{display:block;font-weight:400}footer{background:none;color:#355653;font-size:14px}footer button,footer select{color:white}input{accent-color:#9c542e}a{color:inherit}#note{min-width:80px;text-align:center}
+</style>
+<header><strong>CITY CAST　/　96</strong><select id="role"><option value="-1">Mọi nhóm</option></select><select id="shape"><option value="-1">Mọi vóc dáng</option></select><select id="sort"><option>Thứ tự gốc</option><option>Thấp → cao</option><option>Cao → thấp</option></select><button id="all">Cả 96</button><button id="back">‹</button><span id="note"></span><button id="next">›</button></header>
+<main></main><footer><select id="gait" aria-label="Động tác"><option value="idle">Đứng</option><option value="walk">Đi bộ</option><option value="run">Chạy</option></select><button id="reset">Xem nhóm</button><input id="angle" type="range" min="-180" max="180" value="0"><button id="pause">Tạm dừng</button><span>Kéo để xoay · Chọn một người để phóng to</span><a id="save" hidden>Tải GLB</a></footer>
+<script type="module">
+/*LIB*/
+/*ACTORS*/
+const $=id=>document.getElementById(id),main=document.querySelector('main'),renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true})
+main.append(renderer.domElement)
+for(const [id,values] of [['role',roles],['shape',builds]])values.forEach((v,i)=>$(id).add(new Option(v,i)))
+let scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,100),actors=Array.from({length:96},(_,i)=>createActor(T,i+1))
+scene.add(new T.HemisphereLight(0xfff9eb,0xe9daec,1.86))
+let light=new T.DirectionalLight(0xfff7eb,2.05);light.position.set(-4,7,4);scene.add(light)
+const shadow=new T.MeshBasicMaterial({color:0x554d82,transparent:true,opacity:.29}),circle=new T.CircleGeometry(1,32)
+actors.forEach((a,i)=>{scene.add(a.root);let m=new T.Mesh(circle,shadow);m.scale.set(.327,.047,1);m.position.y=.018;m.position.z=-.31;scene.add(m);a.shadow=m;a.p=profile(i+1)})
+let page=0,one=null,many=false,list=[],view=[],running=true,clock=0,prev=0,cols,rows,W,H,turn=0
+function layout(){
+ list=actors.filter(({p})=>($('role').value<0||p.r==$('role').value)&&($('shape').value<0||p.b==$('shape').value))
+ let order=$('sort').selectedIndex
+ if(order)list.sort((a,b)=>(order===1?1:-1)*(a.p.cm-b.p.cm))
+ const small=innerWidth<740,n=small?6:12
+ if(one)page=Math.floor(list.indexOf(one)/n)
+ view=one?[one]:many?list:list.slice(page*n,page*n+n)
+ cols=one?1:many?(small?8:16):small?3:6
+ rows=Math.max(1,Math.ceil(view.length/cols))
+ W=innerWidth;H=Math.max(innerHeight-document.querySelector('header').offsetHeight-72,rows*(many?132:small?228:265))
+ renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.setSize(W,H)
+ let unit=Math.min(W/cols/1.04,H/rows/2.62),X=W/unit,Y=H/unit
+ Object.assign(camera,{left:-X/2,right:X/2,top:Y/2,bottom:-Y/2});camera.position.z=20;camera.updateProjectionMatrix()
+ main.querySelectorAll('label').forEach(el=>el.remove())
+ actors.forEach(a=>a.root.visible=a.shadow.visible=false)
+ view.forEach((a,j)=>{
+ let x=(j%cols+.5)/cols,y=(Math.floor(j/cols)+1)/rows
+ if(view.length<cols)x+=(cols-view.length)/2/cols
+ a.root.visible=a.shadow.visible=true
+ a.root.position.set((x-.5)*X,(.5-y)*Y+.39,0);a.shadow.position.set(a.root.position.x,a.root.position.y+.02,-.32)
+ const el=document.createElement('label'),p=a.p
+ el.innerHTML=p.code+(many?'':' · '+p.cm+' cm<small>'+p.role+' · '+p.build+'</small>')
+ el.style.cssText='left:'+x*100+'%;top:'+(y*H-.33*unit)+'px;font-size:'+(many?10:Math.min(17,unit*.125))+'px'
+ el.onclick=()=>{one=one?null:a;layout()};main.append(el)
+ })
+ $('note').textContent=one?one.p.code:many?'96':(page+1)+' / '+Math.ceil(list.length/n)
+ $('save').hidden=!one;if(one)$('save').href='models/'+one.p.code+'.glb'
+ draw()
+}
+function draw(){for(const a of view){a.pose(clock+a.p.id*.674,$('gait').value);a.root.rotation.y=turn}renderer.render(scene,camera)}
+function loop(t){if(running&&t-prev>40){clock+=(t-prev)*.001;draw();prev=t}else if(!running)prev=t;requestAnimationFrame(loop)}
+function reset(){one=null;page=0;many=false;layout()}
+for(let id of ['role','shape','sort'])$(id).onchange=reset
+$('reset').onclick=()=>{one=null;many=false;layout()}
+$('all').onclick=()=>{$('role').value=$('shape').value=-1;page=0;one=null;many=true;layout()}
+$('gait').onchange=draw
+$('pause').onclick=()=>{$('pause').textContent=(running=!running)?'Tạm dừng':'Tiếp tục'}
+for(let [id,d] of [['back',-1],['next',1]])$(id).onclick=()=>{
+ if(one)one=list[(list.indexOf(one)+d+list.length)%list.length]
+ else{many=false;let total=Math.ceil(list.length/(innerWidth<740?6:12));page=(page+d+total)%total}layout()
+}
+$('angle').oninput=e=>{turn=e.target.value*Math.PI/180;draw()}
+let down
+const canvas=renderer.domElement
+canvas.onpointerdown=e=>{down=[e.offsetX,e.offsetY,turn];canvas.setPointerCapture(e.pointerId)}
+canvas.onpointermove=e=>{if(down){turn=down[2]+(e.offsetX-down[0])*.012;$('angle').value=Math.atan2(Math.sin(turn),Math.cos(turn))*180/Math.PI;draw()}}
+canvas.onpointerup=e=>{if(down&&Math.hypot(e.offsetX-down[0],e.offsetY-down[1])<6){
+ let a=view.find(a=>Math.abs((a.root.position.x-camera.left)/(-2*camera.left)*W-e.offsetX)<W/cols/2&&Math.abs((camera.top-a.root.position.y-.39)/camera.top*H/2-H/rows/2-e.offsetY)<H/rows/2)
+ if(a){one=one?null:a;layout();scrollTo(0,0)}
+ }down=null}
+canvas.onpointercancel=()=>down=null
+onresize=reset;layout();requestAnimationFrame(loop)
+</script>

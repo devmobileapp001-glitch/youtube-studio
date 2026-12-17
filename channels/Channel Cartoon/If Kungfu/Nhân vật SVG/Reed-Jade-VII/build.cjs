@@ -1,0 +1,5 @@
+const fs=require('fs'), path=require('path'),src=process.argv[2],read=f=>fs.readFileSync(f,'utf8')
+const images=fs.readdirSync(path.join(src,'web')).filter(n=>n.endsWith('.webp')).sort().map(n=>fs.readFileSync(path.join(src,'web',n)).toString('base64'))
+const frames=JSON.parse(read('frames.json')),bones=JSON.parse(read(path.join(src,'bones.json')))
+if([images,frames,bones].some(a=>a.length!==198)||bones.some(a=>a.length!==49)||frames.some(f=>!f.includes('<path')||/NaN|undefined|<image/.test(f)))throw Error('Invalid frames')
+fs.writeFileSync('Studio.html',read('studio.template.html').replace('FRAMES_DATA',()=>JSON.stringify(frames)).replace('BONE_DATA',()=>JSON.stringify(bones)).replace('IMAGE_DATA',()=>JSON.stringify(images)))

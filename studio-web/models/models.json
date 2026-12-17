@@ -583,5 +583,5002 @@
     "duration": 3.2,
     "tracks": 13,
     "bytes": 8476104
+  },
+  {
+    "key": "f32190b9f33c9277",
+    "name": "Bo Toon",
+    "version": "Toon · PantheonIF",
+    "part": "Vai chính",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-bo-cleo/Bo/model.glb",
+    "bones": 0,
+    "joints": 43,
+    "duration": 2.5,
+    "tracks": 166,
+    "bytes": 8425148,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "48c5edbaaf207878",
+    "name": "Cleo Toon",
+    "version": "Toon · PantheonIF",
+    "part": "Vai chính",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-bo-cleo/Cleo/model.glb",
+    "bones": 0,
+    "joints": 40,
+    "duration": 2.5,
+    "tracks": 157,
+    "bytes": 8877772,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "3629645ce9580e5c",
+    "name": "Sư phụ Vân",
+    "version": "Toon · If Kungfu",
+    "part": "Master Yun",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/master-yun/model.glb",
+    "bones": 0,
+    "joints": 56,
+    "duration": 2.5,
+    "tracks": 199,
+    "bytes": 13034932,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "e7cd954e5ca7ccbe",
+    "name": "Amara",
+    "version": "Toon · If Kungfu",
+    "part": "Toon Cast V1",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/toon-cast-v1/Amara/model.glb",
+    "bones": 0,
+    "joints": 23,
+    "duration": 2.5,
+    "tracks": 106,
+    "bytes": 16188672,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "0f1a86263fb01158",
+    "name": "Kian",
+    "version": "Toon · If Kungfu",
+    "part": "Toon Cast V1",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/toon-cast-v1/Kian/model.glb",
+    "bones": 0,
+    "joints": 32,
+    "duration": 2.5,
+    "tracks": 133,
+    "bytes": 8391332,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "14f889daaaab672f",
+    "name": "Nari",
+    "version": "Toon · If Kungfu",
+    "part": "Toon Cast V1",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/toon-cast-v1/Nari/model.glb",
+    "bones": 0,
+    "joints": 29,
+    "duration": 2.5,
+    "tracks": 124,
+    "bytes": 8978488,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "ce14b2399c99c13e",
+    "name": "Orin",
+    "version": "Toon · If Kungfu",
+    "part": "Toon Cast V1",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/toon-cast-v1/Orin/model.glb",
+    "bones": 0,
+    "joints": 48,
+    "duration": 2.5,
+    "tracks": 181,
+    "bytes": 14198284,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "e7a5fa0a0cbe75ca",
+    "name": "Gió Bụi V6",
+    "version": "Toon · If Kungfu",
+    "part": "DriftPlus",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/magic-toon-v6/DriftPlus/model.glb",
+    "bones": 0,
+    "joints": 52,
+    "duration": 2.5,
+    "tracks": 193,
+    "bytes": 8451220,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "4c7fc5a648e7774e",
+    "name": "Gió Bụi V5",
+    "version": "Toon · If Kungfu",
+    "part": "DriftPlus",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/magic-toon-v5/DriftPlus/model.glb",
+    "bones": 0,
+    "joints": 49,
+    "duration": 2.5,
+    "tracks": 184,
+    "bytes": 8348356,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "b52b6230bcf0b9c4",
+    "name": "Gió Bụi V4",
+    "version": "Toon · If Kungfu",
+    "part": "Drift",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/magic-toon-v4/Drift/model.glb",
+    "bones": 0,
+    "joints": 33,
+    "duration": 2.5,
+    "tracks": 136,
+    "bytes": 7729112,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "1b225fbcc581b831",
+    "name": "Magic V3",
+    "version": "Toon · If Kungfu",
+    "part": "Magic",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/magic-toon-v3/Magic/model.glb",
+    "bones": 0,
+    "joints": 19,
+    "duration": 2.5,
+    "tracks": 94,
+    "bytes": 7222456,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "53b1376fc4f54fa8",
+    "name": "Max (Bạn thân) · P001",
+    "version": "Toon · Pantheon 60",
+    "part": "Học sinh · Cân đối · 170 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P001.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 91,
+    "bytes": 630408,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "9d946e1643829603",
+    "name": "Tanner (Đối thủ) · P002",
+    "version": "Toon · Pantheon 60",
+    "part": "Học sinh · Vai rộng · 180 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P002.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 93,
+    "bytes": 508460,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "18727b1eb505d2f8",
+    "name": "Mẹ Bo (Gia đình) · P003",
+    "version": "Toon · Pantheon 60",
+    "part": "Gia đình · Cân đối · 163 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P003.glb",
+    "bones": 0,
+    "joints": 19,
+    "duration": 2.222222328186035,
+    "tracks": 98,
+    "bytes": 1938204,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "7688a419b7be2fc7",
+    "name": "Bé Học sinh · P004",
+    "version": "Toon · Pantheon 60",
+    "part": "Gia đình · Nhỏ nhắn · 128 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P004.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 95,
+    "bytes": 553964,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "c4287617a6cfd524",
+    "name": "Phố xá #1 · P005",
+    "version": "Toon · Pantheon 60",
+    "part": "Phố xá · Vai rộng · 172 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P005.glb",
+    "bones": 0,
+    "joints": 17,
+    "duration": 2.222222328186035,
+    "tracks": 92,
+    "bytes": 1921796,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "5b791d472613831c",
+    "name": "Chuyên môn #1 · P006",
+    "version": "Toon · Pantheon 60",
+    "part": "Chuyên môn · Nhỏ nhắn · 165 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P006.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 2.222222328186035,
+    "tracks": 89,
+    "bytes": 640656,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "19c1cec4f43c77fa",
+    "name": "Học sinh #2 · P007",
+    "version": "Toon · Pantheon 60",
+    "part": "Học sinh · Vai rộng · 167 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P007.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 91,
+    "bytes": 625284,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "8d6df574d8398c6e",
+    "name": "Văn phòng #2 · P008",
+    "version": "Toon · Pantheon 60",
+    "part": "Văn phòng · Nhỏ nhắn · 168 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P008.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 91,
+    "bytes": 630332,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "cd092a5c7c4e305a",
+    "name": "Thể thao #2 · P009",
+    "version": "Toon · Pantheon 60",
+    "part": "Thể thao · Cân đối · 161 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P009.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 91,
+    "bytes": 537820,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "4fba8cfbb476ad74",
+    "name": "Gia đình #2 · P010",
+    "version": "Toon · Pantheon 60",
+    "part": "Gia đình · Đậm · 178 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P010.glb",
+    "bones": 0,
+    "joints": 19,
+    "duration": 2.222222328186035,
+    "tracks": 96,
+    "bytes": 1932704,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "42237e442fedcff1",
+    "name": "Phố xá #2 · P011",
+    "version": "Toon · Pantheon 60",
+    "part": "Phố xá · Mảnh · 171 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P011.glb",
+    "bones": 0,
+    "joints": 19,
+    "duration": 2.222222328186035,
+    "tracks": 98,
+    "bytes": 2021488,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "4cb65ac984efea06",
+    "name": "Chuyên môn #2 · P012",
+    "version": "Toon · Pantheon 60",
+    "part": "Chuyên môn · Vai rộng · 172 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P012.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 95,
+    "bytes": 539428,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "926c347e29032d07",
+    "name": "Học sinh #3 · P013",
+    "version": "Toon · Pantheon 60",
+    "part": "Học sinh · Mảnh · 174 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P013.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 2.222222328186035,
+    "tracks": 89,
+    "bytes": 513388,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "46a5c7d3ba535145",
+    "name": "Văn phòng #3 · P014",
+    "version": "Toon · Pantheon 60",
+    "part": "Văn phòng · Vai rộng · 167 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P014.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 2.222222328186035,
+    "tracks": 89,
+    "bytes": 558144,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "9158915409884969",
+    "name": "Thể thao #3 · P015",
+    "version": "Toon · Pantheon 60",
+    "part": "Thể thao · Nhỏ nhắn · 168 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P015.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 91,
+    "bytes": 500156,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "798f28d31bda4a7c",
+    "name": "Gia đình #3 · P016",
+    "version": "Toon · Pantheon 60",
+    "part": "Gia đình · Cân đối · 161 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P016.glb",
+    "bones": 0,
+    "joints": 19,
+    "duration": 2.222222328186035,
+    "tracks": 94,
+    "bytes": 2000276,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "26ab07241c13b563",
+    "name": "Phố xá #3 · P017",
+    "version": "Toon · Pantheon 60",
+    "part": "Phố xá · Đậm · 178 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P017.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 91,
+    "bytes": 491548,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "dcabf431dbeebbc4",
+    "name": "Chuyên môn #3 · P018",
+    "version": "Toon · Pantheon 60",
+    "part": "Chuyên môn · Mảnh · 171 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P018.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 93,
+    "bytes": 616048,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "52fa24b7330ac999",
+    "name": "Học sinh #4 · P019",
+    "version": "Toon · Pantheon 60",
+    "part": "Học sinh · Đậm · 157 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P019.glb",
+    "bones": 0,
+    "joints": 19,
+    "duration": 2.222222328186035,
+    "tracks": 98,
+    "bytes": 1965936,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "08053b7f31d67020",
+    "name": "Văn phòng #4 · P020",
+    "version": "Toon · Pantheon 60",
+    "part": "Văn phòng · Mảnh · 174 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P020.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 95,
+    "bytes": 530436,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "968fef95c20e5564",
+    "name": "Thể thao #4 · P021",
+    "version": "Toon · Pantheon 60",
+    "part": "Thể thao · Vai rộng · 167 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P021.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 2.222222328186035,
+    "tracks": 89,
+    "bytes": 596792,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "517b0788864baf92",
+    "name": "Gia đình #4 · P022",
+    "version": "Toon · Pantheon 60",
+    "part": "Gia đình · Nhỏ nhắn · 131 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P022.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 2.222222328186035,
+    "tracks": 89,
+    "bytes": 643328,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "8be20e880347b426",
+    "name": "Phố xá #4 · P023",
+    "version": "Toon · Pantheon 60",
+    "part": "Phố xá · Cân đối · 161 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P023.glb",
+    "bones": 0,
+    "joints": 19,
+    "duration": 2.222222328186035,
+    "tracks": 94,
+    "bytes": 1985988,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "1359c3df68779f9b",
+    "name": "Chuyên môn #4 · P024",
+    "version": "Toon · Pantheon 60",
+    "part": "Chuyên môn · Đậm · 178 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P024.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 91,
+    "bytes": 523420,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "5863eddc4dd09d37",
+    "name": "Học sinh #5 · P025",
+    "version": "Toon · Pantheon 60",
+    "part": "Học sinh · Cân đối · 180 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P025.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 91,
+    "bytes": 487804,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "52f0bac0934742df",
+    "name": "Văn phòng #5 · P026",
+    "version": "Toon · Pantheon 60",
+    "part": "Văn phòng · Đậm · 157 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P026.glb",
+    "bones": 0,
+    "joints": 19,
+    "duration": 2.222222328186035,
+    "tracks": 96,
+    "bytes": 1971284,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "014566a2de8501a1",
+    "name": "Thể thao #5 · P027",
+    "version": "Toon · Pantheon 60",
+    "part": "Thể thao · Mảnh · 174 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P027.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 95,
+    "bytes": 503952,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "de40c8d140d58ca3",
+    "name": "Gia đình #5 · P028",
+    "version": "Toon · Pantheon 60",
+    "part": "Gia đình · Vai rộng · 160 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P028.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 95,
+    "bytes": 653432,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "4b56c8e756415bf9",
+    "name": "Phố xá #5 · P029",
+    "version": "Toon · Pantheon 60",
+    "part": "Phố xá · Nhỏ nhắn · 168 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P029.glb",
+    "bones": 0,
+    "joints": 17,
+    "duration": 2.222222328186035,
+    "tracks": 92,
+    "bytes": 1921844,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "eee71fe69753d354",
+    "name": "Chuyên môn #5 · P030",
+    "version": "Toon · Pantheon 60",
+    "part": "Chuyên môn · Cân đối · 161 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P030.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 2.222222328186035,
+    "tracks": 89,
+    "bytes": 553900,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "c87cf3ce36310307",
+    "name": "Học sinh #6 · P031",
+    "version": "Toon · Pantheon 60",
+    "part": "Học sinh · Nhỏ nhắn · 163 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P031.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 91,
+    "bytes": 640848,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "fe2fcbc40a208f4c",
+    "name": "Văn phòng #6 · P032",
+    "version": "Toon · Pantheon 60",
+    "part": "Văn phòng · Cân đối · 180 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P032.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 91,
+    "bytes": 524532,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "88e2cf7cd0d7f3d0",
+    "name": "Thể thao #6 · P033",
+    "version": "Toon · Pantheon 60",
+    "part": "Thể thao · Đậm · 157 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P033.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 91,
+    "bytes": 604468,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "f7949ac688350c0a",
+    "name": "Gia đình #6 · P034",
+    "version": "Toon · Pantheon 60",
+    "part": "Gia đình · Mảnh · 174 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P034.glb",
+    "bones": 0,
+    "joints": 19,
+    "duration": 2.222222328186035,
+    "tracks": 96,
+    "bytes": 1899564,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "8cec4374e16726ab",
+    "name": "Phố xá #6 · P035",
+    "version": "Toon · Pantheon 60",
+    "part": "Phố xá · Vai rộng · 167 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P035.glb",
+    "bones": 0,
+    "joints": 19,
+    "duration": 2.222222328186035,
+    "tracks": 98,
+    "bytes": 2021544,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "21bafceb0481fb8f",
+    "name": "Chuyên môn #6 · P036",
+    "version": "Toon · Pantheon 60",
+    "part": "Chuyên môn · Nhỏ nhắn · 168 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P036.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 2.222222328186035,
+    "tracks": 89,
+    "bytes": 650576,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "fc701679e64851f0",
+    "name": "Học sinh #7 · P037",
+    "version": "Toon · Pantheon 60",
+    "part": "Học sinh · Vai rộng · 170 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P037.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 2.222222328186035,
+    "tracks": 89,
+    "bytes": 521220,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "3f9deba2ad99ee1e",
+    "name": "Văn phòng #7 · P038",
+    "version": "Toon · Pantheon 60",
+    "part": "Văn phòng · Nhỏ nhắn · 163 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P038.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 2.222222328186035,
+    "tracks": 89,
+    "bytes": 634332,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "31bb9cafc3627344",
+    "name": "Thể thao #7 · P039",
+    "version": "Toon · Pantheon 60",
+    "part": "Thể thao · Cân đối · 180 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P039.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 91,
+    "bytes": 493884,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "96c58d3df70c18a3",
+    "name": "Gia đình #7 · P040",
+    "version": "Toon · Pantheon 60",
+    "part": "Gia đình · Đậm · 157 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P040.glb",
+    "bones": 0,
+    "joints": 19,
+    "duration": 2.222222328186035,
+    "tracks": 94,
+    "bytes": 1941768,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "05f0ee75eb78d30e",
+    "name": "Phố xá #7 · P041",
+    "version": "Toon · Pantheon 60",
+    "part": "Phố xá · Mảnh · 174 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P041.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 91,
+    "bytes": 524440,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "6446141bd09c2b72",
+    "name": "Chuyên môn #7 · P042",
+    "version": "Toon · Pantheon 60",
+    "part": "Chuyên môn · Vai rộng · 167 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P042.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 95,
+    "bytes": 577616,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "a00d13282a969219",
+    "name": "Học sinh #8 · P043",
+    "version": "Toon · Pantheon 60",
+    "part": "Học sinh · Mảnh · 169 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P043.glb",
+    "bones": 0,
+    "joints": 19,
+    "duration": 2.222222328186035,
+    "tracks": 98,
+    "bytes": 2041140,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "56fdff5de1bd2a27",
+    "name": "Văn phòng #8 · P044",
+    "version": "Toon · Pantheon 60",
+    "part": "Văn phòng · Vai rộng · 170 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P044.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 2.222222328186035,
+    "tracks": 89,
+    "bytes": 626816,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "3d9346d3d4a62d58",
+    "name": "Thể thao #8 · P045",
+    "version": "Toon · Pantheon 60",
+    "part": "Thể thao · Nhỏ nhắn · 163 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P045.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 2.222222328186035,
+    "tracks": 89,
+    "bytes": 534464,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "4052357a9752e350",
+    "name": "Gia đình #8 · P046",
+    "version": "Toon · Pantheon 60",
+    "part": "Gia đình · Cân đối · 180 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P046.glb",
+    "bones": 0,
+    "joints": 17,
+    "duration": 2.222222328186035,
+    "tracks": 92,
+    "bytes": 1925828,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "2d08aa219e123999",
+    "name": "Phố xá #8 · P047",
+    "version": "Toon · Pantheon 60",
+    "part": "Phố xá · Đậm · 157 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P047.glb",
+    "bones": 0,
+    "joints": 19,
+    "duration": 2.222222328186035,
+    "tracks": 94,
+    "bytes": 1978244,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "1a68e92077ee8f54",
+    "name": "Chuyên môn #8 · P048",
+    "version": "Toon · Pantheon 60",
+    "part": "Chuyên môn · Mảnh · 174 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P048.glb",
+    "bones": 0,
+    "joints": 19,
+    "duration": 2.222222328186035,
+    "tracks": 94,
+    "bytes": 1892020,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "c57816d8d7ad54de",
+    "name": "Học sinh #9 · P049",
+    "version": "Toon · Pantheon 60",
+    "part": "Học sinh · Đậm · 176 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P049.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 91,
+    "bytes": 536108,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "81e2f108644dc1ec",
+    "name": "Văn phòng #9 · P050",
+    "version": "Toon · Pantheon 60",
+    "part": "Văn phòng · Mảnh · 169 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P050.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 95,
+    "bytes": 568380,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "cd11980cdb9f8b32",
+    "name": "Thể thao #9 · P051",
+    "version": "Toon · Pantheon 60",
+    "part": "Thể thao · Vai rộng · 170 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P051.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 95,
+    "bytes": 506880,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "42027f0490df7a41",
+    "name": "Gia đình #9 · P052",
+    "version": "Toon · Pantheon 60",
+    "part": "Gia đình · Nhỏ nhắn · 124 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P052.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 2.222222328186035,
+    "tracks": 89,
+    "bytes": 593328,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "dd78cb5c11e2d104",
+    "name": "Phố xá #9 · P053",
+    "version": "Toon · Pantheon 60",
+    "part": "Phố xá · Cân đối · 180 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P053.glb",
+    "bones": 0,
+    "joints": 17,
+    "duration": 2.222222328186035,
+    "tracks": 92,
+    "bytes": 1921812,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "ab87146db9a349a8",
+    "name": "Chuyên môn #9 · P054",
+    "version": "Toon · Pantheon 60",
+    "part": "Chuyên môn · Đậm · 157 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P054.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 2.222222328186035,
+    "tracks": 89,
+    "bytes": 558244,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "05c146a060d916d7",
+    "name": "Học sinh #10 · P055",
+    "version": "Toon · Pantheon 60",
+    "part": "Học sinh · Cân đối · 159 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P055.glb",
+    "bones": 0,
+    "joints": 19,
+    "duration": 2.222222328186035,
+    "tracks": 94,
+    "bytes": 1923088,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "bd187292e3e324f5",
+    "name": "Văn phòng #10 · P056",
+    "version": "Toon · Pantheon 60",
+    "part": "Văn phòng · Đậm · 171 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P056.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 91,
+    "bytes": 539744,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "0262cd9385a6e7f3",
+    "name": "Thể thao #10 · P057",
+    "version": "Toon · Pantheon 60",
+    "part": "Thể thao · Mảnh · 169 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P057.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 93,
+    "bytes": 603660,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "aad8a89fb7aff32a",
+    "name": "Gia đình #10 · P058",
+    "version": "Toon · Pantheon 60",
+    "part": "Gia đình · Vai rộng · 171 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P058.glb",
+    "bones": 0,
+    "joints": 18,
+    "duration": 2.222222328186035,
+    "tracks": 95,
+    "bytes": 555344,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "676fea1d57adb2fe",
+    "name": "Phố xá #10 · P059",
+    "version": "Toon · Pantheon 60",
+    "part": "Phố xá · Nhỏ nhắn · 163 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P059.glb",
+    "bones": 0,
+    "joints": 19,
+    "duration": 2.222222328186035,
+    "tracks": 98,
+    "bytes": 2021504,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "8d9a5b64834c8fbf",
+    "name": "Chuyên môn #10 · P060",
+    "version": "Toon · Pantheon 60",
+    "part": "Chuyên môn · Cân đối · 180 cm",
+    "channel": "pantheonif",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P060.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 2.222222328186035,
+    "tracks": 89,
+    "bytes": 543172,
+    "angle": 1.38,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "bf0cc1b734d8bf98",
+    "name": "Dân làng · Q001",
+    "version": "Toon · Quần chúng 96",
+    "part": "Gầy · 148 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q001.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2226612,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "e3aaa95c405e6f8f",
+    "name": "Dân làng · Q002",
+    "version": "Toon · Quần chúng 96",
+    "part": "Mảnh · 169 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q002.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2206140,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "5c3f04219a82c918",
+    "name": "Dân làng · Q003",
+    "version": "Toon · Quần chúng 96",
+    "part": "Cân đối · 187 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q003.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2227852,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "e1efc6b8ffdeeb2d",
+    "name": "Dân làng · Q004",
+    "version": "Toon · Quần chúng 96",
+    "part": "Vai rộng · 160 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q004.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2221784,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "c5f9dc97b1b49a38",
+    "name": "Dân làng · Q005",
+    "version": "Toon · Quần chúng 96",
+    "part": "Đậm · 181 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q005.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2221344,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "3f11193ded2cdf7f",
+    "name": "Dân làng · Q006",
+    "version": "Toon · Quần chúng 96",
+    "part": "Tròn · 151 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q006.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2253092,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "dc2780e37d1bc89f",
+    "name": "Dân làng · Q007",
+    "version": "Toon · Quần chúng 96",
+    "part": "Gầy · 172 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q007.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2222588,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "ed62d098005f4fef",
+    "name": "Dân làng · Q008",
+    "version": "Toon · Quần chúng 96",
+    "part": "Mảnh · 193 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q008.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2216528,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "97ffa47abbb281f8",
+    "name": "Dân làng · Q009",
+    "version": "Toon · Quần chúng 96",
+    "part": "Cân đối · 163 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q009.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2226580,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "bde5059e921c3490",
+    "name": "Dân làng · Q010",
+    "version": "Toon · Quần chúng 96",
+    "part": "Vai rộng · 184 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q010.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2216640,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "dca014c1d092386b",
+    "name": "Dân làng · Q011",
+    "version": "Toon · Quần chúng 96",
+    "part": "Đậm · 157 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q011.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2217404,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "4ec42a37b89061eb",
+    "name": "Dân làng · Q012",
+    "version": "Toon · Quần chúng 96",
+    "part": "Tròn · 175 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q012.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2221812,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "4fd1925086cdb0c2",
+    "name": "Môn sinh · Q013",
+    "version": "Toon · Quần chúng 96",
+    "part": "Cân đối · 152 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q013.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2234088,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "d514e9a805f76851",
+    "name": "Môn sinh · Q014",
+    "version": "Toon · Quần chúng 96",
+    "part": "Vai rộng · 173 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q014.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2238096,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "83af63e2ecc58541",
+    "name": "Môn sinh · Q015",
+    "version": "Toon · Quần chúng 96",
+    "part": "Đậm · 191 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q015.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2249596,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "5917fb0074324ce0",
+    "name": "Môn sinh · Q016",
+    "version": "Toon · Quần chúng 96",
+    "part": "Tròn · 164 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q016.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2228808,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "e456c82bcfdebf8e",
+    "name": "Môn sinh · Q017",
+    "version": "Toon · Quần chúng 96",
+    "part": "Gầy · 185 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q017.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2233960,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "6924ce27e04321e9",
+    "name": "Môn sinh · Q018",
+    "version": "Toon · Quần chúng 96",
+    "part": "Mảnh · 155 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q018.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2217112,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "c9e69088ce0020bf",
+    "name": "Môn sinh · Q019",
+    "version": "Toon · Quần chúng 96",
+    "part": "Cân đối · 176 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q019.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2228820,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "d606a783686c4501",
+    "name": "Môn sinh · Q020",
+    "version": "Toon · Quần chúng 96",
+    "part": "Vai rộng · 149 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q020.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2228860,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "92185b3c7e239707",
+    "name": "Môn sinh · Q021",
+    "version": "Toon · Quần chúng 96",
+    "part": "Đậm · 167 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q021.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2218328,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "4a52224708e5226d",
+    "name": "Môn sinh · Q022",
+    "version": "Toon · Quần chúng 96",
+    "part": "Tròn · 188 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q022.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2238012,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "c144d62699bafecd",
+    "name": "Môn sinh · Q023",
+    "version": "Toon · Quần chúng 96",
+    "part": "Gầy · 161 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q023.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2260052,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "ce84a0d67ac5d1c6",
+    "name": "Môn sinh · Q024",
+    "version": "Toon · Quần chúng 96",
+    "part": "Mảnh · 179 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q024.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2213196,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "fc14beffa58d53f7",
+    "name": "Thương nhân · Q025",
+    "version": "Toon · Quần chúng 96",
+    "part": "Đậm · 156 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q025.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2220768,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "5ea4bf8c07e8376e",
+    "name": "Thương nhân · Q026",
+    "version": "Toon · Quần chúng 96",
+    "part": "Tròn · 177 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q026.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2224492,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "fbb69582c066923f",
+    "name": "Thương nhân · Q027",
+    "version": "Toon · Quần chúng 96",
+    "part": "Gầy · 147 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q027.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2224720,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "fbfc8fe480abf198",
+    "name": "Thương nhân · Q028",
+    "version": "Toon · Quần chúng 96",
+    "part": "Mảnh · 168 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q028.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2234924,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "e35d48725dbc6508",
+    "name": "Thương nhân · Q029",
+    "version": "Toon · Quần chúng 96",
+    "part": "Cân đối · 189 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q029.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2215568,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "5e38d39b86a4bce8",
+    "name": "Thương nhân · Q030",
+    "version": "Toon · Quần chúng 96",
+    "part": "Vai rộng · 159 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q030.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2234952,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "7e8af6b372f4a354",
+    "name": "Thương nhân · Q031",
+    "version": "Toon · Quần chúng 96",
+    "part": "Đậm · 180 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q031.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2235192,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "fba766aa91b7f0aa",
+    "name": "Thương nhân · Q032",
+    "version": "Toon · Quần chúng 96",
+    "part": "Tròn · 153 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q032.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2224492,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "6b43a90c525adaa3",
+    "name": "Thương nhân · Q033",
+    "version": "Toon · Quần chúng 96",
+    "part": "Gầy · 171 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q033.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2220712,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "7ea3c2341b941706",
+    "name": "Thương nhân · Q034",
+    "version": "Toon · Quần chúng 96",
+    "part": "Mảnh · 192 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q034.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2234916,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "af16cc01e7cc6cda",
+    "name": "Thương nhân · Q035",
+    "version": "Toon · Quần chúng 96",
+    "part": "Cân đối · 165 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q035.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2214300,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "3c858de78ff39dc2",
+    "name": "Thương nhân · Q036",
+    "version": "Toon · Quần chúng 96",
+    "part": "Vai rộng · 183 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q036.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2234948,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "db207e4b953542e2",
+    "name": "Thư sinh · Q037",
+    "version": "Toon · Quần chúng 96",
+    "part": "Gầy · 160 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q037.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2233752,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "c3c735a910e5d7c2",
+    "name": "Thư sinh · Q038",
+    "version": "Toon · Quần chúng 96",
+    "part": "Mảnh · 181 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q038.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2228564,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "7a6bf329d61fc672",
+    "name": "Thư sinh · Q039",
+    "version": "Toon · Quần chúng 96",
+    "part": "Cân đối · 151 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q039.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2218228,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "636380cb00de4e75",
+    "name": "Thư sinh · Q040",
+    "version": "Toon · Quần chúng 96",
+    "part": "Vai rộng · 172 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q040.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2233936,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "29ceff539a715894",
+    "name": "Thư sinh · Q041",
+    "version": "Toon · Quần chúng 96",
+    "part": "Đậm · 193 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q041.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2228548,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "526d61a2c21f3ca6",
+    "name": "Thư sinh · Q042",
+    "version": "Toon · Quần chúng 96",
+    "part": "Tròn · 163 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q042.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2218232,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "e5ba8908a1ee8f0e",
+    "name": "Thư sinh · Q043",
+    "version": "Toon · Quần chúng 96",
+    "part": "Gầy · 184 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q043.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2233804,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "d0cc5fdf328a3bdc",
+    "name": "Thư sinh · Q044",
+    "version": "Toon · Quần chúng 96",
+    "part": "Mảnh · 157 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q044.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2228584,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "8c78a845ef115c84",
+    "name": "Thư sinh · Q045",
+    "version": "Toon · Quần chúng 96",
+    "part": "Cân đối · 175 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q045.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2218132,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "42df22770e54c5f0",
+    "name": "Thư sinh · Q046",
+    "version": "Toon · Quần chúng 96",
+    "part": "Vai rộng · 148 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q046.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2234028,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "e0cd5a9bb5443148",
+    "name": "Thư sinh · Q047",
+    "version": "Toon · Quần chúng 96",
+    "part": "Đậm · 169 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q047.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2228588,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "267b6b557aefd833",
+    "name": "Thư sinh · Q048",
+    "version": "Toon · Quần chúng 96",
+    "part": "Tròn · 187 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q048.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2218160,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "58455a8f1bf5986f",
+    "name": "Lữ khách · Q049",
+    "version": "Toon · Quần chúng 96",
+    "part": "Cân đối · 164 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q049.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2252176,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "d0f27d7dcf6452e9",
+    "name": "Lữ khách · Q050",
+    "version": "Toon · Quần chúng 96",
+    "part": "Vai rộng · 185 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q050.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2255852,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "fff9e323ffb90938",
+    "name": "Lữ khách · Q051",
+    "version": "Toon · Quần chúng 96",
+    "part": "Đậm · 155 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q051.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2237672,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "75976144b5006ee9",
+    "name": "Lữ khách · Q052",
+    "version": "Toon · Quần chúng 96",
+    "part": "Tròn · 176 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q052.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2240160,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "a03a9bb00f1b1f62",
+    "name": "Lữ khách · Q053",
+    "version": "Toon · Quần chúng 96",
+    "part": "Gầy · 149 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q053.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2231152,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "547fe07e57264d62",
+    "name": "Lữ khách · Q054",
+    "version": "Toon · Quần chúng 96",
+    "part": "Mảnh · 167 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q054.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2229680,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "b5978dfc8588bf02",
+    "name": "Lữ khách · Q055",
+    "version": "Toon · Quần chúng 96",
+    "part": "Cân đối · 188 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q055.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2242932,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "5d68dffbb4c05e7b",
+    "name": "Lữ khách · Q056",
+    "version": "Toon · Quần chúng 96",
+    "part": "Vai rộng · 161 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q056.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2224552,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "d1aa64b5b369602a",
+    "name": "Lữ khách · Q057",
+    "version": "Toon · Quần chúng 96",
+    "part": "Đậm · 179 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q057.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2252060,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "667bf57def0acc27",
+    "name": "Lữ khách · Q058",
+    "version": "Toon · Quần chúng 96",
+    "part": "Tròn · 152 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q058.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2266292,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "b41fb10731d74dae",
+    "name": "Lữ khách · Q059",
+    "version": "Toon · Quần chúng 96",
+    "part": "Gầy · 173 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q059.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2227200,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "8c176c10eb757ed5",
+    "name": "Lữ khách · Q060",
+    "version": "Toon · Quần chúng 96",
+    "part": "Mảnh · 191 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q060.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2240052,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "b758318bb461a3ca",
+    "name": "Thợ thủ công · Q061",
+    "version": "Toon · Quần chúng 96",
+    "part": "Đậm · 168 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q061.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2237160,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "7e35add2bd38d4e7",
+    "name": "Thợ thủ công · Q062",
+    "version": "Toon · Quần chúng 96",
+    "part": "Tròn · 189 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q062.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2225452,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "b335d6a077681363",
+    "name": "Thợ thủ công · Q063",
+    "version": "Toon · Quần chúng 96",
+    "part": "Gầy · 159 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q063.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2211036,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "60cdeef92061382c",
+    "name": "Thợ thủ công · Q064",
+    "version": "Toon · Quần chúng 96",
+    "part": "Mảnh · 180 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q064.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2231996,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "7c5caa751e196b0f",
+    "name": "Thợ thủ công · Q065",
+    "version": "Toon · Quần chúng 96",
+    "part": "Cân đối · 153 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q065.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2226692,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "55ed6666d37ee726",
+    "name": "Thợ thủ công · Q066",
+    "version": "Toon · Quần chúng 96",
+    "part": "Vai rộng · 171 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q066.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2220356,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "3845eab621e2a13f",
+    "name": "Thợ thủ công · Q067",
+    "version": "Toon · Quần chúng 96",
+    "part": "Đậm · 192 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q067.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2263236,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "29a7145314a86ae7",
+    "name": "Thợ thủ công · Q068",
+    "version": "Toon · Quần chúng 96",
+    "part": "Tròn · 165 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q068.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2221572,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "c283e9a67655555b",
+    "name": "Thợ thủ công · Q069",
+    "version": "Toon · Quần chúng 96",
+    "part": "Gầy · 183 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q069.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2221432,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "b9c7912f16e64a42",
+    "name": "Thợ thủ công · Q070",
+    "version": "Toon · Quần chúng 96",
+    "part": "Mảnh · 156 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q070.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2230744,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "25b1130a085afff5",
+    "name": "Thợ thủ công · Q071",
+    "version": "Toon · Quần chúng 96",
+    "part": "Cân đối · 177 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q071.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2221452,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "0a76d63f72d1d889",
+    "name": "Thợ thủ công · Q072",
+    "version": "Toon · Quần chúng 96",
+    "part": "Vai rộng · 147 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q072.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2216348,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "176b48e434a4f275",
+    "name": "Cao niên · Q073",
+    "version": "Toon · Quần chúng 96",
+    "part": "Gầy · 168 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q073.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2198760,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "f85399aaf58e3f23",
+    "name": "Cao niên · Q074",
+    "version": "Toon · Quần chúng 96",
+    "part": "Mảnh · 189 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q074.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2248560,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "3b47f6ed0c86797b",
+    "name": "Cao niên · Q075",
+    "version": "Toon · Quần chúng 96",
+    "part": "Cân đối · 159 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q075.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2239312,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "0b9a2b0f89ce0e72",
+    "name": "Cao niên · Q076",
+    "version": "Toon · Quần chúng 96",
+    "part": "Vai rộng · 180 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q076.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2274656,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "745a469de9130bfd",
+    "name": "Cao niên · Q077",
+    "version": "Toon · Quần chúng 96",
+    "part": "Đậm · 153 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q077.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2204052,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "257bc813098a9767",
+    "name": "Cao niên · Q078",
+    "version": "Toon · Quần chúng 96",
+    "part": "Tròn · 171 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q078.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2248552,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "56a4175f3996f12b",
+    "name": "Cao niên · Q079",
+    "version": "Toon · Quần chúng 96",
+    "part": "Gầy · 144 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q079.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2228968,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "aff91535253b3d29",
+    "name": "Cao niên · Q080",
+    "version": "Toon · Quần chúng 96",
+    "part": "Mảnh · 165 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q080.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2243316,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "9209bedd3f37cc38",
+    "name": "Cao niên · Q081",
+    "version": "Toon · Quần chúng 96",
+    "part": "Cân đối · 183 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q081.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2198772,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "63ec153303abad1d",
+    "name": "Cao niên · Q082",
+    "version": "Toon · Quần chúng 96",
+    "part": "Vai rộng · 156 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q082.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2243420,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "c61a019886cfc0b4",
+    "name": "Cao niên · Q083",
+    "version": "Toon · Quần chúng 96",
+    "part": "Đậm · 177 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q083.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2239336,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "f818d04577b7adb2",
+    "name": "Cao niên · Q084",
+    "version": "Toon · Quần chúng 96",
+    "part": "Tròn · 147 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q084.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2274760,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "c92d6559e8e103e7",
+    "name": "Trẻ em · Q085",
+    "version": "Toon · Quần chúng 96",
+    "part": "Cân đối · 134 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q085.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2240832,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "6d37ffc48d348ec0",
+    "name": "Trẻ em · Q086",
+    "version": "Toon · Quần chúng 96",
+    "part": "Vai rộng · 107 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q086.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2214904,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "a631f452499baa02",
+    "name": "Trẻ em · Q087",
+    "version": "Toon · Quần chúng 96",
+    "part": "Đậm · 125 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q087.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2214736,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "039d51f9b253cdfd",
+    "name": "Trẻ em · Q088",
+    "version": "Toon · Quần chúng 96",
+    "part": "Tròn · 146 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q088.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2208328,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "b5b00c68b8d9b265",
+    "name": "Trẻ em · Q089",
+    "version": "Toon · Quần chúng 96",
+    "part": "Gầy · 119 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q089.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2214728,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "f022770a3159be49",
+    "name": "Trẻ em · Q090",
+    "version": "Toon · Quần chúng 96",
+    "part": "Mảnh · 137 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q090.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2209564,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "ee61365e3f162f18",
+    "name": "Trẻ em · Q091",
+    "version": "Toon · Quần chúng 96",
+    "part": "Cân đối · 110 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q091.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2209592,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "e234ae694ff82005",
+    "name": "Trẻ em · Q092",
+    "version": "Toon · Quần chúng 96",
+    "part": "Vai rộng · 131 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q092.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2229260,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "331e444694c1b7be",
+    "name": "Trẻ em · Q093",
+    "version": "Toon · Quần chúng 96",
+    "part": "Đậm · 149 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q093.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2240824,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "5f287d914e9bd712",
+    "name": "Trẻ em · Q094",
+    "version": "Toon · Quần chúng 96",
+    "part": "Tròn · 122 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q094.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2204396,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "48cac84cbbe7e436",
+    "name": "Trẻ em · Q095",
+    "version": "Toon · Quần chúng 96",
+    "part": "Gầy · 143 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q095.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2225148,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "303a510c2a58e437",
+    "name": "Trẻ em · Q096",
+    "version": "Toon · Quần chúng 96",
+    "part": "Mảnh · 113 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q096.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 2208332,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "30aab5a7368e8579",
+    "name": "Cảnh sát · C001",
+    "version": "Toon · City 96",
+    "part": "Gầy · 164 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C001.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1494112,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "382731bfdb46853b",
+    "name": "Dạo phố · C002",
+    "version": "Toon · City 96",
+    "part": "Cân đối · 169 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C002.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1405100,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "973cbe8b6e67b94e",
+    "name": "Văn phòng · C003",
+    "version": "Toon · City 96",
+    "part": "Đậm · 171 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C003.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1406272,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "f0d3e68015ce6f8d",
+    "name": "Y tế · C004",
+    "version": "Toon · City 96",
+    "part": "Gầy · 176 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C004.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1418332,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "54e046c781e133ca",
+    "name": "Công trường · C005",
+    "version": "Toon · City 96",
+    "part": "Cân đối · 181 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C005.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1427028,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "e6e443607200e2d0",
+    "name": "Thể thao · C006",
+    "version": "Toon · City 96",
+    "part": "Đậm · 183 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C006.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1427288,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "ee688e3260636e31",
+    "name": "Cao niên · C007",
+    "version": "Toon · City 96",
+    "part": "Gầy · 184 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C007.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1374924,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "fa4573fbbbf0f5d3",
+    "name": "Học sinh · C008",
+    "version": "Toon · City 96",
+    "part": "Cân đối · 151 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C008.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1389376,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "93c0e4d8371ebc98",
+    "name": "Cảnh sát · C009",
+    "version": "Toon · City 96",
+    "part": "Mảnh · 183 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C009.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1468020,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "ba4189c9ccd2d1e1",
+    "name": "Dạo phố · C010",
+    "version": "Toon · City 96",
+    "part": "Vai rộng · 188 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C010.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1449260,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "15e33ec767d7c6c9",
+    "name": "Văn phòng · C011",
+    "version": "Toon · City 96",
+    "part": "Tròn · 193 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C011.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1434808,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "263ee161325ef6f4",
+    "name": "Y tế · C012",
+    "version": "Toon · City 96",
+    "part": "Mảnh · 147 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C012.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1475800,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "634c8a7d00f01aa9",
+    "name": "Công trường · C013",
+    "version": "Toon · City 96",
+    "part": "Vai rộng · 152 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C013.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1400916,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "8ee3651d374a8714",
+    "name": "Thể thao · C014",
+    "version": "Toon · City 96",
+    "part": "Tròn · 157 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C014.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1489664,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "2d98292f864f068f",
+    "name": "Cao niên · C015",
+    "version": "Toon · City 96",
+    "part": "Mảnh · 155 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C015.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1448000,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "e0fca844c6cc10fe",
+    "name": "Học sinh · C016",
+    "version": "Toon · City 96",
+    "part": "Vai rộng · 122 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C016.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1467528,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "5a57f2c47930d980",
+    "name": "Cảnh sát · C017",
+    "version": "Toon · City 96",
+    "part": "Cân đối · 157 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C017.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1505184,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "f68a30c05a5c960f",
+    "name": "Dạo phố · C018",
+    "version": "Toon · City 96",
+    "part": "Đậm · 159 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C018.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1394980,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "504969e3384a5884",
+    "name": "Văn phòng · C019",
+    "version": "Toon · City 96",
+    "part": "Gầy · 164 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C019.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1406272,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "01ada1e7ac1081d3",
+    "name": "Y tế · C020",
+    "version": "Toon · City 96",
+    "part": "Cân đối · 169 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C020.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1413096,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "b6e232621bba225a",
+    "name": "Công trường · C021",
+    "version": "Toon · City 96",
+    "part": "Đậm · 171 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C021.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1427072,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "1c01d892435c0975",
+    "name": "Thể thao · C022",
+    "version": "Toon · City 96",
+    "part": "Gầy · 176 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C022.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1400916,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "4586e48e046ee8e0",
+    "name": "Cao niên · C023",
+    "version": "Toon · City 96",
+    "part": "Cân đối · 177 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C023.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1421920,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "2bb99760b58bc477",
+    "name": "Học sinh · C024",
+    "version": "Toon · City 96",
+    "part": "Đậm · 141 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C024.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1378732,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "3f53a23dedf99a0a",
+    "name": "Cảnh sát · C025",
+    "version": "Toon · City 96",
+    "part": "Vai rộng · 176 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C025.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1494124,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "eb9234ff4a412f56",
+    "name": "Dạo phố · C026",
+    "version": "Toon · City 96",
+    "part": "Tròn · 181 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C026.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1405092,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "56f39e6b152ad845",
+    "name": "Văn phòng · C027",
+    "version": "Toon · City 96",
+    "part": "Mảnh · 183 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C027.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1412164,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "545cad32b38442ee",
+    "name": "Y tế · C028",
+    "version": "Toon · City 96",
+    "part": "Vai rộng · 188 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C028.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1428860,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "771675c964bb77df",
+    "name": "Công trường · C029",
+    "version": "Toon · City 96",
+    "part": "Tròn · 193 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C029.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1427036,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "6067196a9313c387",
+    "name": "Thể thao · C030",
+    "version": "Toon · City 96",
+    "part": "Mảnh · 147 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C030.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1445524,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "e19e3ba083938a5b",
+    "name": "Cao niên · C031",
+    "version": "Toon · City 96",
+    "part": "Vai rộng · 148 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C031.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1411444,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "ea6810606a2fa6fd",
+    "name": "Học sinh · C032",
+    "version": "Toon · City 96",
+    "part": "Tròn · 115 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C032.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1407712,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "c4bf25b74aa0909e",
+    "name": "Cảnh sát · C033",
+    "version": "Toon · City 96",
+    "part": "Đậm · 147 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C033.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1468012,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "916b4b43dd97563f",
+    "name": "Dạo phố · C034",
+    "version": "Toon · City 96",
+    "part": "Gầy · 152 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C034.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1397024,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "2cec2a9ee6401c6d",
+    "name": "Văn phòng · C035",
+    "version": "Toon · City 96",
+    "part": "Cân đối · 157 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C035.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1418568,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "90a5f6a455cfa6af",
+    "name": "Y tế · C036",
+    "version": "Toon · City 96",
+    "part": "Đậm · 159 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C036.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1460076,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "3bba34483b5ec889",
+    "name": "Công trường · C037",
+    "version": "Toon · City 96",
+    "part": "Gầy · 164 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C037.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1401012,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "84bb87992a3091e7",
+    "name": "Thể thao · C038",
+    "version": "Toon · City 96",
+    "part": "Cân đối · 169 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C038.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1419252,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "a871d5ad285a905f",
+    "name": "Cao niên · C039",
+    "version": "Toon · City 96",
+    "part": "Đậm · 167 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C039.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1380136,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "c55432bc594b0ace",
+    "name": "Học sinh · C040",
+    "version": "Toon · City 96",
+    "part": "Gầy · 134 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C040.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1397048,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "786e3706f5d0a05b",
+    "name": "Cảnh sát · C041",
+    "version": "Toon · City 96",
+    "part": "Tròn · 169 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C041.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1505164,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "bf3ed66b4d512ac1",
+    "name": "Dạo phố · C042",
+    "version": "Toon · City 96",
+    "part": "Mảnh · 171 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C042.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1378740,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "c60e8dcfcc02b41e",
+    "name": "Văn phòng · C043",
+    "version": "Toon · City 96",
+    "part": "Vai rộng · 176 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C043.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1422560,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "d454e67284fe091d",
+    "name": "Y tế · C044",
+    "version": "Toon · City 96",
+    "part": "Tròn · 181 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C044.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1413148,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "202d6386be9d36f9",
+    "name": "Công trường · C045",
+    "version": "Toon · City 96",
+    "part": "Mảnh · 183 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C045.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1427088,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "d197d4777375e440",
+    "name": "Thể thao · C046",
+    "version": "Toon · City 96",
+    "part": "Vai rộng · 188 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C046.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1419112,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "cb8d8e7d8db69877",
+    "name": "Cao niên · C047",
+    "version": "Toon · City 96",
+    "part": "Tròn · 189 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C047.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1421964,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "ce4895e166795c94",
+    "name": "Học sinh · C048",
+    "version": "Toon · City 96",
+    "part": "Mảnh · 105 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C048.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1396960,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "a780124ac89a32cf",
+    "name": "Cảnh sát · C049",
+    "version": "Toon · City 96",
+    "part": "Gầy · 188 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C049.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1494160,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "79a807575581aa89",
+    "name": "Dạo phố · C050",
+    "version": "Toon · City 96",
+    "part": "Cân đối · 193 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C050.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1394632,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "4fcc2509bb5bb31f",
+    "name": "Văn phòng · C051",
+    "version": "Toon · City 96",
+    "part": "Đậm · 147 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C051.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1406260,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "550400782970860e",
+    "name": "Y tế · C052",
+    "version": "Toon · City 96",
+    "part": "Gầy · 152 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C052.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1418328,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "684aa6c5b6a21c41",
+    "name": "Công trường · C053",
+    "version": "Toon · City 96",
+    "part": "Cân đối · 157 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C053.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1427120,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "5504c49c4ccfe54f",
+    "name": "Thể thao · C054",
+    "version": "Toon · City 96",
+    "part": "Đậm · 159 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C054.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1416844,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "924f7d554b2ca9c5",
+    "name": "Cao niên · C055",
+    "version": "Toon · City 96",
+    "part": "Gầy · 160 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C055.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1421880,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "ad87e2adc1add3e6",
+    "name": "Học sinh · C056",
+    "version": "Toon · City 96",
+    "part": "Cân đối · 127 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C056.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1379052,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "d8a8492e9b31c25d",
+    "name": "Cảnh sát · C057",
+    "version": "Toon · City 96",
+    "part": "Mảnh · 159 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C057.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1467940,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "f56f9d0a4ddece3a",
+    "name": "Dạo phố · C058",
+    "version": "Toon · City 96",
+    "part": "Vai rộng · 164 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C058.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1449288,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "c5599a43136d01b2",
+    "name": "Văn phòng · C059",
+    "version": "Toon · City 96",
+    "part": "Tròn · 169 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C059.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1434864,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "34b4c1106014437c",
+    "name": "Y tế · C060",
+    "version": "Toon · City 96",
+    "part": "Mảnh · 171 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C060.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1475764,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "a9d8ce41196491f5",
+    "name": "Công trường · C061",
+    "version": "Toon · City 96",
+    "part": "Vai rộng · 176 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C061.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1400936,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "acce4bc1eb8d12e0",
+    "name": "Thể thao · C062",
+    "version": "Toon · City 96",
+    "part": "Tròn · 181 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C062.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1489620,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "7a917ae2903e66c6",
+    "name": "Cao niên · C063",
+    "version": "Toon · City 96",
+    "part": "Mảnh · 179 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C063.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1448104,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "6c9a0b94bebe1ec4",
+    "name": "Học sinh · C064",
+    "version": "Toon · City 96",
+    "part": "Vai rộng · 146 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C064.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1467488,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "595e2318ae240dd8",
+    "name": "Cảnh sát · C065",
+    "version": "Toon · City 96",
+    "part": "Cân đối · 181 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C065.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1505172,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "aa4f52c66a5e0626",
+    "name": "Dạo phố · C066",
+    "version": "Toon · City 96",
+    "part": "Đậm · 183 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C066.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1378676,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "d199b0d795cb7323",
+    "name": "Văn phòng · C067",
+    "version": "Toon · City 96",
+    "part": "Gầy · 188 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C067.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1406236,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "06435f551c5f9d71",
+    "name": "Y tế · C068",
+    "version": "Toon · City 96",
+    "part": "Cân đối · 193 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C068.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1413120,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "eff31100c34e6ef1",
+    "name": "Công trường · C069",
+    "version": "Toon · City 96",
+    "part": "Đậm · 147 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C069.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1427040,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "014fc9c5147a0aea",
+    "name": "Thể thao · C070",
+    "version": "Toon · City 96",
+    "part": "Gầy · 152 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C070.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1400884,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "61f3fa8fd191e7a4",
+    "name": "Cao niên · C071",
+    "version": "Toon · City 96",
+    "part": "Cân đối · 153 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C071.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1374868,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "a76709030952f72d",
+    "name": "Học sinh · C072",
+    "version": "Toon · City 96",
+    "part": "Đậm · 117 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C072.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1378780,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "f7647115285532aa",
+    "name": "Cảnh sát · C073",
+    "version": "Toon · City 96",
+    "part": "Vai rộng · 152 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C073.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1494112,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "9b2592aa3003d47e",
+    "name": "Dạo phố · C074",
+    "version": "Toon · City 96",
+    "part": "Tròn · 157 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C074.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1405104,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "b5ace381e3c0ed35",
+    "name": "Văn phòng · C075",
+    "version": "Toon · City 96",
+    "part": "Mảnh · 159 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C075.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1412112,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "c4b61af9feb3cea9",
+    "name": "Y tế · C076",
+    "version": "Toon · City 96",
+    "part": "Vai rộng · 164 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C076.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1428872,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "42cb6084feafa9d4",
+    "name": "Công trường · C077",
+    "version": "Toon · City 96",
+    "part": "Tròn · 169 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C077.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1427040,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "bdd02fbe4d47cafc",
+    "name": "Thể thao · C078",
+    "version": "Toon · City 96",
+    "part": "Mảnh · 171 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C078.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1445512,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "43835ceb78ca8a99",
+    "name": "Cao niên · C079",
+    "version": "Toon · City 96",
+    "part": "Vai rộng · 172 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C079.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1411448,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "f572b138906dabf7",
+    "name": "Học sinh · C080",
+    "version": "Toon · City 96",
+    "part": "Tròn · 139 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C080.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1407732,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "770eca5caeeca9d0",
+    "name": "Cảnh sát · C081",
+    "version": "Toon · City 96",
+    "part": "Đậm · 171 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C081.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1468004,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "36d31b78d4d851f1",
+    "name": "Dạo phố · C082",
+    "version": "Toon · City 96",
+    "part": "Gầy · 176 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C082.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1433560,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "d83a90e7cc9db421",
+    "name": "Văn phòng · C083",
+    "version": "Toon · City 96",
+    "part": "Cân đối · 181 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C083.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1418560,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "ee14a09e05782ec7",
+    "name": "Y tế · C084",
+    "version": "Toon · City 96",
+    "part": "Đậm · 183 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C084.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1460148,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "6b4888b3fa799701",
+    "name": "Công trường · C085",
+    "version": "Toon · City 96",
+    "part": "Gầy · 188 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C085.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1400936,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "ff5c6c1a5637f1c3",
+    "name": "Thể thao · C086",
+    "version": "Toon · City 96",
+    "part": "Cân đối · 193 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C086.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1455788,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "3d42a0b352534457",
+    "name": "Cao niên · C087",
+    "version": "Toon · City 96",
+    "part": "Đậm · 143 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C087.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1448036,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "03a9304f0fa3b82a",
+    "name": "Học sinh · C088",
+    "version": "Toon · City 96",
+    "part": "Gầy · 110 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C088.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1433596,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "00d1a6e52891dcec",
+    "name": "Cảnh sát · C089",
+    "version": "Toon · City 96",
+    "part": "Tròn · 193 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C089.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1505192,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "525012d697823470",
+    "name": "Dạo phố · C090",
+    "version": "Toon · City 96",
+    "part": "Mảnh · 147 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C090.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1378636,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "4c1cb2538c39657d",
+    "name": "Văn phòng · C091",
+    "version": "Toon · City 96",
+    "part": "Vai rộng · 152 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C091.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1422592,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "02657d3be600256d",
+    "name": "Y tế · C092",
+    "version": "Toon · City 96",
+    "part": "Tròn · 157 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C092.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1413108,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "89398543c14966b9",
+    "name": "Công trường · C093",
+    "version": "Toon · City 96",
+    "part": "Mảnh · 159 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C093.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1427040,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "4e24a8a9e4be62dc",
+    "name": "Thể thao · C094",
+    "version": "Toon · City 96",
+    "part": "Vai rộng · 164 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C094.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1419156,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "56cf9eee95380dd3",
+    "name": "Cao niên · C095",
+    "version": "Toon · City 96",
+    "part": "Tròn · 165 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C095.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1421952,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "key": "f091f671f86206dc",
+    "name": "Học sinh · C096",
+    "version": "Toon · City 96",
+    "part": "Mảnh · 129 cm",
+    "channel": "If Kungfu",
+    "source": "channels/Channel Cartoon/If Kungfu/assets/city-96/models/C096.glb",
+    "bones": 0,
+    "joints": 16,
+    "duration": 3.125,
+    "tracks": 85,
+    "bytes": 1396932,
+    "angle": 0.2,
+    "clips": [
+      "idle",
+      "walk",
+      "run"
+    ]
   }
 ]

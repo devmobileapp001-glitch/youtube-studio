@@ -1,0 +1,39 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vân Đài · If Kungfu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#161325;color:#fff2dc;font:15px system-ui;display:grid;min-height:100svh;align-content:center;justify-items:center;gap:16px}
+main{width:min(100vw,calc((100svh - 115px)*16/9));aspect-ratio:16/9;cursor:grab;touch-action:none;overflow:hidden}
+main:active{cursor:grabbing}svg{display:block;width:100%;height:100%}
+nav{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 12px}
+button{font:inherit;border:1px solid #66516b;color:inherit;background:#322a40;border-radius:24px;padding:8px 15px;cursor:pointer}
+button:hover,button[aria-pressed=true]{color:#28192c;background:#ffcb78}
+b{letter-spacing:.14em;color:#ffcb78;margin-right:12px}small{color:#d6bfba}
+</style>
+<main aria-label="Sân tập Vân Đài"></main>
+<nav><b>VÂN ĐÀI</b><button id="auto" aria-pressed="true">Máy quay tự động</button><button id="castBtn" aria-pressed="true">Nhân vật</button><button id="pause">Tạm dừng</button><button id="reset">Góc gốc</button><button id="save">Lưu SVG</button></nav>
+<small>Kéo ngang để xoay góc nhìn · Cuộn để tiến hoặc lùi</small>
+<script>
+/*CODE*/
+const el=id=>document.getElementById(id),stage=document.querySelector('main')
+let t=0,pan=0,zoom=0,on=true,people=true,moving=true,last=performance.now(),dirty=true,drag=null
+function manual(){on=false;el('auto').setAttribute('aria-pressed',false);dirty=true}
+el('auto').onclick=()=>{on=!on;el('auto').setAttribute('aria-pressed',on);dirty=true}
+el('castBtn').onclick=()=>{people=!people;el('castBtn').setAttribute('aria-pressed',people);dirty=true}
+el('pause').onclick=()=>{moving=!moving;el('pause').textContent=moving?'Tạm dừng':'Phát tiếp'}
+el('reset').onclick=()=>{manual();pan=zoom=t=0}
+stage.onpointerdown=e=>{manual();stage.setPointerCapture(e.pointerId);drag=[e.clientX,pan]}
+stage.onlostpointercapture=()=>drag=null
+stage.onpointermove=e=>{if(drag){pan=Math.max(-.15,Math.min(.15,drag[1]+(e.clientX-drag[0])*.45/stage.clientWidth));dirty=true}}
+stage.onwheel=e=>{e.preventDefault();manual();zoom=Math.max(0,Math.min(.85,zoom-e.deltaY*.002))}
+el('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([stage.innerHTML],{type:'image/svg+xml'}));a.download='Cloudcourt.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function tick(now){
+ if(dirty||moving&&now-last>=50){
+  if(moving)t=(t+Math.min(now-last,160)/8000)%1
+  if(on){pan=.115*Math.sin(t*2*Math.PI);zoom=.31*(1-Math.cos(t*2*Math.PI))}
+  stage.innerHTML=court(t,pan,people,zoom);dirty=false;last=now
+ }
+ if(!moving)last=now
+ requestAnimationFrame(tick)
+}
+tick(last)
+</script></html>

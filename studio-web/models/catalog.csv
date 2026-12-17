@@ -1,46 +1,309 @@
-﻿key,name,part,version,source,channel,bones,bytes,joints,duration,tracks
-93f089f0e994f5e0,Master,ProRig_Master,cast-factory-v5,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/cast-factory-v5/cast_factory_v5.blend,If do,49,10109636,52,5.958333333333333,6
-81c07d22eed75fd0,Razor,ProRig_Razor,cast-factory-v5,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/cast-factory-v5/cast_factory_v5.blend,If do,49,10414104,52,5.958333333333333,4
-f029ea95f8444ad9,Viktor,ProRig_Viktor,cast-factory-v5,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/cast-factory-v5/cast_factory_v5.blend,If do,49,13341240,52,5.958333333333333,36
-a6eb34d7cebabf7b,Kurogane,ProRig_Kurogane,cast-factory-v5,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/cast-factory-v5/cast_factory_v5.blend,If do,49,9802716,52,5.958333333333333,37
-596c188f1a59f59c,Girl,Rig_Girl,cast-rigged-v3,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/cast-rigged-v3/cast_all_rigged_v3.blend,If do,11,5937428,12,5.958333333333333,6
-b92b1dd076367ee4,Buster,Rig_Buster,cast-rigged-v3,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/cast-rigged-v3/cast_all_rigged_v3.blend,If do,7,4075312,8,5.958333333333333,5
-e49a8aa88c4a8bc8,Boy,boy,u8_nhanvat_v3,channels/If do/u8-tai-dung/blender/u8_nhanvat_v3.blend,If do,8,3445412,49,2.966666666666667,38
-be1f877752fdaf35,Stride,Hips,Stride,ThreeJS/Stride/Stride.blend,ThreeJS,0,3365792,15,11.666666666666666,27
-88bd125779e2663a,Reed,ProRig_Reed,jade-06,channels/If do/nhan-vat/reed-v4/jade-06/Reed.blend,If do,49,13612496,56,5.208333333333333,47
-56de5629fa271234,Võ sĩ,VoSi_ProRig,vo-si-action-v6,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/vo-si-action-v6/vo_si_v6_fullrig.blend,If do,50,25393188,55,9.958333333333334,47
-e1ea454e37c1d1b4,Kai,Kai,If do · Three.js,channels/If do/nhan-vat/kai/kai-gioi-thieu.js,If do,0,7484596,373,1.2,138
-de4c78dab9353e61,June,June,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4649948,328,1.2,137
-cc882942164f31cf,Max,Max,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4785680,340,1.2,137
-dc4866f830ed49b7,Cleo,Cleo,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4666368,329,1.2,137
-c228e0c88a53272d,Tanner,Tanner,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4785288,340,1.2,137
-5f77bb63ef18df62,Okafor,Okafor,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4687548,327,1.2,137
-8372c8574b05a6a2,Mom,Mom,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4575208,325,1.2,137
-73ab3c244fbbc77c,Reyes,Reyes,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4699964,329,1.2,137
-816fa877afcae9ca,Walt,Walt,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4532320,322,1.2,137
-4cb2932719e1eff4,Brute,Brute,If do · Three.js,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/thugs-iron-fang.js,If do,0,3939484,313,1.2,137
-3f620dfb9a6e31b7,Slick,Slick,If do · Three.js,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/thugs-iron-fang.js,If do,0,4080212,318,1.2,137
-949866950ecf1318,Alien,Alien,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/alien-assets.js,If do,0,5041340,348,2,13
-f6ea0bbf11b90cd7,Vexar,Vexar,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/boss-and-titan.js,If do,0,8476104,560,3.2,13
-63debbbf2b542fd9,Bo,ProRig_Bo,Bo v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/bo-v2/Bo.blend,pantheonif,49,10133248,52,4.0,15
-b2454012c444584a,Cleo,ProRig_Cleo,Cleo v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/cleo-v2/Cleo.blend,pantheonif,49,9267740,52,4.0,15
-a20f72bc89a11c58,Max,ProRig_Max,Max v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/max-v2/Max.blend,pantheonif,49,7137056,52,4.0,15
-bae175b4221ff455,Tanner,ProRig_Tanner,Tanner v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/tanner-v2/Tanner.blend,pantheonif,49,6272376,52,4.0,15
-9170ce3747c37d9a,StudentA,ProRig_StudentA,StudentA v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/studenta-v2/StudentA.blend,pantheonif,49,6486328,52,4.0,15
-cb033c4121ebaff5,StudentB,ProRig_StudentB,StudentB v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/studentb-v2/StudentB.blend,pantheonif,49,6454388,52,4.0,15
-825e6b8914f496ed,StudentC,ProRig_StudentC,StudentC v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/studentc-v2/StudentC.blend,pantheonif,49,6280900,52,4.0,15
-5eaeb7b1b0dfe52c,Agent,ProRig_Agent,Agent v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/agent-v2/Agent.blend,pantheonif,49,6717560,52,4.0,15
-b9dac981153b1381,Pilot,ProRig_Pilot,Pilot v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/pilot-v2/Pilot.blend,pantheonif,49,6539484,52,4.0,15
-2576c8cf959f0392,GroundCrew,ProRig_GroundCrew,GroundCrew v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/groundcrew-v2/GroundCrew.blend,pantheonif,49,6329924,52,4.0,15
-5f491457a217795c,Dad,ProRig_Dad,Dad v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/dad-v2/Dad.blend,pantheonif,49,6478996,52,4.0,15
-b0b4c1bce07d09ab,Grandma,ProRig_Grandma,Grandma v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/grandma-v2/Grandma.blend,pantheonif,49,7395656,52,4.0,15
-85f16617dea8b1b0,Busker,ProRig_Busker,Busker v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/busker-v2/Busker.blend,pantheonif,49,6259432,52,4.0,15
-03573c218661d598,Commuter,ProRig_Commuter,Commuter v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/commuter-v2/Commuter.blend,pantheonif,49,6381436,52,4.0,15
-fece9f46ebdda68d,Traveler,ProRig_Traveler,Traveler v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/traveler-v2/Traveler.blend,pantheonif,49,6472644,52,4.0,15
-27478fe7d6c6076f,Vendor,ProRig_Vendor,Vendor v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/vendor-v2/Vendor.blend,pantheonif,49,6278472,52,4.0,15
-9b6cd69c3f54bdb2,Kid,ProRig_Kid,Kid v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/kid-v2/Kid.blend,pantheonif,49,6708420,52,4.0,15
-0c8769c2a222bd9a,TeeOrange,ProRig_TeeOrange,TeeOrange v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/teeorange-v2/TeeOrange.blend,pantheonif,49,6440080,52,4.0,15
-a96b9ad1de8ad367,TeeTeal,ProRig_TeeTeal,TeeTeal v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/teeteal-v2/TeeTeal.blend,pantheonif,49,6507768,52,4.0,15
-ac8301f582ed4f55,PurpleGym,ProRig_PurpleGym,PurpleGym v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/purplegym-v2/PurpleGym.blend,pantheonif,49,6394700,52,4.0,15
-cb7ecb6014d93078,GreyGym,ProRig_GreyGym,GreyGym v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/greygym-v2/GreyGym.blend,pantheonif,49,6296032,52,4.0,15
-0ef9767088a42cd8,MomApron,ProRig_MomApron,MomApron v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/momapron-v2/MomApron.blend,pantheonif,49,6424160,52,4.0,15
+﻿key,name,part,version,source,channel,bones,bytes,joints,duration,tracks,angle,clips
+63debbbf2b542fd9,Bo,ProRig_Bo,Bo v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/bo-v2/Bo.blend,pantheonif,49,10133248,52,4.0,15,,
+b2454012c444584a,Cleo,ProRig_Cleo,Cleo v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/cleo-v2/Cleo.blend,pantheonif,49,9267740,52,4.0,15,,
+a20f72bc89a11c58,Max,ProRig_Max,Max v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/max-v2/Max.blend,pantheonif,49,7137056,52,4.0,15,,
+bae175b4221ff455,Tanner,ProRig_Tanner,Tanner v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/tanner-v2/Tanner.blend,pantheonif,49,6272376,52,4.0,15,,
+9170ce3747c37d9a,StudentA,ProRig_StudentA,StudentA v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/studenta-v2/StudentA.blend,pantheonif,49,6486328,52,4.0,15,,
+cb033c4121ebaff5,StudentB,ProRig_StudentB,StudentB v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/studentb-v2/StudentB.blend,pantheonif,49,6454388,52,4.0,15,,
+825e6b8914f496ed,StudentC,ProRig_StudentC,StudentC v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/studentc-v2/StudentC.blend,pantheonif,49,6280900,52,4.0,15,,
+5eaeb7b1b0dfe52c,Agent,ProRig_Agent,Agent v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/agent-v2/Agent.blend,pantheonif,49,6717560,52,4.0,15,,
+b9dac981153b1381,Pilot,ProRig_Pilot,Pilot v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/pilot-v2/Pilot.blend,pantheonif,49,6539484,52,4.0,15,,
+2576c8cf959f0392,GroundCrew,ProRig_GroundCrew,GroundCrew v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/groundcrew-v2/GroundCrew.blend,pantheonif,49,6329924,52,4.0,15,,
+5f491457a217795c,Dad,ProRig_Dad,Dad v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/dad-v2/Dad.blend,pantheonif,49,6478996,52,4.0,15,,
+b0b4c1bce07d09ab,Grandma,ProRig_Grandma,Grandma v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/grandma-v2/Grandma.blend,pantheonif,49,7395656,52,4.0,15,,
+85f16617dea8b1b0,Busker,ProRig_Busker,Busker v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/busker-v2/Busker.blend,pantheonif,49,6259432,52,4.0,15,,
+03573c218661d598,Commuter,ProRig_Commuter,Commuter v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/commuter-v2/Commuter.blend,pantheonif,49,6381436,52,4.0,15,,
+fece9f46ebdda68d,Traveler,ProRig_Traveler,Traveler v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/traveler-v2/Traveler.blend,pantheonif,49,6472644,52,4.0,15,,
+27478fe7d6c6076f,Vendor,ProRig_Vendor,Vendor v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/vendor-v2/Vendor.blend,pantheonif,49,6278472,52,4.0,15,,
+9b6cd69c3f54bdb2,Kid,ProRig_Kid,Kid v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/kid-v2/Kid.blend,pantheonif,49,6708420,52,4.0,15,,
+0c8769c2a222bd9a,TeeOrange,ProRig_TeeOrange,TeeOrange v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/teeorange-v2/TeeOrange.blend,pantheonif,49,6440080,52,4.0,15,,
+a96b9ad1de8ad367,TeeTeal,ProRig_TeeTeal,TeeTeal v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/teeteal-v2/TeeTeal.blend,pantheonif,49,6507768,52,4.0,15,,
+ac8301f582ed4f55,PurpleGym,ProRig_PurpleGym,PurpleGym v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/purplegym-v2/PurpleGym.blend,pantheonif,49,6394700,52,4.0,15,,
+cb7ecb6014d93078,GreyGym,ProRig_GreyGym,GreyGym v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/greygym-v2/GreyGym.blend,pantheonif,49,6296032,52,4.0,15,,
+0ef9767088a42cd8,MomApron,ProRig_MomApron,MomApron v2,channels/pantheonif/bo-cong-cu/nhan-vat-3d/momapron-v2/MomApron.blend,pantheonif,49,6424160,52,4.0,15,,
+93f089f0e994f5e0,Master,ProRig_Master,cast-factory-v5,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/cast-factory-v5/cast_factory_v5.blend,If do,49,10109636,52,5.958333333333333,6,,
+81c07d22eed75fd0,Razor,ProRig_Razor,cast-factory-v5,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/cast-factory-v5/cast_factory_v5.blend,If do,49,10414104,52,5.958333333333333,4,,
+f029ea95f8444ad9,Viktor,ProRig_Viktor,cast-factory-v5,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/cast-factory-v5/cast_factory_v5.blend,If do,49,13341240,52,5.958333333333333,36,,
+a6eb34d7cebabf7b,Kurogane,ProRig_Kurogane,cast-factory-v5,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/cast-factory-v5/cast_factory_v5.blend,If do,49,9802716,52,5.958333333333333,37,,
+596c188f1a59f59c,Girl,Rig_Girl,cast-rigged-v3,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/cast-rigged-v3/cast_all_rigged_v3.blend,If do,11,5937428,12,5.958333333333333,6,,
+b92b1dd076367ee4,Buster,Rig_Buster,cast-rigged-v3,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/cast-rigged-v3/cast_all_rigged_v3.blend,If do,7,4075312,8,5.958333333333333,5,,
+e49a8aa88c4a8bc8,Boy,boy,u8_nhanvat_v3,channels/If do/u8-tai-dung/blender/u8_nhanvat_v3.blend,If do,8,3445412,49,2.966666666666667,38,,
+be1f877752fdaf35,Stride,Hips,Stride,ThreeJS/Stride/Stride.blend,ThreeJS,0,3365792,15,11.666666666666666,27,,
+88bd125779e2663a,Reed,ProRig_Reed,jade-06,channels/If do/nhan-vat/reed-v4/jade-06/Reed.blend,If do,49,13612496,56,5.208333333333333,47,,
+56de5629fa271234,Võ sĩ,VoSi_ProRig,vo-si-action-v6,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/vo-si-action-v6/vo_si_v6_fullrig.blend,If do,50,25393188,55,9.958333333333334,47,,
+e1ea454e37c1d1b4,Kai,Kai,If do · Three.js,channels/If do/nhan-vat/kai/kai-gioi-thieu.js,If do,0,7484596,373,1.2,138,,
+de4c78dab9353e61,June,June,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4649948,328,1.2,137,,
+cc882942164f31cf,Max,Max,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4785680,340,1.2,137,,
+dc4866f830ed49b7,Cleo,Cleo,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4666368,329,1.2,137,,
+c228e0c88a53272d,Tanner,Tanner,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4785288,340,1.2,137,,
+5f77bb63ef18df62,Okafor,Okafor,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4687548,327,1.2,137,,
+8372c8574b05a6a2,Mom,Mom,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4575208,325,1.2,137,,
+73ab3c244fbbc77c,Reyes,Reyes,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4699964,329,1.2,137,,
+816fa877afcae9ca,Walt,Walt,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/cast.js,If do,0,4532320,322,1.2,137,,
+4cb2932719e1eff4,Brute,Brute,If do · Three.js,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/thugs-iron-fang.js,If do,0,3939484,313,1.2,137,,
+3f620dfb9a6e31b7,Slick,Slick,If do · Three.js,channels/If do/videos/100k-punches-10-years/nhan-vat-3d/thugs-iron-fang.js,If do,0,4080212,318,1.2,137,,
+949866950ecf1318,Alien,Alien,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/alien-assets.js,If do,0,5041340,348,2,13,,
+f6ea0bbf11b90cd7,Vexar,Vexar,If do · Three.js,channels/If do/dung-phim-toon-threejs/engine/boss-and-titan.js,If do,0,8476104,560,3.2,13,,
+f32190b9f33c9277,Bo Toon,Vai chính,Toon · PantheonIF,channels/Channel Cartoon/If Kungfu/assets/pantheon-bo-cleo/Bo/model.glb,pantheonif,0,8425148,43,2.5,166,1.38,idle walk run
+48c5edbaaf207878,Cleo Toon,Vai chính,Toon · PantheonIF,channels/Channel Cartoon/If Kungfu/assets/pantheon-bo-cleo/Cleo/model.glb,pantheonif,0,8877772,40,2.5,157,1.38,idle walk run
+3629645ce9580e5c,Sư phụ Vân,Master Yun,Toon · If Kungfu,channels/Channel Cartoon/If Kungfu/assets/master-yun/model.glb,If Kungfu,0,13034932,56,2.5,199,1.38,idle walk run
+e7cd954e5ca7ccbe,Amara,Toon Cast V1,Toon · If Kungfu,channels/Channel Cartoon/If Kungfu/assets/toon-cast-v1/Amara/model.glb,If Kungfu,0,16188672,23,2.5,106,1.38,idle walk run
+0f1a86263fb01158,Kian,Toon Cast V1,Toon · If Kungfu,channels/Channel Cartoon/If Kungfu/assets/toon-cast-v1/Kian/model.glb,If Kungfu,0,8391332,32,2.5,133,1.38,idle walk run
+14f889daaaab672f,Nari,Toon Cast V1,Toon · If Kungfu,channels/Channel Cartoon/If Kungfu/assets/toon-cast-v1/Nari/model.glb,If Kungfu,0,8978488,29,2.5,124,1.38,idle walk run
+ce14b2399c99c13e,Orin,Toon Cast V1,Toon · If Kungfu,channels/Channel Cartoon/If Kungfu/assets/toon-cast-v1/Orin/model.glb,If Kungfu,0,14198284,48,2.5,181,1.38,idle walk run
+e7a5fa0a0cbe75ca,Gió Bụi V6,DriftPlus,Toon · If Kungfu,channels/Channel Cartoon/If Kungfu/assets/magic-toon-v6/DriftPlus/model.glb,If Kungfu,0,8451220,52,2.5,193,1.38,idle walk run
+4c7fc5a648e7774e,Gió Bụi V5,DriftPlus,Toon · If Kungfu,channels/Channel Cartoon/If Kungfu/assets/magic-toon-v5/DriftPlus/model.glb,If Kungfu,0,8348356,49,2.5,184,1.38,idle walk run
+b52b6230bcf0b9c4,Gió Bụi V4,Drift,Toon · If Kungfu,channels/Channel Cartoon/If Kungfu/assets/magic-toon-v4/Drift/model.glb,If Kungfu,0,7729112,33,2.5,136,1.38,idle walk run
+1b225fbcc581b831,Magic V3,Magic,Toon · If Kungfu,channels/Channel Cartoon/If Kungfu/assets/magic-toon-v3/Magic/model.glb,If Kungfu,0,7222456,19,2.5,94,1.38,idle walk run
+53b1376fc4f54fa8,Max (Bạn thân) · P001,Học sinh · Cân đối · 170 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P001.glb,pantheonif,0,630408,18,2.222222328186035,91,1.38,idle walk run
+9d946e1643829603,Tanner (Đối thủ) · P002,Học sinh · Vai rộng · 180 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P002.glb,pantheonif,0,508460,18,2.222222328186035,93,1.38,idle walk run
+18727b1eb505d2f8,Mẹ Bo (Gia đình) · P003,Gia đình · Cân đối · 163 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P003.glb,pantheonif,0,1938204,19,2.222222328186035,98,1.38,idle walk run
+7688a419b7be2fc7,Bé Học sinh · P004,Gia đình · Nhỏ nhắn · 128 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P004.glb,pantheonif,0,553964,18,2.222222328186035,95,1.38,idle walk run
+c4287617a6cfd524,Phố xá #1 · P005,Phố xá · Vai rộng · 172 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P005.glb,pantheonif,0,1921796,17,2.222222328186035,92,1.38,idle walk run
+5b791d472613831c,Chuyên môn #1 · P006,Chuyên môn · Nhỏ nhắn · 165 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P006.glb,pantheonif,0,640656,16,2.222222328186035,89,1.38,idle walk run
+19c1cec4f43c77fa,Học sinh #2 · P007,Học sinh · Vai rộng · 167 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P007.glb,pantheonif,0,625284,18,2.222222328186035,91,1.38,idle walk run
+8d6df574d8398c6e,Văn phòng #2 · P008,Văn phòng · Nhỏ nhắn · 168 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P008.glb,pantheonif,0,630332,18,2.222222328186035,91,1.38,idle walk run
+cd092a5c7c4e305a,Thể thao #2 · P009,Thể thao · Cân đối · 161 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P009.glb,pantheonif,0,537820,18,2.222222328186035,91,1.38,idle walk run
+4fba8cfbb476ad74,Gia đình #2 · P010,Gia đình · Đậm · 178 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P010.glb,pantheonif,0,1932704,19,2.222222328186035,96,1.38,idle walk run
+42237e442fedcff1,Phố xá #2 · P011,Phố xá · Mảnh · 171 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P011.glb,pantheonif,0,2021488,19,2.222222328186035,98,1.38,idle walk run
+4cb65ac984efea06,Chuyên môn #2 · P012,Chuyên môn · Vai rộng · 172 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P012.glb,pantheonif,0,539428,18,2.222222328186035,95,1.38,idle walk run
+926c347e29032d07,Học sinh #3 · P013,Học sinh · Mảnh · 174 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P013.glb,pantheonif,0,513388,16,2.222222328186035,89,1.38,idle walk run
+46a5c7d3ba535145,Văn phòng #3 · P014,Văn phòng · Vai rộng · 167 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P014.glb,pantheonif,0,558144,16,2.222222328186035,89,1.38,idle walk run
+9158915409884969,Thể thao #3 · P015,Thể thao · Nhỏ nhắn · 168 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P015.glb,pantheonif,0,500156,18,2.222222328186035,91,1.38,idle walk run
+798f28d31bda4a7c,Gia đình #3 · P016,Gia đình · Cân đối · 161 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P016.glb,pantheonif,0,2000276,19,2.222222328186035,94,1.38,idle walk run
+26ab07241c13b563,Phố xá #3 · P017,Phố xá · Đậm · 178 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P017.glb,pantheonif,0,491548,18,2.222222328186035,91,1.38,idle walk run
+dcabf431dbeebbc4,Chuyên môn #3 · P018,Chuyên môn · Mảnh · 171 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P018.glb,pantheonif,0,616048,18,2.222222328186035,93,1.38,idle walk run
+52fa24b7330ac999,Học sinh #4 · P019,Học sinh · Đậm · 157 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P019.glb,pantheonif,0,1965936,19,2.222222328186035,98,1.38,idle walk run
+08053b7f31d67020,Văn phòng #4 · P020,Văn phòng · Mảnh · 174 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P020.glb,pantheonif,0,530436,18,2.222222328186035,95,1.38,idle walk run
+968fef95c20e5564,Thể thao #4 · P021,Thể thao · Vai rộng · 167 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P021.glb,pantheonif,0,596792,16,2.222222328186035,89,1.38,idle walk run
+517b0788864baf92,Gia đình #4 · P022,Gia đình · Nhỏ nhắn · 131 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P022.glb,pantheonif,0,643328,16,2.222222328186035,89,1.38,idle walk run
+8be20e880347b426,Phố xá #4 · P023,Phố xá · Cân đối · 161 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P023.glb,pantheonif,0,1985988,19,2.222222328186035,94,1.38,idle walk run
+1359c3df68779f9b,Chuyên môn #4 · P024,Chuyên môn · Đậm · 178 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P024.glb,pantheonif,0,523420,18,2.222222328186035,91,1.38,idle walk run
+5863eddc4dd09d37,Học sinh #5 · P025,Học sinh · Cân đối · 180 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P025.glb,pantheonif,0,487804,18,2.222222328186035,91,1.38,idle walk run
+52f0bac0934742df,Văn phòng #5 · P026,Văn phòng · Đậm · 157 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P026.glb,pantheonif,0,1971284,19,2.222222328186035,96,1.38,idle walk run
+014566a2de8501a1,Thể thao #5 · P027,Thể thao · Mảnh · 174 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P027.glb,pantheonif,0,503952,18,2.222222328186035,95,1.38,idle walk run
+de40c8d140d58ca3,Gia đình #5 · P028,Gia đình · Vai rộng · 160 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P028.glb,pantheonif,0,653432,18,2.222222328186035,95,1.38,idle walk run
+4b56c8e756415bf9,Phố xá #5 · P029,Phố xá · Nhỏ nhắn · 168 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P029.glb,pantheonif,0,1921844,17,2.222222328186035,92,1.38,idle walk run
+eee71fe69753d354,Chuyên môn #5 · P030,Chuyên môn · Cân đối · 161 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P030.glb,pantheonif,0,553900,16,2.222222328186035,89,1.38,idle walk run
+c87cf3ce36310307,Học sinh #6 · P031,Học sinh · Nhỏ nhắn · 163 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P031.glb,pantheonif,0,640848,18,2.222222328186035,91,1.38,idle walk run
+fe2fcbc40a208f4c,Văn phòng #6 · P032,Văn phòng · Cân đối · 180 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P032.glb,pantheonif,0,524532,18,2.222222328186035,91,1.38,idle walk run
+88e2cf7cd0d7f3d0,Thể thao #6 · P033,Thể thao · Đậm · 157 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P033.glb,pantheonif,0,604468,18,2.222222328186035,91,1.38,idle walk run
+f7949ac688350c0a,Gia đình #6 · P034,Gia đình · Mảnh · 174 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P034.glb,pantheonif,0,1899564,19,2.222222328186035,96,1.38,idle walk run
+8cec4374e16726ab,Phố xá #6 · P035,Phố xá · Vai rộng · 167 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P035.glb,pantheonif,0,2021544,19,2.222222328186035,98,1.38,idle walk run
+21bafceb0481fb8f,Chuyên môn #6 · P036,Chuyên môn · Nhỏ nhắn · 168 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P036.glb,pantheonif,0,650576,16,2.222222328186035,89,1.38,idle walk run
+fc701679e64851f0,Học sinh #7 · P037,Học sinh · Vai rộng · 170 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P037.glb,pantheonif,0,521220,16,2.222222328186035,89,1.38,idle walk run
+3f9deba2ad99ee1e,Văn phòng #7 · P038,Văn phòng · Nhỏ nhắn · 163 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P038.glb,pantheonif,0,634332,16,2.222222328186035,89,1.38,idle walk run
+31bb9cafc3627344,Thể thao #7 · P039,Thể thao · Cân đối · 180 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P039.glb,pantheonif,0,493884,18,2.222222328186035,91,1.38,idle walk run
+96c58d3df70c18a3,Gia đình #7 · P040,Gia đình · Đậm · 157 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P040.glb,pantheonif,0,1941768,19,2.222222328186035,94,1.38,idle walk run
+05f0ee75eb78d30e,Phố xá #7 · P041,Phố xá · Mảnh · 174 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P041.glb,pantheonif,0,524440,18,2.222222328186035,91,1.38,idle walk run
+6446141bd09c2b72,Chuyên môn #7 · P042,Chuyên môn · Vai rộng · 167 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P042.glb,pantheonif,0,577616,18,2.222222328186035,95,1.38,idle walk run
+a00d13282a969219,Học sinh #8 · P043,Học sinh · Mảnh · 169 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P043.glb,pantheonif,0,2041140,19,2.222222328186035,98,1.38,idle walk run
+56fdff5de1bd2a27,Văn phòng #8 · P044,Văn phòng · Vai rộng · 170 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P044.glb,pantheonif,0,626816,16,2.222222328186035,89,1.38,idle walk run
+3d9346d3d4a62d58,Thể thao #8 · P045,Thể thao · Nhỏ nhắn · 163 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P045.glb,pantheonif,0,534464,16,2.222222328186035,89,1.38,idle walk run
+4052357a9752e350,Gia đình #8 · P046,Gia đình · Cân đối · 180 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P046.glb,pantheonif,0,1925828,17,2.222222328186035,92,1.38,idle walk run
+2d08aa219e123999,Phố xá #8 · P047,Phố xá · Đậm · 157 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P047.glb,pantheonif,0,1978244,19,2.222222328186035,94,1.38,idle walk run
+1a68e92077ee8f54,Chuyên môn #8 · P048,Chuyên môn · Mảnh · 174 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P048.glb,pantheonif,0,1892020,19,2.222222328186035,94,1.38,idle walk run
+c57816d8d7ad54de,Học sinh #9 · P049,Học sinh · Đậm · 176 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P049.glb,pantheonif,0,536108,18,2.222222328186035,91,1.38,idle walk run
+81e2f108644dc1ec,Văn phòng #9 · P050,Văn phòng · Mảnh · 169 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P050.glb,pantheonif,0,568380,18,2.222222328186035,95,1.38,idle walk run
+cd11980cdb9f8b32,Thể thao #9 · P051,Thể thao · Vai rộng · 170 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P051.glb,pantheonif,0,506880,18,2.222222328186035,95,1.38,idle walk run
+42027f0490df7a41,Gia đình #9 · P052,Gia đình · Nhỏ nhắn · 124 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P052.glb,pantheonif,0,593328,16,2.222222328186035,89,1.38,idle walk run
+dd78cb5c11e2d104,Phố xá #9 · P053,Phố xá · Cân đối · 180 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P053.glb,pantheonif,0,1921812,17,2.222222328186035,92,1.38,idle walk run
+ab87146db9a349a8,Chuyên môn #9 · P054,Chuyên môn · Đậm · 157 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P054.glb,pantheonif,0,558244,16,2.222222328186035,89,1.38,idle walk run
+05c146a060d916d7,Học sinh #10 · P055,Học sinh · Cân đối · 159 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P055.glb,pantheonif,0,1923088,19,2.222222328186035,94,1.38,idle walk run
+bd187292e3e324f5,Văn phòng #10 · P056,Văn phòng · Đậm · 171 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P056.glb,pantheonif,0,539744,18,2.222222328186035,91,1.38,idle walk run
+0262cd9385a6e7f3,Thể thao #10 · P057,Thể thao · Mảnh · 169 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P057.glb,pantheonif,0,603660,18,2.222222328186035,93,1.38,idle walk run
+aad8a89fb7aff32a,Gia đình #10 · P058,Gia đình · Vai rộng · 171 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P058.glb,pantheonif,0,555344,18,2.222222328186035,95,1.38,idle walk run
+676fea1d57adb2fe,Phố xá #10 · P059,Phố xá · Nhỏ nhắn · 163 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P059.glb,pantheonif,0,2021504,19,2.222222328186035,98,1.38,idle walk run
+8d9a5b64834c8fbf,Chuyên môn #10 · P060,Chuyên môn · Cân đối · 180 cm,Toon · Pantheon 60,channels/Channel Cartoon/If Kungfu/assets/pantheon-crowd-60/models/P060.glb,pantheonif,0,543172,16,2.222222328186035,89,1.38,idle walk run
+bf0cc1b734d8bf98,Dân làng · Q001,Gầy · 148 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q001.glb,If Kungfu,0,2226612,16,3.125,85,0.2,idle walk run
+e3aaa95c405e6f8f,Dân làng · Q002,Mảnh · 169 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q002.glb,If Kungfu,0,2206140,16,3.125,85,0.2,idle walk run
+5c3f04219a82c918,Dân làng · Q003,Cân đối · 187 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q003.glb,If Kungfu,0,2227852,16,3.125,85,0.2,idle walk run
+e1efc6b8ffdeeb2d,Dân làng · Q004,Vai rộng · 160 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q004.glb,If Kungfu,0,2221784,16,3.125,85,0.2,idle walk run
+c5f9dc97b1b49a38,Dân làng · Q005,Đậm · 181 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q005.glb,If Kungfu,0,2221344,16,3.125,85,0.2,idle walk run
+3f11193ded2cdf7f,Dân làng · Q006,Tròn · 151 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q006.glb,If Kungfu,0,2253092,16,3.125,85,0.2,idle walk run
+dc2780e37d1bc89f,Dân làng · Q007,Gầy · 172 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q007.glb,If Kungfu,0,2222588,16,3.125,85,0.2,idle walk run
+ed62d098005f4fef,Dân làng · Q008,Mảnh · 193 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q008.glb,If Kungfu,0,2216528,16,3.125,85,0.2,idle walk run
+97ffa47abbb281f8,Dân làng · Q009,Cân đối · 163 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q009.glb,If Kungfu,0,2226580,16,3.125,85,0.2,idle walk run
+bde5059e921c3490,Dân làng · Q010,Vai rộng · 184 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q010.glb,If Kungfu,0,2216640,16,3.125,85,0.2,idle walk run
+dca014c1d092386b,Dân làng · Q011,Đậm · 157 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q011.glb,If Kungfu,0,2217404,16,3.125,85,0.2,idle walk run
+4ec42a37b89061eb,Dân làng · Q012,Tròn · 175 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q012.glb,If Kungfu,0,2221812,16,3.125,85,0.2,idle walk run
+4fd1925086cdb0c2,Môn sinh · Q013,Cân đối · 152 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q013.glb,If Kungfu,0,2234088,16,3.125,85,0.2,idle walk run
+d514e9a805f76851,Môn sinh · Q014,Vai rộng · 173 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q014.glb,If Kungfu,0,2238096,16,3.125,85,0.2,idle walk run
+83af63e2ecc58541,Môn sinh · Q015,Đậm · 191 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q015.glb,If Kungfu,0,2249596,16,3.125,85,0.2,idle walk run
+5917fb0074324ce0,Môn sinh · Q016,Tròn · 164 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q016.glb,If Kungfu,0,2228808,16,3.125,85,0.2,idle walk run
+e456c82bcfdebf8e,Môn sinh · Q017,Gầy · 185 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q017.glb,If Kungfu,0,2233960,16,3.125,85,0.2,idle walk run
+6924ce27e04321e9,Môn sinh · Q018,Mảnh · 155 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q018.glb,If Kungfu,0,2217112,16,3.125,85,0.2,idle walk run
+c9e69088ce0020bf,Môn sinh · Q019,Cân đối · 176 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q019.glb,If Kungfu,0,2228820,16,3.125,85,0.2,idle walk run
+d606a783686c4501,Môn sinh · Q020,Vai rộng · 149 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q020.glb,If Kungfu,0,2228860,16,3.125,85,0.2,idle walk run
+92185b3c7e239707,Môn sinh · Q021,Đậm · 167 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q021.glb,If Kungfu,0,2218328,16,3.125,85,0.2,idle walk run
+4a52224708e5226d,Môn sinh · Q022,Tròn · 188 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q022.glb,If Kungfu,0,2238012,16,3.125,85,0.2,idle walk run
+c144d62699bafecd,Môn sinh · Q023,Gầy · 161 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q023.glb,If Kungfu,0,2260052,16,3.125,85,0.2,idle walk run
+ce84a0d67ac5d1c6,Môn sinh · Q024,Mảnh · 179 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q024.glb,If Kungfu,0,2213196,16,3.125,85,0.2,idle walk run
+fc14beffa58d53f7,Thương nhân · Q025,Đậm · 156 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q025.glb,If Kungfu,0,2220768,16,3.125,85,0.2,idle walk run
+5ea4bf8c07e8376e,Thương nhân · Q026,Tròn · 177 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q026.glb,If Kungfu,0,2224492,16,3.125,85,0.2,idle walk run
+fbb69582c066923f,Thương nhân · Q027,Gầy · 147 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q027.glb,If Kungfu,0,2224720,16,3.125,85,0.2,idle walk run
+fbfc8fe480abf198,Thương nhân · Q028,Mảnh · 168 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q028.glb,If Kungfu,0,2234924,16,3.125,85,0.2,idle walk run
+e35d48725dbc6508,Thương nhân · Q029,Cân đối · 189 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q029.glb,If Kungfu,0,2215568,16,3.125,85,0.2,idle walk run
+5e38d39b86a4bce8,Thương nhân · Q030,Vai rộng · 159 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q030.glb,If Kungfu,0,2234952,16,3.125,85,0.2,idle walk run
+7e8af6b372f4a354,Thương nhân · Q031,Đậm · 180 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q031.glb,If Kungfu,0,2235192,16,3.125,85,0.2,idle walk run
+fba766aa91b7f0aa,Thương nhân · Q032,Tròn · 153 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q032.glb,If Kungfu,0,2224492,16,3.125,85,0.2,idle walk run
+6b43a90c525adaa3,Thương nhân · Q033,Gầy · 171 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q033.glb,If Kungfu,0,2220712,16,3.125,85,0.2,idle walk run
+7ea3c2341b941706,Thương nhân · Q034,Mảnh · 192 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q034.glb,If Kungfu,0,2234916,16,3.125,85,0.2,idle walk run
+af16cc01e7cc6cda,Thương nhân · Q035,Cân đối · 165 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q035.glb,If Kungfu,0,2214300,16,3.125,85,0.2,idle walk run
+3c858de78ff39dc2,Thương nhân · Q036,Vai rộng · 183 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q036.glb,If Kungfu,0,2234948,16,3.125,85,0.2,idle walk run
+db207e4b953542e2,Thư sinh · Q037,Gầy · 160 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q037.glb,If Kungfu,0,2233752,16,3.125,85,0.2,idle walk run
+c3c735a910e5d7c2,Thư sinh · Q038,Mảnh · 181 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q038.glb,If Kungfu,0,2228564,16,3.125,85,0.2,idle walk run
+7a6bf329d61fc672,Thư sinh · Q039,Cân đối · 151 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q039.glb,If Kungfu,0,2218228,16,3.125,85,0.2,idle walk run
+636380cb00de4e75,Thư sinh · Q040,Vai rộng · 172 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q040.glb,If Kungfu,0,2233936,16,3.125,85,0.2,idle walk run
+29ceff539a715894,Thư sinh · Q041,Đậm · 193 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q041.glb,If Kungfu,0,2228548,16,3.125,85,0.2,idle walk run
+526d61a2c21f3ca6,Thư sinh · Q042,Tròn · 163 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q042.glb,If Kungfu,0,2218232,16,3.125,85,0.2,idle walk run
+e5ba8908a1ee8f0e,Thư sinh · Q043,Gầy · 184 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q043.glb,If Kungfu,0,2233804,16,3.125,85,0.2,idle walk run
+d0cc5fdf328a3bdc,Thư sinh · Q044,Mảnh · 157 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q044.glb,If Kungfu,0,2228584,16,3.125,85,0.2,idle walk run
+8c78a845ef115c84,Thư sinh · Q045,Cân đối · 175 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q045.glb,If Kungfu,0,2218132,16,3.125,85,0.2,idle walk run
+42df22770e54c5f0,Thư sinh · Q046,Vai rộng · 148 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q046.glb,If Kungfu,0,2234028,16,3.125,85,0.2,idle walk run
+e0cd5a9bb5443148,Thư sinh · Q047,Đậm · 169 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q047.glb,If Kungfu,0,2228588,16,3.125,85,0.2,idle walk run
+267b6b557aefd833,Thư sinh · Q048,Tròn · 187 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q048.glb,If Kungfu,0,2218160,16,3.125,85,0.2,idle walk run
+58455a8f1bf5986f,Lữ khách · Q049,Cân đối · 164 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q049.glb,If Kungfu,0,2252176,16,3.125,85,0.2,idle walk run
+d0f27d7dcf6452e9,Lữ khách · Q050,Vai rộng · 185 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q050.glb,If Kungfu,0,2255852,16,3.125,85,0.2,idle walk run
+fff9e323ffb90938,Lữ khách · Q051,Đậm · 155 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q051.glb,If Kungfu,0,2237672,16,3.125,85,0.2,idle walk run
+75976144b5006ee9,Lữ khách · Q052,Tròn · 176 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q052.glb,If Kungfu,0,2240160,16,3.125,85,0.2,idle walk run
+a03a9bb00f1b1f62,Lữ khách · Q053,Gầy · 149 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q053.glb,If Kungfu,0,2231152,16,3.125,85,0.2,idle walk run
+547fe07e57264d62,Lữ khách · Q054,Mảnh · 167 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q054.glb,If Kungfu,0,2229680,16,3.125,85,0.2,idle walk run
+b5978dfc8588bf02,Lữ khách · Q055,Cân đối · 188 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q055.glb,If Kungfu,0,2242932,16,3.125,85,0.2,idle walk run
+5d68dffbb4c05e7b,Lữ khách · Q056,Vai rộng · 161 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q056.glb,If Kungfu,0,2224552,16,3.125,85,0.2,idle walk run
+d1aa64b5b369602a,Lữ khách · Q057,Đậm · 179 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q057.glb,If Kungfu,0,2252060,16,3.125,85,0.2,idle walk run
+667bf57def0acc27,Lữ khách · Q058,Tròn · 152 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q058.glb,If Kungfu,0,2266292,16,3.125,85,0.2,idle walk run
+b41fb10731d74dae,Lữ khách · Q059,Gầy · 173 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q059.glb,If Kungfu,0,2227200,16,3.125,85,0.2,idle walk run
+8c176c10eb757ed5,Lữ khách · Q060,Mảnh · 191 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q060.glb,If Kungfu,0,2240052,16,3.125,85,0.2,idle walk run
+b758318bb461a3ca,Thợ thủ công · Q061,Đậm · 168 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q061.glb,If Kungfu,0,2237160,16,3.125,85,0.2,idle walk run
+7e35add2bd38d4e7,Thợ thủ công · Q062,Tròn · 189 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q062.glb,If Kungfu,0,2225452,16,3.125,85,0.2,idle walk run
+b335d6a077681363,Thợ thủ công · Q063,Gầy · 159 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q063.glb,If Kungfu,0,2211036,16,3.125,85,0.2,idle walk run
+60cdeef92061382c,Thợ thủ công · Q064,Mảnh · 180 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q064.glb,If Kungfu,0,2231996,16,3.125,85,0.2,idle walk run
+7c5caa751e196b0f,Thợ thủ công · Q065,Cân đối · 153 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q065.glb,If Kungfu,0,2226692,16,3.125,85,0.2,idle walk run
+55ed6666d37ee726,Thợ thủ công · Q066,Vai rộng · 171 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q066.glb,If Kungfu,0,2220356,16,3.125,85,0.2,idle walk run
+3845eab621e2a13f,Thợ thủ công · Q067,Đậm · 192 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q067.glb,If Kungfu,0,2263236,16,3.125,85,0.2,idle walk run
+29a7145314a86ae7,Thợ thủ công · Q068,Tròn · 165 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q068.glb,If Kungfu,0,2221572,16,3.125,85,0.2,idle walk run
+c283e9a67655555b,Thợ thủ công · Q069,Gầy · 183 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q069.glb,If Kungfu,0,2221432,16,3.125,85,0.2,idle walk run
+b9c7912f16e64a42,Thợ thủ công · Q070,Mảnh · 156 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q070.glb,If Kungfu,0,2230744,16,3.125,85,0.2,idle walk run
+25b1130a085afff5,Thợ thủ công · Q071,Cân đối · 177 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q071.glb,If Kungfu,0,2221452,16,3.125,85,0.2,idle walk run
+0a76d63f72d1d889,Thợ thủ công · Q072,Vai rộng · 147 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q072.glb,If Kungfu,0,2216348,16,3.125,85,0.2,idle walk run
+176b48e434a4f275,Cao niên · Q073,Gầy · 168 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q073.glb,If Kungfu,0,2198760,16,3.125,85,0.2,idle walk run
+f85399aaf58e3f23,Cao niên · Q074,Mảnh · 189 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q074.glb,If Kungfu,0,2248560,16,3.125,85,0.2,idle walk run
+3b47f6ed0c86797b,Cao niên · Q075,Cân đối · 159 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q075.glb,If Kungfu,0,2239312,16,3.125,85,0.2,idle walk run
+0b9a2b0f89ce0e72,Cao niên · Q076,Vai rộng · 180 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q076.glb,If Kungfu,0,2274656,16,3.125,85,0.2,idle walk run
+745a469de9130bfd,Cao niên · Q077,Đậm · 153 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q077.glb,If Kungfu,0,2204052,16,3.125,85,0.2,idle walk run
+257bc813098a9767,Cao niên · Q078,Tròn · 171 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q078.glb,If Kungfu,0,2248552,16,3.125,85,0.2,idle walk run
+56a4175f3996f12b,Cao niên · Q079,Gầy · 144 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q079.glb,If Kungfu,0,2228968,16,3.125,85,0.2,idle walk run
+aff91535253b3d29,Cao niên · Q080,Mảnh · 165 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q080.glb,If Kungfu,0,2243316,16,3.125,85,0.2,idle walk run
+9209bedd3f37cc38,Cao niên · Q081,Cân đối · 183 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q081.glb,If Kungfu,0,2198772,16,3.125,85,0.2,idle walk run
+63ec153303abad1d,Cao niên · Q082,Vai rộng · 156 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q082.glb,If Kungfu,0,2243420,16,3.125,85,0.2,idle walk run
+c61a019886cfc0b4,Cao niên · Q083,Đậm · 177 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q083.glb,If Kungfu,0,2239336,16,3.125,85,0.2,idle walk run
+f818d04577b7adb2,Cao niên · Q084,Tròn · 147 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q084.glb,If Kungfu,0,2274760,16,3.125,85,0.2,idle walk run
+c92d6559e8e103e7,Trẻ em · Q085,Cân đối · 134 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q085.glb,If Kungfu,0,2240832,16,3.125,85,0.2,idle walk run
+6d37ffc48d348ec0,Trẻ em · Q086,Vai rộng · 107 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q086.glb,If Kungfu,0,2214904,16,3.125,85,0.2,idle walk run
+a631f452499baa02,Trẻ em · Q087,Đậm · 125 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q087.glb,If Kungfu,0,2214736,16,3.125,85,0.2,idle walk run
+039d51f9b253cdfd,Trẻ em · Q088,Tròn · 146 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q088.glb,If Kungfu,0,2208328,16,3.125,85,0.2,idle walk run
+b5b00c68b8d9b265,Trẻ em · Q089,Gầy · 119 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q089.glb,If Kungfu,0,2214728,16,3.125,85,0.2,idle walk run
+f022770a3159be49,Trẻ em · Q090,Mảnh · 137 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q090.glb,If Kungfu,0,2209564,16,3.125,85,0.2,idle walk run
+ee61365e3f162f18,Trẻ em · Q091,Cân đối · 110 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q091.glb,If Kungfu,0,2209592,16,3.125,85,0.2,idle walk run
+e234ae694ff82005,Trẻ em · Q092,Vai rộng · 131 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q092.glb,If Kungfu,0,2229260,16,3.125,85,0.2,idle walk run
+331e444694c1b7be,Trẻ em · Q093,Đậm · 149 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q093.glb,If Kungfu,0,2240824,16,3.125,85,0.2,idle walk run
+5f287d914e9bd712,Trẻ em · Q094,Tròn · 122 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q094.glb,If Kungfu,0,2204396,16,3.125,85,0.2,idle walk run
+48cac84cbbe7e436,Trẻ em · Q095,Gầy · 143 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q095.glb,If Kungfu,0,2225148,16,3.125,85,0.2,idle walk run
+303a510c2a58e437,Trẻ em · Q096,Mảnh · 113 cm,Toon · Quần chúng 96,channels/Channel Cartoon/If Kungfu/assets/crowd-96/models/Q096.glb,If Kungfu,0,2208332,16,3.125,85,0.2,idle walk run
+30aab5a7368e8579,Cảnh sát · C001,Gầy · 164 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C001.glb,If Kungfu,0,1494112,16,3.125,85,0.2,idle walk run
+382731bfdb46853b,Dạo phố · C002,Cân đối · 169 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C002.glb,If Kungfu,0,1405100,16,3.125,85,0.2,idle walk run
+973cbe8b6e67b94e,Văn phòng · C003,Đậm · 171 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C003.glb,If Kungfu,0,1406272,16,3.125,85,0.2,idle walk run
+f0d3e68015ce6f8d,Y tế · C004,Gầy · 176 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C004.glb,If Kungfu,0,1418332,16,3.125,85,0.2,idle walk run
+54e046c781e133ca,Công trường · C005,Cân đối · 181 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C005.glb,If Kungfu,0,1427028,16,3.125,85,0.2,idle walk run
+e6e443607200e2d0,Thể thao · C006,Đậm · 183 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C006.glb,If Kungfu,0,1427288,16,3.125,85,0.2,idle walk run
+ee688e3260636e31,Cao niên · C007,Gầy · 184 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C007.glb,If Kungfu,0,1374924,16,3.125,85,0.2,idle walk run
+fa4573fbbbf0f5d3,Học sinh · C008,Cân đối · 151 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C008.glb,If Kungfu,0,1389376,16,3.125,85,0.2,idle walk run
+93c0e4d8371ebc98,Cảnh sát · C009,Mảnh · 183 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C009.glb,If Kungfu,0,1468020,16,3.125,85,0.2,idle walk run
+ba4189c9ccd2d1e1,Dạo phố · C010,Vai rộng · 188 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C010.glb,If Kungfu,0,1449260,16,3.125,85,0.2,idle walk run
+15e33ec767d7c6c9,Văn phòng · C011,Tròn · 193 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C011.glb,If Kungfu,0,1434808,16,3.125,85,0.2,idle walk run
+263ee161325ef6f4,Y tế · C012,Mảnh · 147 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C012.glb,If Kungfu,0,1475800,16,3.125,85,0.2,idle walk run
+634c8a7d00f01aa9,Công trường · C013,Vai rộng · 152 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C013.glb,If Kungfu,0,1400916,16,3.125,85,0.2,idle walk run
+8ee3651d374a8714,Thể thao · C014,Tròn · 157 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C014.glb,If Kungfu,0,1489664,16,3.125,85,0.2,idle walk run
+2d98292f864f068f,Cao niên · C015,Mảnh · 155 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C015.glb,If Kungfu,0,1448000,16,3.125,85,0.2,idle walk run
+e0fca844c6cc10fe,Học sinh · C016,Vai rộng · 122 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C016.glb,If Kungfu,0,1467528,16,3.125,85,0.2,idle walk run
+5a57f2c47930d980,Cảnh sát · C017,Cân đối · 157 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C017.glb,If Kungfu,0,1505184,16,3.125,85,0.2,idle walk run
+f68a30c05a5c960f,Dạo phố · C018,Đậm · 159 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C018.glb,If Kungfu,0,1394980,16,3.125,85,0.2,idle walk run
+504969e3384a5884,Văn phòng · C019,Gầy · 164 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C019.glb,If Kungfu,0,1406272,16,3.125,85,0.2,idle walk run
+01ada1e7ac1081d3,Y tế · C020,Cân đối · 169 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C020.glb,If Kungfu,0,1413096,16,3.125,85,0.2,idle walk run
+b6e232621bba225a,Công trường · C021,Đậm · 171 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C021.glb,If Kungfu,0,1427072,16,3.125,85,0.2,idle walk run
+1c01d892435c0975,Thể thao · C022,Gầy · 176 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C022.glb,If Kungfu,0,1400916,16,3.125,85,0.2,idle walk run
+4586e48e046ee8e0,Cao niên · C023,Cân đối · 177 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C023.glb,If Kungfu,0,1421920,16,3.125,85,0.2,idle walk run
+2bb99760b58bc477,Học sinh · C024,Đậm · 141 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C024.glb,If Kungfu,0,1378732,16,3.125,85,0.2,idle walk run
+3f53a23dedf99a0a,Cảnh sát · C025,Vai rộng · 176 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C025.glb,If Kungfu,0,1494124,16,3.125,85,0.2,idle walk run
+eb9234ff4a412f56,Dạo phố · C026,Tròn · 181 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C026.glb,If Kungfu,0,1405092,16,3.125,85,0.2,idle walk run
+56f39e6b152ad845,Văn phòng · C027,Mảnh · 183 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C027.glb,If Kungfu,0,1412164,16,3.125,85,0.2,idle walk run
+545cad32b38442ee,Y tế · C028,Vai rộng · 188 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C028.glb,If Kungfu,0,1428860,16,3.125,85,0.2,idle walk run
+771675c964bb77df,Công trường · C029,Tròn · 193 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C029.glb,If Kungfu,0,1427036,16,3.125,85,0.2,idle walk run
+6067196a9313c387,Thể thao · C030,Mảnh · 147 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C030.glb,If Kungfu,0,1445524,16,3.125,85,0.2,idle walk run
+e19e3ba083938a5b,Cao niên · C031,Vai rộng · 148 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C031.glb,If Kungfu,0,1411444,16,3.125,85,0.2,idle walk run
+ea6810606a2fa6fd,Học sinh · C032,Tròn · 115 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C032.glb,If Kungfu,0,1407712,16,3.125,85,0.2,idle walk run
+c4bf25b74aa0909e,Cảnh sát · C033,Đậm · 147 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C033.glb,If Kungfu,0,1468012,16,3.125,85,0.2,idle walk run
+916b4b43dd97563f,Dạo phố · C034,Gầy · 152 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C034.glb,If Kungfu,0,1397024,16,3.125,85,0.2,idle walk run
+2cec2a9ee6401c6d,Văn phòng · C035,Cân đối · 157 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C035.glb,If Kungfu,0,1418568,16,3.125,85,0.2,idle walk run
+90a5f6a455cfa6af,Y tế · C036,Đậm · 159 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C036.glb,If Kungfu,0,1460076,16,3.125,85,0.2,idle walk run
+3bba34483b5ec889,Công trường · C037,Gầy · 164 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C037.glb,If Kungfu,0,1401012,16,3.125,85,0.2,idle walk run
+84bb87992a3091e7,Thể thao · C038,Cân đối · 169 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C038.glb,If Kungfu,0,1419252,16,3.125,85,0.2,idle walk run
+a871d5ad285a905f,Cao niên · C039,Đậm · 167 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C039.glb,If Kungfu,0,1380136,16,3.125,85,0.2,idle walk run
+c55432bc594b0ace,Học sinh · C040,Gầy · 134 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C040.glb,If Kungfu,0,1397048,16,3.125,85,0.2,idle walk run
+786e3706f5d0a05b,Cảnh sát · C041,Tròn · 169 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C041.glb,If Kungfu,0,1505164,16,3.125,85,0.2,idle walk run
+bf3ed66b4d512ac1,Dạo phố · C042,Mảnh · 171 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C042.glb,If Kungfu,0,1378740,16,3.125,85,0.2,idle walk run
+c60e8dcfcc02b41e,Văn phòng · C043,Vai rộng · 176 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C043.glb,If Kungfu,0,1422560,16,3.125,85,0.2,idle walk run
+d454e67284fe091d,Y tế · C044,Tròn · 181 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C044.glb,If Kungfu,0,1413148,16,3.125,85,0.2,idle walk run
+202d6386be9d36f9,Công trường · C045,Mảnh · 183 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C045.glb,If Kungfu,0,1427088,16,3.125,85,0.2,idle walk run
+d197d4777375e440,Thể thao · C046,Vai rộng · 188 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C046.glb,If Kungfu,0,1419112,16,3.125,85,0.2,idle walk run
+cb8d8e7d8db69877,Cao niên · C047,Tròn · 189 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C047.glb,If Kungfu,0,1421964,16,3.125,85,0.2,idle walk run
+ce4895e166795c94,Học sinh · C048,Mảnh · 105 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C048.glb,If Kungfu,0,1396960,16,3.125,85,0.2,idle walk run
+a780124ac89a32cf,Cảnh sát · C049,Gầy · 188 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C049.glb,If Kungfu,0,1494160,16,3.125,85,0.2,idle walk run
+79a807575581aa89,Dạo phố · C050,Cân đối · 193 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C050.glb,If Kungfu,0,1394632,16,3.125,85,0.2,idle walk run
+4fcc2509bb5bb31f,Văn phòng · C051,Đậm · 147 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C051.glb,If Kungfu,0,1406260,16,3.125,85,0.2,idle walk run
+550400782970860e,Y tế · C052,Gầy · 152 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C052.glb,If Kungfu,0,1418328,16,3.125,85,0.2,idle walk run
+684aa6c5b6a21c41,Công trường · C053,Cân đối · 157 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C053.glb,If Kungfu,0,1427120,16,3.125,85,0.2,idle walk run
+5504c49c4ccfe54f,Thể thao · C054,Đậm · 159 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C054.glb,If Kungfu,0,1416844,16,3.125,85,0.2,idle walk run
+924f7d554b2ca9c5,Cao niên · C055,Gầy · 160 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C055.glb,If Kungfu,0,1421880,16,3.125,85,0.2,idle walk run
+ad87e2adc1add3e6,Học sinh · C056,Cân đối · 127 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C056.glb,If Kungfu,0,1379052,16,3.125,85,0.2,idle walk run
+d8a8492e9b31c25d,Cảnh sát · C057,Mảnh · 159 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C057.glb,If Kungfu,0,1467940,16,3.125,85,0.2,idle walk run
+f56f9d0a4ddece3a,Dạo phố · C058,Vai rộng · 164 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C058.glb,If Kungfu,0,1449288,16,3.125,85,0.2,idle walk run
+c5599a43136d01b2,Văn phòng · C059,Tròn · 169 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C059.glb,If Kungfu,0,1434864,16,3.125,85,0.2,idle walk run
+34b4c1106014437c,Y tế · C060,Mảnh · 171 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C060.glb,If Kungfu,0,1475764,16,3.125,85,0.2,idle walk run
+a9d8ce41196491f5,Công trường · C061,Vai rộng · 176 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C061.glb,If Kungfu,0,1400936,16,3.125,85,0.2,idle walk run
+acce4bc1eb8d12e0,Thể thao · C062,Tròn · 181 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C062.glb,If Kungfu,0,1489620,16,3.125,85,0.2,idle walk run
+7a917ae2903e66c6,Cao niên · C063,Mảnh · 179 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C063.glb,If Kungfu,0,1448104,16,3.125,85,0.2,idle walk run
+6c9a0b94bebe1ec4,Học sinh · C064,Vai rộng · 146 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C064.glb,If Kungfu,0,1467488,16,3.125,85,0.2,idle walk run
+595e2318ae240dd8,Cảnh sát · C065,Cân đối · 181 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C065.glb,If Kungfu,0,1505172,16,3.125,85,0.2,idle walk run
+aa4f52c66a5e0626,Dạo phố · C066,Đậm · 183 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C066.glb,If Kungfu,0,1378676,16,3.125,85,0.2,idle walk run
+d199b0d795cb7323,Văn phòng · C067,Gầy · 188 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C067.glb,If Kungfu,0,1406236,16,3.125,85,0.2,idle walk run
+06435f551c5f9d71,Y tế · C068,Cân đối · 193 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C068.glb,If Kungfu,0,1413120,16,3.125,85,0.2,idle walk run
+eff31100c34e6ef1,Công trường · C069,Đậm · 147 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C069.glb,If Kungfu,0,1427040,16,3.125,85,0.2,idle walk run
+014fc9c5147a0aea,Thể thao · C070,Gầy · 152 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C070.glb,If Kungfu,0,1400884,16,3.125,85,0.2,idle walk run
+61f3fa8fd191e7a4,Cao niên · C071,Cân đối · 153 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C071.glb,If Kungfu,0,1374868,16,3.125,85,0.2,idle walk run
+a76709030952f72d,Học sinh · C072,Đậm · 117 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C072.glb,If Kungfu,0,1378780,16,3.125,85,0.2,idle walk run
+f7647115285532aa,Cảnh sát · C073,Vai rộng · 152 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C073.glb,If Kungfu,0,1494112,16,3.125,85,0.2,idle walk run
+9b2592aa3003d47e,Dạo phố · C074,Tròn · 157 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C074.glb,If Kungfu,0,1405104,16,3.125,85,0.2,idle walk run
+b5ace381e3c0ed35,Văn phòng · C075,Mảnh · 159 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C075.glb,If Kungfu,0,1412112,16,3.125,85,0.2,idle walk run
+c4b61af9feb3cea9,Y tế · C076,Vai rộng · 164 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C076.glb,If Kungfu,0,1428872,16,3.125,85,0.2,idle walk run
+42cb6084feafa9d4,Công trường · C077,Tròn · 169 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C077.glb,If Kungfu,0,1427040,16,3.125,85,0.2,idle walk run
+bdd02fbe4d47cafc,Thể thao · C078,Mảnh · 171 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C078.glb,If Kungfu,0,1445512,16,3.125,85,0.2,idle walk run
+43835ceb78ca8a99,Cao niên · C079,Vai rộng · 172 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C079.glb,If Kungfu,0,1411448,16,3.125,85,0.2,idle walk run
+f572b138906dabf7,Học sinh · C080,Tròn · 139 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C080.glb,If Kungfu,0,1407732,16,3.125,85,0.2,idle walk run
+770eca5caeeca9d0,Cảnh sát · C081,Đậm · 171 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C081.glb,If Kungfu,0,1468004,16,3.125,85,0.2,idle walk run
+36d31b78d4d851f1,Dạo phố · C082,Gầy · 176 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C082.glb,If Kungfu,0,1433560,16,3.125,85,0.2,idle walk run
+d83a90e7cc9db421,Văn phòng · C083,Cân đối · 181 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C083.glb,If Kungfu,0,1418560,16,3.125,85,0.2,idle walk run
+ee14a09e05782ec7,Y tế · C084,Đậm · 183 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C084.glb,If Kungfu,0,1460148,16,3.125,85,0.2,idle walk run
+6b4888b3fa799701,Công trường · C085,Gầy · 188 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C085.glb,If Kungfu,0,1400936,16,3.125,85,0.2,idle walk run
+ff5c6c1a5637f1c3,Thể thao · C086,Cân đối · 193 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C086.glb,If Kungfu,0,1455788,16,3.125,85,0.2,idle walk run
+3d42a0b352534457,Cao niên · C087,Đậm · 143 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C087.glb,If Kungfu,0,1448036,16,3.125,85,0.2,idle walk run
+03a9304f0fa3b82a,Học sinh · C088,Gầy · 110 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C088.glb,If Kungfu,0,1433596,16,3.125,85,0.2,idle walk run
+00d1a6e52891dcec,Cảnh sát · C089,Tròn · 193 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C089.glb,If Kungfu,0,1505192,16,3.125,85,0.2,idle walk run
+525012d697823470,Dạo phố · C090,Mảnh · 147 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C090.glb,If Kungfu,0,1378636,16,3.125,85,0.2,idle walk run
+4c1cb2538c39657d,Văn phòng · C091,Vai rộng · 152 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C091.glb,If Kungfu,0,1422592,16,3.125,85,0.2,idle walk run
+02657d3be600256d,Y tế · C092,Tròn · 157 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C092.glb,If Kungfu,0,1413108,16,3.125,85,0.2,idle walk run
+89398543c14966b9,Công trường · C093,Mảnh · 159 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C093.glb,If Kungfu,0,1427040,16,3.125,85,0.2,idle walk run
+4e24a8a9e4be62dc,Thể thao · C094,Vai rộng · 164 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C094.glb,If Kungfu,0,1419156,16,3.125,85,0.2,idle walk run
+56cf9eee95380dd3,Cao niên · C095,Tròn · 165 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C095.glb,If Kungfu,0,1421952,16,3.125,85,0.2,idle walk run
+f091f671f86206dc,Học sinh · C096,Mảnh · 129 cm,Toon · City 96,channels/Channel Cartoon/If Kungfu/assets/city-96/models/C096.glb,If Kungfu,0,1396932,16,3.125,85,0.2,idle walk run

@@ -34,12 +34,17 @@ node_modules/
 # Video production & extracted frame dumps
 /videos/
 channels/*/videos/
+channels/**/videos/
 **/stills/
 **/voice/
 **/out/
 **/renders/
 **/*-frames/
 **/frames/
+*.blend1
+studio-web/cache/
+**/.playwright-mcp/
+channels/Channel Cartoon/If Kungfu/Nhân vật SVG/Cloudcourt/3D/Cloudcourt.glb
 
 # Local Graphify index
 /graphify-out/

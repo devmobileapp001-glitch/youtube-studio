@@ -1,0 +1,4 @@
+interface:
+  display_name: "If do · Pine Crossing 3D"
+  short_description: "Dựng bối cảnh Blender sắc nét theo mẫu Pine Crossing"
+  default_prompt: "Dùng $ifdo-pine-3d dựng một cảnh 3D cho If do theo phong cách Pine Crossing."

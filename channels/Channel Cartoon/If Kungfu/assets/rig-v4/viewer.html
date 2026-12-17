@@ -1,0 +1,58 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reed · If Kungfu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151720;color:#f8f2e6;font:15px system-ui}main{max-width:1220px;margin:auto;padding:3vh 4vw}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #383846;padding:0 0 2vh;margin-bottom:3vh}small,output{color:#ffbf83;font:13px ui-monospace,monospace;letter-spacing:1px}h1{font:600 36px system-ui;margin:0}section{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:32px}article{position:relative;min-width:0;background:radial-gradient(ellipse at 48% 42%,#646273,#373845 72%,#272936);border-radius:18px;overflow:hidden}canvas{display:block;width:100%;height:min(71vh,740px);touch-action:none;cursor:grab;object-fit:contain}article small{position:absolute;top:18px;left:18px;color:#ffdbb1;pointer-events:none}aside{display:flex;flex-direction:column;justify-content:center;gap:13px}button{background:#2a2e3c;border:1px solid #424657;border-radius:10px;color:inherit;padding:12px;font:inherit;cursor:pointer}button:hover{border-color:#ffc491}button[aria-pressed=true],#play{color:#231e23;background:#ffbf83;font-weight:600}nav{display:grid;grid-template-columns:1fr 1fr}input{width:100%;accent-color:#ffbf83;cursor:pointer}p{line-height:1.55;color:#c6c6d4;margin:0;font-size:14px}hr{width:100%;border:0;border-top:1px solid #353948}#rig[aria-pressed=true]{background:#7ce7db}#tip{font-size:13px} @media(max-width:800px){section{display:block}canvas{height:47vh}aside{margin-top:16px}header{margin-bottom:12px}button{padding:8px}h1{font-size:25px}}
+</style><main><header><h1>Reed <small> / V4</small></h1><small>IF KUNGFU &nbsp; · &nbsp; BLENDER 3D</small></header>
+<section><article><canvas id="view" width="1024" height="1024" aria-label="Xoay nhân vật bằng cách kéo sang trái hoặc phải"></canvas><small id="badge"></small></article>
+<aside><small>TƯ THẾ</small><nav id="poses"><button>Đứng nghỉ</button><button>Nâng tay</button><button>Thủ thế</button><button>Giữ thăng bằng</button></nav>
+<div class="line">Góc nhìn <output id="deg"></output></div><input id="angle" aria-label="Góc xoay" type="range" min="0" max="23" value="3">
+<nav><button id="rig">Hiện xương</button><button id="hand">Cận bàn tay</button></nav>
+<p id="tip">Kéo ngang để xoay. Bật lớp xương để xem vị trí các khớp bên trong cơ thể.</p><hr>
+<button id="play">▶ Phát chuyển động</button><input id="time" aria-label="Khung hình" type="range" min="1" max="126" value="1">
+<div class="line"><small>24 FPS</small><output id="frame"></output></div>
+<p>17 xương thân và chi. Mỗi tay có 1 xương lòng bàn tay và 15 xương ngón. Các nét màu cam là xương bàn tay.</p>
+</aside></section></main>
+<script>
+const bones=__BONES__, urls=__URLS__, $=id=>document.getElementById(id),c=$('view'),g=c.getContext('2d'),buttons=[...$('poses').children]
+let pose=0,angle=3,f=7,rig=false,zoom=false,playing=false,start=0
+const pics=urls.map(url=>{let img=new Image();img.onload=()=>{if(pics[f-1]===img)draw()};img.src=url;return img})
+function draw(){
+ let b=bones[f-1],pic=pics[f-1];if(!pic.complete||!pic.naturalWidth)return
+ g.resetTransform();g.clearRect(0,0,1024,1024)
+ if(zoom){let [,x,y,X,Y]=b[17];g.translate(512,512);g.scale(4,4);g.translate(-(x+X)/2,-Y)}
+ g.fillStyle='#16142455';g.beginPath();g.ellipse(512,954,194,19,0,0,7);g.fill();g.drawImage(pic,0,0)
+ if(rig){
+ g.lineCap='round'
+ for(let pass=0;pass<2;pass++)b.forEach(([name,x,y,X,Y],i)=>{
+ const thin=i>=17,w=thin?3:6
+ g.strokeStyle=pass?(thin?'#ffaf56':'#54fce2'):'#161529';g.lineWidth=pass?w:w*1.8
+ g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()
+ g.beginPath();g.arc(x,y,w*.93,0,7);g.fillStyle=g.strokeStyle;g.fill()
+ })
+ }
+}
+function sync(){
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',pose===i))
+ $('rig').setAttribute('aria-pressed',rig);$('rig').textContent=rig?'Ẩn xương':'Hiện xương'
+ $('hand').setAttribute('aria-pressed',zoom);$('hand').textContent=zoom?'Toàn thân':'Cận bàn tay'
+ $('angle').value=angle;$('deg').value=pose<0?'Tự động':angle*15+'°'
+ $('time').value=f<=126?f:[1,60,80,102][pose]
+ $('frame').value=pose<0?f+' / 126':'Tư thế '+(pose+1)+' / 4'
+ $('play').textContent=playing?'Ⅱ Tạm dừng':'▶ Phát chuyển động'
+ $('badge').textContent=(zoom?'TAY PHẢI':'TOÀN THÂN')+(rig?'   /   RIG':'')
+ draw()
+}
+function show(i,a){playing=false;pose=i;angle=(a%24+24)%24;f=i?127+24*(i-1)+angle:1+angle*2;sync()}
+buttons.forEach((b,i)=>b.onclick=()=>show(i,angle))
+$('angle').oninput=e=>show(Math.max(0,pose),+e.target.value)
+$('time').oninput=e=>{playing=false;pose=-1;f=+e.target.value;sync()}
+$('hand').onclick=()=>{zoom=!zoom;sync()}
+$('rig').onclick=()=>{rig=!rig;sync()}
+function tick(t){if(!playing)return;let n=Math.max(0,Math.floor((t-start)*.024));f=n%126+1;angle=f<49?Math.floor((f-1)/2):0;sync();requestAnimationFrame(tick)}
+$('play').onclick=()=>{playing=!playing;if(playing){start=performance.now()-(pose<0?f-1:0)*1000/24;pose=-1;requestAnimationFrame(tick)}sync()}
+let drag
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=[e.clientX,angle]}
+c.onpointermove=e=>{if(drag)show(Math.max(0,pose),drag[1]+Math.round((e.clientX-drag[0])*24/c.clientWidth))}
+c.onlostpointercapture=()=>drag=null
+document.onkeydown=e=>{if(e.target.tagName!=='INPUT'&&['ArrowLeft','ArrowRight'].includes(e.key))show(Math.max(0,pose),angle+(e.key==='ArrowLeft'?-1:1))}
+sync()
+</script></html>

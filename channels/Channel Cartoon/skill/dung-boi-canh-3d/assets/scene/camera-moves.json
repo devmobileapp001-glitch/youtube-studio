@@ -1,0 +1,11 @@
+[
+ {"id":"geography","intent":"Đọc sân tròn và hai mái bên trước khi hạ xuống","seconds":3,"move":"crane down","path":[[8,18,13],[5,12,10],[2,6,5]],"target":[0,0.8,-1],"fov":51,"ease":"out","holdOut":5},
+ {"id":"side","intent":"Tách lớp sân gần và núi xa, giữ hướng nhìn song song","seconds":3,"move":"truck","path":[[-2.5,1.35,4],[2.5,1.35,4]],"aimPath":[[-2.5,1.35,-4],[2.5,1.35,-4]],"fov":56,"ease":"linear"},
+ {"id":"survey","intent":"Từ lối bên trái sang lối bên phải","seconds":4,"move":"pan","path":[[0,1.65,4]],"aimPath":[[-7,1.65,-2],[0,1.65,-5],[7,1.65,-2]],"fov":52,"startAim":0.1,"endAim":0.88},
+ {"id":"rise","intent":"Đọc từ nền lên tầng mái bên phải","seconds":3,"move":"tilt","path":[[2.8,1.2,0]],"aimPath":[[8,0,-2],[8,4.4,-2]],"fov":43,"holdIn":3,"holdOut":5},
+ {"id":"approach","intent":"Tiến về khoảng diễn ở tâm sân","seconds":2.5,"move":"dolly in","path":[[0,1.5,5.5],[0,1.5,2.8]],"target":[0,1.5,0],"fov":42,"ease":"out","holdOut":4},
+ {"id":"arc","intent":"Đổi nền sau điểm diễn, giữ tâm và bán kính xấp xỉ 5 m","seconds":3.5,"move":"arc","path":[[-3,1.55,4],[-1.55,1.55,4.755],[0,1.55,5],[1.55,1.55,4.755],[3,1.55,4]],"target":[0,1.55,0],"fov":41},
+ {"id":"low","intent":"Lướt sát nền, ngẩng nhìn mái bên trái trễ một nhịp","seconds":3,"move":"low reveal","path":[[0,0.38,2],[-1.5,0.55,1],[-3.4,0.82,0]],"aimPath":[[-5,0.4,-1],[-8,3.6,-2]],"startAim":0.25,"endAim":0.94,"aimEase":"smooth","fov":54},
+ {"id":"detail","intent":"So chi tiết mái bên trái mà không đổi phối cảnh","seconds":2.5,"move":"optical zoom","path":[[-3.2,1.8,0]],"target":[-8,3.6,-2],"fov":42,"endFov":26,"holdOut":5},
+ {"id":"exit","intent":"Lùi lên cao để trả lại địa lý toàn sân","seconds":4,"move":"pull out","path":[[-2.8,1.8,1],[-2,3,3],[0,6,5],[2,12,7]],"aimPath":[[-7,2,-2],[0,1,0]],"endAim":0.75,"fov":48,"holdOut":6}
+]

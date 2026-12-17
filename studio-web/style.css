@@ -26,3 +26,10 @@ dialog{border:none;border-radius:18px;padding:0;box-shadow:0 24px 100px #16140f3
 .pending-results .card .art.scripts{background:#f4eee4;color:#924c29;aspect-ratio:4}
 .pending-results .list .card .art.scripts{aspect-ratio:1.35}
 .pending-results .card .caption small{display:block;margin-top:5px}
+
+body.editing main>header,body.editing #page,#workbench[hidden]{display:none}
+#workbench{height:100dvh;overflow:auto;background:#101318}
+@media(min-width:981px){body.editing.compact aside{display:none}body.editing.compact main{margin-left:0}}
+@media(min-width:981px) and (max-width:1130px){body.editing aside:not(.open){display:none}body.editing main{margin-left:0}}
+.nav[data-id=cut]{text-align:left;gap:8px;font-size:13px;padding-right:6px}
+.nav[data-id=cut] .num{display:none}

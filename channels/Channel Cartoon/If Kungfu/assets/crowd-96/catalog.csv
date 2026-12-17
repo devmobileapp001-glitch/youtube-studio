@@ -1,0 +1,97 @@
+﻿ID,Nhóm,Dáng,Chiều cao (cm),Model
+Q001,Dân làng,Gầy,148,models/Q001.glb
+Q002,Dân làng,Mảnh,169,models/Q002.glb
+Q003,Dân làng,Cân đối,187,models/Q003.glb
+Q004,Dân làng,Vai rộng,160,models/Q004.glb
+Q005,Dân làng,Đậm,181,models/Q005.glb
+Q006,Dân làng,Tròn,151,models/Q006.glb
+Q007,Dân làng,Gầy,172,models/Q007.glb
+Q008,Dân làng,Mảnh,193,models/Q008.glb
+Q009,Dân làng,Cân đối,163,models/Q009.glb
+Q010,Dân làng,Vai rộng,184,models/Q010.glb
+Q011,Dân làng,Đậm,157,models/Q011.glb
+Q012,Dân làng,Tròn,175,models/Q012.glb
+Q013,Môn sinh,Cân đối,152,models/Q013.glb
+Q014,Môn sinh,Vai rộng,173,models/Q014.glb
+Q015,Môn sinh,Đậm,191,models/Q015.glb
+Q016,Môn sinh,Tròn,164,models/Q016.glb
+Q017,Môn sinh,Gầy,185,models/Q017.glb
+Q018,Môn sinh,Mảnh,155,models/Q018.glb
+Q019,Môn sinh,Cân đối,176,models/Q019.glb
+Q020,Môn sinh,Vai rộng,149,models/Q020.glb
+Q021,Môn sinh,Đậm,167,models/Q021.glb
+Q022,Môn sinh,Tròn,188,models/Q022.glb
+Q023,Môn sinh,Gầy,161,models/Q023.glb
+Q024,Môn sinh,Mảnh,179,models/Q024.glb
+Q025,Thương nhân,Đậm,156,models/Q025.glb
+Q026,Thương nhân,Tròn,177,models/Q026.glb
+Q027,Thương nhân,Gầy,147,models/Q027.glb
+Q028,Thương nhân,Mảnh,168,models/Q028.glb
+Q029,Thương nhân,Cân đối,189,models/Q029.glb
+Q030,Thương nhân,Vai rộng,159,models/Q030.glb
+Q031,Thương nhân,Đậm,180,models/Q031.glb
+Q032,Thương nhân,Tròn,153,models/Q032.glb
+Q033,Thương nhân,Gầy,171,models/Q033.glb
+Q034,Thương nhân,Mảnh,192,models/Q034.glb
+Q035,Thương nhân,Cân đối,165,models/Q035.glb
+Q036,Thương nhân,Vai rộng,183,models/Q036.glb
+Q037,Thư sinh,Gầy,160,models/Q037.glb
+Q038,Thư sinh,Mảnh,181,models/Q038.glb
+Q039,Thư sinh,Cân đối,151,models/Q039.glb
+Q040,Thư sinh,Vai rộng,172,models/Q040.glb
+Q041,Thư sinh,Đậm,193,models/Q041.glb
+Q042,Thư sinh,Tròn,163,models/Q042.glb
+Q043,Thư sinh,Gầy,184,models/Q043.glb
+Q044,Thư sinh,Mảnh,157,models/Q044.glb
+Q045,Thư sinh,Cân đối,175,models/Q045.glb
+Q046,Thư sinh,Vai rộng,148,models/Q046.glb
+Q047,Thư sinh,Đậm,169,models/Q047.glb
+Q048,Thư sinh,Tròn,187,models/Q048.glb
+Q049,Lữ khách,Cân đối,164,models/Q049.glb
+Q050,Lữ khách,Vai rộng,185,models/Q050.glb
+Q051,Lữ khách,Đậm,155,models/Q051.glb
+Q052,Lữ khách,Tròn,176,models/Q052.glb
+Q053,Lữ khách,Gầy,149,models/Q053.glb
+Q054,Lữ khách,Mảnh,167,models/Q054.glb
+Q055,Lữ khách,Cân đối,188,models/Q055.glb
+Q056,Lữ khách,Vai rộng,161,models/Q056.glb
+Q057,Lữ khách,Đậm,179,models/Q057.glb
+Q058,Lữ khách,Tròn,152,models/Q058.glb
+Q059,Lữ khách,Gầy,173,models/Q059.glb
+Q060,Lữ khách,Mảnh,191,models/Q060.glb
+Q061,Thợ thủ công,Đậm,168,models/Q061.glb
+Q062,Thợ thủ công,Tròn,189,models/Q062.glb
+Q063,Thợ thủ công,Gầy,159,models/Q063.glb
+Q064,Thợ thủ công,Mảnh,180,models/Q064.glb
+Q065,Thợ thủ công,Cân đối,153,models/Q065.glb
+Q066,Thợ thủ công,Vai rộng,171,models/Q066.glb
+Q067,Thợ thủ công,Đậm,192,models/Q067.glb
+Q068,Thợ thủ công,Tròn,165,models/Q068.glb
+Q069,Thợ thủ công,Gầy,183,models/Q069.glb
+Q070,Thợ thủ công,Mảnh,156,models/Q070.glb
+Q071,Thợ thủ công,Cân đối,177,models/Q071.glb
+Q072,Thợ thủ công,Vai rộng,147,models/Q072.glb
+Q073,Cao niên,Gầy,168,models/Q073.glb
+Q074,Cao niên,Mảnh,189,models/Q074.glb
+Q075,Cao niên,Cân đối,159,models/Q075.glb
+Q076,Cao niên,Vai rộng,180,models/Q076.glb
+Q077,Cao niên,Đậm,153,models/Q077.glb
+Q078,Cao niên,Tròn,171,models/Q078.glb
+Q079,Cao niên,Gầy,144,models/Q079.glb
+Q080,Cao niên,Mảnh,165,models/Q080.glb
+Q081,Cao niên,Cân đối,183,models/Q081.glb
+Q082,Cao niên,Vai rộng,156,models/Q082.glb
+Q083,Cao niên,Đậm,177,models/Q083.glb
+Q084,Cao niên,Tròn,147,models/Q084.glb
+Q085,Trẻ em,Cân đối,134,models/Q085.glb
+Q086,Trẻ em,Vai rộng,107,models/Q086.glb
+Q087,Trẻ em,Đậm,125,models/Q087.glb
+Q088,Trẻ em,Tròn,146,models/Q088.glb
+Q089,Trẻ em,Gầy,119,models/Q089.glb
+Q090,Trẻ em,Mảnh,137,models/Q090.glb
+Q091,Trẻ em,Cân đối,110,models/Q091.glb
+Q092,Trẻ em,Vai rộng,131,models/Q092.glb
+Q093,Trẻ em,Đậm,149,models/Q093.glb
+Q094,Trẻ em,Tròn,122,models/Q094.glb
+Q095,Trẻ em,Gầy,143,models/Q095.glb
+Q096,Trẻ em,Mảnh,113,models/Q096.glb

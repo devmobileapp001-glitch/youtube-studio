@@ -1,0 +1,58 @@
+id,name,category,glb
+oak-tree,"Cây sồi tán tròn",nature,models/oak-tree.glb
+pine-tree,"Cây thông nhiều tầng",nature,models/pine-tree.glb
+sakura-tree,"Cây anh đào hoa rơi",nature,models/sakura-tree.glb
+palm-tree,"Cây dừa nhiệt đới",nature,models/palm-tree.glb
+maple-tree,"Cây phong thu đỏ",nature,models/maple-tree.glb
+willow-tree,"Cây liễu rủ",nature,models/willow-tree.glb
+bush,"Bụi cây có hoa",nature,models/bush.glb
+grass-patch,"Khóm cỏ xanh",nature,models/grass-patch.glb
+flower-bed,"Khóm hoa 5 cánh",nature,models/flower-bed.glb
+rock-small,"Cụm đá nhỏ",nature,models/rock-small.glb
+rock-large,"Tảng đá lớn phủ rêu",nature,models/rock-large.glb
+cliff-boulder,"Mỏm đá vách tầng",nature,models/cliff-boulder.glb
+mountain-peak,"Ngọn núi đỉnh tuyết",nature,models/mountain-peak.glb
+mountain-range,"Dãy núi nhiều tầng",nature,models/mountain-range.glb
+cloud,"Mây toon bồng bềnh",fx,models/cloud.glb
+smoke-plume,"Luồng khói bốc lên",fx,models/smoke-plume.glb
+water-drop,"Giọt nước & vòng sóng",fx,models/water-drop.glb
+water-pond,"Hồ nước gợn sóng",fx,models/water-pond.glb
+campfire,"Bếp lửa trại",fx,models/campfire.glb
+rain-shower,"Cụm hạt mưa rơi",fx,models/rain-shower.glb
+dining-table,"Bàn ăn gỗ",furniture,models/dining-table.glb
+school-desk,"Bàn học sinh",furniture,models/school-desk.glb
+office-desk,"Bàn làm việc & PC",furniture,models/office-desk.glb
+cafe-table,"Bàn tròn quán café",furniture,models/cafe-table.glb
+wooden-chair,"Ghế gỗ tựa nan",furniture,models/wooden-chair.glb
+school-chair,"Ghế học sinh",furniture,models/school-chair.glb
+sofa,"Ghế sofa 3 chỗ",furniture,models/sofa.glb
+park-bench,"Ghế băng công viên",furniture,models/park-bench.glb
+bookshelf,"Tủ sách 4 tầng",furniture,models/bookshelf.glb
+bed,"Giường ngủ gỗ",furniture,models/bed.glb
+bicycle,"Xe đạp có giỏ",vehicles,models/bicycle.glb
+motorcycle,"Xe mô tô thể thao",vehicles,models/motorcycle.glb
+scooter,"Xe tay ga cổ điển",vehicles,models/scooter.glb
+sedan-car,"Ô tô Sedan 4 chỗ",vehicles,models/sedan-car.glb
+suv-car,"Ô tô SUV địa hình",vehicles,models/suv-car.glb
+pickup-truck,"Xe bán tải chở hàng",vehicles,models/pickup-truck.glb
+city-bus,"Xe buýt trường học",vehicles,models/city-bus.glb
+wood-cabin,"Nhà gỗ ống khói",buildings,models/wood-cabin.glb
+suburban-house,"Nhà đơn 2 tầng",buildings,models/suburban-house.glb
+shop-building,"Quán Café 2 tầng",buildings,models/shop-building.glb
+apartment-building,"Chung cư 5 tầng",buildings,models/apartment-building.glb
+skyscraper,"Cao ốc văn phòng",buildings,models/skyscraper.glb
+school-building,"Trường học tháp đồng hồ",buildings,models/school-building.glb
+pavilion,"Đình gỗ công viên",buildings,models/pavilion.glb
+city-block,"Cả thành phố Toon",buildings,models/city-block.glb
+street-lamp,"Đèn đường cổ điển",props,models/street-lamp.glb
+traffic-light,"Đèn giao thông",props,models/traffic-light.glb
+vending-machine,"Máy bán nước tự động",props,models/vending-machine.glb
+mailbox,"Hòm thư sân nhà",props,models/mailbox.glb
+trash-bin,"Thùng rác công cộng",props,models/trash-bin.glb
+fence-section,"Hàng rào gỗ trắng",props,models/fence-section.glb
+wood-crate,"Thùng gỗ kiện hàng",props,models/wood-crate.glb
+potted-plant,"Chậu cây cảnh",props,models/potted-plant.glb
+backpack,"Ba lô học sinh",props,models/backpack.glb
+coffee-cup,"Ly cà phê / trà sữa",props,models/coffee-cup.glb
+smartphone,"Điện thoại thông minh",props,models/smartphone.glb
+signpost,"Biển báo giao thông",props,models/signpost.glb

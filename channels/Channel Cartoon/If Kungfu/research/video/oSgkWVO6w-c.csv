@@ -1,0 +1,4 @@
+date,video_id,time_seconds,x_px,y_px,region,r,g,b,hex
+2026-12-16,oSgkWVO6w-c,412,900,200,light,248,245,249,#F8F5F9
+2026-12-16,oSgkWVO6w-c,412,900,380,shadow,149,150,191,#9596BF
+2026-12-16,oSgkWVO6w-c,412,756,200,outline,41,39,55,#292737

@@ -120,3 +120,24 @@ Kết quả dựa trên tệp video của dự án, liên kết trong thư việ
 - AI sửa hoặc dựng lại từ đoạn gốc bằng đề xuất JSON giới hạn ở cắt, tốc độ, thu phóng, màu và âm lượng. Bấm gửi mới gọi CLI. Codex nhận thêm ảnh ghép 6 khung hình, lưu trong jobs cùng yêu cầu. Agy và Claude nhận chữ và thông số. Duyệt trước khi áp dụng.
 - Tạo cảnh mới chỉ bật nếu máy chủ được khởi động với FRAME_VIDEO_GENERATOR trỏ tới đường dẫn tuyệt đối của chương trình tạo video tin cậy. Chương trình chạy trong thư mục tạm, nhận ba đối số ref.mp4 prompt.txt result.mp4, phải ghi MP4 vào đối số thứ ba trong 30 phút. Không có dịch vụ tạo video mặc định.
 - Mã nguồn edit.html, edit.css, edit.js, editor.mjs, tích hợp qua app.js, server.mjs và work.mjs. Kiểm tra bằng python3 studio-web/test-editor.py và python3 studio-web/test-storage.py từ gốc dự án.
+
+## Frame Studio · Bàn dựng tích hợp
+
+- Chọn **Dựng video & âm thanh** trong thanh bên hoặc vào /#edit. Kho video và kho âm thanh dùng chung timeline, dự án và kênh. Nút ☰ thu gọn hoặc mở menu.
+- /#sounds mở thẻ âm thanh. Các đường dẫn /edit.html cũ chuyển về giao diện chung. Chuyển mục tạm dừng phát và giữ phiên dựng, gồm cả lịch sử hoàn tác. Bản xuất cập nhật thư viện Video.
+
+## 16/12/2026 · Toon World Final
+
+[Bối cảnh Toon](http://127.0.0.1:4178/#toon) · [Studio 360°](http://127.0.0.1:4178/toon/Studio.html#city-block) · [Danh mục](../channels/Channel%20Cartoon/If%20Kungfu/assets/toon-world-kit/INDEX.md). Frame Studio dùng chung 57 mẫu cho mọi kênh, mỗi mẫu có một thẻ, ảnh, xem trực tiếp, tải GLB và liên kết với video. Nguồn duy nhất là world.json, cards, models và Studio.html trong assets/toon-world-kit của If Kungfu. Quét lại sau khi cập nhật.
+
+## 17/12/2026 · Nhân vật Three.js
+
+[260 thẻ Toon · 263 GLB](http://127.0.0.1:4178/#cast) · [Model 3D](http://127.0.0.1:4178/#models) · [Danh sách](models/catalog.csv) · [Dữ liệu](models/models.json) · [116 thẻ đã dọn](character-cleanup-2026-12-17.csv)
+
+Nhân vật và Model 3D dùng chung mã của từng mẫu Toon. Gồm 201 mẫu If Kungfu và 62 mẫu PantheonIF. Tệp GLB trong models là liên kết tới nguồn ở Channel Cartoon. Gió Bụi V6 có bộ chọn bốn phiên bản V3–V6. Các thẻ đã dọn có thể khôi phục ở Thùng rác của Nhân vật. Các ảnh thử và tệp gốc không bị xóa khỏi dự án.
+
+- 2026-12-17 · [Frame Studio · Toon If Kungfu](http://127.0.0.1:4178/#cast) · 201 model có viền đen trên ảnh thẻ và trong trình xem 3D. Viền ngoài theo bóng dáng nhân vật, nét trong theo độ sâu khi tay chân che nhau. Tắt viền khi xem lưới hoặc xương. Hiệu ứng do studio-web/viewer.js xử lý, không nhúng vào GLB. Mẫu JjM6StimdM4 ở 00:39, 02:30 và 06:45.
+
+- 2026-12-17 · Tăng 20% độ dày viền ngoài cho 201 model Toon If Kungfu trong trình xem và ảnh thẻ. Giữ nguyên độ dày nét bên trong.
+
+- 2026-12-17 · 263 model Toon có ba clip đứng, đi và chạy. 192 nhân vật quần chúng If Kungfu đã được chỉnh hình và khớp. Xem [kết quả kiểm tra vải](<../channels/Channel Cartoon/If Kungfu/assets/toon-motion-qa/INDEX.md>).

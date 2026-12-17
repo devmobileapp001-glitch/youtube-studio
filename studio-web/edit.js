@@ -1,4 +1,7 @@
-const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;')
+const host=document.getElementById('workbench')
+const root=host.attachShadow({mode:'open'})
+root.append(document.getElementById('editor-template').content.cloneNode(true))
+const $=id=>root.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;')
 const uid=()=>crypto.randomUUID(),copy=structuredClone,round=x=>Math.round(x*1000)/1000
 const fmt=t=>Math.floor(t/60)+':'+(t%60).toFixed(2).padStart(5,'0')
 const msg=s=>$('message').textContent=s
@@ -7,7 +10,7 @@ const run=fn=>async e=>{try{await fn(e)}catch(err){error(err)}}
 const on=(id,fn)=>$(id).onclick=run(fn)
 const options=arr=>arr.map(s=>'<option>'+esc(s)+'</option>').join('')
 const wait=ms=>new Promise(r=>setTimeout(r,ms))
-let lib,project,channel,selected,time=0,playing=false,last,mediaType=location.hash==='#sounds'?'audio':'video',fav=false,limit=70,undo=[],redo=[],candidate,original,aiBusy=false
+let lib,project,channel,selected,time=0,playing=false,last,mediaType='video',fav=false,limit=70,undo=[],redo=[],candidate,original,aiBusy=false
 const layers=new Map(),movie=$('movie'),player=$('player'),probes=new Map()
 const store=JSON.parse(localStorage.frameCuts||'{}')
 const clips=()=>[...project.clips,...project.sounds]
@@ -113,8 +116,8 @@ async function upload(files,replace=false){
  }
 }
 $('file').onchange=run(async()=>{await upload([...$('file').files]);$('file').value=''})
-document.ondragover=e=>e.preventDefault()
-document.ondrop=run(e=>{e.preventDefault();return upload([...e.dataTransfer.files])})
+host.ondragover=e=>e.preventDefault()
+host.ondrop=run(e=>{e.preventDefault();return upload([...e.dataTransfer.files])})
 function pause(){
  playing=false;movie.pause();for(const a of layers.values())a.pause();$('play').textContent='▶'
 }
@@ -194,7 +197,7 @@ $('tracks').onpointerdown=e=>{
  const node=e.target.closest('.block'),c=node&&clips().find(c=>c.id===node.dataset.id),x=e.clientX
  const edge=e.target.dataset.edge
  const pos=e=>Math.max(0,(e.clientX-$('tracks').getBoundingClientRect().left)/scale())
- if(c){selected=c.id;inspect();document.querySelectorAll('.block').forEach(n=>n.classList.toggle('selected',n===node))}
+ if(c){selected=c.id;inspect();root.querySelectorAll('.block').forEach(n=>n.classList.toggle('selected',n===node))}
  time=pos(e);preview()
  window.onpointermove=ev=>{
   if(edge){
@@ -273,7 +276,7 @@ function inspect(){
    pause()
    const d=document.createElement('dialog')
    d.style.width='min(80vw,890px)';d.innerHTML='<h3>Bản đề xuất</h3><div style="overflow:hidden"><video controls style="position:static;max-height:65vh"></video></div><button>Đóng</button>'
-   document.body.append(d);d.showModal()
+   root.append(d);d.showModal()
    const v=d.querySelector('video'),alt=candidate
    v.src=alt.src;v.currentTime=alt.in;v.playbackRate=alt.speed;v.volume=alt.gain
    v.style.filter='brightness('+(1+alt.light)+') contrast('+alt.contrast+') saturate('+alt.sat+')'
@@ -361,28 +364,40 @@ on('create',()=>openProject())
 $('name').onchange=e=>edit(()=>project.name=e.target.value.trim()||project.name)
 $('ratio').onchange=e=>edit(()=>project.ratio=e.target.value)
 $('projects').onchange=e=>openProject(store[e.target.value])
-$('channel').onchange=e=>{channel=e.target.value;localStorage.channel=channel;openProject(store[localStorage['cut:'+channel]])}
+$('channel').onchange=e=>{channel=e.target.value;openProject(store[localStorage['cut:'+channel]]);host.dispatchEvent(new CustomEvent('channel',{detail:channel}))}
 on('export',async()=>{
  if(!total())throw Error('Thêm ít nhất một video')
  pause();$('export').disabled=true;$('result').hidden=true;msg('Chuẩn bị xuất MP4…')
  try{
   const item=await task('export',project)
-  $('result').href=item.src;$('result').hidden=false;msg('Đã xuất · '+item.channel+' / '+item.folder+' / '+item.name)
+  $('result').href=item.src;$('result').hidden=false;host.dispatchEvent(new Event('exported'));msg('Đã xuất · '+item.channel+' / '+item.folder+' / '+item.name)
  }finally{$('export').disabled=false}
 })
-window.onkeydown=e=>{
- if(e.target.matches('input,textarea,select')||document.querySelector('dialog[open]'))return
+window.addEventListener('keydown',e=>{
+ if(host.hidden||e.composedPath()[0].matches?.('input,textarea,select')||root.querySelector('dialog[open]')||document.querySelector('dialog[open]'))return
  const id=e.metaKey||e.ctrlKey?e.key.toLowerCase()==='z'?(e.shiftKey?'redo':'undo'):null:({Space:'play',KeyS:'split',Delete:'remove',Backspace:'remove',ArrowLeft:'prev',ArrowRight:'next'})[e.code]
  if(id){e.preventDefault();$(id).click()}
+})
+new ResizeObserver(()=>{if(project&&!host.hidden){tracks();preview()}}).observe(host)
+on('rail',()=>host.dispatchEvent(new Event('rail')))
+export function suspend(){
+ pause();player.pause()
+ root.querySelectorAll('dialog[open]').forEach(d=>d.close())
 }
-window.onresize=()=>{if(project){tracks();preview()}}
-async function init(){
- lib=await api('list')
- $('channel').innerHTML=options(lib.channels);$('scope').innerHTML='<option value="">Tất cả kênh</option>'+options(lib.channels)
- const src=new URLSearchParams(location.search).get('src'),source=asset(src)
- channel=source?.channel||(lib.channels.includes(localStorage.channel)?localStorage.channel:'If Kungfu')
- openProject(source?null:store[localStorage['cut:'+channel]])
- if(source){await add(source);history.replaceState(null,'','/edit.html')}
+
+export async function show(owner,src,audio){
+ if(!lib||channel!==owner||src){
+  lib=await api('list')
+  $('channel').innerHTML=options(lib.channels)
+  $('scope').innerHTML='<option value="">Tất cả kênh</option>'+options(lib.channels)
+ }
+ const source=src&&asset(src)
+ if(!project||channel!==owner||source){
+  channel=owner
+  openProject(source?null:store[localStorage['cut:'+channel]])
+ }
+ if(audio)switchTab('audio')
+ if(source){switchTab('video');await add(source)}
  else if(src)msg('Không tìm thấy video nguồn')
+ tracks();preview()
 }
-init().catch(error)

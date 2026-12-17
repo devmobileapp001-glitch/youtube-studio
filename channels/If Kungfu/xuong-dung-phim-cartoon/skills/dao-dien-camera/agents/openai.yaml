@@ -1,4 +1,0 @@
-interface:
-  display_name: "Đạo diễn camera • If Kungfu"
-  short_description: "Chọn góc quay, đường máy và chuyển cảnh theo nhịp phim"
-  default_prompt: "Dùng $dao-dien-camera thiết kế góc nhìn và chuyển cảnh cho một đoạn hoạt hình."

@@ -1,0 +1,98 @@
+# 96 nhân vật
+
+- [C001](models/C001.glb) · Cảnh sát · Gầy · 164 cm
+- [C002](models/C002.glb) · Dạo phố · Cân đối · 169 cm
+- [C003](models/C003.glb) · Văn phòng · Đậm · 171 cm
+- [C004](models/C004.glb) · Y tế · Gầy · 176 cm
+- [C005](models/C005.glb) · Công trường · Cân đối · 181 cm
+- [C006](models/C006.glb) · Thể thao · Đậm · 183 cm
+- [C007](models/C007.glb) · Cao niên · Gầy · 184 cm
+- [C008](models/C008.glb) · Học sinh · Cân đối · 151 cm
+- [C009](models/C009.glb) · Cảnh sát · Mảnh · 183 cm
+- [C010](models/C010.glb) · Dạo phố · Vai rộng · 188 cm
+- [C011](models/C011.glb) · Văn phòng · Tròn · 193 cm
+- [C012](models/C012.glb) · Y tế · Mảnh · 147 cm
+- [C013](models/C013.glb) · Công trường · Vai rộng · 152 cm
+- [C014](models/C014.glb) · Thể thao · Tròn · 157 cm
+- [C015](models/C015.glb) · Cao niên · Mảnh · 155 cm
+- [C016](models/C016.glb) · Học sinh · Vai rộng · 122 cm
+- [C017](models/C017.glb) · Cảnh sát · Cân đối · 157 cm
+- [C018](models/C018.glb) · Dạo phố · Đậm · 159 cm
+- [C019](models/C019.glb) · Văn phòng · Gầy · 164 cm
+- [C020](models/C020.glb) · Y tế · Cân đối · 169 cm
+- [C021](models/C021.glb) · Công trường · Đậm · 171 cm
+- [C022](models/C022.glb) · Thể thao · Gầy · 176 cm
+- [C023](models/C023.glb) · Cao niên · Cân đối · 177 cm
+- [C024](models/C024.glb) · Học sinh · Đậm · 141 cm
+- [C025](models/C025.glb) · Cảnh sát · Vai rộng · 176 cm
+- [C026](models/C026.glb) · Dạo phố · Tròn · 181 cm
+- [C027](models/C027.glb) · Văn phòng · Mảnh · 183 cm
+- [C028](models/C028.glb) · Y tế · Vai rộng · 188 cm
+- [C029](models/C029.glb) · Công trường · Tròn · 193 cm
+- [C030](models/C030.glb) · Thể thao · Mảnh · 147 cm
+- [C031](models/C031.glb) · Cao niên · Vai rộng · 148 cm
+- [C032](models/C032.glb) · Học sinh · Tròn · 115 cm
+- [C033](models/C033.glb) · Cảnh sát · Đậm · 147 cm
+- [C034](models/C034.glb) · Dạo phố · Gầy · 152 cm
+- [C035](models/C035.glb) · Văn phòng · Cân đối · 157 cm
+- [C036](models/C036.glb) · Y tế · Đậm · 159 cm
+- [C037](models/C037.glb) · Công trường · Gầy · 164 cm
+- [C038](models/C038.glb) · Thể thao · Cân đối · 169 cm
+- [C039](models/C039.glb) · Cao niên · Đậm · 167 cm
+- [C040](models/C040.glb) · Học sinh · Gầy · 134 cm
+- [C041](models/C041.glb) · Cảnh sát · Tròn · 169 cm
+- [C042](models/C042.glb) · Dạo phố · Mảnh · 171 cm
+- [C043](models/C043.glb) · Văn phòng · Vai rộng · 176 cm
+- [C044](models/C044.glb) · Y tế · Tròn · 181 cm
+- [C045](models/C045.glb) · Công trường · Mảnh · 183 cm
+- [C046](models/C046.glb) · Thể thao · Vai rộng · 188 cm
+- [C047](models/C047.glb) · Cao niên · Tròn · 189 cm
+- [C048](models/C048.glb) · Học sinh · Mảnh · 105 cm
+- [C049](models/C049.glb) · Cảnh sát · Gầy · 188 cm
+- [C050](models/C050.glb) · Dạo phố · Cân đối · 193 cm
+- [C051](models/C051.glb) · Văn phòng · Đậm · 147 cm
+- [C052](models/C052.glb) · Y tế · Gầy · 152 cm
+- [C053](models/C053.glb) · Công trường · Cân đối · 157 cm
+- [C054](models/C054.glb) · Thể thao · Đậm · 159 cm
+- [C055](models/C055.glb) · Cao niên · Gầy · 160 cm
+- [C056](models/C056.glb) · Học sinh · Cân đối · 127 cm
+- [C057](models/C057.glb) · Cảnh sát · Mảnh · 159 cm
+- [C058](models/C058.glb) · Dạo phố · Vai rộng · 164 cm
+- [C059](models/C059.glb) · Văn phòng · Tròn · 169 cm
+- [C060](models/C060.glb) · Y tế · Mảnh · 171 cm
+- [C061](models/C061.glb) · Công trường · Vai rộng · 176 cm
+- [C062](models/C062.glb) · Thể thao · Tròn · 181 cm
+- [C063](models/C063.glb) · Cao niên · Mảnh · 179 cm
+- [C064](models/C064.glb) · Học sinh · Vai rộng · 146 cm
+- [C065](models/C065.glb) · Cảnh sát · Cân đối · 181 cm
+- [C066](models/C066.glb) · Dạo phố · Đậm · 183 cm
+- [C067](models/C067.glb) · Văn phòng · Gầy · 188 cm
+- [C068](models/C068.glb) · Y tế · Cân đối · 193 cm
+- [C069](models/C069.glb) · Công trường · Đậm · 147 cm
+- [C070](models/C070.glb) · Thể thao · Gầy · 152 cm
+- [C071](models/C071.glb) · Cao niên · Cân đối · 153 cm
+- [C072](models/C072.glb) · Học sinh · Đậm · 117 cm
+- [C073](models/C073.glb) · Cảnh sát · Vai rộng · 152 cm
+- [C074](models/C074.glb) · Dạo phố · Tròn · 157 cm
+- [C075](models/C075.glb) · Văn phòng · Mảnh · 159 cm
+- [C076](models/C076.glb) · Y tế · Vai rộng · 164 cm
+- [C077](models/C077.glb) · Công trường · Tròn · 169 cm
+- [C078](models/C078.glb) · Thể thao · Mảnh · 171 cm
+- [C079](models/C079.glb) · Cao niên · Vai rộng · 172 cm
+- [C080](models/C080.glb) · Học sinh · Tròn · 139 cm
+- [C081](models/C081.glb) · Cảnh sát · Đậm · 171 cm
+- [C082](models/C082.glb) · Dạo phố · Gầy · 176 cm
+- [C083](models/C083.glb) · Văn phòng · Cân đối · 181 cm
+- [C084](models/C084.glb) · Y tế · Đậm · 183 cm
+- [C085](models/C085.glb) · Công trường · Gầy · 188 cm
+- [C086](models/C086.glb) · Thể thao · Cân đối · 193 cm
+- [C087](models/C087.glb) · Cao niên · Đậm · 143 cm
+- [C088](models/C088.glb) · Học sinh · Gầy · 110 cm
+- [C089](models/C089.glb) · Cảnh sát · Tròn · 193 cm
+- [C090](models/C090.glb) · Dạo phố · Mảnh · 147 cm
+- [C091](models/C091.glb) · Văn phòng · Vai rộng · 152 cm
+- [C092](models/C092.glb) · Y tế · Tròn · 157 cm
+- [C093](models/C093.glb) · Công trường · Mảnh · 159 cm
+- [C094](models/C094.glb) · Thể thao · Vai rộng · 164 cm
+- [C095](models/C095.glb) · Cao niên · Tròn · 165 cm
+- [C096](models/C096.glb) · Học sinh · Mảnh · 129 cm

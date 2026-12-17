@@ -248,3 +248,45 @@ Người dùng duyệt preset `BO` với đầu thu còn 85%, cổ ngắn, tay �
 - 2026-12-08 · Video vàng bạc: người dùng không muốn chữ "Cảnh/Ảnh minh họa" trên hình. Gỡ hết; ghi chú minh họa chỉ để trong mô tả.
 - 2026-12-08 · Người dùng yêu cầu xoá toàn bộ video vàng bạc đã xuất: 33 file MP4 (Downloads + các thư mục out/) chuyển vào Thùng rác (~/.Trash/video-vang-bac-2026-12-08/). Giữ kịch bản, mã dựng, clip Muse, giọng đọc, phụ đề, thumbnail.
 - 2026-12-08 · **QUYẾT ĐỊNH (người dùng chốt):** tỷ lệ nhân vật Three.js u8 **v8** là chuẩn (đầu HR 0,315 = v6 nhỏ 10%, thân v6, tay chân to hơn v4, vai liền, viền hậu kỳ không chồng chéo, vỗ tay không xuyên). Đóng gói thành skill `/dung-phim-toon-threejs`.
+
+## 2026-12-09: Earth's Defender (kênh If do)
+- KAI đóng vai chính "you"; Kai là **học sinh bình thường** ở trường trung học hư cấu Westbrook High School (đeo cặp, đi bộ tới trường).
+- VO dùng Kokoro (`am_michael`, 0,95×).
+- Máy quay đặt xa hơn mặc định (×1,44 so với bản đầu) để nhân vật nhỏ lại trong khung.
+- Phông Codex phải liền mạch, đi bộ tự nhiên, hiệu ứng phép thuật chi tiết (xem `channels/If do/dung-phim-toon-threejs/SKILL.md` luật 8–12).
+- (bổ sung) Diễn xuất nhân vật phải linh hoạt, nhanh, không đơ như robot; nhịp chuyển cảnh nhanh hợp lý, máy quay luôn chuyển động và đa dạng góc; xe cộ (mọi loại) và đồ vật vẽ chi tiết, giống thật. Luật 13–15 trong `channels/If do/dung-phim-toon-threejs/SKILL.md`.
+- (bổ sung) Biểu cảm nhân vật đa dạng hơn và chuẩn xác với từng tình huống — luật 16 + `references/bieu-cam.md`.
+- (bổ sung) Mạch câu chuyện nhanh hơn khoảng ×1,25 (VO, khoảng nghỉ, độ dài shot, diễn xuất) — luật 17 SKILL.md.
+- 2026-12-09: Kịch bản 5 phút đầu Phần 1 Earth's Defender được duyệt ("Dựng đi"); thiết kế Cleo/Tanner/Okafor/Mom theo đề xuất của Claude; dựng và gửi từng phút.
+
+## 2026-12-09 · Toon Three.js: chuẩn va chạm, bánh xe, tốc độ render
+- Mọi va chạm vào khiên/màng chắn phải bùng nổ (`impactBurst`: lóe, sóng xung kích, tia lửa, mảnh vỡ, khói + tiếng va nhiều lớp).
+- Bánh xe khớp thân xe và lăn khi xe chạy (`rollWheels`).
+- Render bản cuối bằng `SS=2` (nhanh ~1,7×, chất lượng như cũ); nháp `SS=1`. Ghi vào skill `/dung-phim-toon-threejs`.
+- (09/12, luật 17) Ghi nhớ bản đồ toạ độ bối cảnh (`bando`, `engine/layout.js`) và đặt người, tay, chân theo bản đồ để không xuyên/cắt vào bối cảnh.
+- (09/12) Render 3 tốc độ: nháp `NHAP=1` để duyệt → bản đẹp SS=2 → sửa góp ý bằng `sua <video> t0 t1` (chỉ render đoạn sửa).
+- (09/12) Shader viền tối ưu bằng bản đồ ô gần mép (1,5×, hình như cũ) thành mặc định.
+- (09/12) Hiệu ứng (lửa, khói, bụi, khiên, lóe) KHÔNG viền mực đen; va chạm chi tiết, bắt mắt hơn (impactBurst v2).
+- (09/12) Duyệt kịch bản Earth's Defender P1 phần tiếp (s08–s16, kich-ban-phan-tiep.md) — 'Dựng đi'.
+
+## 2026-12-11 — Võ sĩ tóc vàng: chốt v26
+- Kênh If do / engine toon Three.js. Người dùng chốt thiết kế v26 (tóc 2 bên bớt phồng, ngọn chẻ rối nhẹ liền khối, tóc sau thon về gáy, cả khối tóc gọn thêm 10%). Xoá mọi bản khác. Code chốt: `channels/If do/nhan-vat/vo-si/fighter-chot-v26.js`.
+
+## 2026-12-11 — Võ sĩ tóc vàng: chốt FINAL
+- Người dùng duyệt video v33 (chạy, nhảy, đá đấm đã sửa thế, bay) và thiết kế tóc v32 (búi dài, tóc giữa 2 bên, gáy túm vào búi).
+- Chỉ giữ final: `vo-si-sheet-v32.jpg`, `vo-si-so-sanh-v32.jpg`, `sheet-v40/`, `vo-si-chuyen-dong-v33.mp4/.js`, `fighter-final-v33.js`. Bản v26–v31 + video v26 chuyển vào `~/.Trash/vo-si-da-xoa-2026-12-11-lan3/`.
+
+## 2026-12-11 · Skill toon-threejs: góc máy + nét phấn u7
+- Người dùng yêu cầu đưa cách đặt góc quay, di máy và 4 kiểu nét phấn giải thích của u7 vào skill dựng → luật 25 trong `dung-phim-toon-threejs/SKILL.md`, hàm mới trong `camera.js` / `chalk.js`.
+
+## 2026-12-11 · Earth Defender Tập 2 v7: duyệt kịch bản, dựng lại s01–s03
+- Người dùng hỏi "dựng lại chưa" sau khi nhận kịch bản v7 → coi là duyệt kịch bản `tap-2-v7-thuc-tinh-thu-chieu.md`.
+- Dựng 4 cảnh mới (184 s) thay s01–s03 v6; giữ s04–s06 v6. Tầng mây thủng vòng tròn sau cú đấm núi; biển khép lại trước khi lộ thành phố bị vây (để thấy được chân trời).
+
+## 2026-12-11 · Tập 2 v7 bản sửa v2 (góp ý người dùng)
+- Sửa góc máy + tư thế bay (cửa sổ → bãi cỏ → sa mạc), nắm đấm chuẩn + kéo ra sau lấy đà rồi tung, biển s03 liền màu với phông Codex.
+- Engine: POSES.fist đổi ngón cái gập ôm (ảnh hưởng mọi phim dùng 'fist').
+
+## 2026-12-11 · Earth Defender tập 2: phần 2 đại chiến
+- Người dùng yêu cầu thêm ≥ 7 phút (tập ≥ 13 phút): Kai và Boss lao vào nhau, Boss bị đấm xuyên nhà rồi đứng dậy đánh tiếp; đánh từ Trái Đất ra khí quyển, lên Mặt Trăng, Sao Hoả, nhiều chiêu gần/xa; cuối cùng Boss bắn chiêu lớn vào Trái Đất, Kai thi triển Pháp Tướng (1 tay che Trái Đất, 1 tay đỡ chiêu, đấm Boss nổ tung). Kịch bản: `channels/If do/kich-ban/earth-defender/tap-2-v7-phan-2-dai-chien.md` (chờ duyệt).
+- Cảnh cung điện: Boss phải NGỒI sẵn trên ngai → mở mắt đỏ → từ từ đứng dậy → truyền tống; có nhạc nền.

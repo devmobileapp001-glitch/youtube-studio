@@ -1,0 +1,61 @@
+id,code,label,role,gender,build,height_cm,hair_style,outfit,skirt,glasses,accessory,glb
+1,P001,"Max (Bạn thân)","Học sinh",Nam,"Cân đối",170,afro,hoodie,false,false,none,models/P001.glb
+2,P002,"Tanner (Đối thủ)","Học sinh",Nam,"Vai rộng",180,cap,vest,false,false,none,models/P002.glb
+3,P003,"Mẹ Bo (Gia đình)","Gia đình",Nu,"Cân đối",163,bun,apron,false,false,none,models/P003.glb
+4,P004,"Bé Học sinh","Gia đình",Nam,"Nhỏ nhắn",128,puffs,puffer,false,false,headphones,models/P004.glb
+5,P005,"Phố xá #1","Phố xá",Nam,"Vai rộng",172,cap,apron,false,false,none,models/P005.glb
+6,P006,"Chuyên môn #1","Chuyên môn",Nu,"Nhỏ nhắn",165,bob,agent,false,false,shades,models/P006.glb
+7,P007,"Học sinh #2","Học sinh",Nu,"Vai rộng",167,bob,varsity,false,false,none,models/P007.glb
+8,P008,"Văn phòng #2","Văn phòng",Nam,"Nhỏ nhắn",168,afro,cardigan,false,false,none,models/P008.glb
+9,P009,"Thể thao #2","Thể thao",Nu,"Cân đối",161,bun,sport,false,false,none,models/P009.glb
+10,P010,"Gia đình #2","Gia đình",Nam,"Đậm",178,fluffy,coat,false,false,none,models/P010.glb
+11,P011,"Phố xá #2","Phố xá",Nu,"Mảnh",171,beanie,coat,false,false,scarf,models/P011.glb
+12,P012,"Chuyên môn #2","Chuyên môn",Nam,"Vai rộng",172,policeCap,police,false,false,none,models/P012.glb
+13,P013,"Học sinh #3","Học sinh",Nam,"Mảnh",174,spiky,cardigan,false,false,none,models/P013.glb
+14,P014,"Văn phòng #3","Văn phòng",Nu,"Vai rộng",167,bun,vest,false,true,none,models/P014.glb
+15,P015,"Thể thao #3","Thể thao",Nam,"Nhỏ nhắn",168,parted,sport,false,false,none,models/P015.glb
+16,P016,"Gia đình #3","Gia đình",Nu,"Cân đối",161,beanie,cardigan,true,false,none,models/P016.glb
+17,P017,"Phố xá #3","Phố xá",Nam,"Đậm",178,short,vest,false,false,none,models/P017.glb
+18,P018,"Chuyên môn #3","Chuyên môn",Nu,"Mảnh",171,bob,medic,false,false,none,models/P018.glb
+19,P019,"Học sinh #4","Học sinh",Nu,"Đậm",157,bun,blazer,true,true,none,models/P019.glb
+20,P020,"Văn phòng #4","Văn phòng",Nam,"Mảnh",174,parted,blazer,false,false,none,models/P020.glb
+21,P021,"Thể thao #4","Thể thao",Nu,"Vai rộng",167,beanie,sport,false,false,none,models/P021.glb
+22,P022,"Gia đình #4","Gia đình",Nam,"Nhỏ nhắn",131,afro,puffer,false,false,headphones,models/P022.glb
+23,P023,"Phố xá #4","Phố xá",Nu,"Cân đối",161,bob,tee,true,false,none,models/P023.glb
+24,P024,"Chuyên môn #4","Chuyên môn",Nam,"Đậm",178,hardHat,hivis,false,false,none,models/P024.glb
+25,P025,"Học sinh #5","Học sinh",Nam,"Cân đối",180,short,sweater,false,false,none,models/P025.glb
+26,P026,"Văn phòng #5","Văn phòng",Nu,"Đậm",157,bun,cardigan,true,true,none,models/P026.glb
+27,P027,"Thể thao #5","Thể thao",Nam,"Mảnh",174,spiky,sport,false,false,none,models/P027.glb
+28,P028,"Gia đình #5","Gia đình",Nu,"Vai rộng",160,bob,cardigan,false,true,none,models/P028.glb
+29,P029,"Phố xá #5","Phố xá",Nam,"Nhỏ nhắn",168,cap,apron,false,false,none,models/P029.glb
+30,P030,"Chuyên môn #5","Chuyên môn",Nu,"Cân đối",161,bun,pilot,false,false,none,models/P030.glb
+31,P031,"Học sinh #6","Học sinh",Nu,"Nhỏ nhắn",163,beanie,hoodie,false,false,headphones,models/P031.glb
+32,P032,"Văn phòng #6","Văn phòng",Nam,"Cân đối",180,fluffy,vest,false,false,none,models/P032.glb
+33,P033,"Thể thao #6","Thể thao",Nu,"Đậm",157,bob,sport,false,false,none,models/P033.glb
+34,P034,"Gia đình #6","Gia đình",Nam,"Mảnh",174,short,coat,false,false,none,models/P034.glb
+35,P035,"Phố xá #6","Phố xá",Nu,"Vai rộng",167,beanie,coat,false,false,scarf,models/P035.glb
+36,P036,"Chuyên môn #6","Chuyên môn",Nam,"Nhỏ nhắn",168,afro,agent,false,false,shades,models/P036.glb
+37,P037,"Học sinh #7","Học sinh",Nam,"Vai rộng",170,parted,varsity,false,false,none,models/P037.glb
+38,P038,"Văn phòng #7","Văn phòng",Nu,"Nhỏ nhắn",163,bob,blazer,false,true,none,models/P038.glb
+39,P039,"Thể thao #7","Thể thao",Nam,"Cân đối",180,short,sport,false,false,none,models/P039.glb
+40,P040,"Gia đình #7","Gia đình",Nu,"Đậm",157,bun,cardigan,true,false,none,models/P040.glb
+41,P041,"Phố xá #7","Phố xá",Nam,"Mảnh",174,spiky,vest,false,true,none,models/P041.glb
+42,P042,"Chuyên môn #7","Chuyên môn",Nu,"Vai rộng",167,policeCap,police,false,false,none,models/P042.glb
+43,P043,"Học sinh #8","Học sinh",Nu,"Mảnh",169,bob,cardigan,true,true,none,models/P043.glb
+44,P044,"Văn phòng #8","Văn phòng",Nam,"Vai rộng",170,afro,cardigan,false,false,none,models/P044.glb
+45,P045,"Thể thao #8","Thể thao",Nu,"Nhỏ nhắn",163,bun,sport,false,false,none,models/P045.glb
+46,P046,"Gia đình #8","Gia đình",Nam,"Cân đối",180,fluffy,coat,false,false,none,models/P046.glb
+47,P047,"Phố xá #8","Phố xá",Nu,"Đậm",157,beanie,tee,true,false,none,models/P047.glb
+48,P048,"Chuyên môn #8","Chuyên môn",Nam,"Mảnh",174,short,medic,false,false,none,models/P048.glb
+49,P049,"Học sinh #9","Học sinh",Nam,"Đậm",176,spiky,blazer,false,false,headphones,models/P049.glb
+50,P050,"Văn phòng #9","Văn phòng",Nu,"Mảnh",169,bun,vest,false,true,none,models/P050.glb
+51,P051,"Thể thao #9","Thể thao",Nam,"Vai rộng",170,parted,sport,false,false,none,models/P051.glb
+52,P052,"Gia đình #9","Gia đình",Nu,"Nhỏ nhắn",124,beanie,hoodie,false,false,none,models/P052.glb
+53,P053,"Phố xá #9","Phố xá",Nam,"Cân đối",180,cap,apron,false,false,none,models/P053.glb
+54,P054,"Chuyên môn #9","Chuyên môn",Nu,"Đậm",157,hardHat,hivis,false,false,none,models/P054.glb
+55,P055,"Học sinh #10","Học sinh",Nu,"Cân đối",159,bun,sweater,true,false,none,models/P055.glb
+56,P056,"Văn phòng #10","Văn phòng",Nam,"Đậm",171,short,blazer,false,true,none,models/P056.glb
+57,P057,"Thể thao #10","Thể thao",Nu,"Mảnh",169,beanie,sport,false,false,none,models/P057.glb
+58,P058,"Gia đình #10","Gia đình",Nam,"Vai rộng",171,short,cardigan,false,true,none,models/P058.glb
+59,P059,"Phố xá #10","Phố xá",Nu,"Nhỏ nhắn",163,beanie,coat,false,false,scarf,models/P059.glb
+60,P060,"Chuyên môn #10","Chuyên môn",Nam,"Cân đối",180,fluffy,pilot,false,false,none,models/P060.glb
