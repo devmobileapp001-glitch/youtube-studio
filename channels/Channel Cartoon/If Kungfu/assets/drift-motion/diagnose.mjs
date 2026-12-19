@@ -1,0 +1,33 @@
+import fs from 'node:fs'
+import * as T from '../../.toon-tools/node_modules/three/build/three.module.js'
+import {GLTFLoader} from '../../.toon-tools/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
+import {moves,rig} from './motion.mjs'
+const bytes=fs.readFileSync('DriftPlus-126.glb')
+const {scene,animations}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')
+const mixer=new T.AnimationMixer(scene),a=rig(T,true)
+let err=0,count=0,rot=0,between=0,midPos=0,midRot=0
+for(const [i,clip] of animations.entries()){
+ if(!clip.validate())throw Error(clip.name)
+ const action=mixer.clipAction(clip).setLoop(T.LoopOnce,1);action.clampWhenFinished=true;action.play()
+ if(i>=3){
+ const m=moves[i-3]
+ if(!clip.name.startsWith(m.id))throw Error(m.id)
+ for(const [j,mark] of m.keys.entries()){
+  for(const middle of j?[true,false]:[false]){
+  const t=middle?(mark.t+m.keys[j-1].t)*.5:mark.t
+  action.paused=false;action.time=t;mixer.update(0);a.apply(m,t);scene.updateMatrixWorld();a.root.updateMatrixWorld()
+  for(const k of ['head','shirt','body','Left_hand','Right_hand','Left_shin','Right_shin','Left_shoe','Right_shoe']){
+   const u=scene.getObjectByName(k),v=a.root.getObjectByName(k)
+   const distance=u.getWorldPosition(new T.Vector3()).distanceTo(v.getWorldPosition(new T.Vector3()))
+   if(middle){midPos=Math.max(midPos,distance);midRot=Math.max(midRot,u.quaternion.clone().normalize().angleTo(v.quaternion));continue}
+   if(distance>.001||u.quaternion.clone().normalize().angleTo(v.quaternion)>.001)console.log(m.id,t,k,distance);err=Math.max(err,distance)
+   rot=Math.max(rot,u.quaternion.clone().normalize().angleTo(v.quaternion))
+  }
+  if(middle)between++;else count++
+  }
+ }
+ }
+ action.stop()
+}
+console.log({clips:animations.length,count,err,rot,between,midPos,midRotDeg:midRot*180/Math.PI})
+if(err>.001||rot>.001||animations.length!==129)process.exit(1)

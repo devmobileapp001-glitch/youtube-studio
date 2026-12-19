@@ -1,0 +1,148 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Son · Võ thuật, thể lực và phản ứng trúng đòn</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#191c21;color:#efece4;font:14px system-ui;display:grid;grid-template-rows:auto 1fr;height:100dvh}button,select{font:inherit;color:inherit;background:#2b3038;border:0;padding:10px 13px;border-radius:7px;cursor:pointer}button:hover{background:#444954}button:focus-visible,select:focus-visible{outline:2px solid #fac37b}b,small,#time{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}small{font-size:11px;letter-spacing:1px;color:#efa861}header{min-width:0;display:flex;align-items:center;gap:21px;padding:14px 20px;border-bottom:1px solid #34383e}h1{margin:0;font-size:22px;letter-spacing:-1px}h1 span{color:#f6ae6b}nav{min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}nav button{white-space:nowrap;background:transparent}nav .active,#play{background:#ffbc7f;color:#241a13;font-weight:700}
+main{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 312px}article{min-height:0;display:grid;grid-template-rows:1fr auto;min-width:0}section{min-height:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#fffaf0,#ded7ca);color:#241f20}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#top{position:absolute;top:4%;left:4%;pointer-events:none}#top small{color:#87401f;font-weight:700}h2{font-size:clamp(20px,2.3vw,35px);letter-spacing:-1px;margin:4px 0}#hint{position:absolute;bottom:16px;left:4%;color:#7a6f60;font-size:12px;pointer-events:none}
+aside{display:grid;grid-template-rows:auto 1fr;min-height:0;padding:17px 10px 0 14px;border-left:1px solid #383c41}aside>small{padding:0 7px 13px}#list{overflow:auto;min-height:0;scrollbar-width:thin}#list strong{display:block;padding:14px 7px 8px;color:#ebae77;font-size:13px}#list button{display:flex;gap:10px;text-align:left;background:transparent;width:100%;align-items:center;padding:10px 9px;font-size:13px}#list button:hover{background:#333842}#list b{font-size:11px;color:#a1a6af}#list .active{background:#493829;color:#ffca94}#list .active b{color:#ffca94}footer{padding:15px 20px 19px}#desc,#controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#title{font-weight:600}#time{margin-left:auto;color:#c9c9c8;font-size:12px}#seek{width:100%;accent-color:#f6ae6b;margin:14px 0;display:block;cursor:pointer}#route{display:flex;gap:4px;margin-top:11px}#route button{padding:5px 0;font:11px ui-monospace,monospace;color:#c2c4ca;flex:1}#route .active{background:#975d35;color:#fff}#play{min-width:100px}#nextForm{margin-left:auto}
+@media(max-width:930px){main{grid-template-columns:1fr 248px}header{gap:8px;padding:9px}nav button{padding:9px 11px}footer{padding:10px}#hint{display:none}button,select{padding:8px;font-size:13px}}
+@media(max-width:720px){main{display:flex;flex-direction:column}article{height:72%;flex-shrink:0}aside{height:28%;padding:5px}aside>small,h1{display:none}header{padding:6px}#controls{gap:4px}footer{padding:7px}#time{font-size:11px}#desc{gap:5px;font-size:12px}#play{min-width:73px}#top{top:8px}#route{margin-top:5px}#seek{margin:6px 0}#nextForm{margin:0}#list strong{padding-top:6px}#list button{padding:7px}h2{font-size:17px}#list{scrollbar-width:thin}}
+#look{position:absolute;right:12px;top:12px;font-size:12px;z-index:6;color:#fff;background:#36323b;padding:7px 9px;border-radius:7px;min-width:136px;max-width:154px;box-shadow:0 2px 7px #21192b22}
+@media(max-width:660px){#look{top:auto;bottom:8px;font-size:11px;padding:6px 8px;min-width:110px}}
+#facePreset{position:absolute;z-index:6;right:12px;top:52px;padding:7px 9px;border-radius:7px;background:#36323b;color:white;min-width:136px;max-width:154px;font-size:12px}
+@media(max-width:660px){#facePreset{top:auto;bottom:44px;right:8px;min-width:110px;max-width:116px}}
+</style>
+<header><h1>Son<span> V6</span></h1><select id="mode" aria-label="Nhóm bài"><option value="0">Võ thuật</option><option value="1">Thiền &amp; thể lực</option><option value="2">Trúng đòn</option><option value="3">Mất trụ &amp; ngã</option><option value="4">Văng xa</option></select><nav id="forms"></nav></header>
+<main><article><section><canvas></canvas><select id="look" aria-label="Trang phục"></select><select id="facePreset" aria-label="Biểu cảm"></select><div id="top"><small id="tag"></small><h2 id="name"></h2></div><div id="hint">Kéo để xoay · Cuộn để phóng to · Phím cách để phát hoặc dừng</div></section>
+<footer><div id="desc"><small id="num"></small><span id="title"></span><span id="time"></span></div>
+<div id="route"></div><input id="seek" aria-label="Tua bài quyền" type="range" min="0" max="10000" value="0">
+<div id="controls"><button id="play">Tạm dừng</button><button id="prev" title="Động tác trước">◀</button><button id="next" title="Động tác sau">▶</button><button id="peak">Chốt đòn</button><select id="rate" aria-label="Tốc độ"><option>0.25×</option><option>0.5×</option><option>0.75×</option><option selected>1×</option><option>1.25×</option></select><select id="cam" aria-label="Góc nhìn"><option value=".94">Góc ¾</option><option value="0">Chính diện</option><option value="1.57">Ngang</option><option value="-.96">Góc trái</option><option value="3.14">Sau lưng</option><option value="top">Trên cao</option></select><button id="auto">Lặp bài</button><button id="nextForm">Bài tiếp ↗</button></div></footer></article>
+<aside><small id="summary">06 ĐOẠN &nbsp; / &nbsp; 36 ĐỘNG TÁC</small><div id="list"></div></aside></main>
+<script type="module">
+import * as T from 'THREEDATA'
+/*LIB*/
+const $=id=>document.getElementById(id),canvas=document.querySelector('canvas')
+const s=new T.Scene(),camera=new T.PerspectiveCamera(31,1,.01,80),model=performer(T)
+const ren=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true})
+s.add(model.root)
+function flat(g,color,opacity){
+ const o=new T.Mesh(g,new T.MeshBasicMaterial({color,transparent:true,opacity,depthWrite:false}));o.rotation.x=-Math.PI/2;s.add(o);return o
+}
+const disc=(r,c,a)=>flat(new T.CircleGeometry(r,112),c,a)
+const matR=disc(2.45,0xbcab94,.15)
+for(const r of [.66,1.26,1.91,2.37,2.41])flat(new T.RingGeometry(r,r+.009,160),0x9e846c,r>2?.58:.27)
+for(let i=0;i<32;i++){const q=i*Math.PI/16
+ const marker=flat(new T.PlaneGeometry(i%4?.012:.026,i%4?.05:.13),0x8f715b,.52)
+ marker.position.set(2.28*Math.sin(q),.001,2.28*Math.cos(q));marker.rotateZ(q)
+}
+const shadows=Array.from({length:14},(_,i)=>disc(.19+.054*i,0x342c32,.022))
+const contacts=model.sides.map(()=>disc(.232,0x392e25,.18))
+const handShadows=model.sides.map(()=>disc(.155,0x392e25,.15))
+const seatShadow=disc(.365,0x352c29,.15)
+const two=x=>String(x).padStart(2,'0')
+let available=forms.slice(0,6),m,t=0,on=true,auto=false,angle=.94,el=.12,zoom=1,active=-1,last=performance.now(),hover=false
+const queryOutfit=new URLSearchParams(location.search).get('outfit')
+let outfit=outfits.some(o=>o[0]===queryOutfit)?queryOutfit:'tanktop'
+const looks=new WeakMap()
+function showLook(){
+ if(!looks.has(model))looks.set(model,outfitController(T,model))
+ looks.get(model)(outfit)
+}
+for(const [id,name] of outfits)$('look').add(new Option(name,id))
+$('look').value=outfit
+$('look').onchange=e=>{outfit=e.target.value;draw()}
+for(const [id,name] of model.expressions)$('facePreset').add(new Option(name,id))
+$('facePreset').onchange=e=>{model.setExpression(e.target.value);draw()}
+window.setOutfit=id=>{outfit=id;$('look').value=id;draw()}
+function draw(w=canvas.clientWidth,h=canvas.clientHeight){
+ if(w!==canvas.width||h!==canvas.height)ren.setSize(w,h,false)
+ camera.aspect=w/h
+ const {hip,joints,x,z,elevation=0}=model.apply(m,t)
+ showLook()
+ const yaw=model.parts.hero.quaternion
+ hip.applyQuaternion(yaw)
+ for(const j of joints){j.b=j.b.clone().applyQuaternion(yaw);j.w=j.w.clone().applyQuaternion(yaw)}
+ const timeRamp=Math.min(t,m.duration-t)
+ const close=!m.ground||m.id==='EX04'?0:smooth(timeRamp/(m.id==='EX01'?3.7:2.25))*(m.id==='EX01'?1:.78)
+ const [dx,dz]=m.travelEnd||[0,0],cx=dx*.56,cz=dz*.56
+ matR.scale.setScalar(m.flight?2.1:1)
+ const high=m.leaps?.length?1:0
+ const target=m.flight?1.67:1.47-.68*close+.298*high
+ const rad=zoom*(7.48+1.03*high-close*1.59+(m.flight?1.23:0))*Math.max(1,(m.flight?1.45:m.ground?1.24:1.04)/camera.aspect)
+ camera.position.set(cx+rad*Math.cos(angle)*Math.cos(el),target+rad*Math.sin(el),cz+rad*Math.sin(angle)*Math.cos(el))
+ camera.lookAt(cx,target,cz);camera.updateProjectionMatrix()
+ shadows.forEach(o=>o.position.set(x+hip.x,.001,z+hip.z))
+ contacts.forEach((o,i)=>{let b=joints[i].b;o.position.set(x+b.x,.002,z+b.z);o.scale.y=.58;o.material.opacity=.22*Math.max(0,1-(joints[i].h+elevation)*4)})
+ handShadows.forEach((o,i)=>{const hand=joints[i].w;o.position.set(hand.x+x+.091,.004,hand.z+z);o.scale.y=.57;o.material.opacity=.22*Math.max(0,1-(hand.y+elevation)*3.2)})
+ seatShadow.position.set(hip.x+x,.003,hip.z+z);seatShadow.material.opacity=.26*Math.max(0,1-(hip.y+elevation)*2.8)
+ ren.render(s,camera)
+ $('seek').value=t*10000/m.duration;$('time').textContent=t.toFixed(2)+' / '+m.duration.toFixed(2)+' s'
+ const idx=m.actions.findIndex(a=>t<=a.end+.00001)
+ if(idx>=0&&active!==idx){
+  active=idx;const a=m.actions[idx]
+  $('num').textContent=two(idx+1)+' / '+m.actions.length;$('title').textContent=a.name
+  $('tag').textContent=m.group.toUpperCase()+'   /   '+two(a.section)+'   '+a.phrase.toUpperCase()
+  $('list').querySelector('.active')?.classList.remove('active')
+  $('route').querySelector('.active')?.classList.remove('active')
+  $('s'+a.section).classList.add('active')
+  const b=$('a'+a.n);b.classList.add('active')
+  if(!hover)b.scrollIntoView({block:'nearest'})
+ }
+}
+function pause(value){if(value&&t>=m.duration)t=0;on=value;last=performance.now();$('play').textContent=on?'Tạm dừng':'Phát'}
+function jump(index){const a=m.actions[(index+m.actions.length)%m.actions.length];t=a.start+.0001;draw()}
+function button(id,label,fn){const b=document.createElement('button');b.id=id;b.textContent=label;b.onclick=fn;return b}
+const modeIndex=g=>g.react?2+['Trúng đòn','Mất trụ','Văng xa'].indexOf(g.group):g.ground?1:0
+function choose(form){
+ m=form;t=0;active=-1
+ $('mode').value=modeIndex(m)
+ available=forms.filter(g=>modeIndex(g)===modeIndex(m))
+ $('forms').replaceChildren()
+ for(const f of available)$('forms').append(button(f.id,f.react?f.name:f.group,()=>choose(f)))
+ $('summary').textContent=two(m.actions.at(-1).section)+' ĐOẠN  /  '+m.actions.length+(m.ground||m.react||m.solo?' NHỊP':' ĐỘNG TÁC')
+ $('peak').textContent=m.ground||m.react?'Xem tư thế':'Chốt đòn'
+ $('auto').textContent=auto?'Nối '+available.length+' bài':m.travelEnd?'Dừng cuối bài':'Lặp bài'
+ 
+ $('forms').querySelector('.active')?.classList.remove('active');$(m.id).classList.add('active')
+ $(m.id).scrollIntoView({inline:'nearest',block:'nearest'})
+ $('name').textContent=m.name
+ $('list').replaceChildren();$('route').replaceChildren()
+ for(const a of m.actions){
+  if(a.step){
+   const title=document.createElement('strong');title.textContent=two(a.section)+'  '+a.phrase;$('list').append(title)
+   const b=button('s'+a.section,'Đoạn '+a.section,()=>jump(a.n-1));b.title=a.phrase;$('route').append(b)
+  }
+  const b=button('a'+a.n,a.name,()=>{jump(a.n-1);pause(true)})
+  const n=document.createElement('b');n.textContent=two(a.n);b.prepend(n);$('list').append(b)
+ }
+ pause(true);draw()
+}
+$('mode').onchange=e=>choose(forms.find(g=>modeIndex(g)===Number(e.target.value)))
+$('list').onmouseenter=()=>hover=true;$('list').onmouseleave=()=>hover=false
+$('play').onclick=()=>pause(!on)
+$('prev').onclick=()=>jump(active-1);$('next').onclick=()=>jump(active+1)
+$('peak').onclick=()=>{pause(false);t=m.actions[active].peak;draw()}
+$('nextForm').onclick=()=>choose(available[(available.indexOf(m)+1)%available.length])
+$('auto').onclick=()=>{$('auto').textContent=(auto=!auto)?'Nối '+available.length+' bài':m.travelEnd?'Dừng cuối bài':'Lặp bài'}
+$('seek').oninput=e=>{pause(false);t=m.duration*e.target.value/10000;draw()}
+$('cam').onchange=e=>{const top=e.target.value==='top';angle=top?1.57:Number(e.target.value);el=top?1.24:.12;zoom=1;draw()}
+canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){angle-=e.movementX*.012;el=Math.min(1.42,Math.max(-.15,el+e.movementY*.009));draw()}}
+canvas.onwheel=e=>{e.preventDefault();zoom=Math.min(1.64,Math.max(.48,zoom+e.deltaY*.001));draw()}
+onkeydown=e=>{if(e.code==='Space'&&!['INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();pause(!on)}}
+onresize=()=>draw()
+function openForm(){
+ const [code,beat]=location.hash.slice(1).split('-')
+ choose(forms.find(f=>f.id===code)||forms.find(f=>f.solo))
+ if(m.actions[Number(beat)-1])jump(Number(beat)-1)
+}
+openForm()
+window.onhashchange=openForm
+function tick(now){
+ if(on){t+=Math.max(0,Math.min(.12,(now-last)/1000))*parseFloat($('rate').value)
+ if(t>=m.duration){if(auto)$('nextForm').click();else if(m.travelEnd){t=m.duration;pause(false);$('play').textContent='Phát lại'}else t=0}draw()}
+ last=now;requestAnimationFrame(tick)
+}
+if(!location.search)requestAnimationFrame(tick)
+window.groundShot=(id,time,az)=>{if(m!==forms[id])choose(forms[id]);angle=az;t=time;m.solo?draw(800,720):m.react?draw(480,340):draw(360,320);return canvas.toDataURL()}
+window.proof=(id,i,az)=>{if(m!==forms[id])choose(forms[id]);angle=az;t=m.actions[i].peak;draw(300,280);return canvas.toDataURL()}
+</script></html>

@@ -1,2 +1,0 @@
-{"mode":"walk","ok":true,"samples":240,"doubleSupport":58,"flight":0,"opposite":218,"maxRollingResidual":1.2383922596138734e-7,"maxSoleGap":0.00012150498475993476,"minSoleY":5.662441210363411e-10,"segmentError":3.3306690738754696e-16,"loopError":0}
-{"mode":"run","ok":true,"samples":240,"doubleSupport":0,"flight":76,"opposite":218,"maxRollingResidual":3.854581996191875e-7,"maxSoleGap":0.00012633152739303932,"minSoleY":5.662441210363411e-10,"segmentError":3.3306690738754696e-16,"loopError":0}

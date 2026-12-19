@@ -1,4 +1,19 @@
 # Frame Studio · 14/12/2026
+- 2026-12-18 · Gió Bụi V6 · [24 sắc thái ánh mắt](../channels/Channel%20Cartoon/If%20Kungfu/assets/drift-motion/expressions.jpg) · [So sánh 12 biểu cảm khi chuyển động](../channels/Channel%20Cartoon/If%20Kungfu/assets/drift-motion/gaze.mp4) · [Bộ biểu cảm và Studio](../channels/Channel%20Cartoon/If%20Kungfu/assets/drift-motion/DriftPlus-Faces.zip).
+- 2026-12-18 · Gió Bụi V6 · [24 biểu cảm](../channels/Channel%20Cartoon/If%20Kungfu/assets/drift-motion/expressions.jpg) · [Studio](http://127.0.0.1:4178/#motions) · [GLB mặc áo](../channels/Channel%20Cartoon/If%20Kungfu/assets/drift-motion/DriftPlus-Faces.glb) · [GLB không mặc áo](../channels/Channel%20Cartoon/If%20Kungfu/assets/drift-motion/athletic/Athletic-Faces.glb). Chọn Biểu cảm và Cận mặt. Chọn Theo động tác để khôi phục diễn xuất tự động.
+- 2026-12-18 · Chỉ giữ [Gió Bụi V6 Final](http://127.0.0.1:4178/#models/e7a5fa0a0cbe75ca/DP004) trong dự án và Frame Studio. Hai trạng thái trang phục dùng chung 160 động tác và trình ghép combo.
+- 2026-12-18 · [Gió Bụi V6](http://127.0.0.1:4178/#models/e7a5fa0a0cbe75ca/idle) · Tùy chọn **Không mặc áo** trong Mô hình 3D, Động tác và Combo. Áp dụng cho 160 động tác và ghi nhớ trên trình duyệt theo khóa `frame.driftplus.shirtless`.
+- 2026-12-18 · [Ghép bài võ / Combo](http://127.0.0.1:4178/#combo) trong Động tác. Tạo chuỗi, nhấn ＋ để thêm đòn hoặc bài quyền, sắp xếp, nhân đôi, phát và lặp. Lưu tự động trong trình duyệt. Các đòn DP liền nhau chuyển dần mục tiêu tay chân trong tối đa 0,18 giây. Bài quyền, bài tập, phản ứng và clip cơ bản phát đủ từng đoạn.
+- 2026-12-18 · [Quản lý động tác nhân vật](http://127.0.0.1:4178/#motions) trong Tư liệu → Động tác. Tìm theo tên, mã và ghi chú, lọc nhóm, xem thử trên nhân vật Toon. Tên riêng, ghi chú và yêu thích được lưu tại trình duyệt trong `frame.motionLibrary.v1`.
+- 2026-12-18 · Bộ lọc động tác Toon trong Studio · [Cơ bản](http://127.0.0.1:4178/#models/e7a5fa0a0cbe75ca/walk) (3) · [Thường ngày](http://127.0.0.1:4178/#models/e7a5fa0a0cbe75ca/DP004) (15) · [Tấn pháp cơ bản](http://127.0.0.1:4178/#models/e7a5fa0a0cbe75ca/DP016) (12)
+- 2026-12-18 · [Frame Studio · 160 động tác Toon](http://127.0.0.1:4178/#models/e7a5fa0a0cbe75ca/KF05) · [Đá xoay trên không](http://127.0.0.1:4178/#models/e7a5fa0a0cbe75ca/TK01) · 201 mẫu If Kungfu và 62 mẫu Toon khác. Chọn **Đổi nhân vật · Giữ động tác** để chuyển mẫu hoặc **Cận mặt** để xem biểu cảm.
+
+Thư viện gồm 3 chuyển động gốc, 126 động tác DP, 6 bài võ KF, 4 bài tập EX, 20 phản ứng RX và 1 cú đá TK01. Studio tính tư thế khi phát. Tệp GLB gốc của từng mẫu vẫn giữ nguyên. Mẫu có mắt và mi riêng sử dụng hình dáng gốc khi chớp mắt và chuyển ánh nhìn. Bản không mặc áo hỗ trợ cả 160 động tác của DriftPlus V6.
+
+Kiểm tra từ gốc kho bằng `node studio-web/test-kungfu.mjs`. Ngày 18/12/2026 đã nạp 263 GLB, thử tại mốc 46% của 160 động tác trên mỗi mẫu và đặt lại tư thế sau mỗi lần thử. Đây là kiểm tra dữ liệu ở một thời điểm. Cần xem trực tiếp khi chọn góc máy để đánh giá tiếp xúc chân, tay và vạt áo.
+
+
+17/12/2026 · [Kho âm thanh](http://127.0.0.1:4178/#sounds) vào thẳng bàn dựng. Chọn bộ hoặc loại, bấm tên để nghe, ＋ để thêm tại vạch phát. Đổi nguồn sang tên kênh để xem tệp khác. Đồng bộ từ ba sounds.csv bằng [sync-studio-sounds.py](../channels/Channel%20Cartoon/If%20Kungfu/assets/sync-studio-sounds.py).
 
 Ứng dụng chạy trên Mac bằng Node.js. Mở [Mở Frame Studio.command](../Mở%20Frame%20Studio.command), giữ Terminal chạy và truy cập [trang quản lý](http://127.0.0.1:4178). Nếu ứng dụng đang chạy, lệnh mở lại trang. Dừng bằng Ctrl+C sau khi tác vụ hoàn tất. Máy chủ chỉ lắng nghe 127.0.0.1. Không chuyển tiếp cổng ra Internet.
 
@@ -141,3 +156,20 @@ Nhân vật và Model 3D dùng chung mã của từng mẫu Toon. Gồm 201 mẫ
 - 2026-12-17 · Tăng 20% độ dày viền ngoài cho 201 model Toon If Kungfu trong trình xem và ảnh thẻ. Giữ nguyên độ dày nét bên trong.
 
 - 2026-12-17 · 263 model Toon có ba clip đứng, đi và chạy. 192 nhân vật quần chúng If Kungfu đã được chỉnh hình và khớp. Xem [kết quả kiểm tra vải](<../channels/Channel Cartoon/If Kungfu/assets/toon-motion-qa/INDEX.md>).
+
+## 17/12/2026 · 13 Phim Trường 3D Quy Mô 8× (`Toon World Megasets v4`)
+
+[13 Phim trường 3D](http://127.0.0.1:4178/#maps) · [Mở WorldStudio toàn màn hình](http://127.0.0.1:4178/toon/WorldStudio.html) · [Danh mục 13 map](<../channels/Channel Cartoon/If Kungfu/assets/toon-world-maps/INDEX.md>)
+
+Đã tích hợp toàn bộ 13 phim trường 3D (8 ngoại cảnh rộng: New York, London, Rừng Núi Rậm, Vùng Biển, Núi Đá Hẻm Núi, Sa Mạc Ốc Đảo, Cây Cầu Treo Lớn, Con Sông Lớn; 5 nội thất: Phòng Ngủ, Nhà Bếp, Phòng Khách, Phòng Tắm, Nhà Nguyên Căn 4 Phòng) vào tab **Bối cảnh** của Frame Studio (dùng chung cho mọi kênh qua `maps.json`, `cards/*.jpg` và `/toon/WorldStudio.html?embed=1#<id>`). Đồng thời làm mới 6 ảnh thẻ cây/bụi tán lá rộng V4 trong `toon-world-kit/cards/`. Kiểm duyệt trực tiếp trên web đạt 0 lỗi console.
+
+## Giao diện 17/12/2026
+[Tổng quan](http://127.0.0.1:4178/#home) hiển thị ba video gần đây của kênh, kho tư liệu chung và kịch bản chờ dựng. Đổi kênh bằng ô trên đầu thanh bên. Chọn nhóm ngay cạnh ô tìm, mở Bộ lọc để xem kênh nguồn, thư mục, trạng thái hoặc thùng rác nhân vật. Bàn dựng hiển thị thuộc tính sau khi chọn đoạn, phần AI mở theo yêu cầu. Không thay đổi dữ liệu dự án.
+
+- [Dựng từ kịch bản](http://127.0.0.1:4178/#auto) · [Mã Rust, trình dựng JS và hướng dẫn](../channels/Channel%20Cartoon/If%20Kungfu/assets/auto-cut/INDEX.md) · Bản nháp cục bộ, ghép video và âm thanh có sẵn.
+
+## 19/12/2026 · Bản xem thử từ kho có sẵn
+
+- [Xem MP4 16,2 giây](../channels/Channel%20Cartoon/If%20Kungfu/videos/frame-Frame%20Preview-a37a65a4/Frame%20Preview.mp4) · [Bảng cắt và cấu hình xuất](../videos/frame-preview-2026-12-19/README.md) · Bốn đoạn từ hai video võ thuật If Kungfu, nhạc `camera-3d/Mix.wav`, xuất 1920×1080 qua `/edit/export` với gain nhạc 0,75. Bản gain 0,34 đã đưa vào Thùng rác.
+
+- [Son · Sân tập Đêm Trăng](../channels/Channel%20Cartoon/If%20Kungfu/videos/son-moonlit-courtyard/son-moonlit-courtyard.mp4) · [Bối cảnh Three.js mới](../channels/Channel%20Cartoon/If%20Kungfu/assets/drift-motion/scenes/moonlit-courtyard.html) · [Cấu hình và bảng động tác](../videos/son-moonlit-courtyard/README.md) · Năm động tác có sẵn của Son trong bối cảnh sân tròn, cổng võ đường, trăng và lồng đèn; render bằng Playwright + FFmpeg, 11,27 giây 720p.

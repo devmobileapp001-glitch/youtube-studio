@@ -1,0 +1,31 @@
+const {chromium}=require(process.cwd()+'/.toon-tools/node_modules/playwright'),assert=require('node:assert')
+;(async()=>{
+const b=await chromium.launch({channel:'chrome',headless:true})
+try{
+ const p=await b.newPage({viewport:{width:1420,height:930}})
+ p.setDefaultTimeout(12000)
+ p.on('pageerror',e=>console.log(e.message))
+ const root='http://127.0.0.1:4178/',dir=process.argv[2]
+ if(dir)for(const f of ['index.html','edit.js','edit.css'])await p.route(root+(f==='index.html'?'':f),r=>r.fulfill({path:dir+'/'+f}))
+ await p.goto(root+'#auto')
+ const e=p.locator('#workbench')
+ await e.locator('#autoSample').click()
+ const files=[]
+ p.on('request',r=>{if(r.url().includes('/file/'))files.push(r.url())})
+ await e.locator('#autoBuild').click()
+ await e.locator('#autoBuild').evaluate(b=>new Promise(res=>{const id=setInterval(()=>{if(!b.disabled){clearInterval(id);res()}},100)}))
+ if(await e.locator('#autoPanel').isVisible())throw Error(await e.locator('#autoMsg').innerText())
+ const project=await p.evaluate(()=>JSON.parse(localStorage.frameCuts)[localStorage['cut:If Kungfu']])
+ console.log(project.clips.map(c=>c.scene),project.clips[0].src,files)
+ assert(project.clips.every(c=>c.src===project.clips[0].src))
+ assert(project.clips.length===6)
+ const sources=new Set([...project.clips,...project.sounds].map(c=>c.src))
+ assert(files.every(url=>sources.has(new URL(url).pathname)))
+ assert.deepEqual(project.direction.map(r=>r.angle),[17,18,19,19,21,20])
+ assert.deepEqual(project.direction.map(r=>r.right),[0,1,0,1,0,1])
+ require('fs').writeFileSync((dir||'/tmp')+'/duo.json',JSON.stringify(project,null,2))
+ await e.locator('#export').click()
+ await e.locator('#result').waitFor({timeout:90000})
+ console.log(await e.locator('#result').getAttribute('href'))
+}finally{await b.close()}
+})()

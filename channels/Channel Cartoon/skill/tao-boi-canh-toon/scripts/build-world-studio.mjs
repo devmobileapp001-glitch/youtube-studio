@@ -114,6 +114,12 @@ canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
 .bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 button.btn,select{font:inherit;color:inherit;background:#272f46;border:1px solid #424d6c;border-radius:7px;padding:5px 10px;cursor:pointer}
 button.btn.on,button.btn:hover{background:#ffd691;color:#231e35;border-color:#ffd691}
+body.embedded aside,body.embedded header,body.embedded #hud,body.embedded #stats{display:none}
+body.embedded .cam-bar{bottom:8px;left:8px;max-width:calc(100% - 16px);gap:4px}
+body.embedded .cam-bar button.btn{font-size:11px;padding:4px 8px;background:rgba(20,25,38,.82);backdrop-filter:blur(4px)}
+body.embedded .cam-bar button.btn.on,body.embedded .cam-bar button.btn:hover{background:#ffd691;color:#231e35}
+body.embedded .embed-tools{display:flex;position:absolute;top:8px;right:8px;gap:5px;z-index:5}
+.embed-tools{display:none}
 @media(max-width:860px){aside{width:190px}}
 </style>
 <header>
@@ -134,6 +140,15 @@ button.btn.on,button.btn:hover{background:#ffd691;color:#231e35;border-color:#ff
  <aside id="list"></aside>
  <main>
   <div class="hud" id="hud"><b>Đang tải...</b></div>
+  <div class="embed-tools" id="embedTools">
+   <select id="embedTimeSel" title="Thời điểm">
+    <option value="day">Ngày</option>
+    <option value="sunset">Hoàng hôn</option>
+    <option value="night">Đêm</option>
+   </select>
+   <button class="btn on" id="embedLeadsBtn">Bo &amp; Cleo</button>
+   <button class="btn on" id="embedCutBtn" style="display:none">Ẩn tường</button>
+  </div>
   <div class="cam-bar" id="camBar"></div>
   <div class="stats" id="stats"></div>
  </main>
@@ -200,13 +215,17 @@ function loadMap(id){
  applyCamPreset(cams[0])
  camBar.innerHTML=''
  cams.forEach((c,i)=>{
-  const b=document.createElement('button');b.className='btn'+(i===0?' on':'');b.textContent='Góc '+(i+1)+': '+c.name
+  const b=document.createElement('button');b.className='btn'+(i===0?' on':'')
+  b.textContent=embedded?('Góc '+(i+1)):('Góc '+(i+1)+': '+c.name)
+  b.title='Góc '+(i+1)+': '+c.name
   b.onclick=()=>{applyCamPreset(c);for(const x of camBar.querySelectorAll('button'))x.classList.toggle('on',x===b)}
   camBar.appendChild(b)
  })
 
  $('cutBtn').style.display=activeMap.meta.hasCutaway?'inline-block':'none'
  $('cutBtn').classList.toggle('on',true)
+ $('embedCutBtn').style.display=activeMap.meta.hasCutaway?'inline-block':'none'
+ $('embedCutBtn').classList.toggle('on',true)
  const st=activeMap.getStats()
  $('hud').innerHTML='<b>'+activeMap.meta.name+'</b> · '+(activeMap.meta.size||'')+'<br><span style="opacity:.75">Kéo trái: Xoay · Kéo phải: Pan · Cuộn: Zoom · WASD/QE (+Shift): Bay tự do · Phím 1–4: Góc máy</span>'
  $('stats').textContent='Meshes: '+st.meshes+' · InstancedLayers: '+st.instanced+' · Instances: '+st.instances.toLocaleString()
@@ -288,24 +307,44 @@ renderer.domElement.onpointermove=e=>{
 renderer.domElement.onpointerup=()=>{dragMode=0}
 renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(4,Math.min(920,dist*(1+e.deltaY*.0012)))},{passive:false})
 
-$('timeSel').onchange=e=>{curTime=e.target.value;if(activeMap)activeMap.setTimeOfDay(curTime)}
-$('leadsBtn').onclick=()=>{if(!leadGroup)return;leadGroup.visible=!leadGroup.visible;$('leadsBtn').classList.toggle('on',leadGroup.visible)}
-$('cutBtn').onclick=()=>{
+function setTimeMode(val){
+ curTime=val
+ $('timeSel').value=val;$('embedTimeSel').value=val
+ if(activeMap)activeMap.setTimeOfDay(curTime)
+}
+function toggleLeads(){
+ if(!leadGroup)return
+ leadGroup.visible=!leadGroup.visible
+ $('leadsBtn').classList.toggle('on',leadGroup.visible)
+ $('embedLeadsBtn').classList.toggle('on',leadGroup.visible)
+}
+function toggleCutaway(){
  if(!activeMap||!activeMap.meta.hasCutaway)return
  const cur=activeMap.getCutaway().auto
  activeMap.setCutaway({auto:!cur,north:true,south:true,east:true,west:true,ceiling:false})
  $('cutBtn').classList.toggle('on',!cur)
+ $('embedCutBtn').classList.toggle('on',!cur)
 }
+$('timeSel').onchange=e=>setTimeMode(e.target.value)
+$('embedTimeSel').onchange=e=>setTimeMode(e.target.value)
+$('leadsBtn').onclick=toggleLeads
+$('embedLeadsBtn').onclick=toggleLeads
+$('cutBtn').onclick=toggleCutaway
+$('embedCutBtn').onclick=toggleCutaway
 $('spinBtn').onclick=()=>{autoSpin=!autoSpin;$('spinBtn').classList.toggle('on',autoSpin)}
 $('pauseBtn').onclick=()=>{running=!running;$('pauseBtn').classList.toggle('on',!running)}
 
+// Embedded mode detection for Frame Studio iframe
+const embedded=new URLSearchParams(location.search).has('embed')
+if(embedded)document.body.classList.add('embedded')
+
 // Keyboard presets handled in stepFly listener above
 
-// Headless Playwright capture hook for automated quality verification
+// Headless Playwright capture hook for automated quality verification & borderless cards
 window.captureMapView=opts=>{
  window.batchCapture=true
  if(opts.id&&opts.id!==curId)loadMap(opts.id)
- if(opts.timeOfDay){curTime=opts.timeOfDay;$('timeSel').value=curTime;activeMap.setTimeOfDay(curTime)}
+ if(opts.timeOfDay)setTimeMode(opts.timeOfDay)
  if(opts.camIndex!==undefined&&activeMap.meta.cameras?.[opts.camIndex])applyCamPreset(activeMap.meta.cameras[opts.camIndex])
  if(opts.az!==undefined)az=opts.az
  if(opts.el!==undefined)el=opts.el
@@ -314,7 +353,7 @@ window.captureMapView=opts=>{
  if(opts.leads!==undefined&&leadGroup)leadGroup.visible=opts.leads
  if(opts.time!==undefined)clock=opts.time
  draw()
- return activeMap.getStats()
+ return opts.card?renderer.domElement.toDataURL('image/jpeg',0.91):activeMap.getStats()
 }
 
 renderSidebar()
@@ -322,8 +361,14 @@ resize()
 window.onresize=resize
 const initHash=location.hash.replace(/^#/,'')
 loadMap(MAP_REGISTRY.some(r=>r.id===initHash)?initHash:'map-newyork')
+window.addEventListener('hashchange',()=>{
+ const h=location.hash.replace(/^#/,'')
+ if(MAP_REGISTRY.some(r=>r.id===h)&&h!==curId)loadMap(h)
+})
 requestAnimationFrame(loop)
 </script></html>`
 
 fs.writeFileSync(path.join(outDir, 'WorldStudio.html'), html)
-console.log('Built WorldStudio.html ->', path.join(outDir, 'WorldStudio.html'), `(${(html.length / 1024).toFixed(0)} KB, ${MAP_REGISTRY.length} maps)`)
+const mapsMeta = MAP_REGISTRY.map(r => ({ id: r.id, name: r.name, category: r.category }))
+fs.writeFileSync(path.join(outDir, 'maps.json'), JSON.stringify(mapsMeta, null, 2))
+console.log('Built WorldStudio.html & maps.json ->', path.join(outDir, 'WorldStudio.html'), `(${(html.length / 1024).toFixed(0)} KB, ${MAP_REGISTRY.length} maps)`)

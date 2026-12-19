@@ -1,0 +1,127 @@
+﻿id,group,name,duration_s,beats
+DP001,"Sinh hoạt","Hít sâu, thả lỏng",3.54,3
+DP002,"Sinh hoạt","Cúi chào võ đường",2.03,4
+DP003,"Sinh hoạt","Ôm quyền chào",1.88,4
+DP004,"Sinh hoạt","Vẫy tay",1.90,5
+DP005,"Sinh hoạt","Mời tiến lên",1.95,4
+DP006,"Sinh hoạt","Ngước nhìn rồi ngoái lại",2.41,4
+DP007,"Sinh hoạt","Vươn vai",2.76,4
+DP008,"Sinh hoạt","Nghiêng giãn sườn",2.49,4
+DP009,"Sinh hoạt","Nhún gối ngồi xổm",1.84,3
+DP010,"Sinh hoạt","Khom nhặt đồ",2.38,4
+DP011,"Sinh hoạt","Giật mình lùi người",1.33,3
+DP012,"Sinh hoạt","Khoanh tay suy nghĩ",3.05,3
+DP013,"Sinh hoạt","Chỉ hướng trên cao",1.97,4
+DP014,"Sinh hoạt","Phất tay ra hiệu dừng",1.83,4
+DP015,"Sinh hoạt","Bật nhảy tại chỗ",2.07,6
+DP016,"Tấn pháp","Trung bình tấn",2.00,4
+DP017,"Tấn pháp","Cung tấn",2.00,4
+DP018,"Tấn pháp","Hư bộ",2.00,4
+DP019,"Tấn pháp","Tấn chữ đinh",2.00,4
+DP020,"Tấn pháp","Tấn rộng hạ thấp",2.00,4
+DP021,"Tấn pháp","Độc lập tấn",2.00,4
+DP022,"Tấn pháp","Tấn mèo",2.00,4
+DP023,"Tấn pháp","Chùng gối quỳ thấp",2.00,4
+DP024,"Tấn pháp","Mở tấn thủ",2.00,4
+DP025,"Tấn pháp","Đứng nghiêm thu chân",2.00,4
+DP026,"Tấn pháp","Tấn ngang dồn trọng tâm",2.00,4
+DP027,"Tấn pháp","Tấn sẵn sàng",2.00,4
+DP028,"Boxing","Jab • thẳng tay trước",0.61,3
+DP029,"Boxing","Cross • thẳng tay sau",0.61,3
+DP030,"Boxing","Móc ngang tay trước",0.65,3
+DP031,"Boxing","Móc ngang tay sau",0.64,3
+DP032,"Boxing","Móc lên tay sau",0.69,3
+DP033,"Boxing","Móc lên tay trước",0.66,3
+DP034,"Boxing","Jab vào thân",0.58,3
+DP035,"Boxing","Móc sườn chéo",0.67,3
+DP036,"Boxing","Che thái dương",1.00,3
+DP037,"Boxing","Lách đầu tránh đòn",0.62,3
+DP038,"Boxing","Luồn chữ U",0.96,5
+DP039,"Boxing","Ngửa né rồi phản thẳng",0.71,3
+DP040,"Boxing","Gạt tay phản jab",0.61,3
+DP041,"Boxing","Jab kép",0.75,4
+DP042,"Boxing","Một hai",0.76,4
+DP043,"Boxing","Thẳng đôi nối móc ngang",0.97,5
+DP044,"Boxing","Móc lên nối móc ngang",0.89,4
+DP045,"Boxing","Lặn tránh rồi đánh sườn",1.00,5
+DP046,"Boxing","Bước lướt jab",0.85,4
+DP047,"Taekwondo","Ap chagi • đá trước",1.43,6
+DP048,"Taekwondo","Dollyeo chagi • đá vòng",1.42,6
+DP049,"Taekwondo","Yeop chagi • đạp ngang",1.44,6
+DP050,"Taekwondo","Mireo chagi • đạp đẩy",1.43,6
+DP051,"Taekwondo","Đá vòng thấp",1.42,6
+DP052,"Taekwondo","Đá tống cao",1.43,6
+DP053,"Taekwondo","Nhấc gối phòng thủ",1.39,6
+DP054,"Taekwondo","Naeryeo chagi • bổ gót",1.30,5
+DP055,"Taekwondo","Đá lưỡi liềm vào trong",1.54,6
+DP056,"Taekwondo","Đá lưỡi liềm ra ngoài",1.54,6
+DP057,"Taekwondo","Đá móc gót",1.32,5
+DP058,"Taekwondo","Đá vòng hai tầng",1.36,6
+DP059,"Taekwondo","Đá trước nối ngang",1.42,6
+DP060,"Taekwondo","Nhử gối rồi bổ gót",1.52,6
+DP061,"Taekwondo","Chân trước đá chặn",0.99,4
+DP062,"Karate","Oi zuki • đấm thuận",1.04,4
+DP063,"Karate","Gyaku zuki • đấm nghịch",1.04,4
+DP064,"Karate","Kizami zuki • đấm nhanh",1.00,4
+DP065,"Karate","Gedan barai • gạt thấp",1.03,4
+DP066,"Karate","Age uke • đỡ trên",1.07,4
+DP067,"Karate","Soto uke • đỡ từ ngoài",1.04,4
+DP068,"Karate","Uchi uke • đỡ từ trong",1.04,4
+DP069,"Karate","Shuto uke • đỡ cạnh tay",1.00,4
+DP070,"Karate","Nukite • xuyên tay",1.01,4
+DP071,"Karate","Uraken • bật mu tay",1.00,4
+DP072,"Karate","Empi • chỏ ngang",1.05,4
+DP073,"Karate","Morote uke • đỡ hai tay",1.01,4
+DP074,"Karate","Đấm đôi trên dưới",1.05,4
+DP075,"Karate","Chém cạnh tay xuống",1.05,4
+DP076,"Karate","Kata • gạt thấp phản đấm",1.35,5
+DP077,"Karate","Kata • đỡ cao nối chém",1.02,4
+DP078,"Karate","Ba đấm trên trung bình tấn",1.42,5
+DP079,"Judo · tập đơn","Kumi kata • bắt tay áo và ve",1.41,4
+DP080,"Judo · tập đơn","Kuzushi • kéo chéo",1.26,3
+DP081,"Judo · tập đơn","Kuzushi • nâng hai tay",1.28,3
+DP082,"Judo · tập đơn","Hạ trọng tâm chống kéo",1.41,3
+DP083,"Judo · tập đơn","Vào đòn vai • Seoi nage",2.54,6
+DP084,"Judo · tập đơn","Vào đòn hông • O goshi",2.78,6
+DP085,"Judo · tập đơn","Tập gặt chân • O soto gari",1.73,4
+DP086,"Judo · tập đơn","Quét ngang sát sàn • De ashi barai",1.68,4
+DP087,"Judo · tập đơn","Móc vòng trong • O uchi gari",1.62,4
+DP088,"Judo · tập đơn","Chặn cổ chân • Sasae",1.31,3
+DP089,"Judo · tập đơn","Tập nâng đùi • Uchi mata",3.15,7
+DP090,"Judo · tập đơn","Bước ngang kéo tay áo",1.60,4
+DP091,"Thái Cực Quyền","Khởi thế",3.51,3
+DP092,"Thái Cực Quyền","Ôm cầu xoay eo",3.51,3
+DP093,"Thái Cực Quyền","Dã mã phân tông",3.51,3
+DP094,"Thái Cực Quyền","Bạch hạc lượng sí",3.51,3
+DP095,"Thái Cực Quyền","Lâu tất ảo bộ",3.51,3
+DP096,"Thái Cực Quyền","Vân thủ",7.17,6
+DP097,"Thái Cực Quyền","Bằng • nâng đỡ",3.51,3
+DP098,"Thái Cực Quyền","Lữ • vuốt kéo",3.51,3
+DP099,"Thái Cực Quyền","Tễ • ép trước",3.51,3
+DP100,"Thái Cực Quyền","Án • đẩy song chưởng",3.51,3
+DP101,"Thái Cực Quyền","Lãm tước vĩ",7.17,6
+DP102,"Thái Cực Quyền","Đơn tiên",3.51,3
+DP103,"Thái Cực Quyền","Kim kê độc lập",3.51,3
+DP104,"Thái Cực Quyền","Hạ thế • rắn trườn",3.51,3
+DP105,"Thái Cực Quyền","Hải để châm",3.51,3
+DP106,"Thái Cực Quyền","Phiến thông bối",3.51,3
+DP107,"Thái Cực Quyền","Thu thế",4.73,4
+DP108,"Vịnh Xuân Quyền","Nhật tự xung quyền",0.93,4
+DP109,"Vịnh Xuân Quyền","Than thủ",0.93,4
+DP110,"Vịnh Xuân Quyền","Bàng thủ",0.93,4
+DP111,"Vịnh Xuân Quyền","Phục thủ",0.93,4
+DP112,"Vịnh Xuân Quyền","Phách thủ",0.93,4
+DP113,"Vịnh Xuân Quyền","Lạp thủ",0.93,4
+DP114,"Vịnh Xuân Quyền","Canh thủ",0.94,4
+DP115,"Vịnh Xuân Quyền","Hộ thủ",0.93,4
+DP116,"Vịnh Xuân Quyền","Song chưởng",0.93,4
+DP117,"Vịnh Xuân Quyền","Phách đả",0.93,4
+DP118,"Vịnh Xuân Quyền","Lạp đả",0.93,4
+DP119,"Vịnh Xuân Quyền","Than đả",0.94,4
+DP120,"Vịnh Xuân Quyền","Chỏ ngắn",0.93,4
+DP121,"Vịnh Xuân Quyền","Chưởng thấp",0.93,4
+DP122,"Vịnh Xuân Quyền","Liên hoàn quyền",1.15,6
+DP123,"Vịnh Xuân Quyền","Khuyên thủ • xoay cổ tay",1.45,5
+DP124,"Vịnh Xuân Quyền","Chi sao • vòng lăn đơn",1.67,5
+DP125,"Vịnh Xuân Quyền","Chuyển mã đấm thẳng",1.22,5
+DP126,"Vịnh Xuân Quyền","Đá thấp giữ trung tuyến",0.98,4

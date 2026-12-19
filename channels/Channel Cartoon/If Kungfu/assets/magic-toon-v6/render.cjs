@@ -1,6 +1,6 @@
-const {chromium}=require('../../../../ThreeJS/node_modules/playwright'),fs=require('fs'),path=require('path')
+const {chromium}=require('../../.toon-tools/node_modules/playwright'),fs=require('fs'),path=require('path')
 ;(async()=>{
-const b=await chromium.launch({args:['--enable-unsafe-swiftshader','--allow-file-access-from-files']})
+const b=await chromium.launch({executablePath:process.env.HOME+'/Library/Caches/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell',args:['--enable-unsafe-swiftshader','--allow-file-access-from-files']})
 try{
  const p=await b.newPage();p.on('pageerror',console.error);p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,400))})
  const base='file://'+path.resolve('DriftPlus/viewer.html')

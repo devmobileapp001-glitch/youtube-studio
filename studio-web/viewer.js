@@ -70,7 +70,10 @@ export function viewer(canvas){
  const hemi=new T.HemisphereLight(0xfffaff,0xe1deeb,1.75)
  const light=new T.DirectionalLight(0xfff2e5,2.1),rim=new T.DirectionalLight(0xfff8e1,1.1)
  light.position.set(4,6,5);rim.position.set(-3,4,-3);scene.add(hemi,light,rim)
+ let chain,step,elapsed=0
+ let motion,extra=[],custom,closeUp=false
  let animations=[],model,dist,center,disposed=false,mixer,helper,action,frame,last,duration=0,root,origin
+ const follow=new T.Vector3()
  const clock={speed:1,playing:false,progress:()=>{}}
  function position(){
   if(root&&origin){
@@ -78,7 +81,19 @@ export function viewer(canvas){
    model.position.y=origin.y-root.position.y
    model.position.z=origin.z-root.position.z
   }
+  if(motion)motion.frame(custom||action.getClip(),action.time,step)
   model.updateMatrixWorld(true)
+  if(!closeUp&&motion){
+   const next=custom?motion.travel().clone():new T.Vector3()
+   next.y=0
+   next.multiplyScalar(Math.max(0,1-actorHeight*.2/Math.max(.001,next.length())))
+   cam.position.sub(follow).add(next);controls.target.sub(follow).add(next)
+   follow.copy(next)
+  }
+  if(closeUp){
+   const target=motion.head().getWorldPosition(new T.Vector3())
+   cam.position.add(target.clone().sub(controls.target));controls.target.copy(target);controls.update()
+  }
  }
  function stop(){clock.playing=false;cancelAnimationFrame(frame)}
  function play(on=true){
@@ -88,16 +103,40 @@ export function viewer(canvas){
   last=performance.now()
   function tick(now){
    if(!clock.playing||disposed)return
-   mixer.update(Math.min(.1,(now-last)/1000)*clock.speed);last=now
+   const dt=Math.min(.1,(now-last)/1000)*clock.speed;last=now
+   if(chain){
+    const next=elapsed+dt
+    seek(chain.repeat?next%duration:next)
+    if(!chain.repeat&&next>=duration){stop();clock.ended?.();return}
+    frame=requestAnimationFrame(tick)
+    return
+   }
+   if(custom)action.time=(action.time+dt)%duration
+   else mixer.update(dt)
    position();draw();clock.progress(action.time,duration)
    frame=requestAnimationFrame(tick)
   }
   frame=requestAnimationFrame(tick)
  }
+ function activate(i){
+  mixer.stopAllAction()
+  const next=extra[i-animations.length]
+  if(!next||!custom)motion?.reset()
+  custom=next
+  action=custom?{time:0}:mixer.clipAction(animations[i]).reset().play()
+ }
  function seek(t){
   if(!action)return
-  mixer.setTime(Math.max(0,Math.min(t,duration-.0001)))
-  position();draw();clock.progress(action.time,duration)
+  t=Math.max(0,Math.min(t,duration-.0001))
+  if(chain){
+   elapsed=t
+   const part=chain.steps.find(s=>t<s.end)||chain.steps.at(-1)
+   if(step!==part){step=part;activate(part.index);clock.step?.(part.number)}
+   t-=part.start
+  }
+  if(custom)action.time=t
+  else mixer.setTime(t)
+  position();draw();clock.progress(chain?elapsed:action.time,duration)
  }
  function draw(){
   if(disposed||!model)return
@@ -115,6 +154,7 @@ export function viewer(canvas){
  controls.addEventListener('change',draw)
  function reset(angle=.17){
   if(!model)return
+  closeUp=false;follow.set(0,0,0)
   controls.target.copy(center)
   cam.position.copy(center).add(new T.Vector3(Math.sin(angle)*dist,.03*dist,Math.cos(angle)*dist))
   controls.minDistance=dist*.08;controls.maxDistance=dist*4
@@ -128,7 +168,8 @@ export function viewer(canvas){
   scene.remove(m);m.traverse(o=>{o.geometry?.dispose();o.skeleton?.dispose();if(o.material)for(const a of [o.material].flat()){a.map?.dispose();a.dispose()}})
  }
  return {
-  async load(src,angle,outlined=false){
+  async load(src,angle,outlined=false,toonKey){
+   motion=custom=null;extra=[];closeUp=false
    if(outlined)ink??=inkPass(r)
    else if(ink){ink.dispose();ink=null}
    actorHeight=0;wireframe=false
@@ -148,6 +189,11 @@ export function viewer(canvas){
     helper.material.depthTest=false;helper.material.depthWrite=false;helper.renderOrder=999
     scene.add(helper);position()
    }
+   if(toonKey){
+    const {bindMotion,library}=await import('./kungfu.js')
+    if(disposed)return
+    motion=bindMotion(T,model,toonKey);extra=library;position()
+   }
    const box=new T.Box3().setFromObject(model,true),bounds=box.getSize(new T.Vector3())
    actorHeight=bounds.y
    center=box.getCenter(new T.Vector3())
@@ -157,13 +203,51 @@ export function viewer(canvas){
    reset(angle)
    return duration
   },
-  clips:()=>animations.map(c=>c.name),
+  clips:()=>[...animations,...extra],
+  expressions:()=>motion?.expressions,
+  setExpression(id){motion?.setExpression(id);position();draw()},
+  training:()=>motion?.training?on=>{motion.training(on);position();draw()}:null,
+  focus(angle){
+   if(!closeUp&&motion){
+   const next=custom?motion.travel().clone():new T.Vector3()
+   next.y=0
+   next.multiplyScalar(Math.max(0,1-actorHeight*.2/Math.max(.001,next.length())))
+   cam.position.sub(follow).add(next);controls.target.sub(follow).add(next)
+   follow.copy(next)
+  }
+  if(closeUp){reset(angle);position();draw();return false}
+   closeUp=true
+   const target=motion.head().getWorldPosition(new T.Vector3())
+   controls.target.copy(target)
+   cam.position.set(Math.sin(angle),0,Math.cos(angle)).multiplyScalar(dist*.32).add(target)
+   controls.update();draw();return true
+  },
   choose(i){
-   const clip=animations[i];if(!clip)return duration
-   stop();mixer.stopAllAction()
-   action=mixer.clipAction(clip);action.reset().play();duration=clip.duration
+   const clip=animations[i]||extra[i-animations.length];if(!clip)return duration
+   stop();chain=step=null;activate(i)
+   duration=clip.duration
    seek(0);return duration
   },
+  sequence(indices,repeat=false){
+   const all=[...animations,...extra]
+   if(!indices.length||indices.some(i=>!all[i]))throw Error('Chuỗi động tác không hợp lệ')
+   stop();step=null
+   const steps=[]
+   duration=0
+   for(const index of indices){
+    const clip=all[index],last=steps.at(-1),previous=all[last?.index]
+    const overlap=previous?.id?.startsWith('DP')&&clip.id?.startsWith('DP')
+     ? Math.min(.18,previous.duration*.2,clip.duration*.2):0
+    const start=duration-overlap
+    if(last)last.end=start
+    duration=start+clip.duration
+    steps.push({index,start,end:duration,number:steps.length,previous,overlap})
+   }
+   chain={steps,repeat}
+   seek(0)
+   return {duration,starts:steps.map(s=>s.start)}
+  },
+  repeat(on){if(chain)chain.repeat=on},
   play,seek,clock,bones(on){if(helper)helper.visible=on;draw()},
   reset,wire(on){wireframe=on;model?.traverse(o=>{if(o.material)for(let m of [o.material].flat())m.wireframe=on});draw()},
   dispose(){disposed=true;observer.disconnect();controls.dispose();clear(model);ink?.dispose();r.dispose();r.forceContextLoss()}

@@ -139,11 +139,11 @@ export function createOakTree(T, opts = {}) {
  // Organic curved main trunk + 5 spreading boughs + 4 buttress roots
  k.branch(root, [[0, 0, 0], [-.06, .75, .04], [.05, 1.55, -.05], [-.04, 2.38, .02], [0, 3.05, 0]], .44, .18, bark, .020, 12, 10)
  const boughs = [
-  [[0, 2.25, 0], [.55, 2.68, .28], [1.18, 3.12, .52]],
-  [[0, 2.35, 0], [-.58, 2.82, .22], [-1.22, 3.22, .42]],
-  [[0, 2.40, 0], [.18, 2.88, -.55], [.42, 3.35, -1.08]],
-  [[0, 2.28, 0], [-.32, 2.75, -.52], [-.75, 3.18, -.92]],
-  [[0, 2.65, 0], [.08, 3.18, .35], [.18, 3.72, .55]],
+  [[0, 2.25, 0], [.85, 2.75, .42], [1.85, 3.25, .82]],
+  [[0, 2.35, 0], [-.88, 2.88, .35], [-1.92, 3.35, .68]],
+  [[0, 2.40, 0], [.28, 2.92, -.85], [.68, 3.45, -1.72]],
+  [[0, 2.28, 0], [-.52, 2.80, -.82], [-1.22, 3.28, -1.48]],
+  [[0, 2.65, 0], [.14, 3.25, .58], [.30, 3.92, .95]],
  ]
  for (const b of boughs) k.branch(root, b, .15, .055, bark, .014, 7, 7)
  for (let i = 0; i < 4; i++) {
@@ -164,27 +164,26 @@ export function createOakTree(T, opts = {}) {
  }
  k.mesh(root, k.mergeGeos(baseG), leafMid, .006)
 
- // Sculpted organic bumpy canopy volume + 120 individual curved oak leaves
- const crown = k.group(root, 0, 3.55, 0)
+ // Grand wide spreading oak canopy (~1.55x larger & broader) built 100% from multi-layer crisscrossing real leaves!
+ const crown = k.group(root, 0, 3.62, 0)
  const lobes = [
-  [0, .62, 0, 1.28, .92, 1.22, leafMid, 1],
-  [-1.08, .12, .38, .98, .76, .95, leafDark, 2],
-  [1.06, .18, .35, .96, .74, .92, leafSun, 3],
-  [.25, .15, -.95, 1.02, .76, .96, leafDark, 4],
-  [-.55, .20, -.82, .88, .70, .86, leafMid, 5],
-  [.58, .78, .42, .86, .66, .82, leafSun, 6],
-  [-.52, .82, -.22, .84, .64, .80, leafSun, 7],
-  [0, -.06, .88, .82, .58, .78, leafMid, 8],
+  [0, .92, 0, 1.98, 1.38, 1.90, leafMid, 1],
+  [-1.72, .18, .62, 1.54, 1.16, 1.48, leafDark, 2],
+  [1.68, .26, .58, 1.52, 1.14, 1.44, leafSun, 3],
+  [.42, .22, -1.52, 1.58, 1.16, 1.50, leafDark, 4],
+  [-.92, .28, -1.32, 1.40, 1.08, 1.36, leafMid, 5],
+  [.94, 1.18, .68, 1.36, 1.02, 1.30, leafSun, 6],
+  [-.85, 1.22, -.36, 1.32, 1.00, 1.26, leafSun, 7],
+  [0, -.08, 1.42, 1.34, .94, 1.26, leafMid, 8],
+  [1.52, .10, -1.15, 1.28, .96, 1.24, leafDark, 9],
+  [-1.58, .58, -.48, 1.24, .94, 1.20, leafMid, 10],
  ]
  sprays(k,crown,lobes,opts)
- for (const [x, y, z, rx, ry, rz, m, sd] of lobes) {
-  const cm = k.mesh(crown, k.foliageClusterGeo(rx*.78, ry*.74, rz*.78, sd, 2), m, .018)
-  cm.position.set(x, y, z)
- }
- // Individual broad curved oak leaves nestled along the canopy silhouette (lush, NOT spiky!)
- const oakLeaf = r => k.leafBladeGeo(.36 + r() * .12, .28 + r() * .09, .34 + r() * .12, .042, 4, .68)
- addLeafScatter(k, crown, lobes.slice(0, 5), 78, oakLeaf, leafMid, 101, { spread: .96, droop: .75, inkW: .006 })
- addLeafScatter(k, crown, lobes.slice(2, 8), 72, oakLeaf, leafSun, 202, { spread: .98, droop: .62, inkW: .006 })
+ // Zero blobby core spheres — lush multi-layer crisscrossing real oak leaves from core to sunlit tips!
+ const oakLeaf = r => k.leafBladeGeo(.52 + r() * .20, .38 + r() * .14, .34 + r() * .12, .052, 4, .68)
+ addLeafScatter(k, crown, lobes.slice(0, 6), 150, oakLeaf, leafDark, 99, { spread: .72, droop: .82, inkW: .005 })
+ addLeafScatter(k, crown, lobes.slice(0, 8), 155, oakLeaf, leafMid, 101, { spread: .96, droop: .72, inkW: .005 })
+ addLeafScatter(k, crown, lobes.slice(2, 10), 145, oakLeaf, leafSun, 202, { spread: 1.08, droop: .58, inkW: .005 })
 
  const wind=grow(k,root,opts)
  k.applyOpts(root, opts)
@@ -222,8 +221,8 @@ export function createPineTree(T, opts = {}) {
  for (let tier = 0; tier < tiers; tier++) {
   const frac = tier / (tiers - 1) // 0 bottom -> 1 top
   const ty = 1.05 + frac * 4.15 + .08*Math.sin(tier*4)
-  const boughLen = 1.82 * Math.pow(1 - frac * .82, .85)
-  const boughCount = Math.max(4, Math.round(9 - frac * 4))
+  const boughLen = 2.72 * Math.pow(1 - frac * .80, .82)
+  const boughCount = Math.max(5, Math.round(10 - frac * 4.5))
   for (let b = 0; b < boughCount; b++) {
    const a = (b / boughCount) * k.pi * 2 + tier * .58 + (rand() - .5) * .25
    const dirX = Math.cos(a), dirZ = Math.sin(a)
@@ -231,21 +230,21 @@ export function createPineTree(T, opts = {}) {
    if (tier < tiers) {
     k.branch(crown, [
      [0, ty, 0],
-     [dirX * boughLen * .48, ty - .16, dirZ * boughLen * .48],
-     [dirX * boughLen * .82, ty - .22, dirZ * boughLen * .82],
-    ], .055 - tier * .006, .018, bark, .008, 4, 5)
+     [dirX * boughLen * .48, ty - .22, dirZ * boughLen * .48],
+     [dirX * boughLen * .84, ty - .32, dirZ * boughLen * .84],
+    ], .062 - tier * .005, .020, bark, .008, 4, 5)
    }
-   // Each bough carries 4-6 radiating serrated needle-spray fans (upper & lower sprigs)
-   const sprays = Math.max(3, Math.round(6 - frac * 2.5))
+   // Each bough carries 4-7 radiating serrated needle-spray fans (upper & lower sprigs)
+   const sprays = Math.max(3, Math.round(7 - frac * 3.0))
    for (let sp = 0; sp < sprays; sp++) {
     const sf = (sp + .5) / sprays
-    const rPos = boughLen * (.18 + sf * .82)
-    const sag = -sf * sf * (.28 - frac * .14) + Math.sin(sf * k.pi) * .06
+    const rPos = boughLen * (.16 + sf * .86)
+    const sag = -sf * sf * (.38 - frac * .18) + Math.sin(sf * k.pi) * .08
     const bx = dirX * rPos, by = ty + sag, bz = dirZ * rPos
-    // Fan of 3 jagged needle clusters per station (left, center, right)
+    // Fan of 5 jagged needle clusters per station
     for (const sideAng of [-.77,-.4,0,.4,.77]) {
-     const len = (.62 + (1 - frac) * .28) * (1 - sf * .22) * (.85 + rand() * .3)
-     const wid = len * (.21 + rand() * .14)
+     const len = (.88 + (1 - frac) * .40) * (1 - sf * .20) * (.85 + rand() * .32)
+     const wid = len * (.28 + rand() * .16)
      const bl = k.leafBladeGeo(len, wid, .22 - frac * .12, .055, 4, .58)
      const pitch = 1.14 - frac * .38 + (rand() - .5) * .18
      e.set(pitch, Math.PI/2 - a + sideAng, (rand() - .5) * .35, 'YXZ')
@@ -292,34 +291,31 @@ export function createSakuraTree(T, opts = {}) {
  // Graceful artistic leaning cherry trunk + gnarled branches + roots
  k.branch(root, [[0, 0, 0], [.14, .85, .05], [.26, 1.72, -.08], [.12, 2.55, -.05], [-.06, 3.15, .04]], .36, .14, bark, .018, 12, 9)
  const branches = [
-  [[.20, 2.08, -.06], [-.48, 2.58, .35], [-1.32, 3.05, .62]],
-  [[.18, 2.28, -.06], [.92, 2.82, .18], [1.55, 3.22, .32]],
-  [[.12, 2.45, -.05], [-.25, 2.95, -.68], [-.65, 3.42, -1.18]],
-  [[.14, 2.55, -.05], [.62, 3.12, -.55], [1.15, 3.55, -.95]],
+  [[.20, 2.08, -.06], [-.72, 2.66, .52], [-1.98, 3.18, .92]],
+  [[.18, 2.28, -.06], [1.35, 2.92, .28], [2.32, 3.36, .52]],
+  [[.12, 2.45, -.05], [-.38, 3.04, -1.02], [-.98, 3.55, -1.78]],
+  [[.14, 2.55, -.05], [.94, 3.22, -.82], [1.72, 3.68, -1.42]],
  ]
- for (const br of branches) k.branch(root, br, .13, .045, bark, .013, 7, 7)
+ for (const br of branches) k.branch(root, br, .14, .048, bark, .013, 7, 7)
  for (let i = 0; i < 4; i++) {
   const a = i * k.pi / 2 + .2
   k.branch(root, [[Math.cos(a) * .16, .42, Math.sin(a) * .16], [Math.cos(a) * .62, .03, Math.sin(a) * .62]], .13, .035, bark, .011, 5, 6)
  }
 
- // Sculpted sakura blossom clouds
- const crown = k.group(root, 0, 3.45, 0)
+ // Expansive layered sakura blossom crown (~1.55x wider!)
+ const crown = k.group(root, 0, 3.52, 0)
  const lobes = [
-  [0, .58, 0, 1.38, .84, 1.30, pinkMid, 11],
-  [-1.22, .05, .48, 1.05, .66, .98, pinkDeep, 12],
-  [1.26, .18, .25, 1.06, .68, .96, pinkPale, 13],
-  [-.55, .18, -.96, .98, .64, .92, pinkDeep, 14],
-  [.88, .36, -.78, .94, .62, .88, pinkMid, 15],
-  [.32, .82, .38, .90, .58, .86, pinkPale, 16],
-  [-.52, .72, -.12, .84, .56, .80, pinkPale, 17],
+  [0, .86, 0, 2.12, 1.28, 2.02, pinkMid, 11],
+  [-1.88, .12, .74, 1.62, 1.02, 1.52, pinkDeep, 12],
+  [1.92, .26, .42, 1.64, 1.04, 1.50, pinkPale, 13],
+  [-.88, .28, -1.50, 1.52, .98, 1.44, pinkDeep, 14],
+  [1.36, .52, -1.22, 1.48, .96, 1.38, pinkMid, 15],
+  [.52, 1.22, .60, 1.42, .90, 1.34, pinkPale, 16],
+  [-.82, 1.12, -.20, 1.34, .88, 1.26, pinkPale, 17],
+  [.12, .08, 1.55, 1.40, .86, 1.32, pinkMid, 18],
  ]
  sprays(k,crown,lobes,opts)
- for (const [x, y, z, rx, ry, rz, m, sd] of lobes) {
-  const cm = k.mesh(crown, k.foliageClusterGeo(rx*.78, ry*.74, rz*.78, sd, 2), m, .017)
-  cm.position.set(x, y, z)
- }
- // Merge 70 sculpted 5-petal sakura blossoms perched on crown silhouette!
+ // Zero blobby sakura cores — dense layered 5-petal sakura blossoms stacked deep & light across the wide crown!
  const makeBlossom = (sz) => {
   const parts = []
   for (let p = 0; p < 5; p++) {
@@ -329,8 +325,9 @@ export function createSakuraTree(T, opts = {}) {
   }
   return k.mergeGeos(parts)
  }
- addLeafScatter(k, crown, lobes, 42, r => makeBlossom(.20 + r() * .08), pinkPale, 301, { spread: 1.02, droop: .35, inkW: .006 })
- addLeafScatter(k, crown, lobes.slice(0, 5), 32, r => makeBlossom(.19 + r() * .07), pinkDeep, 302, { spread: 1.04, droop: .55, inkW: .006 })
+ addLeafScatter(k, crown, lobes, 92, r => makeBlossom(.30 + r() * .11), pinkDeep, 300, { spread: .74, droop: .60, inkW: .005 })
+ addLeafScatter(k, crown, lobes, 98, r => makeBlossom(.29 + r() * .11), pinkMid, 301, { spread: .96, droop: .45, inkW: .005 })
+ addLeafScatter(k, crown, lobes.slice(0, 7), 86, r => makeBlossom(.27 + r() * .10), pinkPale, 302, { spread: 1.08, droop: .35, inkW: .005 })
 
  // Ground fallen petals (real curved petals!)
  const groundGeos = []
@@ -477,35 +474,33 @@ export function createMapleTree(T, opts = {}) {
 
  k.branch(root, [[0, 0, 0], [-.10, .82, .06], [.08, 1.65, -.05], [-.04, 2.52, .02], [0, 3.12, 0]], .38, .15, bark, .018, 12, 9)
  const boughs = [
-  [[0, 2.22, 0], [.62, 2.72, .25], [1.22, 3.18, .48]],
-  [[0, 2.30, 0], [-.58, 2.82, .20], [-1.18, 3.28, .38]],
-  [[0, 2.40, 0], [.12, 2.95, -.58], [.28, 3.45, -1.05]],
+  [[0, 2.22, 0], [.95, 2.80, .38], [1.88, 3.32, .74]],
+  [[0, 2.30, 0], [-.90, 2.90, .32], [-1.82, 3.42, .60]],
+  [[0, 2.40, 0], [.20, 3.04, -.90], [.46, 3.58, -1.65]],
  ]
- for (const b of boughs) k.branch(root, b, .13, .048, bark, .013, 6, 7)
+ for (const b of boughs) k.branch(root, b, .14, .052, bark, .013, 6, 7)
  for (let i = 0; i < 4; i++) {
   const a = i * k.pi / 2 + .4
   k.branch(root, [[Math.cos(a) * .18, .45, Math.sin(a) * .18], [Math.cos(a) * .68, .03, Math.sin(a) * .68]], .14, .038, bark, .011, 5, 6)
  }
 
- const crown = k.group(root, 0, 3.50, 0)
+ const crown = k.group(root, 0, 3.58, 0)
  const lobes = [
-  [0, .55, 0, 1.24, .88, 1.18, redM, 21],
-  [-1.08, .12, .34, .98, .72, .94, orangeM, 22],
-  [1.06, .16, .28, .96, .72, .92, redM, 23],
-  [.20, .14, -.94, .98, .72, .94, orangeM, 24],
-  [-.48, .22, -.82, .86, .66, .84, redM, 25],
-  [.54, .76, .42, .82, .62, .78, goldM, 26],
-  [-.52, .80, -.18, .80, .60, .78, goldM, 27],
+  [0, .84, 0, 1.94, 1.34, 1.86, redM, 21],
+  [-1.68, .18, .54, 1.54, 1.12, 1.48, orangeM, 22],
+  [1.66, .24, .46, 1.52, 1.12, 1.44, redM, 23],
+  [.32, .22, -1.48, 1.54, 1.12, 1.46, orangeM, 24],
+  [-.78, .32, -1.28, 1.36, 1.04, 1.32, redM, 25],
+  [.86, 1.16, .66, 1.30, .98, 1.24, goldM, 26],
+  [-.82, 1.20, -.30, 1.26, .94, 1.22, goldM, 27],
+  [0, .05, 1.48, 1.36, .96, 1.28, orangeM, 28],
+  [1.45, .14, -1.12, 1.28, .96, 1.22, redM, 29],
  ]
  sprays(k,crown,lobes,opts)
- for (const [x, y, z, rx, ry, rz, m, sd] of lobes) {
-  const cm = k.mesh(crown, k.foliageClusterGeo(rx*.78, ry*.74, rz*.78, sd, 2), m, .017)
-  cm.position.set(x, y, z)
- }
- // 125 real 5-lobed maple leaves scattered across the silhouette!
- addLeafScatter(k, crown, lobes.slice(0, 5), 55, r => k.mapleLeafGeo(.36 + r() * .14), redM, 401, { spread: 1.03, droop: .5, inkW: .006 })
- addLeafScatter(k, crown, lobes.slice(1, 7), 45, r => k.mapleLeafGeo(.34 + r() * .13), orangeM, 402, { spread: 1.04, droop: .45, inkW: .006 })
- addLeafScatter(k, crown, lobes.slice(4, 7), 28, r => k.mapleLeafGeo(.32 + r() * .12), goldM, 403, { spread: 1.05, droop: .35, inkW: .006 })
+ // Zero blobby cores — 350 real 5-lobed maple leaves layered deep red -> orange -> bright gold across the wide crown!
+ addLeafScatter(k, crown, lobes.slice(0, 6), 125, r => k.mapleLeafGeo(.52 + r() * .20), redM, 401, { spread: .76, droop: .55, inkW: .005 })
+ addLeafScatter(k, crown, lobes.slice(1, 9), 120, r => k.mapleLeafGeo(.48 + r() * .18), orangeM, 402, { spread: .98, droop: .45, inkW: .005 })
+ addLeafScatter(k, crown, lobes.slice(3, 9), 105, r => k.mapleLeafGeo(.46 + r() * .18), goldM, 403, { spread: 1.08, droop: .35, inkW: .005 })
 
  // Falling maple leaves
  const fallers = []
@@ -546,30 +541,27 @@ export function createWillowTree(T, opts = {}) {
  for (let i = 0; i < 5; i++) {
   const a = (i / 5) * k.pi * 2 + .2
   k.branch(root, [[Math.cos(a) * .18, .48, Math.sin(a) * .18], [Math.cos(a) * .68, .03, Math.sin(a) * .68]], .14, .036, bark, .011, 5, 6)
-  // Arching umbrella limbs
+  // Arching wide umbrella limbs
   k.branch(root, [
    [.08, 2.75, 0],
-   [Math.cos(a) * .78, 3.45, Math.sin(a) * .78],
-   [Math.cos(a) * 1.48, 3.25, Math.sin(a) * 1.48],
-  ], .13, .042, bark, .012, 7, 6)
+   [Math.cos(a) * 1.15, 3.55, Math.sin(a) * 1.15],
+   [Math.cos(a) * 2.25, 3.30, Math.sin(a) * 2.25],
+  ], .14, .048, bark, .012, 7, 6)
  }
 
- // Sculpted lush rounded willow umbrella crown (smoothly cascading into the 38 willow curtains)
- const topCrown = k.group(root, 0, 3.68, 0)
+ // Grand sweeping wide willow umbrella crown (~1.5x broader!)
+ const topCrown = k.group(root, 0, 3.72, 0)
  const topLobes = [
-  [0, .58, 0, 1.48, .92, 1.44, leafMid, 31],
-  [-.92, .18, .55, 1.06, .74, 1.02, leafDark, 32],
-  [.94, .22, .45, 1.04, .72, 1.00, leafHi, 33],
-  [.15, .20, -.90, 1.08, .74, 1.02, leafDark, 34],
-  [-.62, .38, -.68, .94, .68, .90, leafMid, 35],
-  [.42, .72, .22, .86, .62, .84, leafHi, 36],
+  [0, .82, 0, 2.24, 1.36, 2.18, leafMid, 31],
+  [-1.42, .28, .85, 1.64, 1.12, 1.58, leafDark, 32],
+  [1.45, .34, .70, 1.62, 1.10, 1.54, leafHi, 33],
+  [.24, .30, -1.40, 1.66, 1.12, 1.58, leafDark, 34],
+  [-.96, .54, -1.06, 1.46, 1.04, 1.40, leafMid, 35],
+  [.66, 1.08, .36, 1.36, .96, 1.32, leafHi, 36],
  ]
  sprays(k,topCrown,topLobes,opts)
- for (const [x, y, z, rx, ry, rz, m, sd] of topLobes) {
-  const cm = k.mesh(topCrown, k.foliageClusterGeo(rx*.78, ry*.74, rz*.78, sd, 2), m, .015)
-  cm.position.set(x, y, z)
- }
- addLeafScatter(k, topCrown, topLobes, 75, r => k.leafBladeGeo(.36 + r() * .12, .12 + r() * .04, .38, .022, 4, .70), leafHi, 501, { spread: .96, droop: 1.05, inkW: .005 })
+ addLeafScatter(k, topCrown, topLobes, 125, r => k.leafBladeGeo(.52 + r() * .16, .18 + r() * .06, .38, .026, 4, .70), leafDark, 500, { spread: .76, droop: .95, inkW: .004 })
+ addLeafScatter(k, topCrown, topLobes, 135, r => k.leafBladeGeo(.48 + r() * .16, .16 + r() * .06, .38, .026, 4, .70), leafHi, 501, { spread: 1.04, droop: 1.05, inkW: .004 })
 
  // 38 graceful cascading willow vines in 4 independently swaying curtain clusters!
  // Each vine is a curved slender stem draped with 14 pairs of narrow lance-shaped willow leaves!
@@ -577,12 +569,12 @@ export function createWillowTree(T, opts = {}) {
  const rand = k.rng(88)
  const m4 = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), p = new T.Vector3(), s = new T.Vector3()
  for (let gIdx = 0; gIdx < 4; gIdx++) {
-  const sg = k.group(root, 0, 3.52, 0)
+  const sg = k.group(root, 0, 3.58, 0)
   const vineGeos = [], leafGeosA = [], leafGeosB = []
-  // Outer ring (6 vines per group = 24) + inner ring (3-4 vines per group = 14) -> 38 total cascading strands!
+  // Wider outer & inner cascading curtain rings!
   const rings = [
-   { count: 6, rMin: 1.22, rMax: 1.72, lMin: 2.35, lMax: 3.18, yOff: .02 },
-   { count: 4, rMin: .62, rMax: 1.12, lMin: 1.95, lMax: 2.75, yOff: .18 },
+   { count: 6, rMin: 1.78, rMax: 2.52, lMin: 2.45, lMax: 3.30, yOff: .02 },
+   { count: 4, rMin: .95, rMax: 1.65, lMin: 2.05, lMax: 2.85, yOff: .18 },
   ]
   for (const ring of rings) {
    for (let i = 0; i < ring.count; i++) {
@@ -645,21 +637,18 @@ export function createBush(T, opts = {}) {
  const centerM = k.toon('f4be5e', 'bc8430', 'ffe49c')
 
  const lobes = [
-  [0, .48, 0, .78, .58, .72, mid, 61],
-  [-.52, .34, .18, .52, .42, .48, dark, 62],
-  [.54, .36, -.12, .50, .40, .46, hi, 63],
-  [.12, .42, .48, .44, .36, .42, mid, 64],
-  [-.18, .38, -.44, .46, .36, .44, dark, 65],
+  [0, .68, 0, 1.18, .86, 1.10, mid, 61],
+  [-.80, .48, .28, .82, .64, .76, dark, 62],
+  [.82, .52, -.18, .78, .62, .74, hi, 63],
+  [.20, .58, .74, .70, .56, .66, mid, 64],
+  [-.28, .54, -.68, .72, .56, .68, dark, 65],
  ]
  sprays(k,root,lobes,opts)
- for (const [x, y, z, rx, ry, rz, m, sd] of lobes) {
-  const cm = k.mesh(root, k.foliageClusterGeo(rx*.78, ry*.74, rz*.78, sd, 2), m, .014)
-  cm.position.set(x, y, z)
- }
- addLeafScatter(k, root, lobes, 55, r => k.leafBladeGeo(.28 + r() * .10, .16 + r() * .05, .25, .03, 4, .7), hi, 601, { spread: 1.02, droop: .45, inkW: .006 })
+ addLeafScatter(k, root, lobes, 96, r => k.leafBladeGeo(.42 + r() * .14, .25 + r() * .08, .26, .035, 4, .7), dark, 600, { spread: .76, droop: .55, inkW: .005 })
+ addLeafScatter(k, root, lobes, 108, r => k.leafBladeGeo(.40 + r() * .14, .22 + r() * .07, .25, .035, 4, .7), hi, 601, { spread: 1.06, droop: .45, inkW: .005 })
 
- // 7 real sculpted 5-petal flowers tucked into the bush
- const flPos = [[-.44, .68, .38], [.36, .78, .32], [-.06, .95, .06], [.58, .58, -.12], [-.55, .52, -.24], [.14, .64, .64], [-.18, .72, -.48]]
+ // 7 real sculpted 5-petal flowers tucked into the wider bush
+ const flPos = [[-.68, .98, .58], [.56, 1.12, .50], [-.08, 1.38, .10], [.88, .86, -.18], [-.84, .76, -.36], [.22, .94, .96], [-.28, 1.04, -.72]]
  flPos.forEach(([x, y, z], idx) => {
   const fg = k.group(root, x, y, z)
   fg.lookAt(x * 2, y * 2 + .6, z * 2)

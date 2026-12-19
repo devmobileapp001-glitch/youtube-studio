@@ -94,11 +94,299 @@ if(style==='drift'){
 let face=group(head),eyes=[],brows=[]
 function mark(p,x,y,d,len,ang=0){let o=group(p,x,y,Math.sqrt(.399**2-x*x-y*y));o.rotation.y=Math.asin(x/.399);o.rotation.z=ang
 line(o,[[-len/2,0,0],[len/2,0,0]],d);for(let i of [-1,1])ball(o,i*len/2,0,0,d,d,d,black,0);return o}
-for(let f of [-1,1]){let x=f*.135
-let e=group(face,x,-.044,.374);e.rotation.y=f*.35;eyes.push(e)
-ball(e,0,0,0,.043,.05,.012,black,0);ball(e,.013,.018,.012,.006,.006,.003,basic('edeafa'),0)
-mark(face,x,-.01,.011,.103);brows.push(mark(face,x,.077,.012,.137))}
+// Rounded, layered eyes. All optical layers close with the eye pivot.
+// Keep the three pivots per side so existing blink and brow tracks survive.
+const sharp=options.sharpEyes!==false
+function eyeRelief(parent,sign,brow=false){
+ const pos=[],colors=[],idx=[],N=64
+ function vertex(x,y,z,c){
+  pos.push(x,y,z-1.22*(x*x+y*y)+(brow?-.195:.112)*y)
+  colors.push(c.r,c.g,c.b)
+ }
+ function disc(cx,cy,rx,ry,z,top,bottom=top,bulge=.001){
+  const base=pos.length/3
+  for(let j=0;j<=5;j++)for(let i=0;i<N;i++){
+   const a=2*pi*i/N,r=Math.max(.0001,j/5),h=r*Math.sin(a)
+   vertex(cx+rx*r*Math.cos(a),cy+ry*h,z+bulge*(1-r*r),C(top).lerp(C(bottom),Math.max(0,Math.min(1,.34-.72*h))))
+   const m=base+j*N+i,n=base+j*N+(i+1)%N
+   if(j)idx.push(m-N,m,n,n,n-N,m-N)
+  }
+ }
+ function arch(width,y,curve,tilt,thick,z,color){
+  for(let i=0;i<=40;i++){
+   const u=i/20-1,k=pos.length/3,h=y+curve*(1-u*u)-sign*u*tilt
+   const radius=thick*Math.sqrt(Math.max(.01,1-u*u))*(1-.31*sign*u)
+   for(const v of [-1,1])vertex(width*u,h+v*radius,z,C(color))
+   if(i)idx.push(k-2,k,k+1,k+1,k-1,k-2)
+  }
+ }
+ if(brow){
+  arch(.082,.003,sharp?.009:.012,sharp?.004:.018,sharp?.012:.011,.005,'312437')
+ }else{
+  disc(0,0,.081,.084,.0045,'251c32','48374b')
+  disc(0,-.002,.074,.077,.006,'bcbcd9','fffafd')
+  const x=-sign*.006
+  disc(x,.001,.055,.063,.008,'151328','302a46')
+  disc(x,.001,.05,.057,.010,'1e1931','8276ac')
+  disc(x,.007,.039,.045,.012,'171326','211a32')
+  disc(x-.02,.036,sharp?.013:.016,sharp?.014:.017,.014,'ffffff')
+  disc(x+.023,-.024,.0078,.008,.014,'ecebff')
+  disc(x-.036,.012,.004,.004,.014,'e9edff')
+  arch(.081,.042,.036,.006,sharp?.008:.007,.016,'241a30')
+ }
+ const geom=new T.BufferGeometry()
+ geom.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+ geom.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+ geom.setIndex(idx);geom.computeVertexNormals()
+ if(!brow){
+  // Iris and catchlights slide over the sclera. The upper lid moves
+  // farther than the lower rim and folds into the curved resting lid.
+  geom.morphTargetsRelative=true
+  const deltas=Array.from({length:sharp?10:5},()=>new Float32Array(pos.length))
+  for(let k=0;k<pos.length;k+=3){
+   const x=pos[k],y=pos[k+1],z=pos[k+2],iris=k/3>=2*6*N&&k/3<8*6*N
+   if(iris){
+    deltas[0][k]=.015;deltas[0][k+2]=-.0366*x
+    deltas[1][k+1]=.011;deltas[1][k+2]=(.112-2.44*y)*.011
+   }
+   const side=x*sign/.081,top=Math.max(0,(y+.036)/.12)
+   const shift=-.034*top*top*(sharp?1-.55*side:1+.19*side)+.008*Math.max(0,-y/.084)
+   deltas[2][k+1]=shift
+   deltas[2][k+2]=shift*(.112-2.44*y)
+   const lash=k/3>=8*6*N
+   const curve=-.006+.011*side*side
+   deltas[3][k+1]=curve-y+(lash?(k/3%2?1:-1)*.007*Math.sqrt(Math.max(0,1-side*side)):0)
+   deltas[3][k+2]=(lash?.012:-.009)-.008*side*side-z
+   // In a half blink the iris keeps its round lower edge as the lid
+   // covers the upper half. The lid line remains in front of the glints.
+   const roof=.005+.009*side*side
+   const half=lash?roof+(k/3%2?1:-1)*.007*Math.sqrt(Math.max(0,1-side*side)):Math.min(roof,.77*y-.002)
+   deltas[4][k+1]=half-y
+   deltas[4][k+2]=lash?.018-.008*side*side-z:(half-y)*(.112-1.22*(half+y))
+   if(sharp){
+    // Move each layer along the curvature of the face, including glints.
+    const move=(n,dx,dy,depth=1)=>{
+     deltas[n][k]=dx;deltas[n][k+1]=dy
+     deltas[n][k+2]=depth*((.112-2.44*y)*dy-2.44*x*dx)
+    }
+    move(5,0,-y*(iris?.87:1),.77)
+    move(6,-sign*y,sign*x)
+    move(7,0,.029*(1-side*side))
+    if(iris){
+     move(8,-x-sign*.006,.001-y,.8)
+     if(k/3>=4*6*N&&k/3<5*6*N)move(9,-x-sign*.006,.007-y,.75)
+    }
+   }
+  }
+  geom.morphAttributes.position=deltas.map(a=>new T.BufferAttribute(a,3))
+ }
+ return mesh(parent,geom,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}),0)
+}
+for(const f of [-1,1]){
+ const x=f*.135,e=group(face,x,-.044,.374)
+ e.rotation.y=f*.35;eyes.push(e);eyeRelief(e,f)
+ // Retain the old eyelid pivot for legacy animation tracks.
+ const lid=group(face,x,-.044,.35)
+ lid.rotation.y=f*.35
+ line(lid,[[-.062,.004,-.004],[0,-.006,0],[.062,.004,-.004]],.0075,black)
+ const b=group(face,x,.077,.36749)
+ b.rotation.y=Math.asin(x/.399);brows.push(b);eyeRelief(b,f,true)
+}
+// Time-based eye acting, deterministic when scrubbing or baking clips.
+// Positive horizontal offsets are toward the character's left (local +X).
+function express(t,{length=2.5,focus=0,yaw=0,vertical=0,closed=0,soft=0,surprise=0,pain=0,still=false}={}){
+ const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>{const q=clamp(x);return q*q*(3-2*q)}
+ const gate=ease(t/.15)*ease((length-t)/.2)
+ const pulse=(a,b,w)=>ease((t-a)/w)*ease((b-t)/w)
+ const focusNow=clamp(focus),mood=clamp(soft)
+ const glance=pulse(.41,1.33,.105)-.78*pulse(1.66,2.37,.125)
+ const drift=Math.sin(1.63*t)*.14+Math.sin(4.11*t)*.051
+ const blink=(at,offset)=>{
+  const dt=t-at-offset
+  return ease((dt+.084)/.084)*ease((.161-dt)/.137)
+ }
+ // Short attacks stay visually locked on target. Allow a blink in recovery.
+ let at=1.485
+ const beats=[3.84,2.86,4.61,3.12,5.03]
+ let index=0
+ while(t>at+.23)at+=beats[index++%beats.length]
+ for(let i=0;i<2;i++){
+  const side=i?1:-1
+  const auto=still||length<1.9||at>length-.22?0:blink(at,i*.012)*(1-.91*focusNow)
+  const shut=clamp(Math.max(closed,auto*gate))
+  const breath=Math.sin(t*2.52+.34*side)
+  const lift=gate*(.004*breath+.019*surprise-.014*focusNow-.011*pain+.006*side*glance*(1-focusNow))
+  const intent=sharp?clamp(.64+gate*(.36*focusNow-.27*mood-.64*surprise-.5*pain))*(1-shut):0
+  const brow=brows[i]
+  brow.position.y=.08+lift-.006*shut-.018*intent
+  brow.position.z=Math.sqrt(.4**2-.135**2-brow.position.y**2)
+  brow.rotation.z=side*(-.043+.24*intent+gate*(.26*focusNow+.34*pain-.096*mood+.038*surprise+.018*breath)+.026*shut)
+  const quiet=1-focusNow*.91
+  const look=gate*(yaw+quiet*(.95*glance+drift))
+  const up=gate*(vertical-.42*mood+.083*breath-.09*glance)
+  const lid=clamp(.245+.28*intent+gate*(.097*breath+.31*mood+.39*focusNow+.2*pain-.49*surprise+.044*side*glance))
+  const w=eyes[i].children[0].morphTargetInfluences
+  w[0]=Math.tanh(look)*(1-shut)
+  w[1]=Math.tanh(up)*(1-shut)
+  w[2]=lid*(1-shut)
+  w[3]=Math.max(0,2*shut-1)
+  w[4]=1-Math.abs(2*shut-1)
+ }
+ if(sharp)actFace(t,gate,focusNow,mood,pain,surprise,closed)
+}
+function cycleEyes(t,gait,look=0){
+ const period=1/cycles[gait].hz
+ const phase=(t%period+period)%period
+ express(phase,{length:period,focus:gait==='run'?.89:gait==='walk'?.35:0,yaw:look,soft:gait==='idle'?.46:0})
+}
 let mouth=mark(face,.012,-.184,.01,.082)
+// Gaze X/Y, lid, brow height and slope, then mouth half-width, curve,
+// aperture and corner bias (millimetres). Tilt is positive for knitted brows.
+const expressions=[
+ ['auto','Theo động tác'],
+ ['smile','Mỉm cười',0,.1,.43,82,-.1,70,28,0,1],
+ ['laugh','Cười lớn',0,.2,.45,92,-.2,95,34,75,0,{shut:1,teeth:.31}],
+ ['wink','Nháy mắt',.47,.18,.28,87,.04,69,23,8,12,{wink:1,skew:12}],
+ ['play','Tinh nghịch',-.86,.44,.32,76,.14,76,27,30,-8,{teeth:.95,skew:10}],
+ ['smirk','Cười nhếch mép',.73,-.09,.76,74,.17,60,14,0,18,{skew:17}],
+ ['shy','Ngượng ngùng',-.92,-.94,.55,83,-.32,43,13,0,4,{blush:true}],
+ ['sad','Buồn bã',-.08,-.75,.58,74,-.53,52,-20,0,0],
+ ['worry','Lo lắng',.77,.05,.19,91,-.38,46,-13,18,5,{skew:7}],
+ ['tired','Kiệt sức',0,-.56,.97,61,-.05,42,-4,29,0,{shut:.41}],
+ ['letdown','Thất vọng',-.45,-.72,.73,68,-.24,53,-5,0,-9,{shut:.25}],
+ ['hurt','Đau đớn',0,-.4,.85,48,.47,71,-18,32,8,{shut:1,teeth:1}],
+ ['hold','Nghiến răng',-.31,.2,.82,53,.36,73,-7,26,-6,{teeth:1}],
+ ['shock','Sửng sốt',0,.38,.02,113,-.12,36,0,76,0],
+ ['fear','Sợ hãi',-.9,.52,.05,101,-.48,60,-23,50,-5,{teeth:.21}],
+ ['doubt','Hoài nghi',.89,.22,.65,75,.02,49,0,0,-10,{skew:24,squint:.31}],
+ ['think','Suy tư',-.78,.86,.43,83,-.03,34,-3,0,6,{skew:-14,offset:24}],
+ ['watch','Dè chừng',-.98,.02,.73,66,.23,44,-2,0,0,{skew:-8}],
+ ['annoy','Bực mình',.73,.77,.78,59,.36,57,-12,0,-6,{skew:-8}],
+ ['focus','Quyết tâm',0,.12,.68,60,.37,47,0,0,0],
+ ['fierce','Đằng đằng sát khí',0,.09,.93,42,.53,55,-8,0,0],
+ ['shout','Hét ra đòn',0,.03,.32,58,.52,80,-10,101,0,{teeth:.23}],
+ ['alert','Cảnh giác',.99,.18,.08,86,.12,32,0,16,0,{skew:8}],
+ ['serene','An nhiên',0,-.28,.75,76,-.12,51,12,0,0,{shut:.28}],
+ ['zen','Nhập định',0,0,0,69,-.11,40,5,0,0,{shut:1}]
+]
+// Aperture, outer corner lift, lid arch, iris size, pupil size and left/right
+// aperture difference. All values are relative to the resting eye.
+const gazes={
+ smile:  [.69, .03, .85,1.01,1.07],
+ laugh:  [1, .02,1.23,1,1],
+ wink:   [.98,.11,.67,.96,1.03],
+ play:   [.84,.09,.23,.92,1.05,.12],
+ smirk:  [.74,.18,.12,.94,.98,.12],
+ shy:    [.84,-.15,.21,1.01,1.07],
+ sad:    [.93,-.23,-.29,1.05,1.1],
+ worry:  [1.06,-.17,-.08,.85,.8,.06],
+ tired:  [.67,-.07,-.09,.93,.94,-.06],
+ letdown:[.77,-.25,-.19,.99,1.04],
+ hurt:   [1,.36,-.32,1,1],
+ hold:   [.76,.24,-.06,.93,.82,-.08],
+ shock:  [1.19,.01,0,.66,.64],
+ fear:   [1.12,-.2,-.08,.77,.77,-.05],
+ doubt:  [.83,.07,.03,.90,.91,.20],
+ think:  [.91,-.06,.04,.97,.96,-.11],
+ watch:  [.62,.16,0,.9,.84,.04],
+ annoy:  [.73,.28,-.14,.89,.85,.1],
+ focus:  [.86,.23,.03,.94,.87],
+ fierce: [.68,.32,-.04,.85,.75],
+ shout:  [1.03,.31,0,.79,.7],
+ alert:  [1.02,.06,0,.85,.89,.09],
+ serene: [.8,.04,.55,1,1],
+ zen:    [1,0,-.23,1,1]
+}
+function shapeGaze(w,aperture,slant,arch,iris,pupil,blink){
+ const open=1-blink
+ w[5]=(1-aperture)*open
+ w[6]=slant
+ w[7]=arch
+ w[8]=(1-iris)*open
+ w[9]=(1-pupil)*iris*open
+}
+let selected=expressions[0]
+function setExpression(id){
+ selected=expressions.find(e=>e[0]===id)||expressions[0]
+}
+// Curved ribbons on the spherical face, with independent teeth and tongue.
+function lipStrip(color){
+ const g=new T.BufferGeometry(),idx=[]
+ for(let i=0;i<40;i++){const a=2*i;idx.push(a,a+1,a+2,a+1,a+3,a+2)}
+ g.setIndex(idx)
+ g.setAttribute('position',new T.BufferAttribute(new Float32Array(82*3),3))
+ const m=basic(color);m.side=T.DoubleSide
+ const strip=new T.Mesh(g,m)
+ strip.visible=false;strip.frustumCulled=false;face.add(strip)
+ return strip
+}
+const lips=[lipStrip('251a32'),lipStrip('fff6df'),lipStrip('cd6878')]
+const cheeks=[-1,1].map(s=>{
+ const o=group(face,s*.212,-.135,.31)
+ o.visible=false;o.rotation.set(.36,s*.60,0,'YXZ')
+ for(let j=-1;j<=1;j++)line(o,[[j*.019-.006,-.009,0],[j*.019+.006,.009,0]],.004,basic('d47b7b'),0)
+ return o
+})
+function drawMouth(width,curve,gap,bias,detail){
+ const teeth=detail.teeth||0
+ mouth.visible=false
+ for(const o of cheeks)o.visible=!!detail.blush
+ lips[0].visible=true;lips[1].visible=teeth>0;lips[2].visible=gap>33&&teeth<.8
+ for(let i=0;i<=40;i++){
+  const u=i/20-1,q=Math.sqrt(Math.max(0,1-u*u)),x=(u*width+(detail.offset||0))*.001
+  const mid=-.184+.001*(curve*(u*u-.39)+bias*u)
+  const half=.008*q+.0005*gap*q
+  for(let j=0;j<3;j++){
+   if(!lips[j].visible)continue
+   let lo=mid-half,hi=mid+half
+   if(j===1){hi-=.008*q;lo=hi-teeth*.001*gap*q}
+   if(j===2){lo+=.008*q;hi=lo+gap*.00034*q**4}
+   const attr=lips[j].geometry.attributes.position
+   for(let v=0;v<2;v++){
+    const y=v?hi:lo
+    attr.setXYZ(2*i+v,x,y,Math.sqrt(.401**2-x*x-y*y)+.001*j)
+   }
+  }
+ }
+ for(const o of lips)o.geometry.attributes.position.needsUpdate=true
+}
+function actFace(t,gate,focus,soft,pain,surprise,closed){
+ if(selected[0]==='auto'){
+  const strain=gate*Math.max(pain,focus)
+  drawMouth(42+strain*10,gate*(soft*9-pain*15-focus*3),gate*(surprise*59+pain*26+Math.max(0,focus-.65)*24),0,{teeth:pain>.38?1:0})
+  for(const eye of eyes){
+   const w=eye.children[0].morphTargetInfluences
+   const hit=gate*focus,shock=gate*surprise,ache=gate*pain
+   shapeGaze(w,1-.21*hit+.17*shock,.19*hit+.33*ache-.07*shock,-.23*ache,
+    1-.10*hit-.29*shock,1-.20*hit-.32*shock,w[3]+w[4]*.5)
+  }
+  return
+ }
+ const [id,,gx,gy,lid,height,slope,width,curve,gap,bias,detail={}]=selected
+ const breath=gate*Math.sin(3.2*t)
+ drawMouth(width,curve,gap*(1+.055*breath),bias,detail)
+ for(let i=0;i<2;i++){
+  const side=i?1:-1,eye=eyes[i],b=brows[i],w=eye.children[0].morphTargetInfluences
+  const blink=Math.max(closed,w[3]+.5*w[4],detail.shut||0,detail.wink===side?1:0)
+  const clamp=v=>Math.min(1,Math.max(0,v))
+  const scan=gate*(.1*Math.sin(t*4.2)+.05*Math.sin(t*9.1))
+  const [heightScale,slant,arch,iris,pupil,uneven=0]=gazes[id]
+  const flick=gate*Math.sin(13*t)*Math.sin(5*t)
+  const anxious=id==='fear'||id==='worry'
+  const tense=id==='fierce'||id==='focus'||id==='watch'
+  const glancing=id==='shy'||id==='think'||id==='doubt'
+  const glance=glancing?gate*Math.tanh(5*Math.sin(3.9*t))*.21:0
+  const pulse=anxious?.026*flick:.01*breath
+  shapeGaze(w,heightScale+side*uneven+pulse,slant,arch,iris,pupil+pulse,blink)
+  w[0]=Math.max(-1,Math.min(1,gx+(tense?.14:1)*scan+glance+(anxious?.18*flick:0)+.12*w[0]))*(1-blink)*Math.min(1,1.78-iris)
+  w[1]=Math.max(-1,Math.min(1,gy+.06*breath+.12*w[1]+(anxious?.09*flick:0)))*(1-blink)*Math.min(1,heightScale)
+  w[2]=clamp(lid+.05*breath-side*(detail.squint||0))*Math.min(1,heightScale)*(1-blink)
+  w[3]=Math.max(0,2*blink-1);w[4]=1-Math.abs(2*blink-1)
+  b.position.y=.001*(height+side*(detail.skew||0)+3*breath+(anxious?3*flick:0)-4*blink)
+  b.position.z=Math.sqrt(.4**2-.135**2-b.position.y**2)
+  b.rotation.z=side*(slope+.016*breath)
+ }
+}
 const neck=limb(hero,.084,.087,skin)
 // A single grid per continuous surface. Ring 0 is the distal end.
 function grid(parent,N,M,mat,w){
@@ -233,7 +521,7 @@ function dress(hip,angle,knees,t,stress){
  return V(hip.x+lean+x*Math.cos(tilt)+.16*leg*(1-smooth(0,.43,v)),hip.y+yy,hip.z+z+.009*stress*Math.sin(t*2)*(1-v)**3)
  })
 }
-ball(body,.024,.748,0,.104,.065,.139,skin,.009)
+ball(body,.024,.726,0,.100,.048,.128,skin,.009)
 for(let s of [-1,1]){
  line(body,[[.058,.768,s*.115],[.128,.706,s*.119],[.183,.588,0]],.014)
  line(body,[[.103,.709,s*.077],[.155,.653,s*.049],[.174,.605,0]],.029,basic('cbc6cc'))
@@ -243,22 +531,22 @@ const ivory=handTone('fffdfd','c4bfd6'),linen=handTone('eee8c9','a29aaa'),nail=h
 function makeHand(parent,s){
  // Mirrored local frame, thumb toward +X. The back of the hand faces local +Z.
  const g=group(parent);g.scale.set(1.09,1.09,s*1.09)
- loft(g,[[-.122,.001],[-.112,.052,.02],[-.095,.068,.029],[-.068,.065,.035],[-.038,.056,.035],[-.01,.044,.029],[.014,.039,.027],[.021,.001]],ivory,.003)
- loft(g,[[-.101,.068,.032],[-.09,.071,.035],[-.064,.069,.038],[-.039,.059,.038],[-.021,.052,.034],[-.009,.049,.031]],linen,.0022)
- for(let j=0;j<2;j++)line(g,[[-.056,-.075+j*.022,.021],[-.025,-.069+j*.021,.036],[.014,-.061+j*.021,.037],[.054,-.048+j*.017,.018]],.0008,seam)
+ loft(g,[[-.122,.001],[-.112,.056,.021],[-.095,.072,.029],[-.068,.068,.035],[-.038,.058,.035],[-.01,.045,.029],[.014,.040,.027],[.021,.001]],ivory,.0082)
+ loft(g,[[-.101,.070,.032],[-.09,.073,.035],[-.064,.071,.038],[-.039,.061,.038],[-.021,.053,.034],[-.009,.050,.031]],linen,.0032)
+ for(let j=0;j<2;j++)line(g,[[-.056,-.075+j*.022,.021],[-.025,-.069+j*.021,.036],[.014,-.061+j*.021,.037],[.054,-.048+j*.017,.018]],.001,seam)
  const digits=Array.from({length:5},(_,i)=>{
- let thumb=i===4,r0=[.014,.016,.017,.016,.019][i],len=[.097,.119,.129,.118,.109][i]
- let finger=grid(g,18,24,ivory,.00185)
+ let thumb=i===4,r0=[.0130,.0145,.0153,.0145,.0182][i],len=[.116,.144,.157,.143,.128][i]
+ let finger=grid(g,18,24,ivory,.0072)
  let tip=group(g)
- ball(tip,0,0,0,r0*.572,r0*.789,.00178,nail,.00085)
+ ball(tip,0,0,0,r0*.58,r0*.80,.0018,nail,.0018)
  return (curl,spread)=>{
- let root=thumb?V(.038,-.042,.008):V((i-1.5)*.032,-[.087,.094,.097,.092][i],0)
- let side=thumb?.91+.22*spread:(i-1.65)*(.027+.093*spread)
+ let root=thumb?V(.042,-.042,.008):V((i-1.5)*.0365,-[.087,.094,.097,.092][i],0)
+ let side=thumb?.95+.22*spread:(i-1.5)*((.068+.112*spread)*(1-.54*curl))
  let flex=curl*(1.02-i*.055)
  let p=root.clone(),path=[p.clone()],axes=[]
  for(let j=0;j<=24;j++){
  let u=j/24,ang=thumb?.04+curl*(.45+.88*smooth(.28,.82,u)):flex*(.99+1.42*smooth(.29,.52,u)+1.07*smooth(.63,.83,u))
- let a=side*(1-.42*u)-(thumb?curl*1.7*u:0)
+ let a=side*(1-.38*u)-(thumb?curl*1.65*u:0)
  let d=V(Math.sin(a)*Math.cos(ang),-Math.cos(a)*Math.cos(ang),-Math.sin(ang))
  let right=V(Math.cos(a),Math.sin(a),0),out=d.clone().cross(right).normalize()
  axes.push([right,out,d])
@@ -266,7 +554,7 @@ function makeHand(parent,s){
  }
  finger((a,v,j)=>{
  let k=24-j,u=k/24,[right,out]=axes[k]
- let rad=r0*(1-.165*u+.071*Math.cos(5*pi*u))*(u>.84?Math.sqrt(Math.max(.0001,1-((u-.84)/.16)**2)):1)
+ let rad=r0*(1-.17*u+.075*Math.cos(5*pi*u))*(u>.84?Math.sqrt(Math.max(.0001,1-((u-.84)/.16)**2)):1)
  return path[k].clone().addScaledVector(right,rad*Math.cos(a)).addScaledVector(out,rad*.94*Math.sin(a))
  })
  let [right,out,d]=axes[19]
@@ -338,7 +626,7 @@ function pose(t,gait='idle',{travel=true,grip,look=0}={}){
  body.position.copy(hip);body.rotation.order='YXZ';body.rotation.set(-hip.z*.5,-turn, -tilt)
  const at=(x,y,z)=>V(x,y,z).applyQuaternion(body.quaternion).add(hip)
  const base=at(0,.74,0)
- head.position.copy(base).add(V(.025+(run?.052:0),.49+.398*(head.scale.x-1),-hip.z*.28))
+ head.position.copy(base).add(V(.025+(run?.052:0),.46+.398*(head.scale.x-1),-hip.z*.28))
  head.rotation.order='YXZ';head.rotation.set(.025+(run?.05:0),1.29+look-.27*turn,.023*Math.sin(phi))
  const amp=style!=="drift"?0:idle?.014:run?.077:.04
  hair.rotation.x=style!=="drift"?0:-(run?.095:idle?0:.036)+amp*Math.sin(2*phi-.45)
@@ -348,7 +636,7 @@ function pose(t,gait='idle',{travel=true,grip,look=0}={}){
   pivot.rotation.z=amp*.63*delay*Math.cos(phi-delay)
  }
  span(neck,at(0,.68,0),head.position.clone().add(V(-.022,-.30*head.scale.x,0)))
- eyes.forEach((e,i)=>{e.scale.y=1-.965*Math.max(0,1-Math.abs(t%3.1-1.7)*13);brows[i].rotation.z=(i?1:-1)*(run?.134:.014)})
+ cycleEyes(t,gait,look)
  const knees=[]
  sides.forEach(({s,thigh,shin,shoe,upper,lower,hand,flex},i)=>{
   let {point:foot,roll,joint}=feet[i],a=joint.add(hip)
@@ -372,5 +660,5 @@ function pose(t,gait='idle',{travel=true,grip,look=0}={}){
  return {hip,knees,feet,distance:offset,phase}
 }
 pose(0)
-return {root:scene,pose,parts:names,sides}
+return {root:scene,pose,parts:names,sides,express,cycleEyes,expressions,setExpression}
 }

@@ -46,3 +46,8 @@ Mở [Studio.html](Studio.html) ngoại tuyến để xoay 360° từng componen
 Dãy núi có 333 cây và núi đơn có 136 cây. Năm biến thể thông 9 tầng, mỗi cành có một nhánh chính và 10 chùm lá gấp nếp. Rừng dùng InstancedMesh tĩnh để giảm số lượt vẽ. Trình đọc GLB cần hỗ trợ EXT_mesh_gpu_instancing để xem đủ số cây.
 
 Nguồn dùng chung đặt tại [skill](../../../skill/INDEX.md). Bộ công cụ cục bộ dùng [.toon-tools/package.json](../../.toon-tools/package.json) và [khóa phiên bản](../../.toon-tools/package-lock.json).
+
+## Nâng cấp Tán Lá Đa Tầng V4 · 17/12/2026
+
+- Bỏ hoàn toàn lõi khối bo tròn (`foliageClusterGeo`) ở cây Sồi, Anh Đào, Phong, Liễu Rủ & Bụi Hoa trong [nature.mjs](../../../skill/tao-boi-canh-toon/assets/components/nature.mjs) và [detail.mjs](../../../skill/tao-boi-canh-toon/assets/components/detail.mjs), thay bằng **100% lá riêng lẻ đan chằng chịt 3 tầng màu đậm – trung – sáng** với sải cành và vùng tán lá mở rộng **~1.55×** (cây Thông cũng tăng sải cành & độ dày lá kim).
+- Đã build lại [Studio.html](Studio.html) đồng bộ hoàn toàn với [WorldStudio.html](../toon-world-maps/WorldStudio.html) (kiểm duyệt: [Cây Sồi V4](../toon-world-maps/previews/foliage-hero-oak.jpg) · [Cây Phong V4](../toon-world-maps/previews/foliage-hero-maple.jpg)).

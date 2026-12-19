@@ -1,0 +1,40 @@
+#autoPanel{width:min(1080px,94vw);max-height:94dvh;padding:0;border-radius:16px;background:#16202b;color:#eef5fa;overflow:auto;box-shadow:0 24px 80px #0009}
+#autoPanel::backdrop{background:#060f19ac;backdrop-filter:blur(4px)}
+#autoPanel h2,#autoPanel h3{margin:0}
+#autoPanel h2{font-size:23px;margin-top:4px}
+#autoPanel h3{font-size:16px}
+.autoTop,.autoBottom,.autoLine{display:flex;align-items:center;gap:8px}
+.autoTop,.autoBottom{padding:16px 22px;justify-content:space-between;border-bottom:1px solid #30404f}
+.autoTop small{color:#6ddfc7;font-weight:bold;font-size:11px;letter-spacing:1px}
+.autoBottom{border-top:1px solid #30404f;position:sticky;bottom:0;background:#16202b;z-index:1}
+.autoBottom button{font-size:14px;padding:11px 18px}
+.autoBody{display:grid;grid-template-columns:39% 61%;max-height:68vh}
+.autoInput,.autoPlan{padding:20px;min-width:0;overflow:auto;background:none}
+.autoInput{border-right:1px solid #30404f}
+#autoPanel label{color:#c1cbd6;font-size:13px;min-width:0}
+#autoPanel select{width:100%;display:block;margin-top:4px;color:#f4f8ff;max-width:100%;text-overflow:ellipsis}
+#autoPanel .autoLine b{margin-right:auto}
+#autoPanel textarea{min-height:116px;line-height:1.55;margin:8px 0 12px}
+#autoPanel .autoLine button{font-size:12px;padding:6px 9px}
+#autoPanel input[type=checkbox]{width:auto;accent-color:#5ae1c2;margin:0}
+#autoShots{overflow:auto;flex:1;margin-top:14px}
+#autoShots article{border-top:1px solid #324250;padding:12px 0;display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px}
+#autoShots article>b{color:#70e6c7;font-size:13px}
+#autoShots .warn,#autoMsg.warn{color:#ffca81}
+#autoShots .line{font-size:14px;overflow-wrap:anywhere;line-height:1.5;margin-bottom:6px}
+#autoShots .fields{display:grid;grid-template-columns:1.2fr 1fr 68px;gap:7px}
+#autoShots label{font-size:11px;margin:0}
+#autoShots select,#autoShots input{font-size:12px;padding:6px}
+.autoPlan>.autoLine{min-height:32px}
+@media(max-width:760px){.autoBody{display:block;max-height:none}.autoPlan{max-height:62vh}.autoBottom{flex-wrap:wrap}.autoInput{border-right:0}}
+#autoPanel b{font:600 13px system-ui;color:#e3edf1;background:none;padding:0}
+#autoPanel .autoInput{max-height:68vh}
+#autoShots article>b{font-variant-numeric:tabular-nums}
+#autoPanel .fields select{border:1px solid #374653}
+#autoPanel label.warn{color:#ffc572}
+@media(max-width:760px){#autoPanel .autoInput{max-height:none}}
+#autoPanel .autoTop>div{flex:1}
+#autoPanel .directorFields{grid-template-columns:1fr 1fr 1fr;margin-bottom:6px}
+#live3D{width:145px;height:82px;background:#091018;object-fit:contain}
+#autoPanel [hidden]{display:none!important}
+#autoPanel .autoPlan{display:flex;flex-direction:column;max-height:68vh}

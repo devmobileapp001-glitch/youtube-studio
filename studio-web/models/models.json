@@ -737,63 +737,6 @@
     ]
   },
   {
-    "key": "4c7fc5a648e7774e",
-    "name": "Gió Bụi V5",
-    "version": "Toon · If Kungfu",
-    "part": "DriftPlus",
-    "channel": "If Kungfu",
-    "source": "channels/Channel Cartoon/If Kungfu/assets/magic-toon-v5/DriftPlus/model.glb",
-    "bones": 0,
-    "joints": 49,
-    "duration": 2.5,
-    "tracks": 184,
-    "bytes": 8348356,
-    "angle": 1.38,
-    "clips": [
-      "idle",
-      "walk",
-      "run"
-    ]
-  },
-  {
-    "key": "b52b6230bcf0b9c4",
-    "name": "Gió Bụi V4",
-    "version": "Toon · If Kungfu",
-    "part": "Drift",
-    "channel": "If Kungfu",
-    "source": "channels/Channel Cartoon/If Kungfu/assets/magic-toon-v4/Drift/model.glb",
-    "bones": 0,
-    "joints": 33,
-    "duration": 2.5,
-    "tracks": 136,
-    "bytes": 7729112,
-    "angle": 1.38,
-    "clips": [
-      "idle",
-      "walk",
-      "run"
-    ]
-  },
-  {
-    "key": "1b225fbcc581b831",
-    "name": "Magic V3",
-    "version": "Toon · If Kungfu",
-    "part": "Magic",
-    "channel": "If Kungfu",
-    "source": "channels/Channel Cartoon/If Kungfu/assets/magic-toon-v3/Magic/model.glb",
-    "bones": 0,
-    "joints": 19,
-    "duration": 2.5,
-    "tracks": 94,
-    "bytes": 7222456,
-    "angle": 1.38,
-    "clips": [
-      "idle",
-      "walk",
-      "run"
-    ]
-  },
-  {
     "key": "53b1376fc4f54fa8",
     "name": "Max (Bạn thân) · P001",
     "version": "Toon · Pantheon 60",

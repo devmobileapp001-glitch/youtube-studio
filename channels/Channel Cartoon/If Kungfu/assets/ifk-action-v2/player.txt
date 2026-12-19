@@ -1,0 +1,31 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>If Kungfu • Kho âm thanh</title>
+<style>
+*{box-sizing:border-box}body{background:#101318;color:#f8f7ef;margin:auto;max-width:1040px;padding:24px;font:16px/1.5 system-ui}header{position:sticky;top:0;background:#101318;padding:12px 0;border-bottom:1px solid #45505c}h1{font-size:clamp(24px,5vw,42px);margin:8px 0}strong,a,#now{color:#ffc373}button,select,input{font:inherit;color:inherit;border:1px solid #45505c;border-radius:9px;background:#202831;padding:9px;max-width:100%}button,a,select{cursor:pointer}button:hover,.active{background:#ffc373;color:#101318}article,nav{display:flex;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}article{border-bottom:1px solid #30343a}div,input{flex:1}small{display:block;color:#adc1ce}audio{width:100%;height:40px}a{text-decoration:none}button{min-width:48px}nav{gap:8px}input{min-width:150px}
+</style>
+<strong>IF KUNGFU　 /　 WAV　48 kHz　24 bit</strong><h1>Kho âm thanh dựng phim</h1>
+<header><nav><input id="q" placeholder="Tìm đấm, gió, buồn, 047…" aria-label="Tìm âm thanh"><select id="group" aria-label="Nhóm"><option value="">Tất cả nhóm</option></select><button id="demo">▶ Mẫu 36s</button></nav>
+<audio controls id="audio" preload="none" src="Demo.wav"></audio>
+<nav><div id="now">Sân võ • Bản phối mẫu</div><label><input type="checkbox" id="repeat" style="min-width:auto"> Lặp</label></nav></header>
+<nav><div id="count"></div><a href="sounds.csv" download>Danh mục CSV ↓</a></nav><main></main>
+<script>
+const rows=DATASET,$=s=>document.querySelector(s),audio=$('audio'),group=$('#group'),q=$('#q')
+audio.volume=.55
+for(const g of new Set(rows.map(x=>x[0])))group.add(new Option(g,g))
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
+function play(path,title,btn){
+ document.querySelectorAll('.active').forEach(e=>e.classList.remove('active'))
+ btn.classList.add('active');$('#now').textContent=title;audio.src=path;audio.play().catch(()=>$('#now').textContent='Kiểm tra thư mục WAV cạnh Nghe.html')
+}
+function render(){
+ const list=rows.filter(r=>(!group.value||r[0]===group.value)&&norm(q.value).trim().split(/ +/).every(t=>norm(r.join(' ')).includes(t)))
+ $('#count').textContent=list.length+' / '+rows.length+' âm thanh'
+ $('main').replaceChildren()
+ for(const [g,n,u,d,b,k,l,p] of list){
+ const el=document.createElement('article'),id=p.slice(3,6)
+ el.innerHTML='<button aria-label="Nghe '+n+'">▶</button><div><b>'+id+' · '+n+'</b><small>'+u+'</small><small>'+g.slice(3)+'　'+d+' s　'+(b?b+' BPM · '+k+'　':'')+(l==='Loop'?'↻ Lặp được':'')+'</small></div><a download href="'+p+'">WAV ↓</a>'
+ el.firstChild.onclick=()=>play(p,id+' · '+n,el.firstChild);$('main').append(el)
+ }}
+$('#demo').onclick=e=>play('Demo.wav','Sân võ • Bản phối mẫu',e.target)
+$('#repeat').onchange=e=>audio.loop=e.target.checked
+q.oninput=group.onchange=render;render()
+</script></html>

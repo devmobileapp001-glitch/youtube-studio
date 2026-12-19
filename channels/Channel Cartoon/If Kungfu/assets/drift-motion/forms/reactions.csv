@@ -1,0 +1,21 @@
+﻿id,group,name,duration_s,beats
+RX01,"Trúng đòn","Trúng đấm thẳng",1.34,5
+RX02,"Trúng đòn","Trúng móc từ trái",1.34,5
+RX03,"Trúng đòn","Trúng móc từ phải",1.34,5
+RX04,"Trúng đòn","Trúng đòn vào bụng",1.73,6
+RX05,"Trúng đòn","Trúng đòn bên sườn",1.68,6
+RX06,"Trúng đòn","Trúng móc lên",1.34,5
+RX07,"Trúng đòn","Đỡ đòn dội tay",1.50,6
+RX08,"Trúng đòn","Trúng liên hoàn",2.17,9
+RX09,"Mất trụ","Lảo đảo lùi",2.04,7
+RX10,"Mất trụ","Chao sang trái",2.04,7
+RX11,"Mất trụ","Chao sang phải",2.04,7
+RX12,"Mất trụ","Trúng đá thấp",1.66,6
+RX13,"Mất trụ","Khuỵu gối",2.91,8
+RX14,"Mất trụ","Bị quét ngã",3.80,12
+RX15,"Văng xa","Bật lùi ngắn",4.15,15
+RX16,"Văng xa","Văng xa",4.45,15
+RX17,"Văng xa","Hất lên cao",4.64,15
+RX18,"Văng xa","Bật ngang thấp",3.98,15
+RX19,"Văng xa","Văng chéo trái",4.33,15
+RX20,"Văng xa","Văng chéo phải",4.33,15

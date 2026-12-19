@@ -1,0 +1,16 @@
+<dialog id="autoPanel">
+<div class="autoTop"><div><small>FRAME STUDIO　 /　 RUST · OFFLINE</small><h2>Dựng từ kịch bản</h2></div><label>Chế độ<select id="autoMode"><option value="3d">Quay 3D tự động</option><option value="cut">Ghép video có sẵn</option></select></label><button id="autoClose" aria-label="Đóng">✕</button></div>
+<div class="autoBody">
+<div class="autoInput">
+<label>Tên bản dựng<input id="autoTitle" maxlength="70" placeholder="Bản dựng tự động"></label>
+<div class="autoLine"><b>Kịch bản</b><button id="autoSample">Dùng mẫu</button><button id="autoFile">Nhập tệp</button><input type="file" hidden id="autoTextFile" accept=".txt,.md,.srt"></div>
+<textarea id="autoText" rows="6" maxlength="24000" placeholder="Dán kịch bản tiếng Việt hoặc tiếng Anh. Mỗi câu nên có một hành động rõ ràng."></textarea>
+<div class="pair"><label>Tách cảnh<select id="autoSplit"><option value="0">Theo câu</option><option value="1">Theo dòng</option></select></label><label>Nhịp dựng<select id="autoPace"><option value="0">Tự nhiên</option><option value="1">Nhanh</option><option value="2">Chậm</option></select></label></div>
+<div class="pair"><label>Nhạc nền<select id="autoMusic"><option value="auto">Tự chọn</option><option value="">Không nhạc</option></select></label><label>Tỉ lệ<select id="autoRatio"><option>16:9</option><option>9:16</option><option>1:1</option></select></label></div>
+<label class="autoLine"><input type="checkbox" id="autoFx" checked> Thêm hiệu ứng theo hành động</label>
+<p id="hint3D">Mỗi cảnh tối đa hai người. Viết “Kian đấm thẳng, Nari cúi né” để quay đối luyện. Ghi tên Kian, Nari, Amara hoặc Orin và địa điểm Vân Đài hoặc Hải Vân. Ghi “một mình” để quay riêng. Tối đa 48 cảnh.</p><p id="hintCut" hidden>Ghép tư liệu có sẵn bằng từ khóa. Không tạo hoạt ảnh hay giọng đọc mới. Tối đa 48 cảnh mỗi lần.</p>
+</div>
+<section class="autoPlan"><div class="autoLine"><h3>Danh sách cảnh</h3><i></i><small id="autoDuration"></small></div><div id="autoShots"></div></section>
+</div>
+<div class="autoBottom"><canvas id="live3D" hidden></canvas><button id="stop3D" hidden>Dừng</button><small id="autoMsg" role="status"></small><i></i><button id="autoBuild" class="primary">Dựng vào timeline →</button></div>
+</dialog>

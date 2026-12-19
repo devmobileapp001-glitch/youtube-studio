@@ -1,0 +1,33 @@
+﻿category,title,scene,seconds,bpm,key,playback,file
+01 Giao đấu,Đấm thẳng nhanh,Căn đầu file vào lúc chạm,0.951,,,One-shot,01/01-jab.wav
+01 Giao đấu,Đấm chéo,Căn đầu file vào lúc chạm,1.083,,,One-shot,01/02-cross.wav
+01 Giao đấu,Đấm vào sườn,Căn đầu file vào lúc chạm,1.327,,,One-shot,01/03-rib.wav
+01 Giao đấu,Móc hàm,Căn đầu file vào lúc chạm,1.183,,,One-shot,01/04-hook.wav
+01 Giao đấu,Tát giòn,Căn đầu file vào lúc chạm,0.824,,,One-shot,01/05-slap.wav
+01 Giao đấu,Gạt tay đỡ đòn,Căn đầu file vào lúc chạm,0.92,,,One-shot,01/06-block.wav
+01 Giao đấu,Lên gối,Căn đầu file vào lúc chạm,1.365,,,One-shot,01/07-knee.wav
+01 Giao đấu,Đá ngang,Căn đầu file vào lúc chạm,1.274,,,One-shot,01/08-kick.wav
+01 Giao đấu,Đá xoay,Căn đầu file vào lúc chạm,1.378,,,One-shot,01/09-roundhouse.wav
+01 Giao đấu,Đòn kết liễu,Căn đầu file vào lúc chạm,1.45,,,One-shot,01/10-ko.wav
+01 Giao đấu,Quật ngã xuống sàn,Căn theo vai chạm đất,1.39,,,One-shot,01/11-slam.wav
+02 Chuyển động,Cú đấm lướt qua,Đặt giữa tiếng vào lúc lướt qua,0.385,,,One-shot,02/12-fist.wav
+02 Chuyển động,Vung chân,Đặt giữa tiếng vào lúc lướt qua,0.57,,,One-shot,02/13-leg.wav
+02 Chuyển động,Né sát mặt,Đặt giữa tiếng vào lúc lướt qua,0.5,,,One-shot,02/14-dodge.wav
+02 Chuyển động,Tay áo phất,Đặt giữa tiếng vào lúc lướt qua,0.63,,,One-shot,02/15-cloth.wav
+03 Súng,Súng ngắn cự ly gần,Đặt đầu file tại chớp lửa,1.634,,,One-shot,03/16-pistol.wav
+03 Súng,Súng ngắn phát thứ hai,Đặt đầu file tại chớp lửa,1.714,,,One-shot,03/17-pistol-b.wav
+03 Súng,Phát súng hạng nặng,Đặt đầu file tại chớp lửa,2.254,,,One-shot,03/18-magnum.wav
+03 Súng,Súng trường ngoài sân,Đặt đầu file tại chớp lửa,2.754,,,One-shot,03/19-rifle.wav
+03 Súng,Súng săn vang sâu,Đặt đầu file tại chớp lửa,2.374,,,One-shot,03/20-shotgun.wav
+03 Súng,Súng trong hành lang,Đặt đầu file tại chớp lửa,2.954,,,One-shot,03/21-hall.wav
+03 Súng,Tiếng súng xa,Đặt đầu file tại chớp lửa,3.404,,,One-shot,03/22-far.wav
+03 Súng,Loạt ba phát,0 / 115 / 237 ms,1.871,,,One-shot,03/23-burst.wav
+03 Súng,Loạt ngắn ngắt nhịp,Hai loạt 4 và 3 phát,2.444,,,One-shot,03/24-rapid.wav
+04 Hiệu ứng,Vỏ đạn nảy trên nền,Đặt khi vỏ đạn chạm sàn,1.132,,,One-shot,04/25-case.wav
+04 Hiệu ứng,Đạn va thép,Đặt ở điểm trúng,1.485,,,One-shot,04/26-metal.wav
+04 Hiệu ứng,Đạn xé gió ngang tai,Điểm gần nhất ở 110 ms,0.657,,,One-shot,04/27-pass.wav
+04 Hiệu ứng,Đá văng khỏi tường,Căn lúc va tường,2.08,,,One-shot,04/28-wall.wav
+04 Hiệu ứng,Vụ nổ và mảnh vỡ,Căn lúc lóe sáng,4.275,,,One-shot,04/29-blast.wav
+04 Hiệu ứng,Lên đạn hai nhịp,Cơ khí mô phỏng,0.642,,,One-shot,04/30-slide.wav
+05 Tổ hợp,Giao đấu và quật ngã,"Hai đấm, né, đỡ, đá xoay, ngã",3.31,,,One-shot,05/31-duel.wav
+05 Tổ hợp,Phản đòn nhanh,Đỡ rồi phản công,1.97,,,One-shot,05/32-counter.wav

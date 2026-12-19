@@ -1,0 +1,10 @@
+{
+  elbowSide: [ 0.3006, 2.2917 ],
+  forearms: [ 0.1858, 0.8917 ],
+  hand0Upper: [ 0.094, 0.5917 ],
+  hand0Fore: [ 0.0954, 0.5833 ],
+  head: [ 0.6195, 2.5917 ],
+  hand1Upper: [ 0.1008, 2.4417 ],
+  hand1Fore: [ 0.1465, 0.9 ],
+  negativeAngularStep: [ -11.2182, 2.675 ]
+}

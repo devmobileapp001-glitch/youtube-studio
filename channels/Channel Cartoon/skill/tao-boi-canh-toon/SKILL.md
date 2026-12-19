@@ -66,9 +66,12 @@ Khi sao chép thư viện, giữ cả [detail.mjs](assets/components/detail.mjs)
 
 Kiểm tra các vùng bao theo chu kỳ 24 giây bằng [check-city.mjs](scripts/check-city.mjs). Chạy từ If Kungfu với SKILL trỏ tới ../skill/tao-boi-canh-toon.
 
-## Bản Mở Rộng Phim Trường Lớn (`Toon World Megasets`) · 17/12/2026
+## Bản Mở Rộng Phim Trường Lớn (`Toon World Megasets v4`) · 17/12/2026
 
-- Thư mục lõi thế giới rộng: `assets/world/` (`terrain.mjs`, `scatter.mjs`, `water.mjs`, `stage.mjs`) hỗ trợ địa hình heightmap + spline carving, `InstancedMesh` gió GPU cho hàng nghìn cây/cỏ/đá, mặt biển/sông động, thời điểm Ngày/Hoàng hôn/Đêm và `Cutaway Walls` cho nội thất.
-- 3 thư viện đạo cụ mở rộng: `components/urban-landmarks.mjs`, `components/biome-props.mjs`, `components/interior-props.mjs`.
+- Thư mục lõi thế giới rộng: `assets/world/` (`terrain.mjs`, `scatter.mjs`, `city-kit.mjs`, `water.mjs`, `stage.mjs`) hỗ trợ địa hình heightmap + spline carving + Micro-Grain Shader, mặt đường nhựa/đá cuội/vỉa hè đô thị, `InstancedMesh` gió GPU cho hàng chục nghìn cây/cỏ/đá, mặt biển/sông động, thời điểm Ngày/Hoàng hôn/Đêm (tự sáng đèn cửa sổ) và `Cutaway Walls` cho nội thất.
+- **Tán lá cây & bụi cây V4 (100% lá chằng chịt đa tầng đậm–nhạt, tán mở rộng ~1.5–1.6×):** Bỏ hoàn toàn lõi khối bo tròn (`foliageClusterGeo`) & hình nón đặc ở cả `scatter.mjs` (InstancedMesh) và `nature.mjs` / `detail.mjs` (Hero Trees).
+- 3 thư viện đạo cụ mở rộng: `components/urban-landmarks.mjs` (Tượng Nữ Thần Tự Do, Tháp Đồng Hồ Midtown, Empire State, Big Ben 113u + Cung điện Westminster 3 tháp, London Eye, The Shard), `components/biome-props.mjs`, `components/interior-props.mjs`.
 - 13 phim trường sẵn sàng import từ `assets/maps/index.mjs` (`MAP_REGISTRY`): `map-newyork`, `map-london`, `map-forest-mountain`, `map-coastal-beach`, `map-rocky-canyon`, `map-desert-oasis`, `map-grand-bridge`, `map-great-river`, `set-bedroom`, `set-kitchen`, `set-livingroom`, `set-bathroom`, `map-family-home`.
-- Dựng trình xem ngoại tuyến: `node "$SKILL/scripts/build-world-studio.mjs"` → xuất `If Kungfu/assets/toon-world-maps/WorldStudio.html`.
+- Dựng trình xem ngoại tuyến:
+  - 13 phim trường lớn: `node "$SKILL/scripts/build-world-studio.mjs" "If Kungfu/assets/toon-world-maps"` → [WorldStudio.html](../../If%20Kungfu/assets/toon-world-maps/WorldStudio.html)
+  - 57 component lẻ: `node "$SKILL/scripts/build-viewer.mjs" "If Kungfu/assets/toon-world-kit"` → [Studio.html](../../If%20Kungfu/assets/toon-world-kit/Studio.html)

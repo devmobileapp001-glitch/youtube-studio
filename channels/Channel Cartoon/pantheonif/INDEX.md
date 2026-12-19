@@ -35,3 +35,5 @@
 - 2026-12-17 · [Nhân vật Toon trên Frame Studio](http://127.0.0.1:4178/#cast) · [Danh sách model](../../../studio-web/models/catalog.csv) · [Thẻ đã dọn](../../../studio-web/character-cleanup-2026-12-17.csv).
 
 - 2026-12-17 · [Chuyển động vải Toon](<../If Kungfu/assets/toon-motion-qa/INDEX.md>) · [60 nhân vật](<../If Kungfu/assets/pantheon-crowd-60/viewer.html>) · [Bo và Cleo](<../If Kungfu/assets/pantheon-bo-cleo/Studio.html>).
+
+- 2026-12-17 · [What If I Mastered Every Martial Art in the World?](videos/every-martial-art/INDEX.md) · [Bản Việt](videos/every-martial-art/script-vi.md) · [Bản Mỹ](videos/every-martial-art/script.md) · V3, 18:09 dự kiến, chờ duyệt.

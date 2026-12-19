@@ -1,0 +1,91 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Son • Phòng tập V4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17191c;color:#faf8ef;font:14px system-ui;display:grid;grid-template-columns:322px 1fr;height:100dvh}aside{padding:22px 15px 0;display:flex;flex-direction:column;min-height:0}h1{font-size:25px;margin:0 6px 18px;letter-spacing:-1px}small{color:#eaac72;letter-spacing:2px;font: bold 11px monospace}h1 b{color:#e7a366}button,select,input{border:0;border-radius:7px;padding:11px;background:#282c31;color:inherit;font:inherit;cursor:pointer}input{accent-color:#cf733e;min-width:0}aside input,aside select{width:100%;margin-bottom:8px}#list{overflow:auto;flex:1;margin-top:7px}#list button{text-align:left;background:none;width:100%;display:flex;gap:10px;align-items:center}#list b{font:12px monospace;color:#b9ac98}button:hover,#list button:hover{background:#373d42}#list .on,#play{background:#f1ad71;color:#201d1a;font-weight:600}#list .on b{color:#653b21}main{display:grid;grid-template-rows:1fr auto;min-height:0;min-width:0}section{position:relative;min-height:0;background:radial-gradient(ellipse at 48% 45%,#fffbf1,#dfd9ce);color:#29262d;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}header{position:absolute;left:4%;top:4%;pointer-events:none}header small{color:#8b4a28}h2{font-size:clamp(18px,2.3vw,32px);margin:6px 0;letter-spacing:-.6px}footer{padding:14px 22px 18px}nav{display:flex;gap:7px;align-items:center;flex-wrap:wrap}#time{margin-left:auto;font:13px monospace}#seek{width:100%;padding:0;margin:6px 0 15px}#count{color:#c1bcae;padding:8px}#tips{position:absolute;bottom:14px;left:4%;font-size:12px;color:#716459;pointer-events:none}
+@media(max-width:760px){body{display:flex;flex-direction:column-reverse}main{height:68dvh}aside{height:32dvh;display:grid;grid-template-columns:1fr 1fr;padding:6px;gap:4px;grid-template-rows:auto 1fr}#list{grid-column:span 2;margin:0}h1,#tips,#count{display:none}button,select,input{font-size:12px;padding:7px}footer{padding:6px}nav{gap:4px}header{top:2%}}
+#look{position:absolute;right:12px;top:12px;font-size:12px;z-index:6;color:#fff;background:#36323b;padding:7px 9px;border-radius:7px;min-width:136px;max-width:154px;box-shadow:0 2px 7px #21192b22}
+@media(max-width:660px){#look{top:auto;bottom:8px;font-size:11px;padding:6px 8px;min-width:110px}}
+#facePreset{position:absolute;z-index:6;right:12px;top:52px;padding:7px 9px;border-radius:7px;background:#36323b;color:white;min-width:136px;max-width:154px;font-size:12px}
+@media(max-width:660px){#facePreset{top:auto;bottom:44px;right:8px;min-width:110px;max-width:116px}}
+</style>
+<aside><h1>Son <b>V6</b> <small>/ MOTION 04</small></h1><select id="filter"></select><input id="search" placeholder="Tìm động tác hoặc mã DP…" type="search"><div id="count"></div><div id="list"></div></aside>
+<main><section id="stage"><canvas></canvas><select id="look" aria-label="Trang phục"></select><select id="facePreset" aria-label="Biểu cảm"></select><header><small id="tag"></small><h2></h2></header><div id="tips">Kéo để xoay góc nhìn · Cuộn để phóng to · Phím cách để dừng</div></section><footer>
+<nav><small id="beat"></small><span id="time"></span></nav><input id="seek" type="range" min="0" max="1000" value="0">
+<nav><button id="prev">◀</button><button id="play">Tạm dừng</button><button id="next">▶</button><select id="rate"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>1.5×</option></select><select id="cam"><option value="face">Cận mặt</option><option value=".89" selected>Góc ¾</option><option value="0">Chính diện</option><option value="1.57">Ngang</option><option value="3.14">Sau lưng</option><option value="-.91">Góc trái</option></select><button id="key">Mốc kế</button><button id="auto">Lặp lại</button></nav>
+</footer></main>
+<script type="module">
+import * as T from 'THREEDATA'
+/*LIB*/
+const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),s=new T.Scene(),camera=new T.PerspectiveCamera(31,1,.01,80)
+const ren=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true}) 
+let model=rig(T),current=moves
+const hashParts=location.hash.slice(1).split('-')
+const queryOutfit=new URLSearchParams(location.search).get('outfit')
+let outfit=outfits.some(o=>o[0]===queryOutfit)?queryOutfit:outfits.some(o=>o[0]===hashParts[1])?hashParts[1]:'tanktop'
+const looks=new WeakMap()
+function showLook(){
+ if(!looks.has(model))looks.set(model,outfitController(T,model))
+ looks.get(model)(outfit)
+}
+for(const [id,name] of outfits)$('look').add(new Option(name,id))
+$('look').value=outfit
+$('look').onchange=e=>{outfit=e.target.value;draw()}
+for(const [id,name] of model.expressions)$('facePreset').add(new Option(name,id))
+$('facePreset').onchange=e=>{model.setExpression(e.target.value);draw()}
+window.setOutfit=id=>{outfit=id;$('look').value=id;draw()}
+
+s.add(model.root)
+const disc=(r,color,opacity)=>{const o=new T.Mesh(new T.CircleGeometry(r,128),new T.MeshBasicMaterial({color,transparent:true,opacity,depthWrite:false}));o.rotation.x=-Math.PI/2;s.add(o);return o}
+disc(2.25,0xafa28c,.16)
+for(let r of [1.72,1.76,2.23]){let o=new T.Mesh(new T.RingGeometry(r,r+.009,160),new T.MeshBasicMaterial({color:0xb7aa97}));o.rotation.x=-Math.PI/2;s.add(o)}
+const shadows=Array.from({length:16},(_,i)=>disc(.19+.052*i,0x342c32,.019))
+const contacts=model.sides.map(()=>disc(.235,0x392e25,.17))
+let m=moves.find(x=>x.id===location.hash.slice(1).split('-')[0])||moves[47],t=0,on=true,auto=false,angle=.89,el=.12,zoom=1,items=moves
+function draw(w=canvas.clientWidth,H=canvas.clientHeight){
+ ren.setSize(w,H,false);camera.aspect=w/H
+ const rad=zoom*6.8*Math.max(1,.91/camera.aspect)
+ camera.position.set(rad*Math.cos(angle)*Math.cos(el),1.54+rad*Math.sin(el),rad*Math.sin(angle)*Math.cos(el));camera.lookAt(0,1.54,0);camera.updateProjectionMatrix()
+ const {hip,joints,p}=model.apply(m,t)
+ showLook()
+ if($('cam').value==='face'){
+  const center=model.parts.head.getWorldPosition(new T.Vector3())
+  const r=zoom*2.43*Math.max(1,.99/camera.aspect)
+  camera.position.set(r*Math.cos(angle)*Math.cos(el),r*Math.sin(el),r*Math.sin(angle)*Math.cos(el)).add(center)
+  camera.lookAt(center)
+ }
+ shadows.forEach(o=>{o.position.set(hip.x,.001,hip.z);o.scale.setScalar(1+p.air*.5)})
+ contacts.forEach((o,i)=>{let b=joints[i].b;o.position.set(b.x,.002,b.z);o.scale.y=.58;o.material.opacity=.2*Math.max(0,1-(p.air+joints[i].h)*3)})
+ ren.render(s,camera)
+ $('seek').value=t*1000/m.duration;$('time').textContent=t.toFixed(2)+' / '+m.duration.toFixed(2)+' s'
+ $('beat').textContent='NHỊP '+Math.min(m.keys.length-1,m.keys.filter(k=>k.t<=t).length)+' / '+(m.keys.length-1)+(m.keys.some(k=>k.hit&&Math.abs(k.t-t)<.033)?'   ·   CHỐT ĐÒN':'')
+}
+function pause(v){on=v;$('play').textContent=v?'Tạm dừng':'Phát'}
+function choose(x,scroll=true){m=current.find(c=>c.id===x.id);t=0;$('tag').textContent='V4   /   '+m.id+'   /   '+m.group.toUpperCase();document.querySelector('h2').textContent=m.name;document.querySelector('.on')?.classList.remove('on');$(x.id)?.classList.add('on');if(scroll)$(x.id)?.scrollIntoView({block:'nearest'});draw()}
+for(const g of ['Tất cả',...new Set(moves.map(x=>x.group))])$('filter').add(new Option(g+'   ·   '+moves.filter(x=>g==='Tất cả'||x.group===g).length,g))
+const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('đ','d')
+function list(){
+ const g=$('filter').value;items=current.filter(x=>(g==='Tất cả'||x.group===g)&&norm(x.id+' '+x.name+' '+x.group).includes(norm($('search').value)))
+ $('count').textContent=items.length+' động tác';$('list').replaceChildren()
+ for(const x of items){let b=document.createElement('button');b.id=x.id;b.innerHTML='<b>'+x.id+'</b>'+x.name;b.onclick=()=>{choose(x);pause(true)};$('list').append(b)}
+ if(items.length)choose(items.includes(m)?m:items[0],false)
+}
+$('filter').onchange=$('search').oninput=list
+function step(d){if(items.length)choose(items[(items.indexOf(m)+d+items.length)%items.length])}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('play').onclick=()=>pause(!on)
+$('key').onclick=()=>{pause(false);t=m.keys.find(k=>k.t>t+.001)?.t||0;draw()}
+$('auto').onclick=()=>{$('auto').textContent=(auto=!auto)?'Liên tiếp':'Lặp lại'}
+$('seek').oninput=e=>{pause(false);t=m.duration*e.target.value/1000;draw()}
+$('cam').onchange=e=>{angle=e.target.value==='face'?0:+e.target.value;el=e.target.value==='face'?.035:.12;zoom=1;draw()}
+canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){angle-=e.movementX*.012;el=Math.min(1.36,Math.max(-.21,el+e.movementY*.009));draw()}}
+canvas.onwheel=e=>{e.preventDefault();zoom=Math.min(1.9,Math.max(.38,zoom+e.deltaY*.001));draw()}
+onkeydown=e=>{if(e.code==='Space'&&!['INPUT','SELECT','BUTTON'].includes(e.target.tagName)){e.preventDefault();pause(!on)}}
+onresize=()=>draw()
+if(location.hash.endsWith('-face')){$('cam').value='face';angle=0;el=.035}
+list();choose(m)
+let last=performance.now()
+function tick(now){if(on){t+=Math.min(.12,(now-last)/1000)*parseFloat($('rate').value);if(t>=m.duration){t=0;if(auto)step(1)}draw()}last=now;requestAnimationFrame(tick)}
+if(!location.search)requestAnimationFrame(tick)
+window.marks=id=>current[id-1].keys.map(k=>k.t)
+window.gallery=()=>moves.map(({id,group,name,keys})=>({id,group,name,peak:keys.length===4?2:Math.ceil((keys.length-1)/2)}))
+window.shot=(i,k,a,w=300,H=300)=>{m=current[i-1];angle=a;t=k<0?-k:m.keys[k]?.t??m.duration*.5;draw(w,H);return canvas.toDataURL()}
+</script></html>

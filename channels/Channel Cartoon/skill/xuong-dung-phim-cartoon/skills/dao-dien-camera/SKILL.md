@@ -5,6 +5,9 @@ description: Đạo diễn hình ảnh cho video hoạt hình và cảnh 3D. Dù
 
 # Đạo diễn camera
 
+## Thư viện 108 mục
+Khi cần chọn góc máy, chuyển động, đặc tả tay, chân, mắt, biểu cảm hoặc chuyển cảnh, tra [mục lục](references/camera-108.md) theo từ khóa rồi lấy đúng mã trong [cấu hình](references/camera-108.json) hoặc [CSV](references/camera-108.csv). Có 90 mẫu shot và 18 hướng dẫn phối hợp cảnh hoặc hậu kỳ. Đọc mục tương ứng, đổi tọa độ, tên diễn viên và nhịp theo phim. Các mã F gắn với nhịp diễn xuất riêng của Kian. Không mặc định shot tự tạo chuyển động nhân vật hay độ sâu nét. Với F08 cần bộ xử lý nét theo chiều sâu. T02 và T03 chỉ dùng từ cú thứ hai. Nếu cần, ghi mã đã chọn trong bảng máy để dễ sửa.
+
 Bắt đầu từ thông tin cần thấy, cảm xúc và nhịp hành động của người dùng. Đọc cảnh trước và sau nếu có. Xác định ai nhìn ai, hướng di chuyển, điểm thu hút mắt và khung hình giao cuối. Giữ đúng thời lượng, lời thoại và tỉ lệ đã được chọn.
 
 ## Khảo sát và chạy thử

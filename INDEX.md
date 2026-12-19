@@ -1518,3 +1518,24 @@ Mỗi file dữ liệu mới được thêm 1 dòng ở đây. Tìm ở đây tr
 - 2026-12-15 · [Xưởng dựng phim Cartoon](channels/If%20Kungfu/xuong-dung-phim-cartoon/SKILL.md) · `$xuong-dung-phim-cartoon` điều phối 19 skill chuyên biệt. Frame Studio sử dụng bộ rig SVG trong thư mục mới.
 
 - 2026-12-15 · [Phong cách Cartoon](channels/If%20Kungfu/phong-cach-cartoon/SKILL.md) gom 5 skill về nhân vật, PantheonIF và If do. [Yuna vẫy tay](channels/If%20Kungfu/Nhân%20vật%20SVG/Yuna/Yuna-wave-25.svg) là mẫu SVG xuất từ bộ này.
+
+## Frame Studio · Bản xem thử 19/12/2026
+
+| Ngày | Loại | File | Tags | Tóm tắt |
+|---|---|---|---|---|
+| 2026-12-19 | bản dựng video | `videos/frame-preview-2026-12-19/README.md` | Frame Studio, If Kungfu, montage | Bản montage 16,2 giây từ bốn đoạn và một bản nhạc có sẵn, xuất MP4 1080p qua Frame Studio. |
+| 2026-12-19 | bảng cắt | `videos/frame-preview-2026-12-19/cuts.csv` | thời lượng, nguồn, gain | Bốn đoạn video + một bản nhạc, lưu dạng CSV để dựng lại. |
+| 2026-12-19 | cấu hình xuất | `videos/frame-preview-2026-12-19/frame-project.json` | payload, `/edit/export` | Cấu hình đã gửi tới máy chủ Frame Studio để xuất bản xem thử. |
+| 2026-12-19 | video | `channels/Channel Cartoon/If Kungfu/videos/frame-Frame Preview-a37a65a4/Frame Preview.mp4` | 16:9, 1080p, 16,2 s | Bản xem thử cuối cùng, gain nhạc 0,75; không đăng. |
+
+## Son · Bối cảnh mới 19/12/2026
+
+| Ngày | Loại | File | Tags | Tóm tắt |
+|---|---|---|---|---|
+| 2026-12-19 | bản dựng video | `videos/son-moonlit-courtyard/README.md` | Son, If Kungfu, Three.js | Clip 11,27 giây với Son trong bối cảnh sân tập đêm trăng mới; không đăng. |
+| 2026-12-19 | bối cảnh Three.js | `channels/Channel Cartoon/If Kungfu/assets/drift-motion/scenes/moonlit-courtyard.html` | Son, bối cảnh, moonlit | Trang cảnh tương tác dùng được với 126 động tác của Son. |
+| 2026-12-19 | ảnh thẻ | `channels/Channel Cartoon/If Kungfu/assets/drift-motion/scenes/moonlit-courtyard.jpg` | poster, Son | Ảnh chụp bối cảnh mới với Son ở động tác đá vòng hai tầng. |
+| 2026-12-19 | cấu hình cảnh | `videos/son-moonlit-courtyard/scene.json` | JSON, động tác, góc máy | Thông số bối cảnh, năm động tác và góc máy tương ứng. |
+| 2026-12-19 | bảng động tác | `videos/son-moonlit-courtyard/motions.csv` | CSV, timing | Năm mã động tác, thời lượng và góc máy, lưu dạng CSV. |
+| 2026-12-19 | script render | `channels/Channel Cartoon/If Kungfu/assets/drift-motion/scenes/render-son-scene.cjs` | Playwright, FFmpeg | Script dựng lại MP4 từ cảnh Three.js và nhạc có sẵn. |
+| 2026-12-19 | video | `channels/Channel Cartoon/If Kungfu/videos/son-moonlit-courtyard/son-moonlit-courtyard.mp4` | 16:9, 720p, 11,27 s | Bản xem thử cuối cùng, âm thanh mean -26,3 dB; không đăng. |

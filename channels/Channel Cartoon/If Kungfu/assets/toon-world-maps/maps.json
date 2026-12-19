@@ -1,0 +1,67 @@
+[
+  {
+    "id": "map-newyork",
+    "name": "Thành phố New York",
+    "category": "urban"
+  },
+  {
+    "id": "map-london",
+    "name": "Thành phố London",
+    "category": "urban"
+  },
+  {
+    "id": "map-forest-mountain",
+    "name": "Khu Rừng Núi Rậm",
+    "category": "nature"
+  },
+  {
+    "id": "map-coastal-beach",
+    "name": "Vùng Biển & Hải Đăng",
+    "category": "nature"
+  },
+  {
+    "id": "map-rocky-canyon",
+    "name": "Núi Đá & Hẻm Núi",
+    "category": "nature"
+  },
+  {
+    "id": "map-desert-oasis",
+    "name": "Sa Mạc & Ốc Đảo",
+    "category": "nature"
+  },
+  {
+    "id": "map-grand-bridge",
+    "name": "Cây Cầu Treo Lớn",
+    "category": "landmark"
+  },
+  {
+    "id": "map-great-river",
+    "name": "Con Sông Lớn",
+    "category": "landmark"
+  },
+  {
+    "id": "set-bedroom",
+    "name": "Phòng Ngủ",
+    "category": "interior"
+  },
+  {
+    "id": "set-kitchen",
+    "name": "Nhà Bếp & Phòng Ăn",
+    "category": "interior"
+  },
+  {
+    "id": "set-livingroom",
+    "name": "Phòng Khách",
+    "category": "interior"
+  },
+  {
+    "id": "set-bathroom",
+    "name": "Phòng Tắm",
+    "category": "interior"
+  },
+  {
+    "id": "map-family-home",
+    "name": "Nhà Nguyên Căn 4 Phòng",
+    "category": "interior"
+  }
+]

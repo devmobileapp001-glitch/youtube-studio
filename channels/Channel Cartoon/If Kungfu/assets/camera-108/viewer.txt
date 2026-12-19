@@ -1,0 +1,39 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Camera 108 • If Kungfu</title>
+<style>
+*{box-sizing:border-box}body{background:#0c131a;color:#f9f4ee;font:15px/1.45 system-ui;max-width:1240px;margin:3vh auto;padding:0 20px}header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:26px}a,b,small{color:#ffca77}main{display:grid;grid-template-columns:36% 1fr;gap:18px;margin-top:18px}article,aside{background:#15212c;border-radius:14px;padding:16px;min-width:0}button,select,input{background:#213240;color:inherit;border:1px solid #354855;padding:10px;border-radius:8px;font:inherit;cursor:pointer;max-width:100%}input{flex:1}aside button{width:100%;text-align:left;margin:2px 0}aside{height:73vh;overflow:auto}button:hover,.on{background:#334854;border-color:#ffca77}small{display:block}video{width:100%;max-height:33vh;background:#000}pre{white-space:pre-wrap;max-height:175px;overflow:auto;color:#9bddce}h2{margin:6px 0}p{margin:10px 0}#preview{margin:12px 0}#copy{color:#ffca77}@media(max-width:740px){main{display:block}aside{height:24vh;margin-bottom:12px}}
+</style>
+<header><h1>IF KUNGFU　/　Camera 108</h1><nav><a href="camera-108.csv">CSV</a><a href="camera-108.json">JSON</a><a href="../../videos/camera-3d/Duyet.html">16 cú mẫu Kian</a></nav></header>
+<nav><input placeholder="Tìm mắt, nắm đấm, chân, orbit…" aria-label="Tìm"><select aria-label="Nhóm"><option value="">Tất cả nhóm</option></select><button id="only">Có cấu hình</button><span id="num"></span></nav>
+<main><aside></aside><article><small id="kind"></small><h2></h2><div id="info"></div><section id="preview"><video src="../../videos/camera-3d/Camera.mp4" controls playsinline preload="metadata"></video><button id="play">Xem nhịp liên quan</button></section><div id="params"><nav><button id="copy">Sao chép shot</button><button id="save">Tải shot JSON</button></nav><pre></pre></div></article></main>
+<script>
+const data=CATALOG,times=MARKS,$=q=>document.querySelector(q),v=$('video'),fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
+let sel=data.find(r=>r.id==='F08'),filter=false,end=0
+for(const g of new Set(data.map(x=>x.group)))$('select').add(new Option(g,g))
+function show(r){
+ sel=r;v.pause();end=0
+ document.querySelectorAll('aside button').forEach(b=>b.classList.toggle('on',b.id===r.id))
+ $('#kind').textContent=r.group+'　/　'+r.status;$('h2').textContent=r.id+' · '+r.title
+ $('#info').innerHTML=''
+ for(const [tag,text] of [['Ý đồ',r.goal],['Cách dựng',r.guide],['Kiểm tra',r.check]]){
+ const p=document.createElement('p'),b=document.createElement('b');b.textContent=tag+'　';p.append(b,text);$('#info').append(p)}
+ $('#preview').hidden=!r.clip
+ if(r.clip){v.currentTime=times[r.clip-1]+.3;$('#play').textContent='▶ Kian '+r.clip+' · Xem nhịp liên quan'}
+ $('#params').hidden=!r.shot;$('pre').textContent=JSON.stringify(r.shot,null,2);$('#copy').textContent='Sao chép shot'
+}
+function render(){
+ const words=fold($('input').value.trim()).split(/ +/),group=$('select').value
+ const list=data.filter(r=>(!filter||r.shot)&&(!group||group===r.group)&&words.every(w=>fold([r.id,r.group,r.title,r.goal,r.guide,r.check].join(' ')).includes(w)))
+ $('#num').textContent=list.length+' / 108';$('aside').replaceChildren()
+ for(const r of list){const b=document.createElement('button');b.id=r.id;b.textContent=r.id+'　'+r.title;b.onclick=()=>show(r);$('aside').append(b)}
+ $('article').hidden=!list.length
+ if(list.length)show(list.includes(sel)?sel:list[0]);else $('aside').textContent='Không tìm thấy. Thử bỏ bộ lọc.'
+ $('aside').scrollTop=0
+}
+$('input').oninput=$('select').onchange=render
+$('#only').onclick=()=>{$('#only').classList.toggle('on',filter=!filter);render()}
+$('#play').onclick=()=>{v.currentTime=times[sel.clip-1];end=times[sel.clip];v.play()}
+function tick(){if(end&&v.currentTime>=end){v.pause();end=0}requestAnimationFrame(tick)}tick()
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('pre').textContent);$('#copy').textContent='Đã sao chép'}catch{window.getSelection().selectAllChildren($('pre'));$('#copy').textContent='Nhấn ⌘C'}}
+$('#save').onclick=()=>{const a=document.createElement('a');a.download=sel.id+'.json';a.href=URL.createObjectURL(new Blob([$('pre').textContent],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+render();$('.on')?.scrollIntoView({block:'nearest'})
+</script></html>

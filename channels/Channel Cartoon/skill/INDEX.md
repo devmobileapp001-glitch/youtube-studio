@@ -53,3 +53,5 @@ tóm tắt: Các skill dùng chung cho ba kênh hoạt hình.
 - [quan-ly-render](xuong-dung-phim-cartoon/skills/quan-ly-render/SKILL.md)
 - [thu-vien-tai-san](xuong-dung-phim-cartoon/skills/thu-vien-tai-san/SKILL.md)
 - [ve-nhan-vat-svg](xuong-dung-phim-cartoon/skills/ve-nhan-vat-svg/SKILL.md)
+
+- 2026-12-17 · [Đạo diễn camera](xuong-dung-phim-cartoon/skills/dao-dien-camera/SKILL.md) · [108 mục](xuong-dung-phim-cartoon/skills/dao-dien-camera/references/camera-108.md) · [JSON](xuong-dung-phim-cartoon/skills/dao-dien-camera/references/camera-108.json) · [CSV](xuong-dung-phim-cartoon/skills/dao-dien-camera/references/camera-108.csv) · [Bộ chọn If Kungfu](../If%20Kungfu/assets/camera-108/Camera.html)

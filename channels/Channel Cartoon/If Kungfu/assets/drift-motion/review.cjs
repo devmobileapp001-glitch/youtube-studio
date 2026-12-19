@@ -1,0 +1,23 @@
+const {chromium}=require('../../.toon-tools/node_modules/playwright')
+;(async()=>{
+ const b=await chromium.launch({executablePath:process.env.HOME+'/Library/Caches/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell',args:['--enable-unsafe-swiftshader']})
+ try{
+ const p=await b.newPage()
+ p.on('pageerror',e=>console.log(e.message))
+ await p.goto('file://'+process.cwd()+'/Gallery.html')
+ console.log(await p.locator('img').count())
+ await p.click('[href="Studio.html#DP123"]')
+ await p.waitForSelector('#DP123.on',{timeout:3500})
+ await p.click('#play')
+ console.log(await p.locator('#tag').innerText(),await p.locator('#play').innerText())
+ await p.fill('#search','da vong')
+ console.log(await p.locator('#count').innerText(),await p.locator('#tag').innerText())
+ await p.click('#key')
+ await p.selectOption('#cam','1.57')
+ await p.click('#key')
+ await p.click('#play')
+ const time=await p.locator('#time').innerText()
+ await p.waitForFunction(t=>document.querySelector('#time').innerText!==t,time,{timeout:3000})
+ console.log('Playback OK')
+ }finally{await b.close()}
+})()

@@ -69,25 +69,45 @@ export function grow(k,root,opts,skip=[]) {
  }
 }
 
-// Secondary forks and sprays of folded leaves, with denser foliage on exposed tips.
-export function sprays(k,parent,lobes,opts){
- const rand=k.rng((opts.seed??21)+lobes[0][7]), small=parent.name==='Bush', scale=small?.52:1
- const bark=k.toon('674534','392a29','a7724a')
- for(const [x,y,z,rx,ry,rz,m] of lobes){
-  const leaves=[]
-  if(!small)k.branch(parent,[[0,-.52,0],[x*.48,y*.63-.17,z*.57],[x,y,z]],.085,.032,bark,0,7,6)
-  for(let j=0;j<42;j++){
-   const a=j*2.39996, dy=1-(j+.5)/21, r=Math.sqrt(1-dy*dy), dx=r*Math.cos(a),dz=r*Math.sin(a)
-   const d=.76+rand()*.28, X=x+rx*dx*d,Y=y+ry*dy*d,Z=z+rz*dz*d
-   if(!small) k.branch(parent,[[x,y,z],[x+dx*rx*.53,y+dy*ry*.35-.1,z+dz*rz*.44],[X,Y,Z]],.044,.009,bark,0,5,5)
-   for(let l=0;l<6;l++){
-    const len=(.16+rand()*.17)*scale
-    const g=k.leafBladeGeo(len,len*(.36+rand()*.34),.36,.018*scale,3,.74)
-    g.rotateX(.68+rand()*1.48);g.rotateY(Math.PI/2-a+(l-3)*.83);g.translate(X,Y,Z)
-    leaves.push(g)
+// Multi-layer crisscrossing real leaf sprays (ZERO blobby sphere cores! Wide lush 3-tone layers: deep shaded interior -> mid tangle -> sunlit outer tips!)
+export function sprays(k, parent, lobes, opts) {
+ const rand = k.rng((opts.seed ?? 21) + lobes[0][7]), small = parent.name === 'Bush', scale = small ? .76 : 1.18
+ const bark = k.toon('674534', '392a29', 'a7724a')
+ for (const [x, y, z, rx, ry, rz, m] of lobes) {
+  const baseC = m.uniforms?.base?.value || k.C('6ca86c')
+  const deepHex = baseC.clone().multiplyScalar(0.58).getHexString()
+  const deepShade = baseC.clone().multiplyScalar(0.36).getHexString()
+  const sunHex = baseC.clone().lerp(k.C('f8f6b4'), 0.28).getHexString()
+  const sunShade = baseC.clone().lerp(k.C('9ab46a'), 0.22).multiplyScalar(0.72).getHexString()
+  const mDeep = k.toon(deepHex, deepShade, baseC.getHexString(), { side: k.T.DoubleSide, raw: true })
+  const mSun = k.toon(sunHex, sunShade, 'ffffff', { side: k.T.DoubleSide, raw: true })
+
+  const leavesDeep = [], leavesMid = [], leavesSun = []
+  if (!small) k.branch(parent, [[0, -.52, 0], [x * .50, y * .62 - .16, z * .56], [x, y, z]], .095, .035, bark, 0, 7, 6)
+  const nodes = small ? 42 : 64
+  for (let j = 0; j < nodes; j++) {
+   const a = j * 2.39996, dy = 1 - (j + .5) / (nodes * 0.5), r = Math.sqrt(Math.max(0.01, 1 - dy * dy))
+   const dx = r * Math.cos(a), dz = r * Math.sin(a)
+   const band = j % 3 // 0: deep interior core, 1: dense mid canopy, 2: sunlit outer tips
+   const d = band === 0 ? (.26 + rand() * .34) : band === 1 ? (.60 + rand() * .34) : (.88 + rand() * .36)
+   const X = x + rx * dx * d, Y = y + ry * dy * d, Z = z + rz * dz * d
+   if (!small && j < 28) k.branch(parent, [[x, y, z], [x + dx * rx * .48, y + dy * ry * .35 - .08, z + dz * rz * .44], [X, Y, Z]], .042, .010, bark, 0, 4, 4)
+   const perNode = band === 0 ? 6 : 7
+   for (let l = 0; l < perNode; l++) {
+    const len = (band === 0 ? .38 + rand() * .24 : .28 + rand() * .22) * scale
+    const g = k.leafBladeGeo(len, len * (.54 + rand() * .34), .36, .028 * scale, 3, .72)
+    g.rotateX(.52 + rand() * 1.65)
+    g.rotateY(Math.PI / 2 - a + (l - 3) * .88 + (rand() - .5) * .5)
+    g.rotateZ((rand() - .5) * 1.1)
+    g.translate(X + (rand() - .5) * .22 * scale, Y + (rand() - .5) * .18 * scale, Z + (rand() - .5) * .22 * scale)
+    if (band === 0 || (dy < -0.35 && rand() < 0.65)) leavesDeep.push(g)
+    else if (band === 2 && (dy > -0.1 || rand() < 0.55)) leavesSun.push(g)
+    else leavesMid.push(g)
    }
   }
-  k.mesh(parent,k.mergeGeos(leaves),m,0)
+  if (leavesDeep.length) k.mesh(parent, k.mergeGeos(leavesDeep), mDeep, 0)
+  if (leavesMid.length) k.mesh(parent, k.mergeGeos(leavesMid), m, 0)
+  if (leavesSun.length) k.mesh(parent, k.mergeGeos(leavesSun), mSun, 0)
  }
 }
 
